@@ -1376,4 +1376,97 @@ export const glossario: TermoEntrada[] = [
       'Reexecução de uma suíte de casos após alterar o prompt, o modelo ou os parâmetros, para detectar degradações.',
     aulas: ['prompt.m04.a01', 'prompt.m04.a04'],
   },
+  {
+    id: 'assistente-de-ia',
+    termo: 'Assistente de IA',
+    simples:
+      'Aplicativo de conversa, como Claude ou ChatGPT, que usa um modelo de linguagem para ajudar em tarefas.',
+    tecnico:
+      'Interface sobre um LLM, com ferramentas como busca, arquivos e projetos, e limites de uso conforme o plano.',
+    aulas: ['ia.m02.a01'],
+  },
+  {
+    id: 'modelo-de-raciocinio',
+    termo: 'Modelo de raciocínio',
+    simples: 'Modo que pensa em etapas antes de responder, útil em problemas difíceis.',
+    tecnico:
+      'Modelo ou modo que gasta tokens extras em etapas internas, com mais custo e latência.',
+    aulas: ['ia.m02.a02'],
+  },
+  {
+    id: 'data-de-corte',
+    termo: 'Data de corte',
+    simples: 'Limite do que o modelo aprendeu no treino; depois dela, ele não sabe.',
+    tecnico:
+      'Data a partir da qual os dados de treino não incluem informações; fatos posteriores exigem busca.',
+    aulas: ['ia.m02.a02'],
+  },
+  {
+    id: 'minimizacao-de-dados',
+    termo: 'Minimização de dados',
+    simples: 'Usar só os dados realmente necessários.',
+    tecnico: 'Princípio da LGPD (necessidade): limitar o tratamento ao mínimo para a finalidade.',
+    aulas: ['ia.m02.a03', 'ia.m04.a03'],
+  },
+  {
+    id: 'estudo-ativo',
+    termo: 'Estudo ativo',
+    simples: 'Aprender tentando lembrar, em vez de só reler.',
+    tecnico:
+      'Prática de recuperação e feedback, com revisão espaçada, de boa evidência de aprendizado.',
+    aulas: ['ia.m02.a04'],
+  },
+  {
+    id: 'projeto-de-assistente',
+    termo: 'Projeto (assistente)',
+    simples: 'Espaço com conversas, arquivos e instruções de um assunto.',
+    tecnico: 'Contexto persistente agrupado por tema, que entra no contexto de cada conversa.',
+    aulas: ['ia.m02.a05', 'ia.m03.a05'],
+  },
+  {
+    id: 'embedding',
+    termo: 'Embedding',
+    simples: 'Lista de números que representa o significado de um texto.',
+    tecnico:
+      'Vetor denso que coloca textos semelhantes próximos, base da busca semântica e do RAG.',
+    aulas: ['ia.m04.a01'],
+  },
+  {
+    id: 'atencao',
+    termo: 'Atenção',
+    simples: 'Mecanismo que pondera quais partes do contexto importam.',
+    tecnico: 'Auto-atenção do transformer, que relaciona todos os tokens do contexto.',
+    aulas: ['ia.m04.a01'],
+  },
+  {
+    id: 'fine-tuning',
+    termo: 'Fine-tuning',
+    simples: 'Treino extra do modelo para um estilo ou tarefa.',
+    tecnico:
+      'Ajuste de pesos com exemplos rotulados; indicado para comportamento, não para fatos que mudam.',
+    aulas: ['ia.m04.a02'],
+  },
+  {
+    id: 'lgpd',
+    termo: 'LGPD',
+    simples: 'Lei brasileira que protege dados pessoais.',
+    tecnico:
+      'Lei Geral de Proteção de Dados (13.709/2018): finalidade, necessidade, base legal e direitos do titular.',
+    aulas: ['ia.m04.a03'],
+  },
+  {
+    id: 'vies-algoritmico',
+    termo: 'Viés algorítmico',
+    simples: 'Diferença injusta nos resultados de um modelo entre grupos.',
+    tecnico:
+      'Disparidade sistemática herdada de dados ou critérios; pode ser medida, por exemplo, pela razão entre taxas.',
+    aulas: ['ia.m04.a04'],
+  },
+  {
+    id: 'plano-de-adocao-de-ia',
+    termo: 'Plano de adoção de IA',
+    simples: 'Roteiro para começar a usar IA com segurança e resultado.',
+    tecnico: 'Casos de uso priorizados, regras, piloto com métricas e escala após avaliação.',
+    aulas: ['ia.m04.a05'],
+  },
 ];

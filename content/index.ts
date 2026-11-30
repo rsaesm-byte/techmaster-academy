@@ -88,6 +88,21 @@ import { ia02 } from './ia/a02-knn';
 import { ia03 } from './ia/a03-avaliacao';
 import { ia04 } from './ia/a04-redes-neurais';
 import { ia05 } from './ia/a05-generativa';
+import { ia06 } from './ia/b01-assistentes';
+import { ia07 } from './ia/b02-escolhendo-modo';
+import { ia08 } from './ia/b03-arquivos-imagens';
+import { ia09 } from './ia/b04-pesquisa-estudo';
+import { ia10 } from './ia/b05-memoria-projetos';
+import { ia11 } from './ia/c01-escrita';
+import { ia12 } from './ia/c02-dados';
+import { ia13 } from './ia/c03-programacao';
+import { ia14 } from './ia/c04-automacao';
+import { ia15 } from './ia/c05-assistentes-personalizados';
+import { ia16 } from './ia/d01-llms-por-dentro';
+import { ia17 } from './ia/d02-ft-rag-agentes';
+import { ia18 } from './ia/d03-privacidade-lgpd';
+import { ia19 } from './ia/d04-etica-impacto';
+import { ia20 } from './ia/d05-projeto-final';
 import { inf01 } from './infra/a01-servidores';
 import { inf02 } from './infra/a02-linux-logs';
 import { inf03 } from './infra/a03-conteineres';
@@ -277,6 +292,21 @@ export const aulas = [
   ia03,
   ia04,
   ia05,
+  ia06,
+  ia07,
+  ia08,
+  ia09,
+  ia10,
+  ia11,
+  ia12,
+  ia13,
+  ia14,
+  ia15,
+  ia16,
+  ia17,
+  ia18,
+  ia19,
+  ia20,
   pe01,
   pe02,
   pe03,
