@@ -203,6 +203,27 @@ import { cz17 } from './csharp/d02-aspnet-web-api';
 import { cz18 } from './csharp/d03-entity-framework';
 import { cz19 } from './csharp/d04-injecao-dependencia';
 import { cz20 } from './csharp/d05-projeto-final';
+import { cpp } from './cpp/disciplina';
+import { cx01 } from './cpp/a01-primeiro-programa';
+import { cx02 } from './cpp/a02-variaveis-operadores';
+import { cx03 } from './cpp/a03-condicionais';
+import { cx04 } from './cpp/a04-lacos-vetores';
+import { cx05 } from './cpp/a05-funcoes-referencias';
+import { cx06 } from './cpp/b01-ponteiros-memoria';
+import { cx07 } from './cpp/b02-classes-construtores';
+import { cx08 } from './cpp/b03-raii-memoria-dinamica';
+import { cx09 } from './cpp/b04-heranca-virtual';
+import { cx10 } from './cpp/b05-sobrecarga-operadores';
+import { cx11 } from './cpp/c01-templates';
+import { cx12 } from './cpp/c02-stl-contineres';
+import { cx13 } from './cpp/c03-iteradores-lambdas';
+import { cx14 } from './cpp/c04-ponteiros-inteligentes';
+import { cx15 } from './cpp/c05-semantica-movimento';
+import { cx16 } from './cpp/d01-excecoes';
+import { cx17 } from './cpp/d02-concorrencia';
+import { cx18 } from './cpp/d03-cmake-organizacao';
+import { cx19 } from './cpp/d04-testes-sanitizers';
+import { cx20 } from './cpp/d05-projeto-final';
 import { javascript } from './javascript/disciplina';
 import { j01 } from './javascript/a01-variaveis';
 import { j02 } from './javascript/a02-condicionais';
@@ -239,6 +260,7 @@ export const disciplinas = [
   python,
   java,
   csharp,
+  cpp,
   sql,
   redes,
   ciberseguranca,
@@ -356,6 +378,26 @@ export const aulas = [
   cz18,
   cz19,
   cz20,
+  cx01,
+  cx02,
+  cx03,
+  cx04,
+  cx05,
+  cx06,
+  cx07,
+  cx08,
+  cx09,
+  cx10,
+  cx11,
+  cx12,
+  cx13,
+  cx14,
+  cx15,
+  cx16,
+  cx17,
+  cx18,
+  cx19,
+  cx20,
   s01,
   s02,
   s03,

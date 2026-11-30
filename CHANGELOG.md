@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Curso de C++ completo (2026-11-30)
+
+- Nova disciplina C++ na Escola C, com 20 aulas em 4 módulos: Primeiros passos, C++ e memória (ponteiros, classes, RAII, herança, operadores), C++ moderno (templates, STL, lambdas, ponteiros inteligentes, movimento) e C++ profissional (exceções, concorrência, CMake, testes e sanitizers, projeto final).
+- 11 termos novos no glossário e dois chunks (`aulas-cpp`, `aulas-cpp-b`). Com esta entrega, a Escola C conta com Java, C# e C++ completos.
+
 ## Curso de C# completo (2026-11-30)
 
 - Nova disciplina C# na Escola C, com 20 aulas em 4 módulos: Primeiros passos, Orientação a objetos, C# intermediário (exceções, LINQ, generics, async e await, delegates e eventos) e C# profissional (NuGet e xUnit, ASP.NET Core, Entity Framework, injeção de dependências, projeto final de API).

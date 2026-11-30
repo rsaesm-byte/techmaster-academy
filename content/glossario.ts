@@ -1746,4 +1746,85 @@ export const glossario: TermoEntrada[] = [
     tecnico: 'Framework web com pipeline de middleware, Minimal APIs e controllers.',
     aulas: ['csharp.m04.a02'],
   },
+  {
+    id: 'ponteiro',
+    termo: 'Ponteiro',
+    simples: 'Variável que guarda o endereço de outro valor.',
+    tecnico: 'Objeto que armazena um endereço de memória; nullptr indica ausência de alvo.',
+    aulas: ['cpp.m02.a01'],
+  },
+  {
+    id: 'raii',
+    termo: 'RAII',
+    simples: 'Recurso preso à vida de um objeto.',
+    tecnico:
+      'Idioma em que o construtor adquire e o destrutor libera o recurso, inclusive durante exceções.',
+    aulas: ['cpp.m02.a03'],
+  },
+  {
+    id: 'funcao-virtual',
+    termo: 'Função virtual',
+    simples: 'Método escolhido pelo tipo real do objeto.',
+    tecnico: 'Método declarado com virtual, resolvido em execução por meio da vtable.',
+    aulas: ['cpp.m02.a04'],
+  },
+  {
+    id: 'template-cpp',
+    termo: 'Template',
+    simples: 'Modelo de código genérico em C++.',
+    tecnico: 'Mecanismo de programação genérica instanciado em compilação para cada tipo usado.',
+    aulas: ['cpp.m03.a01'],
+  },
+  {
+    id: 'stl',
+    termo: 'STL',
+    simples: 'Biblioteca padrão de contêineres e algoritmos.',
+    tecnico:
+      'Conjunto de contêineres, iteradores e algoritmos genéricos da biblioteca padrão do C++.',
+    aulas: ['cpp.m03.a02'],
+  },
+  {
+    id: 'lambda-cpp',
+    termo: 'Lambda (C++)',
+    simples: 'Função anônima com captura.',
+    tecnico: 'Objeto função gerado pelo compilador, com capturas por valor ou referência.',
+    aulas: ['cpp.m03.a03'],
+  },
+  {
+    id: 'ponteiro-inteligente',
+    termo: 'Ponteiro inteligente',
+    simples: 'Ponteiro que libera a memória sozinho.',
+    tecnico: 'Classes como unique_ptr, shared_ptr e weak_ptr que aplicam RAII à posse de memória.',
+    aulas: ['cpp.m03.a04'],
+  },
+  {
+    id: 'semantica-de-movimento',
+    termo: 'Semântica de movimento',
+    simples: 'Transferir recursos em vez de copiar.',
+    tecnico: 'Uso de referências rvalue e std::move para mover recursos de objetos temporários.',
+    aulas: ['cpp.m03.a05'],
+  },
+  {
+    id: 'cmake',
+    termo: 'CMake',
+    simples: 'Ferramenta que descreve o build do projeto.',
+    tecnico: 'Sistema de build multiplataforma que gera arquivos para compiladores e ferramentas.',
+    aulas: ['cpp.m04.a03'],
+  },
+  {
+    id: 'sanitizer',
+    termo: 'Sanitizer',
+    simples: 'Ferramenta que acha bugs durante a execução.',
+    tecnico:
+      'Instrumentação do compilador (ASan, UBSan, TSan) que detecta erros de memória, UB e corridas.',
+    aulas: ['cpp.m04.a04'],
+  },
+  {
+    id: 'comportamento-indefinido',
+    termo: 'Comportamento indefinido',
+    simples: 'Situação em que o C++ não garante nenhum resultado.',
+    tecnico:
+      'Código que viola regras da linguagem, deixando o compilador livre para gerar qualquer comportamento.',
+    aulas: ['cpp.m01.a02'],
+  },
 ];
