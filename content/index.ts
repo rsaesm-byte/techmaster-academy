@@ -161,6 +161,27 @@ import { py17 } from './python/d02-testes-tipagem';
 import { py18 } from './python/d03-concorrencia';
 import { py19 } from './python/d04-dados-apis';
 import { py20 } from './python/d05-projeto-final';
+import { java } from './java/disciplina';
+import { jv01 } from './java/a01-primeiro-programa';
+import { jv02 } from './java/a02-variaveis-operadores';
+import { jv03 } from './java/a03-condicionais';
+import { jv04 } from './java/a04-lacos-arrays';
+import { jv05 } from './java/a05-metodos';
+import { jv06 } from './java/b01-classes-objetos';
+import { jv07 } from './java/b02-encapsulamento';
+import { jv08 } from './java/b03-heranca-polimorfismo';
+import { jv09 } from './java/b04-interfaces-abstratas';
+import { jv10 } from './java/b05-enums-records';
+import { jv11 } from './java/c01-excecoes';
+import { jv12 } from './java/c02-colecoes';
+import { jv13 } from './java/c03-generics';
+import { jv14 } from './java/c04-lambdas-streams';
+import { jv15 } from './java/c05-strings-datas-optional';
+import { jv16 } from './java/d01-maven-testes';
+import { jv17 } from './java/d02-concorrencia';
+import { jv18 } from './java/d03-jvm-memoria';
+import { jv19 } from './java/d04-spring-rest';
+import { jv20 } from './java/d05-projeto-final';
 import { javascript } from './javascript/disciplina';
 import { j01 } from './javascript/a01-variaveis';
 import { j02 } from './javascript/a02-condicionais';
@@ -195,6 +216,7 @@ export const disciplinas = [
   web,
   javascript,
   python,
+  java,
   sql,
   redes,
   ciberseguranca,
@@ -272,6 +294,26 @@ export const aulas = [
   py18,
   py19,
   py20,
+  jv01,
+  jv02,
+  jv03,
+  jv04,
+  jv05,
+  jv06,
+  jv07,
+  jv08,
+  jv09,
+  jv10,
+  jv11,
+  jv12,
+  jv13,
+  jv14,
+  jv15,
+  jv16,
+  jv17,
+  jv18,
+  jv19,
+  jv20,
   s01,
   s02,
   s03,

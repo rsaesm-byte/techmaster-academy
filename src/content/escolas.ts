@@ -23,7 +23,7 @@ export const ESCOLAS: Escola[] = [
   {
     letra: 'C',
     nome: 'Linguagens de Programação',
-    resumo: 'Python, JavaScript, TypeScript, Java, SQL e C.',
+    resumo: 'Python, JavaScript, SQL, Java, C# e C++.',
     icone: 'M4 4h16v16H4zM8 9h8M8 13h5',
   },
   {

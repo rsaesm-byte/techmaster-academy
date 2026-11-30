@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Curso de Java completo (2026-11-30)
+
+- Nova disciplina Java na Escola C, com 20 aulas em 4 módulos: Primeiros passos, Orientação a objetos, Java intermediário (exceções, coleções, generics, streams) e Java profissional (Maven e JUnit, concorrência, JVM e memória, Spring Boot, projeto final de API).
+- Linguagens Java, C# e C++ aceitas nos blocos de código; 13 termos novos no glossário e dois chunks (`aulas-java`, `aulas-java-b`).
+
 ## Curso de CSS completo (2026-11-30)
 
 - HTML, CSS e a Web expandida de 5 para 20 aulas: CSS essencial (seletores e cascata, caixa e unidades, cores e tipografia, posicionamento, pseudo-classes), Layout moderno (Flexbox, Grid, responsivo, variáveis e temas, animações) e CSS profissional (arquitetura e BEM, acessibilidade, CSS moderno, desempenho, projeto final).

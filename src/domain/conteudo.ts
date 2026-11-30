@@ -20,7 +20,16 @@ export const IdSchema = z
 /** Texto didático: parágrafos separados por linha em branco; `código` entre crases. */
 export const TextoSchema = z.string().trim().min(1, 'texto vazio');
 
-export const LinguagemSchema = z.enum(['pseudocodigo', 'javascript', 'python', 'html', 'css']);
+export const LinguagemSchema = z.enum([
+  'pseudocodigo',
+  'javascript',
+  'python',
+  'html',
+  'css',
+  'java',
+  'csharp',
+  'cpp',
+]);
 
 export const CodigoSchema = z.object({
   linguagem: LinguagemSchema,

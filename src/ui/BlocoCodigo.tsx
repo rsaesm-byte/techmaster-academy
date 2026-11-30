@@ -6,6 +6,9 @@ const NOMES: Record<Codigo['linguagem'], string> = {
   python: 'Python',
   html: 'HTML',
   css: 'CSS',
+  java: 'Java',
+  csharp: 'C#',
+  cpp: 'C++',
 };
 
 /** Código com números de linha; linhas em `destaque` ganham fundo. */
