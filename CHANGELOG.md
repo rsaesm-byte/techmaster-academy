@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Curso de Python completo (2026-11-30)
+
+- Python expandido de 10 para 20 aulas: Python intermediário (funções avançadas, compreensões e geradores, classes, herança e dataclasses, biblioteca padrão) e Python profissional (decoradores, pytest e tipagem, concorrência, pandas e FastAPI, projeto final de automação).
+- 9 termos novos no glossário e um chunk extra (`aulas-python-b`).
+
 ## Curso de IA com Claude e ChatGPT (2026-11-30)
 
 - Disciplina Inteligência Artificial expandida de 5 para 20 aulas, em 4 módulos: IA na prática, Assistentes de IA na prática, IA no trabalho e nos estudos e IA responsável e avançada.

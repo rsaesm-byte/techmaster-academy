@@ -5,7 +5,7 @@ export const python: DisciplinaEntrada = {
   escola: 'C',
   titulo: 'Python',
   descricao:
-    'A linguagem de dados, automação e IA: sintaxe limpa, listas, funções e dicionários, comparada passo a passo com JavaScript.',
+    'Do primeiro print ao nível profissional: sintaxe, estruturas de dados, classes, geradores, testes, concorrência, pandas, FastAPI e projeto de automação.',
   modulos: [
     {
       id: 'python.m01',
@@ -30,6 +30,32 @@ export const python: DisciplinaEntrada = {
         'python.m02.a03',
         'python.m02.a04',
         'python.m02.a05',
+      ],
+    },
+    {
+      id: 'python.m03',
+      titulo: 'Python intermediário',
+      descricao:
+        'Funções avançadas, compreensões e geradores, classes, herança, dataclasses e biblioteca padrão.',
+      aulas: [
+        'python.m03.a01',
+        'python.m03.a02',
+        'python.m03.a03',
+        'python.m03.a04',
+        'python.m03.a05',
+      ],
+    },
+    {
+      id: 'python.m04',
+      titulo: 'Python profissional',
+      descricao:
+        'Decoradores, testes e tipagem, concorrência, pandas e FastAPI, e um projeto final de automação.',
+      aulas: [
+        'python.m04.a01',
+        'python.m04.a02',
+        'python.m04.a03',
+        'python.m04.a04',
+        'python.m04.a05',
       ],
     },
   ],

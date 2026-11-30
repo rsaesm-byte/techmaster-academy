@@ -136,6 +136,16 @@ import { p07 } from './python/b02-tuplas-conjuntos';
 import { p08 } from './python/b03-arquivos';
 import { p09 } from './python/b04-excecoes';
 import { p10 } from './python/b05-modulos';
+import { py11 } from './python/c01-funcoes-avancadas';
+import { py12 } from './python/c02-compreensoes-geradores';
+import { py13 } from './python/c03-classes';
+import { py14 } from './python/c04-heranca-dataclasses';
+import { py15 } from './python/c05-biblioteca-padrao';
+import { py16 } from './python/d01-decoradores';
+import { py17 } from './python/d02-testes-tipagem';
+import { py18 } from './python/d03-concorrencia';
+import { py19 } from './python/d04-dados-apis';
+import { py20 } from './python/d05-projeto-final';
 import { javascript } from './javascript/disciplina';
 import { j01 } from './javascript/a01-variaveis';
 import { j02 } from './javascript/a02-condicionais';
@@ -237,6 +247,16 @@ export const aulas = [
   p08,
   p09,
   p10,
+  py11,
+  py12,
+  py13,
+  py14,
+  py15,
+  py16,
+  py17,
+  py18,
+  py19,
+  py20,
   s01,
   s02,
   s03,

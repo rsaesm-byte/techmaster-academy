@@ -1,0 +1,178 @@
+import { associar, completar, mc, montar, ordenar, prever } from '../fundamentos/montar';
+
+export const py19 = montar({
+  id: 'python.m04.a04',
+  titulo: 'Python: dados com pandas e APIs com FastAPI',
+  objetivo:
+    'Analisar tabelas com pandas e expor dados por uma API REST com FastAPI e validação Pydantic.',
+  pre: ['python.m04.a03'],
+  min: 30,
+  diag: mc(
+    'Qual é o objeto central do pandas para dados em tabela?',
+    'DataFrame, a tabela com linhas e colunas rotuladas',
+    [
+      ['Tuple, uma coleção imutável de valores comuns', 'Tuplas são do Python puro.'],
+      ['Counter, um dicionário especializado em contagens', 'Está na biblioteca padrão.'],
+    ],
+    'DataFrame é a tabela do pandas.',
+    0,
+  ),
+  simples: {
+    titulo: 'De planilha a serviço',
+    texto:
+      '**pandas** manipula tabelas (DataFrame):\n\n```\nimport pandas as pd\n\ndf = pd.read_csv("vendas.csv")\nprint(df.groupby("regiao")["valor"].sum())\n```\n\nOperações comuns: filtrar (`df[df.valor > 100]`), agrupar (`groupby`), juntar (`merge`), tratar ausentes (`fillna`, `dropna`) e exportar (`to_csv`).\n\n**FastAPI** cria APIs rápidas com validação automática:\n\n```\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    nome: str\n    preco: float\n\n@app.post("/itens")\ndef criar(item: Item):\n    return {"ok": True, "nome": item.nome}\n```\n\nA documentação interativa aparece em `/docs`. Instale com pip em um ambiente virtual e rode com `uvicorn`.',
+    essencial:
+      'pandas analisa tabelas; FastAPI expõe dados e ações em endpoints, com validação por Pydantic.',
+    guiado:
+      'Fluxo:\n1. Leia e limpe os dados com pandas.\n2. Calcule os resultados.\n3. Exponha em um endpoint FastAPI.\n4. Teste em /docs.',
+    tecnico:
+      'Pandas usa operações **vetorizadas** (rápidas) em vez de laços; evite `iterrows` em dados grandes. O **groupby** segue "dividir, aplicar e combinar". Em APIs, o **Pydantic** valida tipos e gera mensagens de erro; `async def` permite concorrência. Boas práticas: **versionar** rotas, devolver **códigos HTTP** corretos, tratar **erros** e **proteger** com autenticação.',
+  },
+  analogia: {
+    titulo: 'Planilha e balcão de atendimento',
+    texto:
+      'O pandas é a planilha onde você organiza e calcula. A API é o balcão de atendimento: recebe pedidos em formato combinado e entrega respostas.',
+    limites: 'Uma planilha é manual; a API atende vários clientes ao mesmo tempo.',
+  },
+  demo: {
+    titulo: 'Agrupando em JavaScript',
+    instrucoes:
+      'O código reproduz em JavaScript o groupby ... sum() do pandas, usando reduce. Execute e mude os dados.',
+    simulacao: {
+      tipo: 'js',
+      codigo:
+        '// pandas: df.groupby("regiao")["valor"].sum()\nconst vendas = [\n  { regiao: "N", valor: 10 }, { regiao: "S", valor: 5 }, { regiao: "N", valor: 7 },\n];\nconst soma = vendas.reduce((acc, v) => ({ ...acc, [v.regiao]: (acc[v.regiao] || 0) + v.valor }), {});\nconsole.log(soma);',
+    },
+  },
+  tecnica: {
+    titulo: 'Códigos HTTP úteis',
+    texto:
+      '- 200: deu certo.\n- 201: criado.\n- 400/422: dados inválidos.\n- 401/403: sem autenticação/permissão.\n- 404: não encontrado.\n- 500: erro no servidor.',
+  },
+  diagrama: {
+    titulo: 'Pipeline de dados',
+    nos: [
+      { forma: 'inicio', texto: 'Ler CSV com pandas' },
+      { forma: 'passo', texto: 'Limpar e agrupar' },
+      { forma: 'passo', texto: 'Expor em um endpoint FastAPI' },
+      { forma: 'fim', texto: 'Cliente consome JSON em /docs' },
+    ],
+    descricao: 'Dados viram serviço.',
+  },
+  exemplo: {
+    titulo: 'API mínima',
+    codigo: {
+      linguagem: 'python',
+      fonte:
+        'from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get("/ola/{nome}")\ndef ola(nome: str):\n    return {"mensagem": f"Olá, {nome}!"}',
+    },
+    comentarios: [
+      { linha: 3, texto: 'Cria a aplicação.' },
+      { linha: 5, texto: 'Decorador registra a rota GET.' },
+      { linha: 7, texto: 'Devolve um dicionário, convertido em JSON.' },
+    ],
+  },
+  guiado: [
+    prever(
+      'O que o código mostra?',
+      'import pandas as pd\ndf = pd.DataFrame({"a": [1, 2, 3]})\nprint(df["a"].sum())',
+      ['6'],
+      '1 + 2 + 3 = 6.',
+      [],
+      [],
+      'python',
+    ),
+    mc(
+      'Para que serve o Pydantic em uma API?',
+      'Validar os dados recebidos e converter tipos automaticamente',
+      [
+        [
+          'Compactar as respostas para economizar largura de banda',
+          'Isso é feito por outra camada.',
+        ],
+        ['Criar o banco de dados e as tabelas do sistema', 'Não cria banco de dados.'],
+      ],
+      'Validação declarativa.',
+      0,
+    ),
+  ],
+  indep: [
+    prever(
+      'O que o código mostra?',
+      'import pandas as pd\ndf = pd.DataFrame({"v": [1, 5, 9]})\nprint(len(df[df.v > 3]))',
+      ['2'],
+      'Só 5 e 9 passam do filtro.',
+      [],
+      [],
+      'python',
+    ),
+    mc(
+      'Qual código HTTP indica recurso criado com sucesso?',
+      '201, que indica recurso criado com sucesso',
+      [
+        ['404, que indica recurso não encontrado', 'É erro de rota ou dado.'],
+        ['500, que indica erro interno do servidor', 'É erro, não sucesso.'],
+      ],
+      '201 Created.',
+      2,
+    ),
+  ],
+  desafio: ordenar(
+    'Ordene os passos para transformar um CSV em um endpoint de resumo.',
+    [
+      'Ler o CSV com pd.read_csv',
+      'Agrupar e somar com groupby',
+      'Criar a rota @app.get("/resumo")',
+      'Devolver o resultado como JSON',
+    ],
+    'Leia, calcule, exponha e devolva.',
+  ),
+  rec: [
+    associar(
+      'Associe o termo à descrição.',
+      [
+        ['DataFrame', 'Tabela do pandas'],
+        ['groupby', 'Dividir, aplicar e combinar'],
+        ['Pydantic', 'Validação de dados por tipos'],
+        ['uvicorn', 'Servidor que roda o FastAPI'],
+      ],
+      'Peças do pipeline.',
+    ),
+    completar(
+      'Complete: o método HTTP usado para criar um recurso é ___.',
+      '@app.___("/itens")',
+      [{ aceitas: ['post'], feedback: 'POST envia dados para criar.' }],
+      'GET lê; POST cria.',
+    ),
+  ],
+  explique: {
+    enunciado: 'Descreva como transformar um CSV em uma API de resumo.',
+    modelo:
+      'Leio o CSV com pandas, limpo os dados e agrupo com groupby para somar. Depois crio um endpoint FastAPI que devolve o resultado em JSON, valido entradas com Pydantic e testo em /docs.',
+    rubrica: [
+      'Citou pandas para ler e agrupar',
+      'Citou endpoint FastAPI',
+      'Citou validação ou teste',
+    ],
+  },
+  resumo: [
+    'pandas: DataFrame, filtro, groupby, merge.',
+    'FastAPI: rotas e validação com Pydantic.',
+    'Códigos HTTP comunicam o resultado.',
+    'Evite laços em linhas; use operações vetorizadas.',
+  ],
+  cards: [
+    ['Objeto central do pandas?', 'DataFrame.'],
+    ['Doc automática do FastAPI?', '/docs.'],
+    ['Código para criado?', '201.'],
+    ['Servidor?', 'uvicorn.'],
+  ],
+  conexoes: {
+    disciplinas: [
+      'SQL: group by e joins.',
+      'Redes de Computadores: HTTP e REST.',
+      'Engenharia de Software: contratos de API e testes.',
+    ],
+    profissional: 'Engenharia de dados une limpeza de dados e serviços que os entregam.',
+  },
+});

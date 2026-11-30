@@ -1,0 +1,182 @@
+import { associar, completar, mc, montar, ordenar, prever } from '../fundamentos/montar';
+
+export const py11 = montar({
+  id: 'python.m03.a01',
+  titulo: 'Python: funções avançadas (args, kwargs, lambda, escopo)',
+  objetivo: 'Usar argumentos padrão, *args, **kwargs, lambda e entender escopo de variáveis.',
+  pre: ['python.m01.a04'],
+  min: 30,
+  diag: mc(
+    'O que *args permite em uma função?',
+    'Receber um número variável de argumentos posicionais',
+    [
+      [
+        'Receber somente argumentos que sejam listas de números',
+        '*args aceita quaisquer valores posicionais.',
+      ],
+      ['Impedir que a função receba argumentos nomeados', 'Nomeados são tratados por **kwargs.'],
+    ],
+    '*args agrupa os posicionais extras em uma tupla.',
+    0,
+  ),
+  simples: {
+    titulo: 'Funções flexíveis',
+    texto:
+      'Além de parâmetros simples, funções em Python aceitam:\n\n- **Valores padrão:** `def ola(nome="mundo")`.\n- **Nomeados:** `ola(nome="Ana")`.\n- **`*args`:** posicionais extras (tupla).\n- **`**kwargs`:** nomeados extras (dicionário).\n- **`lambda`:** função curta e anônima: `dobro = lambda x: x * 2`.\n\n**Escopo:** variáveis criadas dentro da função são **locais**. Para ler uma global, basta usá-la; para alterar, use `global` (evite). Prefira **devolver valores** com `return`.\n\n**Cuidado clássico:** nunca use lista ou dicionário como valor padrão (`def f(x=[])`): o mesmo objeto é reutilizado entre as chamadas. Use `None` e crie dentro.',
+    essencial:
+      'Padrão, *args e **kwargs dão flexibilidade; lambda cria funções curtas; variáveis internas são locais. Não use lista como padrão.',
+    guiado:
+      'Passo a passo:\n1. Defina valores padrão.\n2. Use *args para quantidade variável.\n3. Use **kwargs para opções nomeadas.\n4. Prefira return a global.',
+    tecnico:
+      'Os padrões são avaliados **uma vez**, na definição da função, por isso listas mutáveis causam bugs. A ordem dos parâmetros é: posicionais, `*args`, nomeados apenas (após `*`), `**kwargs`. O escopo segue a regra **LEGB** (local, envolvente, global, embutido). Funções são objetos de primeira classe: podem ser passadas, devolvidas e guardadas.',
+  },
+  analogia: {
+    titulo: 'Receita com ingredientes opcionais',
+    texto:
+      'Uma receita tem ingredientes obrigatórios e opcionais. Os padrões são o que vem na receita; *args são acompanhamentos extras; **kwargs são ajustes nomeados como "sal=pouco".',
+    limites:
+      'Em receitas, ninguém reaproveita o mesmo prato entre pedidos; o padrão mutável em Python reaproveita.',
+  },
+  demo: {
+    titulo: 'A mesma ideia em JavaScript',
+    instrucoes:
+      'O navegador executa JavaScript. O código mostra o equivalente do *args (parâmetro rest) e do valor padrão. Execute e altere.',
+    simulacao: {
+      tipo: 'js',
+      codigo:
+        '// Python: def soma(*nums): return sum(nums)\nconst soma = (...nums) => nums.reduce((a, b) => a + b, 0);\nconsole.log(soma(1, 2, 3));\n// Python: def ola(nome="mundo"): ...\nconst ola = (nome = "mundo") => "Olá, " + nome;\nconsole.log(ola(), ola("Ana"));',
+    },
+  },
+  tecnica: {
+    titulo: 'Ordem dos parâmetros',
+    texto:
+      '`def f(a, b=2, *args, c=3, **kwargs)`\n- a: obrigatório.\n- b: padrão 2.\n- *args: extras posicionais.\n- c: só por nome.\n- **kwargs: extras nomeados.',
+  },
+  diagrama: {
+    titulo: 'Como a chamada é distribuída',
+    nos: [
+      { forma: 'inicio', texto: 'Chamada f(1, 2, 3, c=4, x=5)' },
+      { forma: 'passo', texto: '1 e 2 vão para a e b' },
+      { forma: 'passo', texto: '3 vai para *args' },
+      { forma: 'fim', texto: 'c=4 vai para c; x=5 vai para **kwargs' },
+    ],
+    descricao: 'Cada argumento encontra o seu destino.',
+  },
+  exemplo: {
+    titulo: 'Soma flexível',
+    codigo: {
+      linguagem: 'python',
+      fonte: 'def somar(*nums):\n    return sum(nums)\n\nprint(somar(1, 2, 3))\nprint(somar())',
+    },
+    comentarios: [
+      { linha: 1, texto: '*args recebe tudo em uma tupla.' },
+      { linha: 2, texto: 'sum soma os números da tupla.' },
+      { linha: 5, texto: 'Sem argumentos, a tupla é vazia e a soma é 0.' },
+    ],
+  },
+  guiado: [
+    prever(
+      'O que o código mostra?',
+      'def f(a, b=10):\n    return a + b\n\nprint(f(1))',
+      ['11'],
+      'b usa o padrão 10: 1 + 10.',
+      [{ resposta: '1', feedback: 'O padrão de b é somado.' }],
+      [],
+      'python',
+    ),
+    mc(
+      'Por que evitar def f(x=[])?',
+      'A mesma lista é reutilizada entre as chamadas',
+      [
+        [
+          'Porque listas não podem ser usadas como parâmetros',
+          'Podem ser parâmetros, só não como padrão.',
+        ],
+        [
+          'Porque o Python não aceita nenhum valor padrão',
+          'Aceita; o problema é o padrão mutável.',
+        ],
+      ],
+      'Use None e crie a lista dentro da função.',
+      0,
+    ),
+  ],
+  indep: [
+    prever(
+      'O que o código mostra?',
+      'def f(*args):\n    return len(args)\n\nprint(f(4, 5, 6))',
+      ['3'],
+      'args é uma tupla com 3 itens.',
+      [],
+      [],
+      'python',
+    ),
+    mc(
+      'O que **kwargs recebe?',
+      'Argumentos nomeados extras, em um dicionário',
+      [
+        ['Argumentos posicionais extras, guardados em uma tupla', 'Isso é *args.'],
+        [
+          'Somente argumentos do tipo texto, em uma lista de strings',
+          'Qualquer tipo; e vem em dicionário.',
+        ],
+      ],
+      'kwargs = keyword arguments.',
+      1,
+    ),
+  ],
+  desafio: ordenar(
+    'Ordene os passos para criar e chamar uma função que soma qualquer quantidade de números.',
+    [
+      'Escrever def somar(*nums):',
+      'Usar sum(nums) e devolver com return',
+      'Chamar somar(1, 2, 3)',
+      'Mostrar o resultado com print',
+    ],
+    'Defina, calcule, chame e mostre.',
+  ),
+  rec: [
+    associar(
+      'Associe o recurso ao que faz.',
+      [
+        ['*args', 'Posicionais extras (tupla)'],
+        ['**kwargs', 'Nomeados extras (dicionário)'],
+        ['lambda', 'Função curta e anônima'],
+        ['Valor padrão', 'Usado quando o argumento não é passado'],
+      ],
+      'Recursos de argumentos.',
+    ),
+    completar(
+      'Complete: use ___ como padrão no lugar de uma lista vazia.',
+      'def f(x=___):\n    if x is None:\n        x = []',
+      [{ aceitas: ['None'], feedback: 'None sinaliza ausência.' }],
+      'Cria a lista dentro da função.',
+    ),
+  ],
+  explique: {
+    enunciado: 'Explique como *args, **kwargs e valores padrão deixam uma função flexível.',
+    modelo:
+      'Valores padrão tornam argumentos opcionais, *args recebe posicionais extras em uma tupla e **kwargs recebe nomeados extras em um dicionário. Nunca uso lista ou dicionário como padrão, e sim None.',
+    rubrica: ['Explicou *args', 'Explicou **kwargs', 'Citou o cuidado com padrões mutáveis'],
+  },
+  resumo: [
+    'Padrão, *args e **kwargs dão flexibilidade.',
+    'lambda cria funções curtas.',
+    'Variáveis internas são locais (LEGB).',
+    'Evite listas como valor padrão.',
+  ],
+  cards: [
+    ['O que é *args?', 'Posicionais extras em uma tupla.'],
+    ['O que é **kwargs?', 'Nomeados extras em um dicionário.'],
+    ['Padrão perigoso?', 'Lista ou dicionário mutável.'],
+    ['Qual é a regra de escopo?', 'LEGB.'],
+  ],
+  conexoes: {
+    disciplinas: [
+      'JavaScript: parâmetros rest e valores padrão.',
+      'Lógica de Programação: funções reutilizáveis.',
+      'Engenharia de Software: assinaturas claras de API.',
+    ],
+    profissional: 'APIs bem desenhadas aceitam opções nomeadas sem quebrar quem já usa a função.',
+  },
+});
