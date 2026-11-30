@@ -97,6 +97,7 @@ export default defineConfig(({ command }) => ({
             { name: 'aulas-sql', test: /[\\/]content[\\/]sql[\\/]/ },
             { name: 'aulas-redes', test: /[\\/]content[\\/]redes[\\/]/ },
             { name: 'aulas-ciberseguranca', test: /[\\/]content[\\/]ciberseguranca[\\/]/ },
+            { name: 'aulas-web-b', test: /[\\/]content[\\/]web[\\/][bcd]\d\d-/ },
             { name: 'aulas-web', test: /[\\/]content[\\/]web[\\/]/ },
             { name: 'aulas-ux', test: /[\\/]content[\\/]ux[\\/]/ },
             { name: 'aulas-ia-b', test: /[\\/]content[\\/]ia[\\/][bcd]\d\d-/ },

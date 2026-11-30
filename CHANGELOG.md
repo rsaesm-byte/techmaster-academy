@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Curso de CSS completo (2026-11-30)
+
+- HTML, CSS e a Web expandida de 5 para 20 aulas: CSS essencial (seletores e cascata, caixa e unidades, cores e tipografia, posicionamento, pseudo-classes), Layout moderno (Flexbox, Grid, responsivo, variáveis e temas, animações) e CSS profissional (arquitetura e BEM, acessibilidade, CSS moderno, desempenho, projeto final).
+- Demonstrações com o editor de HTML e CSS, desafios de código e 8 termos novos no glossário.
+
 ## Curso de Python completo (2026-11-30)
 
 - Python expandido de 10 para 20 aulas: Python intermediário (funções avançadas, compreensões e geradores, classes, herança e dataclasses, biblioteca padrão) e Python profissional (decoradores, pytest e tipagem, concorrência, pandas e FastAPI, projeto final de automação).

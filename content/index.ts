@@ -51,6 +51,21 @@ import { w02 } from './web/a02-css';
 import { w03 } from './web/a03-layout';
 import { w04 } from './web/a04-formularios';
 import { w05 } from './web/a05-projeto';
+import { cs01 } from './web/b01-seletores-especificidade';
+import { cs02 } from './web/b02-caixa-unidades';
+import { cs03 } from './web/b03-cores-tipografia';
+import { cs04 } from './web/b04-posicionamento';
+import { cs05 } from './web/b05-pseudo';
+import { cs06 } from './web/c01-flexbox';
+import { cs07 } from './web/c02-grid';
+import { cs08 } from './web/c03-responsivo';
+import { cs09 } from './web/c04-variaveis-temas';
+import { cs10 } from './web/c05-animacoes';
+import { cs11 } from './web/d01-arquitetura';
+import { cs12 } from './web/d02-acessibilidade';
+import { cs13 } from './web/d03-css-moderno';
+import { cs14 } from './web/d04-desempenho';
+import { cs15 } from './web/d05-projeto-final';
 import { bancos } from './bancos/disciplina';
 import { poo } from './poo/disciplina';
 import { engsoft } from './engsoft/disciplina';
@@ -287,6 +302,21 @@ export const aulas = [
   w03,
   w04,
   w05,
+  cs01,
+  cs02,
+  cs03,
+  cs04,
+  cs05,
+  cs06,
+  cs07,
+  cs08,
+  cs09,
+  cs10,
+  cs11,
+  cs12,
+  cs13,
+  cs14,
+  cs15,
   b01,
   b02,
   b03,
