@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Curso de C# completo (2026-11-30)
+
+- Nova disciplina C# na Escola C, com 20 aulas em 4 módulos: Primeiros passos, Orientação a objetos, C# intermediário (exceções, LINQ, generics, async e await, delegates e eventos) e C# profissional (NuGet e xUnit, ASP.NET Core, Entity Framework, injeção de dependências, projeto final de API).
+- 9 termos novos no glossário e dois chunks (`aulas-csharp`, `aulas-csharp-b`).
+
 ## Curso de Java completo (2026-11-30)
 
 - Nova disciplina Java na Escola C, com 20 aulas em 4 módulos: Primeiros passos, Orientação a objetos, Java intermediário (exceções, coleções, generics, streams) e Java profissional (Maven e JUnit, concorrência, JVM e memória, Spring Boot, projeto final de API).

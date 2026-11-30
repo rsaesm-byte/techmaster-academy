@@ -1680,4 +1680,70 @@ export const glossario: TermoEntrada[] = [
     tecnico: 'Configuração automática, servidor embutido e injeção de dependências para APIs.',
     aulas: ['java.m04.a04'],
   },
+  {
+    id: 'dotnet',
+    termo: '.NET',
+    simples: 'Plataforma que executa programas C#.',
+    tecnico: 'Conjunto de runtime (CLR), bibliotecas e SDK multiplataforma para aplicações C#.',
+    aulas: ['csharp.m01.a01'],
+  },
+  {
+    id: 'nuget',
+    termo: 'NuGet',
+    simples: 'Gerenciador de pacotes do .NET.',
+    tecnico: 'Repositório e ferramenta que resolvem e instalam dependências declaradas no .csproj.',
+    aulas: ['csharp.m04.a01'],
+  },
+  {
+    id: 'linq',
+    termo: 'LINQ',
+    simples: 'Consultas sobre coleções direto no código.',
+    tecnico:
+      'Operadores declarativos (Where, Select, GroupBy) com execução tardia sobre IEnumerable e IQueryable.',
+    aulas: ['csharp.m03.a02'],
+  },
+  {
+    id: 'async-await',
+    termo: 'async e await',
+    simples: 'Esperar sem travar o programa.',
+    tecnico: 'Modelo baseado em Task que libera a thread durante operações de E/S.',
+    aulas: ['csharp.m03.a04'],
+  },
+  {
+    id: 'delegate',
+    termo: 'Delegate',
+    simples: 'Tipo que representa uma função.',
+    tecnico:
+      'Tipo de referência que aponta para métodos com uma assinatura, base de eventos e lambdas.',
+    aulas: ['csharp.m03.a05'],
+  },
+  {
+    id: 'record-csharp',
+    termo: 'Record (C#)',
+    simples: 'Tipo de dados imutável comparado pelo conteúdo.',
+    tecnico: 'Tipo com igualdade por valor, ToString e expressões with geradas pelo compilador.',
+    aulas: ['csharp.m02.a04'],
+  },
+  {
+    id: 'ef-core',
+    termo: 'Entity Framework Core',
+    simples: 'Biblioteca que liga objetos C# ao banco.',
+    tecnico: 'ORM que mapeia entidades para tabelas, traduz LINQ em SQL e gerencia migrações.',
+    aulas: ['csharp.m04.a03'],
+  },
+  {
+    id: 'injecao-de-dependencias',
+    termo: 'Injeção de dependências',
+    simples: 'Receber de fora o que a classe precisa.',
+    tecnico:
+      'Padrão em que um contêiner cria e injeta as dependências, com tempos de vida transient, scoped e singleton.',
+    aulas: ['csharp.m04.a04'],
+  },
+  {
+    id: 'asp-net-core',
+    termo: 'ASP.NET Core',
+    simples: 'Framework para sites e APIs em C#.',
+    tecnico: 'Framework web com pipeline de middleware, Minimal APIs e controllers.',
+    aulas: ['csharp.m04.a02'],
+  },
 ];

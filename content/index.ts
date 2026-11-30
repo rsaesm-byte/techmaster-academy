@@ -182,6 +182,27 @@ import { jv17 } from './java/d02-concorrencia';
 import { jv18 } from './java/d03-jvm-memoria';
 import { jv19 } from './java/d04-spring-rest';
 import { jv20 } from './java/d05-projeto-final';
+import { csharp } from './csharp/disciplina';
+import { cz01 } from './csharp/a01-primeiro-programa';
+import { cz02 } from './csharp/a02-variaveis-operadores';
+import { cz03 } from './csharp/a03-condicionais';
+import { cz04 } from './csharp/a04-lacos-arrays';
+import { cz05 } from './csharp/a05-metodos';
+import { cz06 } from './csharp/b01-classes-propriedades';
+import { cz07 } from './csharp/b02-heranca-polimorfismo';
+import { cz08 } from './csharp/b03-interfaces-abstratas';
+import { cz09 } from './csharp/b04-structs-enums-records';
+import { cz10 } from './csharp/b05-namespaces-organizacao';
+import { cz11 } from './csharp/c01-excecoes';
+import { cz12 } from './csharp/c02-colecoes-linq';
+import { cz13 } from './csharp/c03-generics';
+import { cz14 } from './csharp/c04-async-await';
+import { cz15 } from './csharp/c05-delegates-eventos-lambdas';
+import { cz16 } from './csharp/d01-nuget-xunit';
+import { cz17 } from './csharp/d02-aspnet-web-api';
+import { cz18 } from './csharp/d03-entity-framework';
+import { cz19 } from './csharp/d04-injecao-dependencia';
+import { cz20 } from './csharp/d05-projeto-final';
 import { javascript } from './javascript/disciplina';
 import { j01 } from './javascript/a01-variaveis';
 import { j02 } from './javascript/a02-condicionais';
@@ -217,6 +238,7 @@ export const disciplinas = [
   javascript,
   python,
   java,
+  csharp,
   sql,
   redes,
   ciberseguranca,
@@ -314,6 +336,26 @@ export const aulas = [
   jv18,
   jv19,
   jv20,
+  cz01,
+  cz02,
+  cz03,
+  cz04,
+  cz05,
+  cz06,
+  cz07,
+  cz08,
+  cz09,
+  cz10,
+  cz11,
+  cz12,
+  cz13,
+  cz14,
+  cz15,
+  cz16,
+  cz17,
+  cz18,
+  cz19,
+  cz20,
   s01,
   s02,
   s03,
