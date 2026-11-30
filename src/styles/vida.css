@@ -1,0 +1,421 @@
+/*
+ * CAMADA DE VIDA — a identidade do logo (ciano → índigo → magenta, com um ponto âmbar)
+ * levada para o resto da interface: fundo em aurora, bordas que acendem, botões com brilho,
+ * entrada suave das telas. Tudo decorativo: nada aqui muda o significado nem o contraste do texto.
+ * O movimento é desligado por "prefers-reduced-motion" e pela opção "reduzir movimento".
+ */
+
+:root {
+  --tm-neon-1: #22d3ee;
+  --tm-neon-2: #6366f1;
+  --tm-neon-3: #c026d3;
+  --tm-ouro: #fbbf24;
+  --tm-grad: linear-gradient(120deg, var(--tm-neon-1), var(--tm-neon-2) 55%, var(--tm-neon-3));
+  /* Botão: o gradiente mantém contraste AA com o texto do botão em cada tema. */
+  --tm-grad-botao: linear-gradient(120deg, #1d4ed8, #4f46e5 60%, #7e22ce);
+  --tm-grad-texto: linear-gradient(100deg, #1d4ed8, #6d28d9 55%, #a21caf);
+  --tm-sombra: 0 1px 2px rgb(15 23 42 / 0.06), 0 6px 20px -8px rgb(79 70 229 / 0.18);
+  --tm-sombra-alta: 0 2px 4px rgb(15 23 42 / 0.06), 0 16px 36px -12px rgb(79 70 229 / 0.35);
+}
+.dark {
+  --tm-grad-botao: linear-gradient(120deg, #22d3ee, #60a5fa 55%, #a5b4fc);
+  --tm-grad-texto: linear-gradient(100deg, #67e8f9, #a5b4fc 50%, #f0abfc);
+  --tm-sombra: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -10px rgb(34 211 238 / 0.12);
+  --tm-sombra-alta: 0 2px 4px rgb(0 0 0 / 0.4), 0 18px 40px -12px rgb(99 102 241 / 0.55);
+}
+
+@property --tm-ang {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ───────── Fundo em aurora (fixo, sem peso: só gradientes) ───────── */
+body {
+  background-image:
+    radial-gradient(60rem 38rem at 8% -8%, rgb(34 211 238 / 0.1), transparent 60%),
+    radial-gradient(50rem 34rem at 96% 4%, rgb(192 38 211 / 0.08), transparent 60%),
+    radial-gradient(46rem 30rem at 60% 108%, rgb(99 102 241 / 0.09), transparent 60%);
+  background-attachment: fixed;
+}
+.dark body {
+  background-image:
+    radial-gradient(60rem 38rem at 6% -10%, rgb(34 211 238 / 0.16), transparent 60%),
+    radial-gradient(50rem 34rem at 98% 2%, rgb(192 38 211 / 0.15), transparent 60%),
+    radial-gradient(46rem 30rem at 55% 110%, rgb(99 102 241 / 0.18), transparent 60%);
+}
+
+/* ───────── Cabeçalho de vidro com fio de luz ───────── */
+header:has(> a[aria-label^='TechMaster']) {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--tm-surface) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom-color: transparent;
+}
+header:has(> a[aria-label^='TechMaster'])::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--tm-neon-1),
+    var(--tm-neon-2),
+    var(--tm-neon-3),
+    transparent
+  );
+  background-size: 200% 100%;
+  opacity: 0.8;
+  animation: tm-fio 8s linear infinite;
+}
+@keyframes tm-fio {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* O logo reage ao passar o mouse: as camadas se afastam e o ponto acelera. */
+a[aria-label^='TechMaster'] svg {
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1),
+    filter 0.35s;
+  filter: drop-shadow(0 0 0 transparent);
+}
+a[aria-label^='TechMaster']:hover svg {
+  transform: rotate(-6deg) scale(1.1);
+  filter: drop-shadow(0 4px 12px rgb(99 102 241 / 0.55));
+}
+a[aria-label^='TechMaster']:hover .logo-dado {
+  animation-duration: 1.4s;
+}
+
+/* ───────── Navegação lateral ───────── */
+nav[aria-label='Principal'] a {
+  position: relative;
+  gap: 0.7rem;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+nav[aria-label='Principal'] a svg {
+  flex: none;
+  opacity: 0.75;
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.2s;
+}
+nav[aria-label='Principal'] a:hover {
+  transform: translateX(3px);
+}
+nav[aria-label='Principal'] a:hover svg {
+  opacity: 1;
+  transform: scale(1.15) rotate(-4deg);
+}
+nav[aria-label='Principal'] a[aria-current='page'] {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--tm-neon-2) 22%, transparent),
+    color-mix(in srgb, var(--tm-neon-1) 6%, transparent)
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tm-neon-2) 30%, transparent);
+  font-weight: 650;
+}
+nav[aria-label='Principal'] a[aria-current='page'] svg {
+  opacity: 1;
+  color: var(--tm-primary);
+}
+nav[aria-label='Principal'] a[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  left: -0.45rem;
+  top: 22%;
+  bottom: 22%;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--tm-grad);
+  box-shadow: 0 0 12px var(--tm-neon-1);
+}
+@media (max-width: 639px) {
+  nav[aria-label='Principal'] a[aria-current='page']::before {
+    display: none;
+  }
+}
+
+/* ───────── Entrada das telas e dos cartões ───────── */
+.tm-pagina {
+  animation: tm-sobe 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes tm-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+main ul > li,
+main ol > li {
+  --tm-i: 0;
+}
+.tm-pagina :is(section, ul.grid > li, div.grid > *) {
+  animation: tm-sobe 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.tm-pagina :is(ul.grid > li, div.grid > *):nth-child(1) {
+  animation-delay: 0.04s;
+}
+.tm-pagina :is(ul.grid > li, div.grid > *):nth-child(2) {
+  animation-delay: 0.08s;
+}
+.tm-pagina :is(ul.grid > li, div.grid > *):nth-child(3) {
+  animation-delay: 0.12s;
+}
+.tm-pagina :is(ul.grid > li, div.grid > *):nth-child(4) {
+  animation-delay: 0.16s;
+}
+.tm-pagina :is(ul.grid > li, div.grid > *):nth-child(5) {
+  animation-delay: 0.2s;
+}
+.tm-pagina :is(ul.grid > li, div.grid > *):nth-child(6) {
+  animation-delay: 0.24s;
+}
+.tm-pagina :is(ul.grid > li, div.grid > *):nth-child(n + 7) {
+  animation-delay: 0.28s;
+}
+
+/* ───────── Cartões: elevação e borda que acende ───────── */
+main [class~='rounded-2xl'][class~='bg-surface']:not(.absolute, .fixed, .sticky) {
+  position: relative;
+  box-shadow: var(--tm-sombra);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--tm-neon-1) 5%, transparent),
+    transparent 55%
+  );
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+main [class~='rounded-2xl'][class~='bg-surface']:not(.absolute, .fixed, .sticky)::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--tm-grad);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+main a[class~='rounded-2xl'][class~='bg-surface']:hover,
+main a[class~='rounded-2xl'][class~='bg-surface']:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: var(--tm-sombra-alta);
+}
+main a[class~='rounded-2xl'][class~='bg-surface']:hover::before,
+main a[class~='rounded-2xl'][class~='bg-surface']:focus-visible::before {
+  opacity: 1;
+}
+
+/* Cartão de destaque (continuar aula): borda de luz que gira devagar. */
+.tm-hero {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(28rem 14rem at 100% 0%, rgb(192 38 211 / 0.16), transparent 70%),
+    radial-gradient(26rem 14rem at 0% 100%, rgb(34 211 238 / 0.16), transparent 70%) !important;
+  border-color: transparent !important;
+}
+.tm-hero::before {
+  content: '' !important;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--tm-ang),
+    var(--tm-neon-1),
+    var(--tm-neon-2),
+    var(--tm-neon-3),
+    var(--tm-ouro),
+    var(--tm-neon-1)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 1 !important;
+  animation: tm-gira 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes tm-gira {
+  to {
+    --tm-ang: 360deg;
+  }
+}
+
+/* ───────── Títulos com o gradiente da marca ───────── */
+main h1 {
+  background: var(--tm-grad-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 0.08em;
+}
+
+/* ───────── Botões principais ───────── */
+main :is(a, button)[class~='bg-primary'][class~='text-on-primary'],
+header :is(a, button)[class~='bg-primary'] {
+  position: relative;
+  overflow: hidden;
+  background-image: var(--tm-grad-botao);
+  background-size: 160% 100%;
+  background-position: 0% 0%;
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px rgb(79 70 229 / 0.6);
+  transition:
+    background-position 0.5s,
+    transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 0.25s;
+}
+.dark main :is(a, button)[class~='bg-primary'][class~='text-on-primary'] {
+  color: #06101f;
+  box-shadow: 0 6px 22px -6px rgb(34 211 238 / 0.55);
+}
+main :is(a, button)[class~='bg-primary'][class~='text-on-primary']:not(:disabled):hover {
+  background-position: 100% 0%;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 26px -6px rgb(99 102 241 / 0.75);
+}
+main :is(a, button)[class~='bg-primary'][class~='text-on-primary']:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+}
+main :is(a, button)[class~='bg-primary'][class~='text-on-primary']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.4) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+main :is(a, button)[class~='bg-primary'][class~='text-on-primary']:not(:disabled):hover::after {
+  transform: translateX(120%);
+  transition: transform 0.7s;
+}
+
+/* Botões secundários: pulinho ao tocar. */
+main button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+/* ───────── Progresso: barra com gradiente e brilho que corre ───────── */
+[role='progressbar'] > div {
+  background-image: var(--tm-grad) !important;
+  background-color: transparent !important;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--tm-neon-2) 60%, transparent);
+  transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[role='progressbar'] > div::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.5) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: tm-brilho 2.8s ease-in-out infinite;
+}
+@keyframes tm-brilho {
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ───────── Detalhes ───────── */
+/* O dia de hoje na meta da semana emite um pulso (anel separado, para não apagar o ring do Tailwind). */
+ol[aria-label='Dias estudados nesta semana'] li {
+  position: relative;
+}
+ol[aria-label='Dias estudados nesta semana'] li[aria-label$='(hoje)']::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid var(--tm-neon-2);
+  animation: tm-pulso-anel 2.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes tm-pulso-anel {
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+ol[aria-label='Dias estudados nesta semana'] li[class~='bg-accent'] {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--tm-ouro) 70%, transparent);
+}
+
+/* Número grande dos indicadores com o gradiente da marca. */
+main span[class~='text-3xl'] {
+  background: var(--tm-grad-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  width: fit-content;
+}
+main span[class~='text-3xl'] > span {
+  -webkit-text-fill-color: var(--tm-muted);
+}
+
+/* Paradas da jornada: a atual ganha um halo pulsante. */
+main ol li a[class~='border-primary']:not([class~='rounded-2xl']),
+main ol li [class~='border-primary'][class~='bg-primary'] {
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--tm-neon-2) 55%, transparent);
+  animation: tm-halo 2.4s ease-out infinite;
+}
+@keyframes tm-halo {
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--tm-neon-2) 35%, transparent);
+}
+:focus-visible {
+  outline-color: var(--tm-neon-2);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--tm-neon-2) 25%, transparent);
+}
+
+/* Barra de rolagem fina, na cor da marca. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--tm-neon-2) 55%, transparent) transparent;
+}
+
+/* Quem pede menos movimento mantém o visual, sem animação infinita. */
+@media (prefers-reduced-motion: reduce) {
+  header:has(> a[aria-label^='TechMaster'])::after,
+  .tm-hero::before,
+  [role='progressbar'] > div::after {
+    animation: none;
+  }
+}
+html.reduzir-movimento header:has(> a[aria-label^='TechMaster'])::after,
+html.reduzir-movimento .tm-hero::before,
+html.reduzir-movimento [role='progressbar'] > div::after {
+  animation: none;
+}

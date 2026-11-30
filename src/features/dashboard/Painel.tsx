@@ -75,7 +75,7 @@ export function Painel() {
       {destino && (
         <section
           aria-labelledby="continuar"
-          className="flex flex-wrap items-center gap-5 rounded-2xl border border-border bg-surface p-6"
+          className="tm-hero flex flex-wrap items-center gap-5 rounded-2xl border border-border bg-surface p-6"
         >
           <div className="flex min-w-64 flex-1 flex-col gap-2">
             <p className="m-0 text-sm text-muted">

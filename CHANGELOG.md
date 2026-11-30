@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Visual com vida (2026-11-30)
+
+- Identidade do logo levada ao app inteiro: fundo em aurora, cabeçalho de vidro com fio de luz animado, navegação com ícones e indicador luminoso, títulos e números com o gradiente da marca.
+- Cartões com elevação e borda que acende ao passar o mouse, cartão de destaque com borda giratória, botões com gradiente e brilho, barras de progresso animadas, pulso no dia de hoje e entrada suave das telas.
+- Tudo respeita "reduzir movimento" (sistema e Configurações) e mantém o contraste dos textos.
+
 ## Curso de C++ completo (2026-11-30)
 
 - Nova disciplina C++ na Escola C, com 20 aulas em 4 módulos: Primeiros passos, C++ e memória (ponteiros, classes, RAII, herança, operadores), C++ moderno (templates, STL, lambdas, ponteiros inteligentes, movimento) e C++ profissional (exceções, concorrência, CMake, testes e sanitizers, projeto final).

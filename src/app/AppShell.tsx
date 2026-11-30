@@ -7,13 +7,44 @@ import { usePreferencias } from '@/app/preferencias';
 import { Logo } from '@/ui/Logo';
 
 const itens = [
-  { para: '/', rotulo: 'Painel', fim: true },
-  { para: '/escolas', rotulo: 'Trilhas', fim: false },
-  { para: '/revisao', rotulo: 'Revisão', fim: false },
-  { para: '/progresso', rotulo: 'Meu progresso', fim: false },
-  { para: '/labs', rotulo: 'Laboratórios', fim: false },
-  { para: '/glossario', rotulo: 'Glossário', fim: false },
-  { para: '/configuracoes', rotulo: 'Configurações', fim: false },
+  { para: '/', rotulo: 'Painel', fim: true, icone: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10' },
+  {
+    para: '/escolas',
+    rotulo: 'Trilhas',
+    fim: false,
+    icone: 'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',
+  },
+  {
+    para: '/revisao',
+    rotulo: 'Revisão',
+    fim: false,
+    icone: 'M3 12a9 9 0 0115-6.7L21 8M21 3v5h-5M21 12a9 9 0 01-15 6.7L3 16M3 21v-5h5',
+  },
+  {
+    para: '/progresso',
+    rotulo: 'Meu progresso',
+    fim: false,
+    icone: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  },
+  {
+    para: '/labs',
+    rotulo: 'Laboratórios',
+    fim: false,
+    icone: 'M9 3h6M10 3v6L4.5 19a1.5 1.5 0 001.3 2.2h12.4a1.5 1.5 0 001.3-2.2L14 9V3M7.5 15h9',
+  },
+  {
+    para: '/glossario',
+    rotulo: 'Glossário',
+    fim: false,
+    icone: 'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5zM4 21V19M9 8h6',
+  },
+  {
+    para: '/configuracoes',
+    rotulo: 'Configurações',
+    fim: false,
+    icone:
+      'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z',
+  },
 ] as const;
 
 /** Moldura comum a todas as páginas: cabeçalho, navegação e área principal. */
@@ -106,6 +137,19 @@ export function AppShell() {
                 }`
               }
             >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d={item.icone} />
+              </svg>
               {item.rotulo}
             </NavLink>
           ))}
@@ -114,7 +158,9 @@ export function AppShell() {
           <div className="mx-auto max-w-4xl">
             {/* Quando chega progresso de outro aparelho, a tela é remontada e relê os dados. */}
             <div key={versaoDados} className="contents">
-              <Outlet />
+              <div key={pathname} className="tm-pagina">
+                <Outlet />
+              </div>
             </div>
           </div>
         </main>

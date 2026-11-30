@@ -1,6 +1,7 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
+@import './vida.css';
 
 /* "dark:" do Tailwind passa a seguir a classe .dark no <html> (que nós controlamos). */
 @custom-variant dark (&:where(.dark, .dark *));
