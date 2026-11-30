@@ -3,6 +3,7 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
 ## Curso de IA com Claude e ChatGPT (2026-11-30)
+
 - Disciplina Inteligência Artificial expandida de 5 para 20 aulas, em 4 módulos: IA na prática, Assistentes de IA na prática, IA no trabalho e nos estudos e IA responsável e avançada.
 - Cada aula tem desafio de código, exercícios, cartões e conexões; Claude e ChatGPT tratados em pé de igualdade, com aviso para conferir os recursos atuais.
 - 12 termos novos no glossário e um novo chunk (`aulas-ia-b`) para manter o orçamento.
