@@ -73,6 +73,13 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
 ### Adicionado
 
+- **Curso Engenharia de Prompt (escola de IA), 20 aulas em 4 módulos:**
+  Fundamentos do prompt, Técnicas essenciais, Prompts avançados e Nível
+  especialista (avaliação, segurança, alucinações e vieses, produção e projeto
+  final). Vale para Claude, ChatGPT e outros assistentes; cada aula tem
+  exercícios de código corrigidos por testes, 19 termos novos no glossário e o
+  conteúdo em pacotes próprios para respeitar o orçamento de tamanho.
+
 - **Botão "Atualizar app" no Painel:** procura uma versão nova na hora e a
   aplica (ou avisa que já está na mais recente / sem conexão), sem precisar
   limpar o navegador.

@@ -1218,4 +1218,162 @@ export const glossario: TermoEntrada[] = [
       'Itens ímpares somam (r − 1), pares somam (5 − r) e o total é multiplicado por 2,5; 68 é a média.',
     aulas: ['ux.m01.a05'],
   },
+  {
+    id: 'prompt',
+    termo: 'Prompt',
+    simples: 'O que você entrega ao modelo de IA: a instrução, o contexto e o formato esperado.',
+    tecnico:
+      'Entrada textual (instrução, contexto, exemplos e restrições) fornecida a um modelo de linguagem para condicionar a geração.',
+    aulas: ['prompt.m01.a01', 'prompt.m01.a02'],
+  },
+  {
+    id: 'token',
+    termo: 'Token',
+    simples: 'Pedaço de texto que o modelo lê e escreve; custo e limites são medidos em tokens.',
+    tecnico:
+      'Unidade de texto (palavra ou parte de palavra) usada pelo modelo; define o tamanho do contexto e a cobrança.',
+    aulas: ['prompt.m01.a01', 'prompt.m03.a04'],
+  },
+  {
+    id: 'janela-de-contexto',
+    termo: 'Janela de contexto',
+    simples:
+      'Quanto texto o modelo consegue considerar de uma vez, somando o que você envia e o que ele responde.',
+    tecnico:
+      'Limite máximo de tokens (entrada mais saída) que o modelo processa em uma única interação.',
+    aulas: ['prompt.m01.a01', 'prompt.m03.a04'],
+  },
+  {
+    id: 'zero-shot',
+    termo: 'Zero-shot',
+    simples: 'Pedir algo ao modelo sem dar nenhum exemplo.',
+    tecnico: 'Prompt que contém apenas a instrução, sem exemplos demonstrativos da tarefa.',
+    aulas: ['prompt.m01.a04'],
+  },
+  {
+    id: 'few-shot',
+    termo: 'Few-shot',
+    simples: 'Pedir algo ao modelo mostrando alguns exemplos do resultado esperado.',
+    tecnico:
+      'Técnica de aprendizado em contexto em que o prompt inclui poucos exemplos de entrada e saída.',
+    aulas: ['prompt.m01.a04'],
+  },
+  {
+    id: 'cadeia-de-pensamento',
+    termo: 'Cadeia de pensamento',
+    simples: 'Pedir ao modelo que mostre o raciocínio em etapas antes de dar a resposta final.',
+    tecnico:
+      'Técnica (chain of thought) em que o modelo gera etapas intermediárias de raciocínio, o que melhora a precisão em problemas de várias etapas.',
+    aulas: ['prompt.m02.a01'],
+  },
+  {
+    id: 'encadeamento-de-prompts',
+    termo: 'Encadeamento de prompts',
+    simples: 'Dividir uma tarefa em etapas, usando a saída de um prompt como entrada do próximo.',
+    tecnico:
+      'Padrão (prompt chaining) em que uma tarefa complexa é decomposta em chamadas sequenciais ao modelo, com validação entre as etapas.',
+    aulas: ['prompt.m02.a02'],
+  },
+  {
+    id: 'mensagem-de-sistema',
+    termo: 'Mensagem de sistema',
+    simples: 'Instruções fixas de uma conversa com o modelo: papel, tom, formato e limites.',
+    tecnico:
+      'Mensagem de papel system que define o comportamento geral do modelo, separada das mensagens do usuário.',
+    aulas: ['prompt.m02.a03'],
+  },
+  {
+    id: 'delimitadores',
+    termo: 'Delimitadores',
+    simples:
+      'Marcas (como tags ou aspas) que separam as instruções do material que o modelo deve processar.',
+    tecnico:
+      'Marcadores estruturais usados para delimitar seções do prompt e reduzir ambiguidade e risco de injeção.',
+    aulas: ['prompt.m02.a05'],
+  },
+  {
+    id: 'saida-estruturada',
+    termo: 'Saída estruturada',
+    simples:
+      'Resposta do modelo em um formato fixo, como JSON com campos definidos, pronta para um programa usar.',
+    tecnico:
+      'Geração restrita a um esquema (por exemplo, JSON Schema) que garante o formato, mas não a correção dos valores.',
+    aulas: ['prompt.m01.a05', 'prompt.m03.a01'],
+  },
+  {
+    id: 'rag',
+    termo: 'RAG',
+    simples:
+      'Técnica que busca trechos de documentos e os coloca no prompt para o modelo responder com base neles.',
+    tecnico:
+      'Retrieval-Augmented Generation: recupera trechos relevantes de uma base (por similaridade de embeddings) e os injeta no prompt antes da geração.',
+    aulas: ['prompt.m03.a02'],
+  },
+  {
+    id: 'grounding',
+    termo: 'Grounding',
+    simples:
+      'Fazer o modelo responder com base em uma fonte fornecida, e não só no que ele "lembra".',
+    tecnico:
+      'Ancoragem da resposta em material de referência, com citação do trecho usado e permissão para responder "não encontrei".',
+    aulas: ['prompt.m03.a02', 'prompt.m04.a03'],
+  },
+  {
+    id: 'chamada-de-ferramenta',
+    termo: 'Chamada de ferramenta',
+    simples: 'O modelo gera um pedido para executar uma função; quem executa é o seu código.',
+    tecnico:
+      'Function calling / tool use: o modelo emite uma chamada estruturada (nome e argumentos), a aplicação a executa e devolve o resultado.',
+    aulas: ['prompt.m03.a03'],
+  },
+  {
+    id: 'agente-de-ia',
+    termo: 'Agente de IA',
+    simples:
+      'Sistema em que o modelo usa ferramentas em ciclos, decidindo os passos até concluir uma tarefa.',
+    tecnico:
+      'Laço de decisão em que um modelo planeja, chama ferramentas, observa resultados e repete, com limites de passos, tempo e privilégios.',
+    aulas: ['prompt.m03.a03', 'prompt.m04.a02'],
+  },
+  {
+    id: 'temperatura',
+    termo: 'Temperatura',
+    simples:
+      'Parâmetro que controla o quanto as respostas variam: baixa é mais previsível, alta é mais criativa.',
+    tecnico:
+      'Fator que reescala as probabilidades antes da amostragem do próximo token; valores baixos concentram a escolha nos tokens mais prováveis.',
+    aulas: ['prompt.m03.a04'],
+  },
+  {
+    id: 'injecao-de-prompt',
+    termo: 'Injeção de prompt',
+    simples: 'Ataque em que um texto de entrada tenta mudar as instruções do modelo.',
+    tecnico:
+      'Ataque em que instruções maliciosas, diretas ou embutidas em conteúdo externo, sobrepõem as instruções originais do sistema.',
+    aulas: ['prompt.m04.a02'],
+  },
+  {
+    id: 'alucinacao',
+    termo: 'Alucinação',
+    simples: 'Resposta plausível e confiante, mas falsa ou inventada.',
+    tecnico:
+      'Geração de conteúdo não fundamentado nos dados ou na realidade, consequência de o modelo prever texto provável, e não necessariamente verdadeiro.',
+    aulas: ['prompt.m04.a03'],
+  },
+  {
+    id: 'llm-como-juiz',
+    termo: 'Modelo como juiz',
+    simples: 'Usar um modelo de IA para avaliar respostas de outro, com uma rubrica clara.',
+    tecnico:
+      'Técnica (LLM-as-judge) de avaliação automática por rubrica, que requer calibração com notas humanas por amostragem.',
+    aulas: ['prompt.m04.a01'],
+  },
+  {
+    id: 'teste-de-regressao',
+    termo: 'Teste de regressão',
+    simples: 'Rodar de novo os mesmos testes depois de uma mudança para ver se algo piorou.',
+    tecnico:
+      'Reexecução de uma suíte de casos após alterar o prompt, o modelo ou os parâmetros, para detectar degradações.',
+    aulas: ['prompt.m04.a01', 'prompt.m04.a04'],
+  },
 ];

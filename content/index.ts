@@ -56,6 +56,27 @@ import { poo } from './poo/disciplina';
 import { engsoft } from './engsoft/disciplina';
 import { infra } from './infra/disciplina';
 import { ia } from './ia/disciplina';
+import { promptEng } from './prompt/disciplina';
+import { pe01 } from './prompt/a01-como-a-ia-le';
+import { pe02 } from './prompt/a02-anatomia';
+import { pe03 } from './prompt/a03-clareza';
+import { pe04 } from './prompt/a04-exemplos';
+import { pe05 } from './prompt/a05-formato';
+import { pe06 } from './prompt/b01-raciocinio';
+import { pe07 } from './prompt/b02-encadeamento';
+import { pe08 } from './prompt/b03-sistema-papeis';
+import { pe09 } from './prompt/b04-iteracao';
+import { pe10 } from './prompt/b05-delimitadores';
+import { pe11 } from './prompt/c01-saida-estruturada';
+import { pe12 } from './prompt/c02-contexto-rag';
+import { pe13 } from './prompt/c03-ferramentas';
+import { pe14 } from './prompt/c04-parametros';
+import { pe15 } from './prompt/c05-codigo';
+import { pe16 } from './prompt/d01-avaliacao';
+import { pe17 } from './prompt/d02-seguranca';
+import { pe18 } from './prompt/d03-alucinacao-vies';
+import { pe19 } from './prompt/d04-producao';
+import { pe20 } from './prompt/d05-projeto-final';
 import { ux } from './ux/disciplina';
 import { ux01 } from './ux/a01-ux-pesquisa';
 import { ux02 } from './ux/a02-usabilidade';
@@ -142,6 +163,7 @@ export const disciplinas = [
   engsoft,
   infra,
   ia,
+  promptEng,
   ux,
 ];
 export const aulas = [
@@ -255,6 +277,26 @@ export const aulas = [
   ia03,
   ia04,
   ia05,
+  pe01,
+  pe02,
+  pe03,
+  pe04,
+  pe05,
+  pe06,
+  pe07,
+  pe08,
+  pe09,
+  pe10,
+  pe11,
+  pe12,
+  pe13,
+  pe14,
+  pe15,
+  pe16,
+  pe17,
+  pe18,
+  pe19,
+  pe20,
   ux01,
   ux02,
   ux03,
