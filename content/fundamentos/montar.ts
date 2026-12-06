@@ -10,7 +10,16 @@ type Etapa = Etapas[number];
 type Questao = Extract<Etapa, { questoes: unknown[] }>['questoes'][number];
 type Q = Omit<Questao, 'id'>;
 type Linguagem =
-  'pseudocodigo' | 'javascript' | 'python' | 'html' | 'css' | 'java' | 'csharp' | 'cpp';
+  | 'pseudocodigo'
+  | 'javascript'
+  | 'python'
+  | 'html'
+  | 'css'
+  | 'java'
+  | 'csharp'
+  | 'cpp'
+  | 'shell'
+  | 'powershell';
 type Simulacao = Extract<Etapa, { tipo: 'demo' }>['simulacao'];
 
 /** Questão de múltipla escolha: a correta vem primeiro; `pos` (0–2) escolhe onde ela aparece. */

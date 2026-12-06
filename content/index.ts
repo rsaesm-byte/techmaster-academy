@@ -224,6 +224,27 @@ import { cx17 } from './cpp/d02-concorrencia';
 import { cx18 } from './cpp/d03-cmake-organizacao';
 import { cx19 } from './cpp/d04-testes-sanitizers';
 import { cx20 } from './cpp/d05-projeto-final';
+import { suporte } from './suporte/disciplina';
+import { sd01 } from './suporte/a01-ciclo-do-chamado';
+import { sd02 } from './suporte/a02-triagem-priorizacao';
+import { sd03 } from './suporte/a03-metodo-diagnostico';
+import { sd04 } from './suporte/a04-comunicacao-documentacao';
+import { sd05 } from './suporte/a05-ferramentas-windows';
+import { sd06 } from './suporte/b01-active-directory-pratica';
+import { sd07 } from './suporte/b02-contas-acesso-mfa';
+import { sd08 } from './suporte/b03-gpo-dispositivos';
+import { sd09 } from './suporte/b04-notebooks-formatacao';
+import { sd10 } from './suporte/b05-certificados';
+import { sd11 } from './suporte/c01-office-versoes';
+import { sd12 } from './suporte/c02-microsoft365-exchange';
+import { sd13 } from './suporte/c03-email-pop-imap-smtp';
+import { sd14 } from './suporte/c04-citrix-vdi';
+import { sd15 } from './suporte/c05-acesso-remoto-sistemas';
+import { sd16 } from './suporte/d01-impressao-perifericos';
+import { sd17 } from './suporte/d02-desempenho-falhas';
+import { sd18 } from './suporte/d03-conectividade-camadas';
+import { sd19 } from './suporte/d04-seguranca-atendimento';
+import { sd20 } from './suporte/d05-projeto-final-casebook';
 import { javascript } from './javascript/disciplina';
 import { j01 } from './javascript/a01-variaveis';
 import { j02 } from './javascript/a02-condicionais';
@@ -261,6 +282,7 @@ export const disciplinas = [
   java,
   csharp,
   cpp,
+  suporte,
   sql,
   redes,
   ciberseguranca,
@@ -398,6 +420,26 @@ export const aulas = [
   cx18,
   cx19,
   cx20,
+  sd01,
+  sd02,
+  sd03,
+  sd04,
+  sd05,
+  sd06,
+  sd07,
+  sd08,
+  sd09,
+  sd10,
+  sd11,
+  sd12,
+  sd13,
+  sd14,
+  sd15,
+  sd16,
+  sd17,
+  sd18,
+  sd19,
+  sd20,
   s01,
   s02,
   s03,

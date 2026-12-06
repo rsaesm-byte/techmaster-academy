@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Curso de Service Desk Corporativo
+
+- Nova disciplina `Service Desk Corporativo` (escola Infraestrutura e Servidores), 20 aulas em 4 módulos: triagem e diagnóstico, AD/contas/GPO/notebooks/certificados, Office 365, e-mail, Citrix/VDI e acesso remoto, e impressão, desempenho, conectividade, segurança e casebook.
+- Linguagens `shell` e `powershell` nos blocos de código; orçamento de conteúdo subiu para 900 KB.
+
 ## Visual com vida (2026-11-30)
 
 - Identidade do logo levada ao app inteiro: fundo em aurora, cabeçalho de vidro com fio de luz animado, navegação com ícones e indicador luminoso, títulos e números com o gradiente da marca.

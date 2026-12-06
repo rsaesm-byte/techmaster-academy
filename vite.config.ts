@@ -108,6 +108,8 @@ export default defineConfig(({ command }) => ({
             { name: 'aulas-bancos', test: /[\\/]content[\\/]bancos[\\/]/ },
             { name: 'aulas-prompt-a', test: /[\\/]content[\\/]prompt[\\/][ab]\d\d-/ },
             { name: 'aulas-prompt-b', test: /[\\/]content[\\/]prompt[\\/]/ },
+            { name: 'aulas-suporte-b', test: /[\\/]content[\\/]suporte[\\/][cd]\d\d-/ },
+            { name: 'aulas-suporte', test: /[\\/]content[\\/]suporte[\\/]/ },
             { name: 'aulas-cpp-b', test: /[\\/]content[\\/]cpp[\\/][cd]\d\d-/ },
             { name: 'aulas-cpp', test: /[\\/]content[\\/]cpp[\\/]/ },
             { name: 'aulas-csharp-b', test: /[\\/]content[\\/]csharp[\\/][cd]\d\d-/ },

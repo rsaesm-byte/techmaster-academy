@@ -9,6 +9,8 @@ const NOMES: Record<Codigo['linguagem'], string> = {
   java: 'Java',
   csharp: 'C#',
   cpp: 'C++',
+  shell: 'Terminal',
+  powershell: 'PowerShell',
 };
 
 /** Código com números de linha; linhas em `destaque` ganham fundo. */

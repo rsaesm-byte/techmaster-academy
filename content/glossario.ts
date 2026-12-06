@@ -1827,4 +1827,145 @@ export const glossario: TermoEntrada[] = [
       'Código que viola regras da linguagem, deixando o compilador livre para gerar qualquer comportamento.',
     aulas: ['cpp.m01.a02'],
   },
+  {
+    id: 'service-desk',
+    termo: 'Service desk',
+    simples: 'Central que recebe e resolve os pedidos de ajuda de TI.',
+    tecnico:
+      'Ponto único de contato (SPOC) que registra, classifica, resolve ou escala incidentes e requisições.',
+    aulas: ['suporte.m01.a01'],
+  },
+  {
+    id: 'sla',
+    termo: 'SLA',
+    simples: 'Prazo combinado para atender ou resolver um chamado.',
+    tecnico: 'Acordo de nível de serviço que define metas de resposta e resolução.',
+    aulas: ['suporte.m01.a01'],
+  },
+  {
+    id: 'triagem',
+    termo: 'Triagem',
+    simples: 'Classificar o chamado e mandar para a fila certa.',
+    tecnico: 'Classificação por tipo, categoria e prioridade (impacto x urgência) com roteamento.',
+    aulas: ['suporte.m01.a02'],
+  },
+  {
+    id: 'active-directory',
+    termo: 'Active Directory',
+    simples: 'Catálogo central de usuários, grupos e computadores.',
+    tecnico:
+      'Serviço de diretório da Microsoft para autenticação, autorização e políticas em domínio.',
+    aulas: ['suporte.m02.a01'],
+  },
+  {
+    id: 'ou-unidade-organizacional',
+    termo: 'OU',
+    simples: 'Pasta lógica que organiza objetos no AD.',
+    tecnico: 'Unidade organizacional usada para delegação e aplicação de GPOs.',
+    aulas: ['suporte.m02.a01'],
+  },
+  {
+    id: 'gpo',
+    termo: 'GPO',
+    simples: 'Regra que chega sozinha a muitos computadores.',
+    tecnico: 'Objeto de política de grupo aplicado a sites, domínio ou OUs (LSDOU).',
+    aulas: ['suporte.m02.a03'],
+  },
+  {
+    id: 'kerberos',
+    termo: 'Kerberos',
+    simples: 'Sistema de tickets que prova quem você é na rede.',
+    tecnico:
+      'Protocolo de autenticação do domínio baseado em tickets e sensível a diferença de horário.',
+    aulas: ['suporte.m02.a02'],
+  },
+  {
+    id: 'bitlocker',
+    termo: 'BitLocker',
+    simples: 'Cadeado do disco inteiro.',
+    tecnico:
+      'Criptografia de volume do Windows, normalmente apoiada pelo TPM, com chave de recuperação.',
+    aulas: ['suporte.m02.a04'],
+  },
+  {
+    id: 'tpm',
+    termo: 'TPM',
+    simples: 'Chip que guarda chaves com segurança.',
+    tecnico: 'Módulo de plataforma confiável usado por BitLocker e inicialização segura.',
+    aulas: ['suporte.m02.a04'],
+  },
+  {
+    id: 'ca-raiz',
+    termo: 'CA raiz',
+    simples: 'Autoridade no topo da confiança dos certificados.',
+    tecnico: 'Autoridade certificadora cujo certificado é a âncora da cadeia de confiança.',
+    aulas: ['suporte.m02.a05'],
+  },
+  {
+    id: 'click-to-run',
+    termo: 'Click-to-Run',
+    simples: 'Instalação do Office que se atualiza pela nuvem.',
+    tecnico:
+      'Tecnologia de instalação por streaming usada no Microsoft 365 Apps e no Office 2016+.',
+    aulas: ['suporte.m03.a01'],
+  },
+  {
+    id: 'exchange-online',
+    termo: 'Exchange Online',
+    simples: 'Caixa de e-mail na nuvem da Microsoft.',
+    tecnico: 'Serviço de mensagens do Microsoft 365 com Autodiscover e autenticação moderna.',
+    aulas: ['suporte.m03.a02'],
+  },
+  {
+    id: 'smtp-imap-pop',
+    termo: 'SMTP, IMAP e POP',
+    simples: 'Protocolos que enviam e recebem e-mail.',
+    tecnico: 'SMTP envia (587/465); IMAP (993) sincroniza; POP3 (995) baixa mensagens.',
+    aulas: ['suporte.m03.a03'],
+  },
+  {
+    id: 'mx-spf-dkim',
+    termo: 'MX, SPF e DKIM',
+    simples: 'Registros DNS que guiam e autenticam o e-mail.',
+    tecnico: 'MX define o destino; SPF e DKIM autenticam o remetente, base do DMARC.',
+    aulas: ['suporte.m03.a03'],
+  },
+  {
+    id: 'citrix-vdi',
+    termo: 'Citrix e VDI',
+    simples: 'Desktop ou aplicativo que roda no servidor.',
+    tecnico:
+      'Virtualização de desktops e aplicativos com StoreFront, Delivery Controller, VDA e ICA/HDX.',
+    aulas: ['suporte.m03.a04'],
+  },
+  {
+    id: 'rdp',
+    termo: 'RDP',
+    simples: 'Acesso remoto ao Windows.',
+    tecnico:
+      'Remote Desktop Protocol, porta 3389, que não deve ser exposta diretamente à internet.',
+    aulas: ['suporte.m03.a05'],
+  },
+  {
+    id: 'spooler',
+    termo: 'Spooler de impressão',
+    simples: 'Fila que organiza os trabalhos de impressão.',
+    tecnico: 'Serviço do Windows que gerencia trabalhos entre driver e impressora.',
+    aulas: ['suporte.m04.a01'],
+  },
+  {
+    id: 'engenharia-social',
+    termo: 'Engenharia social',
+    simples: 'Enganar pessoas para obter acesso.',
+    tecnico: 'Manipulação psicológica para obter credenciais ou ações indevidas.',
+    aulas: ['suporte.m04.a04'],
+  },
+  {
+    id: 'fcr',
+    termo: 'FCR',
+    simples: 'Resolver no primeiro contato.',
+    tecnico:
+      'First Contact Resolution: percentual de chamados resolvidos sem reabertura ou escalonamento.',
+    aulas: ['suporte.m04.a05'],
+  },
 ];
