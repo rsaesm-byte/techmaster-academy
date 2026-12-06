@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Explicações nas perguntas e exercícios
+
+- Cada questão agora diz "O que fazer" e traz um passo a passo recolhível ("Não sei por onde começar") por tipo de exercício.
+- Exercícios, diagnóstico e recuperação abrem com um cartão: o que você vai fazer, o que está sendo treinado, por que ajuda e como se sair bem.
+
 ## Curso de Servidores e Segurança Corporativa
 
 - Nova disciplina `Servidores e Segurança Corporativa` (escola Infraestrutura e Servidores), 20 aulas: Windows Server, AD avançado, GPO, arquivos, PowerShell, virtualização, VDI, storage, backup, Linux, PKI, SSO/MFA, hardening, SIEM/EDR, PAM, monitoramento, RCA, mudanças/CMDB, resposta a incidentes e plano de continuidade.

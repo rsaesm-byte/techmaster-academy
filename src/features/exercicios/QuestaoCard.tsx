@@ -18,6 +18,7 @@ import {
   EntradaConsultaSql,
   EntradaPrograma,
 } from '@/features/exercicios/Entradas';
+import { ComoResponder } from '@/features/exercicios/ComoResponder';
 import { RespostaAbertaCard } from '@/features/exercicios/RespostaAbertaCard';
 import { BlocoCodigo } from '@/ui/BlocoCodigo';
 import { TextoRico } from '@/ui/TextoRico';
@@ -241,6 +242,8 @@ function QuestaoFechada({
       {questao.codigo &&
         questao.tipo !== 'completar-codigo' &&
         questao.tipo !== 'identificar-erro' && <BlocoCodigo codigo={questao.codigo} />}
+
+      <ComoResponder tipo={questao.tipo} />
 
       <form
         onSubmit={(e) => {

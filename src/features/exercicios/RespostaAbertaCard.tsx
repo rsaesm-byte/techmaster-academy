@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import type { RespostaAberta } from '@/domain/conteudo';
 import { corrigir } from '@/engines/grading/corrigir';
 import type { NovaTentativa } from '@/features/exercicios/QuestaoCard';
+import { ComoResponder } from '@/features/exercicios/ComoResponder';
 import { TextoRico } from '@/ui/TextoRico';
 
 /** Explicar com as próprias palavras, depois comparar com a resposta-modelo e se autoavaliar. */
@@ -40,6 +41,7 @@ export function RespostaAbertaCard({
       <h3 id={`${id}-t`} className="m-0 text-lg leading-snug font-semibold">
         {questao.enunciado}
       </h3>
+      <ComoResponder tipo="resposta-aberta" />
       <label htmlFor={`${id}-r`} className="text-sm text-muted">
         Escreva com suas palavras (sem consultar). Não precisa ser perfeito.
       </label>
