@@ -44,6 +44,8 @@ export const aula01: AulaEntrada = {
     },
     {
       id: 'exp-simples',
+      maisInfo:
+        'Antes de qualquer linguagem, vem a **lógica**: pensar em passos. Se você sabe descrever como resolver algo em ordem, programar é só traduzir isso para o computador.',
       tipo: 'explicacao',
       nivel: 'simples',
       titulo: 'Algoritmo é uma sequência de passos',
@@ -77,6 +79,8 @@ export const aula01: AulaEntrada = {
     },
     {
       id: 'exp-tecnica',
+      maisInfo:
+        '**Entrada → processamento → saída.** Todo algoritmo recebe dados, faz algo com eles e devolve um resultado.\n\n**Pseudocódigo:** forma de escrever o algoritmo em português estruturado, sem a sintaxe rígida de uma linguagem. Serve para **pensar antes de programar**.\n\n**Fluxograma:** o mesmo algoritmo em desenho (início/fim, passos, decisões).\n\n**Como resolver um problema**\n1. Entenda o que se pede (entradas e saídas).\n2. Teste na mão com um exemplo.\n3. Escreva os passos.\n4. **Teste de mesa:** simule o algoritmo com valores e anote o que acontece passo a passo.\n5. Corrija e melhore.\n\n**Pegadinhas**\n- Passos ambíguos ("faça um pouco mais").\n- Ordem errada.\n- Esquecer um caso (valor zero, negativo).\n- Algoritmo que nunca termina.\n\n**Decomposição:** quebre problemas grandes em partes menores.',
       tipo: 'explicacao',
       nivel: 'tecnica',
       titulo: 'As características de um algoritmo',
@@ -104,6 +108,8 @@ export const aula01: AulaEntrada = {
     },
     {
       id: 'exemplo',
+      maisInfo:
+        '**Caso 1 — trocar uma lâmpada.**\nVerificar se está queimada → desligar a energia → subir → trocar → testar. Ordem e clareza são essenciais.\n\n**Caso 2 — média de 3 notas.**\nEntrada: 3 notas. Processamento: somar e dividir por 3. Saída: a média. Teste de mesa com 6, 7 e 8 dá 7.\n\n**Caso 3 — passo ambíguo.**\n"Espere um pouco" não serve; "espere 5 minutos" sim.',
       tipo: 'exemplo',
       titulo: 'Média de duas notas, em pseudocódigo',
       codigo: {

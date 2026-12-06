@@ -170,4 +170,12 @@ export const jv15 = montar({
     ],
     profissional: 'Dominar texto e datas evita bugs clássicos de sistemas de negócio.',
   },
+  extra: {
+    contexto:
+      'Textos, datas e ausência de valores são fontes clássicas de erros: strings que geram lixo na memória, datas com fuso errado, `NullPointerException`. A API moderna do Java traz ferramentas melhores para cada um.',
+    fundamentos:
+      '**Strings**\n- **Imutáveis:** cada alteração cria uma nova.\n- Métodos: `length`, `substring`, `indexOf`, `trim/strip`, `replace`, `split`, `toUpperCase`, `isBlank`, `contains`.\n- **`equals`** (não `==`) para comparar conteúdo; `equalsIgnoreCase` ignora maiúsculas.\n- **`StringBuilder`** para montar texto em laços (evita criar milhares de strings).\n- `String.format("%.2f", x)` e **text blocks** (aspas triplas) para textos longos.\n\n**Datas e horas (`java.time`)**\n- `LocalDate`, `LocalTime`, `LocalDateTime`, `ZonedDateTime` (com fuso), `Instant`.\n- **Imutáveis**: `data.plusDays(7)` devolve uma nova.\n- `Period` (anos/meses/dias) e `Duration` (horas/minutos); `ChronoUnit.DAYS.between(a, b)`.\n- **Formatar/ler:** `DateTimeFormatter.ofPattern("dd/MM/yyyy")`.\n- Evite as classes antigas `Date` e `Calendar`.\n\n**Optional**\nRepresenta "pode não haver valor" em vez de `null`.\n- `Optional.ofNullable(x)`, `.isPresent()`, `.orElse("padrão")`, `.map(...)`, `.ifPresent(...)`.\n- Use como **retorno** de métodos; não como atributo ou parâmetro.\n\n**Regra:** nunca devolva `null` quando um `Optional` ou lista vazia comunica melhor.',
+    casos:
+      '**Caso 1 — prazo.**\n`LocalDate.now().plusDays(30)` calcula o vencimento; formate com `dd/MM/yyyy`.\n\n**Caso 2 — concatenação em laço.**\nJuntar 10.000 strings com `+` é lento; `StringBuilder` resolve.\n\n**Caso 3 — evitar NullPointerException.**\n`repositorio.buscar(id).map(Cliente::nome).orElse("não encontrado")` não quebra se não existir.',
+  },
 });

@@ -193,4 +193,12 @@ export const pe06 = montar({
     profissional:
       'Pedir etapas e conferência é uma prática simples para reduzir erros em análises feitas com IA.',
   },
+  extra: {
+    contexto:
+      'Em problemas de lógica, contas e planejamento, a IA erra menos quando **raciocina por etapas**. Pedir que ela mostre o caminho melhora a precisão e permite você **conferir**.',
+    fundamentos:
+      '**Chain-of-thought (cadeia de raciocínio):** pedir que a IA resolva **passo a passo** antes da resposta final.\n- "Pense passo a passo e depois dê a resposta final."\n- Ajuda em **matemática, lógica, análise, planejamento e depuração**.\n\n**Por quê funciona:** o modelo gera texto sequencialmente; escrever etapas intermediárias dá "espaço" para calcular e reduz saltos errados.\n\n**Modelos com raciocínio embutido:** alguns já "pensam" antes de responder; ali, instruções simples e objetivas funcionam melhor que forçar passos detalhados.\n\n**Técnicas**\n1. **Passo a passo** explícito.\n2. **Divida** em subperguntas.\n3. **Peça verificação:** "revise sua resposta e procure erros".\n4. **Separe** raciocínio e resposta final (ex.: "Conclusão:").\n5. **Autoconsistência:** compare várias soluções.\n\n**Cuidados**\n- O raciocínio exibido **pode parecer lógico e ainda assim estar errado**: confira.\n- Em tarefas simples, passos extras só aumentam o tamanho.\n- Contas numéricas: prefira ferramenta de código.\n\n**Quando usar:** quando há várias etapas ou a precisão importa.',
+    casos:
+      '**Caso 1 — problema de palavras.**\n"Resolva passo a passo e indique a conta de cada etapa". Você confere cada linha.\n\n**Caso 2 — depuração.**\n"Liste hipóteses para o erro, depois indique a mais provável e como testar".\n\n**Caso 3 — resposta certa por motivo errado.**\nLeia o raciocínio, não só o resultado.',
+  },
 });

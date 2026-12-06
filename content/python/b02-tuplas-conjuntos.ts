@@ -169,4 +169,12 @@ export const p07 = montar({
     profissional:
       'Deduplicar registros e comparar listas de clientes ou arquivos são tarefas diárias em dados e automação.',
   },
+  extra: {
+    contexto:
+      'Nem todo dado muda: coordenadas, datas, pares fixos. **Tuplas** protegem esses valores, e **conjuntos** eliminam repetições e fazem comparações rápidas. Escolher a estrutura certa deixa o código mais claro e seguro.',
+    fundamentos:
+      '**Tupla:** sequência **imutável**, entre parênteses: `ponto = (10, 20)`.\n- Não permite alterar (`ponto[0] = 5` dá erro), mas serve de **chave de dicionário**.\n- **Desempacotamento:** `x, y = ponto`. Funções que "devolvem vários valores" devolvem uma tupla.\n- Troca de variáveis: `a, b = b, a`.\n\n**Conjunto (set):** coleção **sem repetições e sem ordem**, entre chaves: `tags = {"python", "dados"}`.\n- `set(lista)` remove duplicados.\n- `add`, `remove`, `in` (verificação **muito rápida**).\n- Operações: união `a | b`, interseção `a & b`, diferença `a - b`, diferença simétrica `a ^ b`.\n\n**Quando usar cada um**\n- **Lista:** ordem e alterações.\n- **Tupla:** dados fixos, registros pequenos.\n- **Conjunto:** unicidade e testes de pertencimento.\n- **Dicionário:** busca por chave.\n\n**Atenção:** `{}` vazio cria um **dicionário**; para conjunto vazio use `set()`.',
+    casos:
+      '**Caso 1 — remover duplicados.**\n`set([1, 2, 2, 3, 3])` → `{1, 2, 3}`.\n\n**Caso 2 — quem está nos dois grupos?**\n`alunos_py & alunos_sql` devolve a interseção: quem faz ambos.\n\n**Caso 3 — retornar dois valores.**\n`def min_max(l): return min(l), max(l)`; `menor, maior = min_max([4, 1, 9])`.',
+  },
 });

@@ -181,4 +181,12 @@ export const cz02 = montar({
     ],
     profissional: 'Validar entrada é uma regra básica de qualquer sistema profissional.',
   },
+  extra: {
+    contexto:
+      'Programas guardam, calculam e leem dados. Em C#, o tipo de cada variável define o que ela guarda e como se comporta, e detalhes como divisão de inteiros e `null` já causam muitos bugs no começo.',
+    fundamentos:
+      '**Declaração:** `int idade = 30;` `string nome = "Ana";` `double preco = 19.9;` `decimal total = 100.50m;` (sufixo `m`) `bool ativo = true;`\n\n**Constantes:** `const double Iva = 0.18;`. **`readonly`** para campos definidos uma vez.\n\n**Operadores**\n- Aritméticos `+ - * / %`; **divisão de inteiros é inteira** (`7 / 2` = 3; use `7 / 2.0` ou `(double)7 / 2`).\n- `+=`, `++`, `--`; comparação `== != < > <= >=`; lógicos `&& || !`.\n- **Conversão:** implícita quando não perde dado (`int` → `double`); **cast** explícito quando perde: `(int)3.9` → 3. Para texto: `int.Parse("12")` (lança exceção) ou **`int.TryParse`** (devolve `true/false`).\n\n**Strings:** interpolação `$"Olá, {nome}!"`; `Length`, `ToUpper()`, `Substring`, `Contains`, `Split`, `string.IsNullOrWhiteSpace(x)`. São **imutáveis**.\n\n**Entrada:** `string? linha = Console.ReadLine();` (pode ser `null`).\n\n**Nullable**\n- Tipos de valor: `int? x = null;`.\n- **Referências anuláveis** (`string?`): o compilador avisa quando você pode usar `null`. Use `??` (valor padrão) e `?.` (acesso seguro).\n\n**Escopo:** a variável vale dentro do bloco `{}` em que foi declarada.',
+    casos:
+      '**Caso 1 — média.**\n`double media = (a + b) / 2.0;` com ints; sem `.0` a parte decimal se perde.\n\n**Caso 2 — ler número do usuário.**\n`if (int.TryParse(Console.ReadLine(), out int n)) { ... } else { Console.WriteLine("Número inválido"); }`.\n\n**Caso 3 — null.**\n`string? nome = null;` `nome?.Length` devolve `null` sem lançar `NullReferenceException`.',
+  },
 });

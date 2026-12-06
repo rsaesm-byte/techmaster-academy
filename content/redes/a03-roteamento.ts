@@ -196,4 +196,12 @@ export const r03 = montar({
     profissional:
       'Diagnosticar "não chego nesse servidor" começa olhando a tabela de rotas e o traceroute.',
   },
+  extra: {
+    contexto:
+      'Roteadores decidem **por onde** cada pacote deve seguir até o destino. É como o GPS da rede: olha o destino e escolhe o próximo passo.',
+    fundamentos:
+      '**Roteador:** liga **redes diferentes**; decide o próximo salto (*next hop*) usando a **tabela de roteamento**.\n\n**Tabela de roteamento:** lista de destinos (redes/prefixos), próximo salto e interface.\n- **Rota mais específica vence** (*longest prefix match*): `/24` ganha de `/16`.\n- **Rota padrão (default, 0.0.0.0/0):** "para o resto, mande para o gateway".\n\n**Gateway padrão:** o roteador local que leva o tráfego para fora da sua rede. Sem ele (ou errado), só alcança a rede local.\n\n**Rotas estáticas x dinâmicas**\n- **Estáticas:** configuradas à mão; simples, para redes pequenas.\n- **Dinâmicas** (OSPF, BGP): roteadores trocam informações e se adaptam a falhas. **BGP** conecta a internet entre provedores.\n\n**TTL (Time To Live):** cada roteador diminui 1; ao chegar a 0, o pacote é descartado (evita loops). Base do `traceroute`.\n\n**Ver no PC:** `ip route` (Linux), `route print` (Windows).\n\n**Sintomas de problema de rota:** acessa a rede local mas não a internet (gateway/rota padrão), acessa uma rede remota mas não outra (rota faltando).',
+    casos:
+      '**Caso 1 — sem internet, mas LAN ok.**\nVerifique o gateway e a rota padrão.\n\n**Caso 2 — filial.**\nPara alcançar `10.2.0.0/24`, falta uma rota estática apontando ao roteador da filial.\n\n**Caso 3 — loop.**\nDois roteadores apontam um para o outro; o TTL zera e o pacote morre (aparece "TTL expired").',
+  },
 });

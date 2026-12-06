@@ -179,4 +179,12 @@ export const p10 = montar({
     profissional:
       'Ambiente virtual e requirements.txt são o mínimo para qualquer projeto Python que outra pessoa precise rodar.',
   },
+  extra: {
+    contexto:
+      'Ninguém programa tudo do zero. Python tem milhares de bibliotecas prontas. Módulos, `pip` e ambientes virtuais são a forma de usá-las sem bagunçar o computador, e evitam o clássico "funciona na minha máquina".',
+    fundamentos:
+      '**Módulo:** um arquivo `.py` com código reutilizável. **Pacote:** pasta de módulos.\n\n**Importar**\n- `import math` e `math.sqrt(9)`.\n- `from math import sqrt` (usa direto, `sqrt(9)`).\n- `import pandas as pd` (apelido).\n\n**Biblioteca padrão:** já vem com o Python (`os`, `json`, `datetime`, `random`, `pathlib`).\n\n**pip:** instala pacotes de terceiros do **PyPI**.\n- `pip install requests`, `pip list`, `pip uninstall requests`.\n\n**Ambiente virtual (venv)**\nPasta isolada com sua própria versão de pacotes, para cada projeto.\n1. `python -m venv .venv`\n2. Ativar: Windows `.venv\\Scripts\\activate`; Linux/Mac `source .venv/bin/activate`.\n3. `pip install ...` instala **só ali**.\n4. `pip freeze > requirements.txt` registra as versões; `pip install -r requirements.txt` recria o ambiente.\n\n**Por que isolar:** projetos diferentes precisam de versões diferentes, e instalar tudo no sistema gera conflitos.\n\n**Seus módulos:** `utils.py` na mesma pasta pode ser importado com `import utils`. Use `if __name__ == "__main__":` para o código que só roda quando o arquivo é executado diretamente.',
+    casos:
+      '**Caso 1 — usar uma biblioteca.**\n`pip install requests`; `import requests`; `requests.get(url).status_code`.\n\n**Caso 2 — projeto reproduzível.**\nColega clona o repositório, cria o venv e roda `pip install -r requirements.txt`: tem exatamente as mesmas versões.\n\n**Caso 3 — conflito evitado.**\nProjeto A usa Django 3; projeto B, Django 5. Cada um em seu venv, sem briga.',
+  },
 });

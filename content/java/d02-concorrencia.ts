@@ -179,4 +179,12 @@ export const jv17 = montar({
     ],
     profissional: 'Servidores Java atendem milhares de requisições em paralelo.',
   },
+  extra: {
+    contexto:
+      'Servidores atendem milhares de pessoas ao mesmo tempo. Concorrência permite fazer várias coisas "juntas", mas é fonte de bugs difíceis: dados corrompidos, travamentos, resultados que mudam a cada execução.',
+    fundamentos:
+      '**Threads**\n- `Thread` e `Runnable`: `new Thread(() -> ...).start();` (`start`, **não** `run`).\n- **Executors:** `ExecutorService pool = Executors.newFixedThreadPool(4);` reaproveita threads; `pool.submit(...)`; **sempre** `shutdown()`.\n- **Virtual threads (Java 21):** milhares de threads leves para tarefas de I/O.\n\n**O problema: estado compartilhado**\n`contador++` não é atômico (ler, somar, gravar): duas threads podem se sobrepor e perder incrementos (**condição de corrida**).\n\n**Ferramentas**\n- **`synchronized`:** só uma thread por vez no bloco/método.\n- **`AtomicInteger`:** operações atômicas sem travas explícitas.\n- **`ConcurrentHashMap`**, `CopyOnWriteArrayList`: coleções seguras.\n- **`volatile`:** garante visibilidade entre threads (não atomicidade).\n- **Locks** (`ReentrantLock`) para controle fino.\n\n**CompletableFuture:** compõe tarefas assíncronas (`supplyAsync`, `thenApply`, `thenCombine`).\n\n**Riscos:** **deadlock** (threads esperando uma à outra), **starvation**, memória visível desatualizada.\n\n**Regras:** prefira **imutabilidade**, evite compartilhar estado, use coleções e executores do `java.util.concurrent` em vez de threads manuais.',
+    casos:
+      '**Caso 1 — contador perdendo valores.**\nDuas threads fazendo `contador++` 1.000 vezes terminam com menos de 2.000. Com `AtomicInteger.incrementAndGet()`, fica correto.\n\n**Caso 2 — baixar 10 arquivos.**\nUm pool de 4 threads baixa em paralelo e junta os resultados com `Future`.\n\n**Caso 3 — deadlock.**\nA trava A e a B pedidas em ordens diferentes por duas threads. Defina uma **ordem única** de aquisição.',
+  },
 });

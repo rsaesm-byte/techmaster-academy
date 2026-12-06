@@ -180,4 +180,12 @@ export const es01 = montar({
     profissional:
       'Quase todas as empresas de tecnologia usam alguma forma de Scrum ou Kanban no dia a dia.',
   },
+  extra: {
+    contexto:
+      'Criar software em equipe exige método. **Métodos ágeis** surgiram porque requisitos mudam: é melhor entregar em pedaços pequenos e aprender com o feedback do que planejar tudo e errar no fim.',
+    fundamentos:
+      '**Ciclo de vida do software:** levantamento → análise → projeto → implementação → testes → implantação → manutenção.\n\n**Cascata (waterfall):** etapas sequenciais, com documentação pesada. Funciona quando os requisitos são estáveis; **caro** quando mudam, pois o feedback só vem no fim.\n\n**Ágil:** entregas **curtas e frequentes**, adaptação contínua. Valores do Manifesto Ágil: pessoas e interações, software funcionando, colaboração com o cliente, responder a mudanças.\n\n**Scrum**\n- **Papéis:** Product Owner (prioriza o que fazer), Scrum Master (facilita o processo), Time de desenvolvimento.\n- **Sprint:** ciclo fixo (1–4 semanas) que entrega um incremento.\n- **Eventos:** planejamento, **daily** (15 min), revisão, **retrospectiva** (como melhorar).\n- **Artefatos:** product backlog, sprint backlog, incremento; **Definição de Pronto**.\n\n**Kanban:** quadro com colunas (A fazer, Fazendo, Feito), **limite de trabalho em andamento (WIP)** e fluxo contínuo.\n\n**Quando usar:** ágil para produtos incertos; cascata para escopo fechado e regulado. Muitas equipes usam **híbridos**.\n\n**Equívocos:** "ágil = sem documentação/planejamento" (falso); "reunião demais" (as cerimônias devem ser curtas e úteis).',
+    casos:
+      '**Caso 1 — requisito muda.**\nNo Scrum entra no backlog e é priorizado na próxima sprint.\n\n**Caso 2 — tarefas travadas.**\nNo Kanban, o limite de WIP expõe o gargalo.\n\n**Caso 3 — retrospectiva.**\nO time conclui que as revisões demoram e decide limitar o tamanho dos PRs.',
+  },
 });

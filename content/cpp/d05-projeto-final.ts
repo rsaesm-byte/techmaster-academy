@@ -174,4 +174,12 @@ export const cx20 = montar({
     profissional:
       'Um projeto em C++ completo, testado e documentado é um excelente item de portfólio.',
   },
+  extra: {
+    contexto:
+      'O projeto final reúne tudo: classes, RAII, STL, exceções, arquivos, CMake e testes em um programa completo. Projetos pequenos e **bem acabados** são o melhor portfólio.',
+    fundamentos:
+      '**Objetivo:** gerenciador de tarefas em linha de comando (adicionar, listar, concluir, remover, salvar em arquivo).\n\n**Planejamento (de dentro para fora)**\n1. **Modelo:** `Tarefa` (id, título, concluída, prazo) com invariantes (título não vazio).\n2. **Lógica:** `GerenciadorTarefas` com `std::vector<Tarefa>` ou `std::map<int, Tarefa>`; métodos `adicionar`, `concluir`, `remover`, `listar`.\n3. **Persistência:** ler/gravar arquivo (texto simples, CSV ou JSON) com tratamento de erro e RAII.\n4. **Interface:** `main` com menu e leitura validada.\n5. **Testes:** cada método do gerenciador, incluindo erros.\n6. **Build:** CMake, avisos ligados, sanitizers.\n\n**Boas práticas**\n- Separe **lógica** (testável) de **entrada/saída**.\n- `const` e referências onde couber; sem `new/delete` diretos.\n- Mensagens de erro claras; entradas inválidas não derrubam o programa.\n- Commits pequenos e README com instruções de build.\n\n**Extensões:** prioridades, busca/filtro com lambdas, ordenação com `std::ranges`, categorias com `enum class`, testes de arquivo corrompido.\n\n**Pronto quando:** compila sem avisos, testes passam, sanitizers limpos e outra pessoa consegue rodar seguindo o README.',
+    casos:
+      '**Caso 1 — fluxo.**\nAdicionar → listar → concluir → salvar → reabrir o programa e ver os dados.\n\n**Caso 2 — arquivo corrompido.**\nLinha inválida no arquivo: o carregador avisa a linha e segue, sem travar.\n\n**Caso 3 — evolução.**\nPara outro formato de saída (JSON), só a camada de persistência muda, graças à separação de responsabilidades.',
+  },
 });

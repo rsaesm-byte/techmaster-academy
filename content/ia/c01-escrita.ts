@@ -200,4 +200,12 @@ export const ia11 = montar({
     ],
     profissional: 'Textos claros e rápidos são uma vantagem em qualquer carreira de tecnologia.',
   },
+  extra: {
+    contexto:
+      'Escrever é onde a IA mais poupa tempo: rascunhos, revisão, resumos, e-mails. O segredo é dar à IA **o seu contexto e a sua voz**, e depois revisar.',
+    fundamentos:
+      '**Fluxo de escrita com IA**\n1. **Briefing:** objetivo, público, tom, tamanho, o que não pode faltar.\n2. **Rascunho** da IA (ou o seu).\n3. **Refinar:** "mais direto", "corte 30%", "troque jargão por linguagem simples".\n4. **Revisar você mesmo:** fatos, nomes, números e a sua voz.\n\n**Usos**\n- Estruturar (tópicos antes do texto), **reescrever**, resumir, traduzir, corrigir gramática, adaptar tom (formal/informal), gerar variações de títulos.\n\n**Manter a sua voz:** cole **um texto seu** e peça "escreva neste estilo"; descreva o tom.\n\n**Cuidados**\n- **Texto genérico:** sem contexto, sai "cara de IA" (clichês). Dê detalhes específicos.\n- **Fatos inventados:** confira.\n- **Dados sensíveis:** não cole informações confidenciais.\n- **Responsabilidade:** o texto enviado é seu.\n\n**Prompt modelo:** "Você vai me ajudar a escrever [tipo] para [público]. Objetivo: [x]. Tom: [y]. Inclua: [pontos]. Tamanho: [n]. Primeiro faça 3 perguntas se faltar informação."',
+    casos:
+      '**Caso 1 — e-mail difícil.**\nInforme a situação e o resultado desejado; peça duas versões (firme e cordial) e escolha.\n\n**Caso 2 — resumo.**\nCole a ata e peça "5 decisões e responsáveis, em lista".\n\n**Caso 3 — texto sem personalidade.**\nAcrescente um exemplo real seu e peça para manter o estilo.',
+  },
 });

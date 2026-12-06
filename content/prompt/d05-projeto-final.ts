@@ -190,4 +190,12 @@ export const pe20 = montar({
     profissional:
       'Um playbook bem cuidado é um portfólio: mostra método e economiza horas em qualquer função.',
   },
+  extra: {
+    contexto:
+      'O projeto final reúne tudo em um **playbook**: um guia reutilizável de prompts, padrões e avaliações para você ou sua equipe. É a prova de que você domina a engenharia de prompts.',
+    fundamentos:
+      '**O que é um playbook:** documento vivo com os **melhores padrões** para tarefas recorrentes.\n\n**Estrutura sugerida**\n1. **Princípios:** clareza, contexto, formato, exemplos, iteração.\n2. **Biblioteca de prompts:** para cada caso (resumo, e-mail, extração, código, análise): objetivo, prompt-modelo, exemplo de entrada/saída, **quando usar/evitar**.\n3. **Prompts de sistema** padrão por tipo de assistente.\n4. **Padrões de formato** (JSON, tabelas).\n5. **Avaliação:** casos de teste e critérios de qualidade.\n6. **Segurança e privacidade:** o que **nunca** enviar; defesa contra injeção; LGPD.\n7. **Boas práticas de verificação** (fatos, números, fontes).\n8. **Custos e parâmetros** recomendados.\n9. **Versionamento** e responsável pela manutenção.\n\n**Como construir**\n- Comece com 5 a 10 tarefas reais suas.\n- Para cada uma: escreva, **teste em 5+ casos**, refine, documente.\n- Peça a um colega para **usar sem ajuda**; ajuste onde travar.\n\n**Pronto quando:** outra pessoa consegue obter bons resultados seguindo apenas o playbook.',
+    casos:
+      '**Caso 1 — equipe de suporte.**\nPrompts de resposta a clientes, com tom e política, testados em 30 chamados reais.\n\n**Caso 2 — pessoal.**\nBiblioteca para estudar: resumir aula, criar quiz, explicar com analogia.\n\n**Caso 3 — manutenção.**\nUm modelo novo muda o comportamento; rodar os testes do playbook mostra o que ajustar.',
+  },
 });

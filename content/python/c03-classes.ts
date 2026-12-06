@@ -180,4 +180,12 @@ export const py13 = montar({
     ],
     profissional: 'Modelar o negócio em classes torna o código mais organizado e fácil de testar.',
   },
+  extra: {
+    contexto:
+      'Classes permitem modelar "coisas" com dados e comportamentos juntos (conta bancária, produto, pedido). É a base da programação orientada a objetos e de quase toda biblioteca Python que você vai usar.',
+    fundamentos:
+      '**Classe e objeto:** a classe é o **molde**; o objeto é uma **instância** criada a partir dele.\n\n**Estrutura básica**\n`class Conta:` + `def __init__(self, titular, saldo=0):` + `self.titular = titular` + `self.saldo = saldo`.\n- **`__init__`:** construtor, roda ao criar o objeto: `c = Conta("Ana", 100)`.\n- **`self`:** o próprio objeto; sempre o primeiro parâmetro dos métodos.\n- **Atributos:** dados do objeto (`self.saldo`). **Métodos:** funções da classe (`def depositar(self, valor):`).\n\n**Estado:** cada objeto tem seus próprios valores; `c1.depositar(50)` não altera `c2`.\n\n**Métodos especiais:** `__str__` (texto ao imprimir), `__repr__` (para depuração), `__eq__` (igualdade).\n\n**Convenções:** nome de classe em **CamelCase**; atributos "internos" com `_` na frente (aviso de uso interno).\n\n**Encapsulamento:** valide dentro da classe (`depositar` rejeita valor negativo) em vez de deixar qualquer um mexer no saldo.\n\n**Atributo de classe x de instância:** os de classe são compartilhados por todas as instâncias.',
+    casos:
+      '**Caso 1 — conta bancária.**\n`c = Conta("Ana", 100)`; `c.depositar(50)` → saldo 150. Outra conta `Conta("Beto")` continua com 0.\n\n**Caso 2 — `__str__`.**\nSem ele, `print(c)` mostra algo como `<Conta object at 0x...>`. Com ele: "Conta de Ana: R$ 150".\n\n**Caso 3 — validação.**\n`sacar` lança `ValueError("saldo insuficiente")` se o valor passar do saldo.',
+  },
 });

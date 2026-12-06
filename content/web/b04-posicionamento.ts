@@ -181,4 +181,12 @@ export const cs04 = montar({
     ],
     profissional: 'Sobreposições bem feitas (menus, modais) evitam bugs visuais difíceis de achar.',
   },
+  extra: {
+    contexto:
+      'Posicionar elementos (barras fixas, menus sobrepostos, balões) exige entender como o navegador organiza a página e o que muda com `position`. Também explica fenômenos como "o `z-index` não funciona".',
+    fundamentos:
+      '**`display`**\n- `block` (ocupa a linha), `inline` (flui no texto, sem largura/altura), `inline-block`, `none` (remove do layout) e `flex`/`grid`.\n- Diferente de `visibility: hidden` (esconde, mas mantém o espaço).\n\n**`position`**\n- **`static`** (padrão, fluxo normal).\n- **`relative`:** continua no fluxo; `top/left` deslocam; **serve de referência** para filhos absolutos.\n- **`absolute`:** sai do fluxo e se posiciona em relação ao **ancestral posicionado** mais próximo.\n- **`fixed`:** em relação à janela (barras fixas).\n- **`sticky`:** normal até chegar ao limite e então "gruda" (cabeçalhos de tabela, índice).\n\n**`z-index`:** ordem de empilhamento, só em elementos **posicionados** (ou itens flex/grid). Cria **contexto de empilhamento**: um filho nunca passa por cima de algo fora do contexto do pai, mesmo com z-index enorme.\n\n**Armadilhas:** elemento absoluto sem ancestral `relative` posiciona-se pela página inteira; `overflow: hidden` no pai corta filhos posicionados.\n\n**Regra:** use Flexbox/Grid para layout e `position` para sobreposições pontuais.',
+    casos:
+      '**Caso 1 — selo no canto do cartão.**\n`.cartao { position: relative; }` e `.selo { position: absolute; top: .5rem; right: .5rem; }`.\n\n**Caso 2 — cabeçalho fixo cobrindo conteúdo.**\nCom `position: fixed`, ele sai do fluxo; adicione `padding-top` no corpo.\n\n**Caso 3 — menu atrás do banner.**\nO `z-index: 999` não funciona porque o menu está dentro de um contexto de empilhamento inferior; ajuste o pai.',
+  },
 });

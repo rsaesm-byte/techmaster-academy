@@ -171,4 +171,12 @@ export const jv03 = montar({
     ],
     profissional: 'Decisões claras tornam regras de negócio fáceis de testar.',
   },
+  extra: {
+    contexto:
+      'Programas precisam decidir: liberar acesso, calcular frete, escolher uma opção do menu. `if`, `else` e `switch` são as ferramentas, e a diferença entre elas está em **quantos caminhos** e de que tipo.',
+    fundamentos:
+      '**if / else if / else**\n`if (nota >= 7) {` ... `} else if (nota >= 5) {` ... `} else {` ... `}`\n- A condição **deve ser booleana** e fica entre parênteses.\n- Chaves são recomendadas mesmo para uma linha (evitam erros).\n\n**Operadores lógicos:** `&&` (E), `||` (OU), `!` (NÃO). Há **curto-circuito**: em `a && b`, se `a` é falso, `b` nem é avaliado.\n\n**switch:** escolhe entre **valores fixos** (int, char, String, enum).\n`switch (opcao) {` `case 1:` ... `break;` `case 2:` ... `break;` `default:` ... `}`\n- Sem `break`, a execução **continua no próximo case** (fall-through).\n- **Switch moderno (Java 14+):** `case 1 -> ...;` sem `break`, e pode **devolver valor**: `String nome = switch (d) { case 1 -> "Seg"; default -> "?"; };`.\n\n**Operador ternário:** `String s = idade >= 18 ? "adulto" : "menor";`.\n\n**Quando usar:** `if` para faixas e condições complexas; `switch` para valores discretos.\n\n**Armadilha:** `=` atribui, `==` compara.',
+    casos:
+      '**Caso 1 — faixa de notas.**\n`if/else if` é ideal, pois testa intervalos.\n\n**Caso 2 — menu.**\n`switch (opcao)` com `case 1`, `case 2` e `default` para opção inválida.\n\n**Caso 3 — esquecer o `break`.**\nNo switch clássico, opção 1 sem `break` executa também o case 2. O switch moderno com `->` evita isso.',
+  },
 });

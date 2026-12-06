@@ -213,4 +213,12 @@ export const f12 = montar({
     profissional:
       'Quando uma mudança no site "não aparece", costuma ser cache do navegador, do DNS ou do servidor. Saber que a cache existe e como renová-la resolve muitos chamados.',
   },
+  extra: {
+    contexto:
+      'Memória rápida é cara e pequena; memória grande é lenta e barata. A solução dos computadores é usar **vários níveis**, guardando perto da CPU o que será usado de novo. Isso explica por que o segundo acesso a algo costuma ser mais rápido e por que "mais RAM" nem sempre muda tudo.',
+    fundamentos:
+      '**A pirâmide de memória**\nDo mais rápido/menor ao mais lento/maior:\n1. **Registradores** (na CPU).\n2. **Cache L1, L2, L3** (na CPU; KB a MB).\n3. **RAM** (GB).\n4. **SSD/HD** (centenas de GB a TB).\n5. **Rede/nuvem.**\n\n**Cache:** guarda cópias do que foi usado recentemente. \n- **Acerto (hit):** o dado estava na cache: rápido.\n- **Falha (miss):** não estava; busca no nível de baixo, mais lento, e guarda a cópia.\n- **Taxa de acerto** = acertos ÷ acessos. Quanto maior, melhor.\n\n**Por que funciona (localidade)**\n- **Temporal:** o que foi usado tende a ser usado de novo.\n- **Espacial:** quem usa o endereço X logo usa vizinhos (percorrer uma lista).\n\n**Política de substituição (LRU):** quando a cache enche, remove o item **menos recentemente usado**.\n\n**Cache em todo lugar:** navegador (imagens), DNS, bancos de dados, CDN. A pergunta é sempre: "é seguro usar a cópia ou ela pode estar velha?" (invalidação).',
+    casos:
+      '**Caso 1 — simulando LRU (capacidade 3).**\nAcessos: A, B, C, A, D. Ao chegar D (cache cheia com A, B, C), sai o menos recente: **B**. Fica A, C, D.\n\n**Caso 2 — taxa de acerto.**\n100 acessos, 90 acertos → 90% de hit. Cada falha custa 100 vezes mais; melhorar de 90% para 95% reduz muito o tempo médio.\n\n**Caso 3 — site "não atualiza".**\nO navegador mostra a cópia em cache. Atualizar sem cache (Ctrl+F5) força buscar a versão nova.',
+  },
 });

@@ -173,4 +173,12 @@ export const jv11 = montar({
     ],
     profissional: 'Sistemas robustos tratam falhas com clareza e registram o que ocorreu.',
   },
+  extra: {
+    contexto:
+      'Em sistemas reais, o arquivo não existe, a rede cai, o usuário digita errado. Exceções são o mecanismo do Java para lidar com isso sem derrubar o programa. Tratar bem erros separa um sistema confiável de um frágil.',
+    fundamentos:
+      '**O que é:** um objeto que representa um erro e **interrompe o fluxo normal** até alguém tratá-lo.\n\n**Hierarquia:** `Throwable` → `Error` (problemas graves da JVM, não trate) e `Exception`.\n- **Checked (verificadas):** o compilador **obriga** a tratar ou declarar (`IOException`, `SQLException`).\n- **Unchecked:** `RuntimeException` e filhas (`NullPointerException`, `IllegalArgumentException`, `ArrayIndexOutOfBoundsException`); indicam bugs.\n\n**try / catch / finally**\n`try { ... } catch (IOException e) { ... } finally { ... }`\n- Capture o **mais específico** primeiro; evite `catch (Exception e)` vazio.\n- `finally` roda sempre (limpeza).\n\n**throw e throws:** `throw new IllegalArgumentException("idade inválida");` lança; `void ler() throws IOException` declara que pode lançar.\n\n**try-with-resources:** fecha recursos automaticamente (`AutoCloseable`).\n`try (BufferedReader r = new BufferedReader(new FileReader("a.txt"))) { ... }`\n\n**Exceções próprias:** `class SaldoInsuficienteException extends Exception`.\n\n**Boas práticas**\n1. Não engula exceções (`catch` vazio).\n2. **Registre** (log) com a causa.\n3. Mensagens úteis.\n4. Valide cedo e lance exceções claras.',
+    casos:
+      '**Caso 1 — ler arquivo.**\nCom try-with-resources, o arquivo fecha mesmo se der erro no meio da leitura.\n\n**Caso 2 — regra de negócio.**\n`sacar(500)` com saldo 100 lança `SaldoInsuficienteException`; a camada de cima mostra a mensagem ao usuário.\n\n**Caso 3 — catch vazio.**\nO erro some e ninguém sabe por que o dado não foi gravado. Ao menos registre a exceção.',
+  },
 });

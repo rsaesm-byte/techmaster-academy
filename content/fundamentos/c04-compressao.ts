@@ -196,4 +196,12 @@ export const f14 = montar({
     profissional:
       'Ao enviar anexos grandes ou otimizar um site, escolher o formato certo (PNG, JPEG, ZIP) faz diferença de tamanho e de qualidade.',
   },
+  extra: {
+    contexto:
+      'Compressão é o que permite enviar fotos no WhatsApp, guardar milhares de músicas e carregar sites rápido. Entender como funciona mostra por que alguns arquivos encolhem muito e outros quase nada, e quando a perda de qualidade é aceitável.',
+    fundamentos:
+      '**A ideia central:** achar **repetições e padrões** e descrevê-los de forma mais curta.\n\n**RLE (codificação por repetições)**\nTroca uma sequência repetida por "quantidade + símbolo". `AAAAABBB` → `5A3B` (8 → 4 caracteres). Funciona bem em dados com muita repetição (imagens simples), e **piora** em dados sem repetição (`ABC` → `1A1B1C`).\n\n**Sem perdas (lossless)**\nReconstrói **exatamente** o original. Exemplos: ZIP, PNG, FLAC. Obrigatório para textos, código e planilhas.\n\n**Com perdas (lossy)**\nDescarta o que a percepção humana nota pouco. Exemplos: JPEG (fotos), MP3/AAC (áudio), H.264/H.265 (vídeo). **Reduz muito**, mas **não volta ao original**, e regravar várias vezes piora.\n\n**Limite:** dados aleatórios ou já comprimidos (ZIP dentro de ZIP, JPEG, MP4) quase não encolhem.\n\n**Escolha prática**\n- Documento/código/backup → sem perdas.\n- Foto para web → JPEG/WebP; logotipo → PNG/SVG.\n- Música/vídeo para consumo → com perdas, com taxa adequada.',
+    casos:
+      '**Caso 1 — RLE.**\n`WWWWWWBBBW` → `6W3B1W`. De 10 para 6 caracteres.\n\n**Caso 2 — por que o ZIP de um MP4 não reduz.**\nO vídeo já foi comprimido; não há mais padrões óbvios, então o ZIP ganha quase nada.\n\n**Caso 3 — JPEG salvo 10 vezes.**\nCada gravação descarta mais detalhes e acumula artefatos. Mantenha o original e exporte uma vez.',
+  },
 });

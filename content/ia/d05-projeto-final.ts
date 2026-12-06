@@ -204,4 +204,12 @@ export const ia20 = montar({
     ],
     profissional: 'Saber propor e conduzir a adoção de IA é uma competência de liderança técnica.',
   },
+  extra: {
+    contexto:
+      'O projeto final junta tudo: escolher um problema real, decidir **onde a IA ajuda**, medir resultado e gerenciar riscos. É o tipo de documento que mostra maturidade profissional.',
+    fundamentos:
+      '**Estrutura do projeto de adoção de IA**\n1. **Problema e objetivo:** qual dor real? Como saberemos que melhorou (métrica)?\n2. **Processo atual:** mapa passo a passo, tempo e custo hoje.\n3. **Onde a IA entra:** quais etapas, qual ferramenta/modelo, por quê (prompt, RAG, agente?).\n4. **Dados:** quais são usados, de onde vêm, **sensibilidade** (LGPD), anonimização.\n5. **Riscos:** erros, viés, vazamento, dependência; **mitigações** e humano no circuito.\n6. **Piloto:** pequeno, com grupo definido, prazo e critérios de sucesso.\n7. **Avaliação:** comparar antes e depois (tempo, qualidade, satisfação, custo).\n8. **Decisão:** ampliar, ajustar ou parar.\n9. **Governança e treinamento:** política de uso, responsáveis, capacitação.\n\n**Boas práticas**\n- Comece por **tarefas de baixo risco e alto volume**.\n- Defina **critérios de qualidade** antes.\n- Documente **prompts e versões**.\n- Colete **feedback** dos usuários.\n- Seja honesto sobre limitações.\n\n**Entregável:** documento curto (1–3 páginas) + demonstração do piloto.',
+    casos:
+      '**Caso 1 — suporte ao cliente.**\nPiloto de respostas sugeridas para as 10 perguntas mais comuns; agentes revisam; mede-se tempo de resposta e satisfação.\n\n**Caso 2 — relatório semanal.**\nIA resume planilhas e redige; analista confere os números.\n\n**Caso 3 — projeto sem métrica.**\nSem medir o antes, não se prova o ganho. Defina a métrica primeiro.',
+  },
 });

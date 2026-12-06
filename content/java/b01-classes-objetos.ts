@@ -167,4 +167,12 @@ export const jv06 = montar({
     ],
     profissional: 'Modelar o problema em classes é o núcleo do desenvolvimento em Java.',
   },
+  extra: {
+    contexto:
+      'Classes permitem modelar entidades do mundo real (Cliente, Produto, Chamado) juntando dados e comportamentos. É o centro da programação orientada a objetos e de quase todo código Java de empresa.',
+    fundamentos:
+      '**Classe x objeto:** a classe é o **molde**; o objeto é uma **instância** criada com `new`.\n\n`class Cliente {` + `String nome;` + `int idade;` + `void apresentar() { System.out.println("Sou " + nome); }` + `}`\n`Cliente c = new Cliente();` `c.nome = "Ana";` `c.apresentar();`\n\n**Construtor:** método especial **sem tipo de retorno** e com o **nome da classe**, chamado no `new`.\n`Cliente(String nome, int idade) { this.nome = nome; this.idade = idade; }`\n- Se você não criar nenhum, o Java cria um construtor padrão vazio; ao criar um com parâmetros, ele **deixa de existir**.\n- **`this`** refere-se ao próprio objeto (distingue atributo de parâmetro).\n\n**Referências:** `Cliente a = new Cliente(...); Cliente b = a;` → ambos apontam para o **mesmo** objeto. `null` significa "nenhum objeto"; usar um método em `null` causa `NullPointerException`.\n\n**Estado e comportamento:** atributos guardam o estado; métodos o alteram ou consultam.\n\n**Convenções:** classes em CamelCase (`ContaBancaria`), métodos e atributos em camelCase, **uma classe por arquivo**.\n\n**toString():** sobrescreva para imprimir o objeto de forma legível.',
+    casos:
+      '**Caso 1 — criar vários clientes.**\n`new Cliente("Ana", 30)` e `new Cliente("Beto", 25)` são objetos independentes.\n\n**Caso 2 — referência compartilhada.**\n`b = a; b.nome = "X";` também muda `a.nome`, porque é o mesmo objeto.\n\n**Caso 3 — NullPointerException.**\n`Cliente c = null; c.apresentar();` falha. Sempre inicialize ou verifique antes.',
+  },
 });

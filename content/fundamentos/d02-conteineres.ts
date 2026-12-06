@@ -178,4 +178,12 @@ export const f17 = montar({
     profissional:
       'Docker é ferramenta do dia a dia em desenvolvimento e infraestrutura. Quase toda vaga de back-end, dados ou DevOps pede esse conhecimento.',
   },
+  extra: {
+    contexto:
+      'Contêineres (Docker) resolvem o clássico "na minha máquina funciona". Empacotam um programa com tudo de que ele precisa e rodam igual em qualquer lugar. Estão em quase toda empresa moderna e em pipelines de desenvolvimento.',
+    fundamentos:
+      '**O que é um contêiner:** um processo **isolado** que roda com seus próprios arquivos, bibliotecas e configurações, **compartilhando o kernel** do sistema hospedeiro.\n\n**VM x contêiner**\n- **VM:** inclui um SO completo; pesada (GBs) e demora a iniciar.\n- **Contêiner:** só o aplicativo e dependências; leve (MBs) e inicia em segundos.\n\n**Conceitos do Docker**\n- **Imagem:** o "molde" imutável (receita pronta).\n- **Contêiner:** uma **instância em execução** de uma imagem.\n- **Dockerfile:** arquivo com os passos para construir a imagem.\n- **Registro (Docker Hub):** repositório de imagens.\n- **Volumes:** guardam dados fora do contêiner (que é descartável).\n\n**Comandos essenciais:** `docker pull imagem`, `docker run -p 8080:80 imagem`, `docker ps`, `docker logs nome`, `docker stop nome`, `docker build -t app .`.\n\n**Princípios:** um contêiner = **um processo principal**; contêineres são **efêmeros**; configuração por variáveis de ambiente; **não guarde segredos na imagem**.\n\n**Orquestração:** Kubernetes gerencia muitos contêineres (escala, reinício, atualização).',
+    casos:
+      '**Caso 1 — rodar um servidor web.**\n`docker run -p 8080:80 nginx` baixa a imagem e disponibiliza o site em `localhost:8080`. Sem instalar nada.\n\n**Caso 2 — "na minha máquina funciona".**\nCom uma imagem, todos usam o mesmo ambiente: mesma versão de linguagem e bibliotecas.\n\n**Caso 3 — dados perdidos.**\nAo apagar um contêiner, o que estava dentro some. Dados importantes devem ficar em **volume**.',
+  },
 });

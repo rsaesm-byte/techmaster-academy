@@ -195,4 +195,12 @@ export const f04 = montar({
     profissional:
       'Entender CPU, RAM e disco ajuda a diagnosticar chamados de lentidão: máquina travando com pouca RAM (usando o disco no lugar), processo consumindo 100% da CPU ou disco cheio. Cada sintoma aponta uma peça diferente.',
   },
+  extra: {
+    contexto:
+      'Como um computador "roda" um programa? A resposta é um ciclo simples repetido bilhões de vezes por segundo. Entender CPU, registradores e memória explica por que a RAM faz diferença, por que um programa trava e como as instruções se transformam em ação.',
+    fundamentos:
+      '**Peças**\n- **CPU:** executa instruções. Tem a **ALU** (cálculos) e a **unidade de controle** (organiza o fluxo).\n- **Registradores:** minúsculas memórias dentro da CPU, as mais rápidas.\n- **Memória (RAM):** guarda programas e dados em uso. Perde tudo ao desligar.\n- **Armazenamento (SSD/HD):** guarda de forma permanente, bem mais lento.\n\n**O ciclo buscar–decodificar–executar**\n1. **Buscar:** a CPU lê a próxima instrução da memória (o **contador de programa** diz onde).\n2. **Decodificar:** entende o que a instrução manda fazer.\n3. **Executar:** faz (soma, move um valor, salta).\n4. Avança e repete.\n\n**Assembly:** linguagem muito próxima da máquina. Exemplos: `MOV A, 5` (coloca 5 em A), `ADD A, B` (soma), `JMP etiqueta` (salta).\n\n**Clock:** o "ritmo" da CPU em GHz (bilhões de ciclos por segundo). Mais núcleos fazem mais coisas ao mesmo tempo.\n\n**Relação com o dia a dia:** pouca RAM faz o sistema usar o disco como memória (muito mais lento); por isso o computador "arrasta".',
+    casos:
+      '**Caso 1 — somar dois números.**\n`MOV A, 3`, `MOV B, 4`, `ADD A, B`. Cada linha é um ciclo: carrega 3, carrega 4, soma, A passa a valer 7.\n\n**Caso 2 — por que abrir 40 abas deixa tudo lento.**\nA RAM enche e o sistema passa a usar o disco (swap). Como o disco é mais lento, tudo atrasa.\n\n**Caso 3 — laço em assembly.**\nUm `JMP` volta a uma instrução anterior até uma condição mudar: é assim que um `while` funciona por baixo.',
+  },
 });

@@ -192,4 +192,12 @@ export const f16 = montar({
     profissional:
       'Quem trabalha com TI usa VMs para laboratório, testes e servidores. Saber criar e gerenciar VMs é habilidade básica.',
   },
+  extra: {
+    contexto:
+      'A virtualização transformou data centers e a nuvem: em vez de um servidor por sistema, rodam-se vários "computadores virtuais" em uma máquina física. Entender isso explica custo, isolamento e a facilidade de copiar ou mover servidores inteiros.',
+    fundamentos:
+      '**Máquina virtual (VM):** um computador simulado por software, com CPU, memória, disco e rede "virtuais", e seu próprio sistema operacional.\n\n**Hipervisor:** o software que cria e gerencia as VMs e reparte o hardware.\n- **Tipo 1 (bare metal):** roda direto no hardware (VMware ESXi, Hyper-V, KVM). Usado em servidores.\n- **Tipo 2:** roda como programa dentro de um SO (VirtualBox, VMware Workstation). Usado em estudo e testes.\n\n**Vantagens**\n1. **Economia:** vários servidores pouco usados em um só físico.\n2. **Isolamento:** a falha de uma VM não derruba as outras.\n3. **Flexibilidade:** criar, clonar, mover e restaurar (snapshot) em minutos.\n4. **Laboratório:** testar sistemas sem risco para o computador real.\n\n**Custos e limites:** o hipervisor consome um pouco de desempenho; as VMs **disputam** recursos (superalocar demais causa lentidão).\n\n**Para estudar:** instale VirtualBox e rode um Linux para praticar comandos sem medo de estragar nada.',
+    casos:
+      '**Caso 1 — consolidação.**\n10 servidores antigos usam 10% de CPU cada. Virtualizar em 2 hosts reduz energia, espaço e manutenção.\n\n**Caso 2 — testar com segurança.**\nTire um snapshot, faça a configuração arriscada e, se quebrar, volte ao snapshot em segundos.\n\n**Caso 3 — migração.**\nMover uma VM para outro servidor físico, mantendo o sistema inteiro, sem reinstalar nada.',
+  },
 });

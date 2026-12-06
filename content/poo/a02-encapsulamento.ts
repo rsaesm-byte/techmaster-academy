@@ -188,4 +188,12 @@ export const o02 = montar({
     ],
     profissional: 'Boas APIs e bibliotecas escondem os detalhes e deixam só o essencial à mostra.',
   },
+  extra: {
+    contexto:
+      'Encapsulamento significa **proteger os dados do objeto** e permitir mudá-los apenas por regras bem definidas. Evita que qualquer parte do programa deixe o objeto em um estado inválido.',
+    fundamentos:
+      '**Ideia:** esconder os detalhes internos e expor uma **interface pública** simples. Analogia: você usa o volante e os pedais, sem mexer no motor.\n\n**Modificadores de acesso**\n- **`private`:** só a própria classe.\n- **`protected`:** classe e filhas.\n- **`public`:** qualquer um.\n- (Python usa convenção `_atributo`.)\n\n**Getters e setters:** métodos de leitura e escrita que podem **validar**.\n`setSaldo` rejeita valor negativo; melhor ainda: métodos com sentido de negócio (`depositar`, `sacar`) em vez de "setSaldo".\n\n**Invariantes:** regras que sempre devem valer (saldo ≥ 0). O encapsulamento permite **garanti-las em um único lugar**.\n\n**Benefícios**\n1. **Segurança** dos dados.\n2. **Manutenção:** mude a implementação interna sem quebrar quem usa.\n3. **Menos acoplamento.**\n4. **Código mais legível:** usa-se o que o objeto *faz*, não como ele é por dentro.\n\n**Erro comum:** deixar todos os atributos públicos e getters/setters automáticos para tudo (encapsulamento só de fachada).\n\n**Objetos imutáveis:** sem setters; seguros e simples (ex.: `Dinheiro`, `Data`).',
+    casos:
+      '**Caso 1 — saldo negativo.**\nCom atributo público, qualquer código faz `conta.saldo = -500`. Com `private` e `sacar()`, a regra é aplicada.\n\n**Caso 2 — mudar a implementação.**\nTrocar a lista interna por outra estrutura sem alterar quem usa a classe.\n\n**Caso 3 — setters demais.**\nSe qualquer um altera tudo, há pouca proteção. Exponha só o necessário.',
+  },
 });

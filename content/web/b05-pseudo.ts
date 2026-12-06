@@ -180,4 +180,12 @@ export const cs05 = montar({
     ],
     profissional: 'Estados bem tratados tornam interfaces acessíveis e agradáveis.',
   },
+  extra: {
+    contexto:
+      'Pseudo-classes (`:hover`, `:focus`) deixam a interface reagir ao usuário; pseudo-elementos (`::before`) criam decoração sem HTML extra. São a diferença entre uma página estática e uma que "responde" a mouse, teclado e toque.',
+    fundamentos:
+      '**Pseudo-classes (um estado do elemento, com `:`)**\n- Interação: `:hover` (mouse em cima), `:focus` (foco de teclado), **`:focus-visible`** (foco só quando faz sentido, ideal para anéis de foco), `:active` (pressionado).\n- Estrutura: `:first-child`, `:last-child`, `:nth-child(2n)` (pares), `:not(.x)`.\n- Formulários: `:checked`, `:disabled`, `:required`, **`:invalid`**, `:placeholder-shown`.\n- Links: `:link`, `:visited` (restrições de privacidade).\n- Moderno: `:is()`, `:where()`, `:has()` (seleciona o pai conforme o filho).\n\n**Pseudo-elementos (parte virtual, com `::`)**\n- `::before` e `::after` inserem conteúdo gerado: precisam de `content: ""`.\n- `::first-line`, `::first-letter`, `::selection` (cor da seleção), `::placeholder`, `::marker` (marcador de listas).\n\n**Usos comuns:** ícones decorativos, linhas sublinhadas animadas, "tooltips", ajustes de lista.\n\n**Acessibilidade**\n- **Nunca remova o contorno de foco** sem substituir (`outline: none` isolado é um erro); estilize `:focus-visible`.\n- `:hover` **não existe no toque**: não esconda informação importante nele.\n- Conteúdo em `::before/::after` pode não ser lido; não coloque texto essencial ali.',
+    casos:
+      '**Caso 1 — zebra na tabela.**\n`tr:nth-child(even) { background: #f5f5f5; }`.\n\n**Caso 2 — anel de foco.**\n`:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }` ajuda quem usa teclado.\n\n**Caso 3 — marca "obrigatório".**\n`label.requerido::after { content: " *"; color: #c00; }` sem alterar o HTML.',
+  },
 });

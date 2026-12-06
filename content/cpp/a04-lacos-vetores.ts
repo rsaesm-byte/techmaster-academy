@@ -173,4 +173,12 @@ export const cx04 = montar({
     ],
     profissional: 'O vector é o contêiner padrão do C++ moderno.',
   },
+  extra: {
+    contexto:
+      'Percorrer dados e guardar vários valores é rotina. Em C++ moderno, prefira `std::vector` e `std::string` a arrays "crus": são seguros, dinâmicos e fáceis de usar.',
+    fundamentos:
+      '**Laços**\n- `for (int i = 0; i < n; ++i) { ... }`\n- **Range-for:** `for (const auto& x : lista)` (percorre sem índice; `const auto&` evita cópias; `auto&` permite alterar).\n- `while`, `do { } while`; `break`, `continue`.\n\n**Arrays de C:** `int a[5];` tamanho fixo, **sem verificação de limites** (acessar `a[5]` é comportamento indefinido). `std::array<int,5>` é a versão segura.\n\n**`std::vector<T>`:** array dinâmico.\n`std::vector<int> v = {1, 2, 3};` `v.push_back(4);` `v.size();` `v[0]` (sem verificação) e **`v.at(0)`** (lança `std::out_of_range`).\n- `empty()`, `clear()`, `pop_back()`, `insert`, `erase`, `back()`, `front()`.\n- Elementos contíguos na memória: acesso rápido e amigável ao cache.\n- Reserve capacidade com `reserve(n)` se souber o tamanho.\n- **Invalidação:** adicionar elementos pode **invalidar** iteradores e referências.\n\n**`std::string`:** `.size()`, `+`, `.substr(pos, n)`, `.find()`, `.append()`, `std::to_string(n)`, `std::stoi(s)`.\n\n**Algoritmos (`<algorithm>`):** `std::sort(v.begin(), v.end())`, `std::find`, `std::count`, `std::accumulate` (`<numeric>`).\n\n**Dica:** nunca use `new int[n]` quando `std::vector<int>(n)` resolve.',
+    casos:
+      '**Caso 1 — somar.**\n`int soma = 0; for (int n : v) soma += n;` ou `std::accumulate(v.begin(), v.end(), 0)`.\n\n**Caso 2 — acesso inválido.**\n`v[10]` em vetor de 3 elementos "funciona" ou trava (indefinido). `v.at(10)` lança exceção clara.\n\n**Caso 3 — ordenar.**\n`std::sort(v.begin(), v.end());` ordena em ordem crescente.',
+  },
 });

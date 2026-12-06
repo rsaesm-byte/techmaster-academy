@@ -199,4 +199,12 @@ export const ia09 = montar({
     ],
     profissional: 'Quem aprende de forma ativa se adapta mais rápido a novas tecnologias.',
   },
+  extra: {
+    contexto:
+      'A IA acelera a pesquisa e o estudo, mas só ajuda de verdade se você **verifica** e **participa**. Usada para pensar junto (e não para copiar), ela é um tutor excelente.',
+    fundamentos:
+      '**Estudar com IA**\n- **Explicações em níveis:** "explique como para iniciante", depois "agora de forma técnica".\n- **Analogias e exemplos** sob medida.\n- **Quiz:** "faça 5 perguntas sobre isso e corrija minhas respostas".\n- **Resumos e fichas** a partir do seu material.\n- **Método socrático:** peça que ela pergunte antes de explicar.\n\n**Pesquisar com IA**\n1. Use modo de **busca** para informações atuais e exija **fontes com link**.\n2. **Abra e confira** as fontes: a IA pode citar errado.\n3. **Compare** mais de uma fonte.\n4. Prefira **fontes primárias** (órgãos oficiais, artigos).\n\n**Armadilhas**\n- Aceitar sem checar (alucinação).\n- Usar para **evitar pensar**: você aprende menos.\n- **Plágio:** cumpra as regras da sua escola/trabalho e cite a ferramenta quando exigido.\n\n**Boa rotina:** tentar sozinho → pedir ajuda onde travou → explicar com as próprias palavras → pedir correção.',
+    casos:
+      '**Caso 1 — tutor.**\n"Me pergunte sobre sub-redes, uma pergunta por vez, e só explique depois da minha resposta."\n\n**Caso 2 — fonte falsa.**\nA IA cita uma lei; abra o site oficial e confirme o número e o texto.\n\n**Caso 3 — resumo próprio.**\nEscreva seu resumo e peça à IA para apontar lacunas.',
+  },
 });

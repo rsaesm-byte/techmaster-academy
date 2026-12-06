@@ -194,4 +194,12 @@ export const b05 = montar({
     profissional:
       'Pagamentos, estoques e reservas só são confiáveis porque os bancos oferecem transações ACID.',
   },
+  extra: {
+    contexto:
+      'Uma **transação** agrupa operações que **precisam acontecer juntas**: ou tudo dá certo, ou nada muda. É o que protege transferências bancárias, estoques e pedidos.',
+    fundamentos:
+      '**Exemplo clássico:** transferir R$100 da conta A para B = debitar A **e** creditar B. Se parar no meio, o dinheiro some.\n\n**Comandos:** `BEGIN` (ou `START TRANSACTION`) → operações → **`COMMIT`** (confirma) ou **`ROLLBACK`** (desfaz).\n\n**ACID**\n- **A**tomicidade: tudo ou nada.\n- **C**onsistência: respeita as regras (constraints) antes e depois.\n- **I**solamento: transações simultâneas não se atrapalham.\n- **D**urabilidade: depois do commit, os dados sobrevivem a falhas.\n\n**Concorrência:** duas transações alterando o mesmo dado.\n- Problemas: **leitura suja**, leitura não repetível, **fantasmas**, perda de atualização.\n- **Níveis de isolamento:** Read Uncommitted, Read Committed, Repeatable Read, Serializable (mais seguro, menos desempenho).\n- **Bloqueios (locks)** e **deadlock** (duas esperando uma pela outra; o banco aborta uma).\n\n**Boas práticas:** transações **curtas**, só o necessário, tratar erros com rollback, evitar interação com usuário dentro da transação.\n\n**Autocommit:** muitos bancos confirmam cada comando sozinho; use transação explícita quando precisar de agrupamento.',
+    casos:
+      '**Caso 1 — pedido.**\nInserir pedido, itens e baixar estoque em uma transação; se o estoque falhar, desfaz tudo.\n\n**Caso 2 — venda do último item.**\nDuas compras simultâneas: bloqueio/isolamento evita vender duas vezes.\n\n**Caso 3 — transação longa.**\nSegurar locks por minutos trava outros usuários.',
+  },
 });

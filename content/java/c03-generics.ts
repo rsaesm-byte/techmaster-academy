@@ -172,4 +172,12 @@ export const jv13 = montar({
     ],
     profissional: 'Bibliotecas profissionais dependem de generics para APIs seguras.',
   },
+  extra: {
+    contexto:
+      'Sem generics, uma lista guardaria qualquer objeto e você descobriria o erro só durante a execução. Generics trazem **segurança de tipos em tempo de compilação** e eliminam casts. Estão em toda coleção e API moderna.',
+    fundamentos:
+      '**A ideia:** parametrizar um tipo: `List<String>` é uma lista **só de textos**.\n- `List<int>` **não** é permitido: use a classe wrapper `List<Integer>` (autoboxing converte).\n\n**Classe genérica própria**\n`class Caixa<T> { private T conteudo; void guardar(T c) {...} T pegar() {...} }`\n`Caixa<String> c = new Caixa<>();` (o `<>` é o operador diamante: o compilador deduz o tipo).\n\n**Método genérico:** `static <T> void imprimir(List<T> lista) {...}`.\n\n**Limites (bounded types)**\n- `<T extends Comparable<T>>`: T precisa ser comparável (para ordenar ou achar o maior).\n\n**Curingas (wildcards)**\n- `List<?>`: lista de algo desconhecido (leitura).\n- `List<? extends Number>`: lista de Number ou subtipo (**produz**, só lê).\n- `List<? super Integer>`: aceita Integer ou superclasse (**consome**, só escreve). Regra **PECS**: *Producer Extends, Consumer Super*.\n\n**Apagamento de tipos (type erasure):** em tempo de execução os tipos genéricos "somem"; por isso não se faz `new T()` nem `instanceof List<String>`.\n\n**Benefícios:** menos casts, erros antecipados, código reutilizável.',
+    casos:
+      '**Caso 1 — erro pego na compilação.**\n`List<String> nomes`; `nomes.add(10)` **não compila**. Sem generics, quebraria só depois.\n\n**Caso 2 — maior elemento.**\n`static <T extends Comparable<T>> T maior(List<T> l)` funciona para números e textos.\n\n**Caso 3 — wildcard.**\nUm método `somar(List<? extends Number> l)` aceita `List<Integer>` e `List<Double>`.',
+  },
 });

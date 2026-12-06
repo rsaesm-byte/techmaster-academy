@@ -180,4 +180,12 @@ export const cs13 = montar({
     ],
     profissional: 'Quem acompanha o CSS moderno escreve menos código e entrega melhor experiência.',
   },
+  extra: {
+    contexto:
+      'O CSS evoluiu muito: componentes que se adaptam ao **espaço onde estão**, seleção do pai conforme o filho, aninhamento nativo, camadas e escopo. Conhecer os recursos modernos permite escrever menos código, e mais robusto.',
+    fundamentos:
+      '**Container queries**\nAdaptam o componente ao tamanho do **contêiner**, não da janela.\n`.cartao-wrap { container-type: inline-size; }`\n`@container (min-width: 400px) { .cartao { display: grid; grid-template-columns: 1fr 2fr; } }`\n- Componente reutilizável em barra lateral ou área principal, cada um decidindo seu layout.\n\n**`:has()` (seletor pai)**\n`.card:has(img) { ... }` estiliza o card que contém imagem; `label:has(input:checked)` destaca o rótulo marcado; `form:has(:invalid)` estiliza o form inválido.\n\n**Nesting nativo**\n`.card { padding: 1rem; &:hover { ... } .titulo { ... } }` sem pré-processador.\n\n**Outros recursos**\n- **`@layer`** (ordem de prioridade), **`@scope`** (limita estilos a uma parte).\n- **`clamp()`, `min()`, `max()`**, **`aspect-ratio`**, **`gap`**, `inset`, propriedades lógicas.\n- **`color-mix()`**, `oklch()`, `light-dark()`.\n- **`:is()`/`:where()`** para agrupar seletores (`:where` tem especificidade 0).\n- **View transitions** e **scroll-driven animations** (animações guiadas pela rolagem).\n- **Subgrid.**\n\n**Uso responsável:** verifique **suporte nos navegadores** (caniuse) e ofereça **fallback** com `@supports (selector(:has(*)))`.',
+    casos:
+      '**Caso 1 — cartão adaptável.**\nEm uma coluna estreita o cartão fica empilhado; na área principal larga, vira duas colunas, pelo mesmo CSS.\n\n**Caso 2 — destacar opção escolhida.**\n`label:has(input:checked) { border-color: var(--cor-primaria); }` sem JavaScript.\n\n**Caso 3 — compatibilidade.**\n`@supports (container-type: inline-size) { ... }` aplica o recurso só onde há suporte, com layout simples como base.',
+  },
 });

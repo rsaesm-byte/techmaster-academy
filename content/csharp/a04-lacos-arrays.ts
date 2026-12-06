@@ -173,4 +173,12 @@ export const cz04 = montar({
     ],
     profissional: 'Quase todo sistema manipula coleções de dados.',
   },
+  extra: {
+    contexto:
+      'Percorrer coleções e guardar vários valores são tarefas diárias. Em C#, você usará arrays para tamanho fixo e `List<T>` para tamanho variável, com `foreach` como o laço mais comum.',
+    fundamentos:
+      '**Laços**\n- `for (int i = 0; i < n; i++) { ... }`\n- **`foreach (var item in colecao) { ... }`** (não permite alterar a coleção durante a iteração).\n- `while (cond)`, `do { } while (cond);`; `break` e `continue`.\n\n**Arrays:** tamanho fixo.\n`int[] notas = new int[5];` ou `int[] notas = { 7, 8, 9 };`\n- Índice de 0 a `Length - 1`; fora disso: `IndexOutOfRangeException`.\n- Matriz: `int[,] m = new int[3, 3];`.\n- Úteis: `Array.Sort(a)`, `Array.IndexOf(a, x)`, `Array.Reverse(a)`.\n- **Índices e intervalos modernos:** `a[^1]` (último), `a[1..3]` (fatia).\n\n**`List<T>`:** cresce e diminui.\n`var nomes = new List<string>();` `nomes.Add("Ana");` `nomes.Remove("Ana");` `nomes.Count;` `nomes[0]`\n- `Contains`, `IndexOf`, `Sort()`, `Insert`, `RemoveAt`, `Clear`.\n\n**Array x List:** array para tamanho fixo e desempenho; `List<T>` no dia a dia.\n\n**Padrões:** acumulador (`soma += n`), busca do maior/menor, filtragem com `if` dentro do laço (mais tarde, com LINQ).\n\n**Armadilha:** modificar a lista dentro do `foreach` lança `InvalidOperationException`; percorra uma cópia ou use `RemoveAll`.',
+    casos:
+      '**Caso 1 — média das notas.**\n`double soma = 0; foreach (var n in notas) soma += n; var media = soma / notas.Length;`.\n\n**Caso 2 — erro de limite.**\n`for (int i = 0; i <= notas.Length; i++)` passa do fim: `IndexOutOfRangeException`. Use `<`.\n\n**Caso 3 — remover durante o foreach.**\n`nomes.RemoveAll(n => n.StartsWith("A"))` remove com segurança.',
+  },
 });

@@ -8,7 +8,7 @@ const LIMITES = {
   entrada: 190, // index-*.js: tudo que carrega na primeira tela
   pedaco: 60, // qualquer outro pedaço carregado sob demanda
   total: 280, // soma do JavaScript do app (sem as aulas); subiu de 260 em 2026-11 (glossário e simulações novas)
-  conteudo: 900, // (subiu de 700 em 2026-12: cursos de Java, C#, C++ e Infraestrutura) soma dos pedaços de aulas (carregados só quando a disciplina é aberta)
+  conteudo: 1300, // (subiu de 700 em 2026-12: cursos de Java, C#, C++, Infraestrutura e explicações extras "Ainda não entendi") soma dos pedaços de aulas (carregados só quando a disciplina é aberta)
 };
 
 const pasta = 'dist/assets';

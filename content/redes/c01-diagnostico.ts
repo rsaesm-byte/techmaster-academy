@@ -184,4 +184,12 @@ export const r06 = montar({
     profissional:
       'Atendimento de suporte e infraestrutura vive de diagnóstico sistemático e de saber registrar o que cada teste mostrou.',
   },
+  extra: {
+    contexto:
+      'Quando a rede falha, a pergunta é: **onde está o problema?** `ping`, `traceroute` e `nslookup` permitem investigar camada por camada com método, em vez de tentativa e erro.',
+    fundamentos:
+      '**Método:** do local para o remoto: 1) minha máquina → 2) rede local/gateway → 3) internet por IP → 4) DNS → 5) o serviço.\n\n**ping** (ICMP): testa se o destino responde e mede a **latência** e a **perda**.\n- `ping 127.0.0.1` (pilha local) → `ping <gateway>` → `ping 8.8.8.8` → `ping google.com`.\n- Pinga o IP mas não o nome → **DNS**.\n- Sem resposta pode ser bloqueio de ICMP (nem sempre defeito).\n\n**traceroute / tracert:** lista os **saltos** (roteadores) até o destino, com tempo de cada um. Mostra **onde** o caminho para ou fica lento. `*` = sem resposta.\n\n**nslookup / dig:** consulta **DNS**.\n- `nslookup site.com` mostra o IP e o servidor DNS usado; `nslookup site.com 8.8.8.8` testa outro DNS.\n\n**Outras:** `ipconfig /all` (`ip a`), `ip route`, `arp -a`, `ss`, `curl -I`.\n\n**Interpretação**\n- Alta latência/perda no meio do caminho: congestionamento ou enlace ruim.\n- Tudo local ok, destino não: problema do lado de fora ou rota.',
+    casos:
+      '**Caso 1 — "internet lenta".**\nPing ao gateway ok e 8.8.8.8 com perda: problema no link do provedor.\n\n**Caso 2 — só o nome falha.**\n`ping 8.8.8.8` ok, `ping google.com` falha: DNS. Troque o servidor DNS.\n\n**Caso 3 — traceroute para no salto 3.**\nPode ser firewall naquele ponto ou problema real; confirme com outros testes.',
+  },
 });

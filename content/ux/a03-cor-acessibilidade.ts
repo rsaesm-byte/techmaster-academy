@@ -185,4 +185,12 @@ export const ux03 = montar({
     ],
     profissional: 'Sites acessíveis alcançam mais pessoas e reduzem riscos legais.',
   },
+  extra: {
+    contexto:
+      'Cor não é só estética: afeta **legibilidade e inclusão**. Cerca de 1 em cada 12 homens tem alguma dificuldade de percepção de cores, e muita gente usa telas ao sol ou tem baixa visão. **Acessibilidade é para todos.**',
+    fundamentos:
+      '**Contraste:** diferença entre texto e fundo. Padrão **WCAG**:\n- Texto normal: razão mínima **4,5:1** (AA); texto grande (≥ 24px ou 18,66px negrito): **3:1**.\n- Componentes de interface e ícones importantes: **3:1**. AAA: 7:1.\n- Ferramentas: verificadores de contraste.\n\n**Não dependa só da cor:** erro em vermelho **+** ícone e texto; gráficos com padrões/rótulos.\n\n**Acessibilidade além da cor**\n- **Teclado:** tudo operável sem mouse; **foco visível**; ordem lógica.\n- **Leitores de tela:** HTML semântico, **texto alternativo** (`alt`), rótulos em formulários, `aria-label` quando necessário.\n- **Texto:** tamanho mínimo confortável, redimensionável até 200%.\n- **Alvos de toque** de pelo menos ~44px.\n- **Movimento:** respeitar "reduzir movimento"; sem conteúdo piscando.\n- **Legendas e transcrição** para áudio/vídeo.\n- **Linguagem simples.**\n\n**Escolha de cores:** poucas, **funcionais** (primária, sucesso, erro, aviso), consistentes; teste em **modo escuro**.\n\n**Princípio POUR:** Perceptível, Operável, Compreensível, Robusto.\n\n**Legal e ético:** a acessibilidade é exigida em muitos contextos e amplia o público.',
+    casos:
+      '**Caso 1 — cinza claro no branco.**\nParece elegante, mas tem contraste 2:1 e é ilegível; escureça.\n\n**Caso 2 — erro só em vermelho.**\nDaltônicos podem não ver; acrescente ícone e mensagem.\n\n**Caso 3 — foco invisível.**\nQuem navega por teclado se perde; mostre um contorno de foco.',
+  },
 });

@@ -176,4 +176,12 @@ export const jv19 = montar({
     ],
     profissional: 'Spring Boot é a base de muitos serviços corporativos no Brasil.',
   },
+  extra: {
+    contexto:
+      'Spring Boot é o framework mais usado para back-ends Java. Em poucas linhas você expõe uma API REST que outros sistemas (front-end, apps, serviços) consomem. É um dos caminhos mais comuns para empregos em Java.',
+    fundamentos:
+      '**REST em resumo:** recursos acessados por URLs e verbos HTTP.\n- `GET /chamados` (listar), `GET /chamados/5`, `POST /chamados` (criar), `PUT/PATCH` (atualizar), `DELETE`.\n- Troca de dados em **JSON**; status: 200, 201, 204, 400, 404, 500.\n\n**Spring Boot**\n- **Starters** (`spring-boot-starter-web`) trazem dependências prontas; **auto-configuração** e servidor embutido (Tomcat). `mvn spring-boot:run`.\n- **Anotações-chave:**\n  - `@SpringBootApplication` (ponto de entrada).\n  - `@RestController` e `@RequestMapping`/`@GetMapping`/`@PostMapping`.\n  - `@PathVariable` (parte da URL), `@RequestParam`, **`@RequestBody`** (JSON de entrada).\n  - `@Service`, `@Repository`, `@Component`.\n- **Injeção de dependência:** o Spring cria e entrega os objetos pelo **construtor**.\n\n**Camadas:** Controller (HTTP) → Service (regras) → Repository (dados, Spring Data JPA).\n\n**Validação:** `@Valid`, `@NotBlank`, `@Size` no DTO; retorne 400 com mensagem clara.\n\n**Tratamento de erros:** `@RestControllerAdvice` e `@ExceptionHandler` padronizam respostas.\n\n**Boas práticas:** DTOs (não exponha entidades), códigos de status corretos, **testes** com MockMvc, configurações em `application.properties`/`yml` e **segredos fora do código**.',
+    casos:
+      '**Caso 1 — endpoint simples.**\n`@GetMapping("/chamados/{id}")` devolve o chamado em JSON ou 404 se não existir.\n\n**Caso 2 — validação.**\nPOST com título vazio retorna 400 e "título é obrigatório", sem código manual de verificação.\n\n**Caso 3 — erro tratado.**\n`ChamadoNaoEncontradoException` convertida em 404 por um `@RestControllerAdvice`.',
+  },
 });

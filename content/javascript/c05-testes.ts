@@ -208,4 +208,12 @@ export const j15 = montar({
     profissional:
       'Quem escreve testes entrega com mais segurança e é mais valorizado. É requisito comum em vagas.',
   },
+  extra: {
+    contexto:
+      'Código que "parece funcionar" quebra quando mudado. Testar e preparar a entrega dá segurança para evoluir e permite que outros usem o app: publicar o projeto fecha o ciclo.',
+    fundamentos:
+      '**O que testar primeiro:** a **lógica pura** (funções de estado, validação, formatação), que não depende da tela.\n- Casos: normal, limites (vazio, 0, muito grande) e erros.\n\n**Teste simples sem ferramentas:** uma função `assert(cond, msg)` que registra falha no console; ou **Vitest/Jest**: `test("soma", () => expect(somar(2,3)).toBe(5))`.\n\n**Teste manual com roteiro:** liste passos e resultado esperado (adicionar, concluir, recarregar, filtrar). Teste em **tela pequena**, com **teclado** e com dados vazios.\n\n**Qualidade**\n- **Linter (ESLint)** acha erros comuns; **Prettier** padroniza formato.\n- Console **sem erros ou avisos**.\n- Acessibilidade básica: foco visível, rótulos, contraste.\n\n**Entrega**\n1. Organize arquivos (`index.html`, `style.css`, `app.js`) e um **README** (o que faz, como usar, capturas de tela).\n2. Versione com **Git** e envie ao GitHub.\n3. Publique com **GitHub Pages** (ou Netlify/Vercel): site estático em um link.\n4. Confira caminhos relativos e o console no site publicado.\n\n**Depois:** peça feedback e registre melhorias em *issues*.',
+    casos:
+      '**Caso 1 — teste de lógica.**\n`concluir(estado, id)` com id inexistente deve devolver o estado sem alterações: um teste simples pega isso.\n\n**Caso 2 — funciona local, quebra publicado.**\nCaminho `/app.js` (absoluto) falha em um subdiretório do Pages. Use `./app.js`.\n\n**Caso 3 — roteiro manual.**\nAdicione 3 tarefas, conclua 1, recarregue: devem permanecer 3 com 1 concluída.',
+  },
 });

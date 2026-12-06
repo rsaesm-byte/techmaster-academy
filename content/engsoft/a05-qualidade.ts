@@ -203,4 +203,12 @@ export const es05 = montar({
     ],
     profissional: 'Equipes de alto desempenho publicam várias vezes por dia graças a CI/CD.',
   },
+  extra: {
+    contexto:
+      'Qualidade não é um passo final: está em todo o processo. **Revisão de código, CI/CD e boas práticas** reduzem erros e entregam com segurança e frequência.',
+    fundamentos:
+      '**Revisão de código (code review / Pull Request):** outra pessoa lê as mudanças antes do merge.\n- Ganhos: acha bugs, compartilha conhecimento, mantém padrões.\n- **Boas práticas:** PRs pequenos, descrição clara, comentários **sobre o código** (gentis e específicos), checklist.\n\n**Qualidade de código:** nomes claros, funções pequenas, sem duplicação (DRY), simplicidade (KISS), **refatoração** contínua, **linters** e formatadores automáticos, análise estática.\n\n**Integração Contínua (CI):** a cada push, o servidor **compila, roda testes e verificações** automaticamente (GitHub Actions, GitLab CI, Jenkins). Falhou? Corrija antes de integrar.\n\n**Entrega/Implantação Contínua (CD):** automatiza a publicação. **Delivery:** pronto para publicar com um clique; **Deployment:** publica sozinho se tudo passar.\n- Técnicas seguras: **feature flags**, **canary**, **rollback** rápido.\n\n**Pipeline típico:** commit → build → testes → análise de segurança → empacotar → implantar em homologação → produção.\n\n**Dívida técnica:** atalhos que cobram juros depois; pague aos poucos.\n\n**Métricas:** frequência de deploy, tempo de mudança, taxa de falhas, tempo de recuperação.',
+    casos:
+      '**Caso 1 — PR enorme.**\nNinguém revisa direito. Divida em PRs pequenos.\n\n**Caso 2 — pipeline vermelho.**\nO merge fica bloqueado até corrigir; evita quebrar a `main`.\n\n**Caso 3 — deploy ruim.**\nRollback automático volta à versão anterior em minutos.',
+  },
 });

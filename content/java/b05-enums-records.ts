@@ -171,4 +171,12 @@ export const jv10 = montar({
     ],
     profissional: 'Modelar bem o domínio reduz bugs de valores inválidos.',
   },
+  extra: {
+    contexto:
+      'Enums, records e pacotes organizam o código: valores fixos com segurança de tipo, classes de dados enxutas e uma estrutura de pastas clara. Reduzem bugs e deixam o projeto mais legível.',
+    fundamentos:
+      '**Enum:** conjunto fixo de valores.\n`enum Status { ABERTO, EM_ANDAMENTO, FECHADO }` e `Status s = Status.ABERTO;`\n- Mais seguro que `String` ou número ("abert0" não compila).\n- Pode ter atributos e métodos; `values()` lista todos; funciona bem no `switch`.\n\n**Record (Java 16+):** classe imutável para dados.\n`record Ponto(int x, int y) {}`\n- Gera automaticamente construtor, getters (`p.x()`), `equals`, `hashCode` e `toString`.\n- Pode validar no **construtor compacto**.\n\n**Pacotes (`package`)**\n- Agrupam classes: `package br.com.empresa.chamados;`\n- A estrutura de pastas segue o pacote.\n- **`import`** traz classes de outros pacotes; `java.lang` (String, Math) é automático.\n- Convenção: domínio invertido, tudo em minúsculas.\n\n**Organização típica:** `model`, `service`, `repository`, `controller`.\n\n**Sealed e switch com padrões (Java 17–21)** aumentam a segurança ao tratar tipos fechados.\n\n**Dica:** use **enum** para estados e categorias, **record** para DTOs e valores.',
+    casos:
+      '**Caso 1 — estados do chamado.**\n`Status` como enum impede valores inválidos e permite `switch` completo.\n\n**Caso 2 — coordenada imutável.**\n`record Ponto(int x, int y)` evita escrever 30 linhas de boilerplate e já compara por valor.\n\n**Caso 3 — conflito de nomes.**\nDuas classes `Data` em pacotes diferentes: use o nome completo ou importe só uma.',
+  },
 });

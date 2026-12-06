@@ -195,4 +195,12 @@ export const j08 = montar({
     profissional:
       'Toda página interativa usa DOM e eventos, mesmo quando um framework esconde isso.',
   },
+  extra: {
+    contexto:
+      'O DOM é a página viva que o JavaScript pode ler e alterar. Com ele e os eventos, você faz botões funcionarem, formulários validarem e conteúdo aparecer sem recarregar. É o que transforma HTML estático em aplicação.',
+    fundamentos:
+      '**DOM:** o navegador transforma o HTML em uma **árvore de objetos** (nós). `document` é a raiz.\n\n**Selecionar:** `document.querySelector("#id")`, `querySelector(".classe")`, `querySelectorAll("li")` (lista de todos).\n\n**Ler e alterar**\n- Texto: `el.textContent = "novo"` (seguro); **evite `innerHTML` com dados do usuário** (risco de XSS).\n- Atributos e classes: `el.setAttribute`, `el.classList.add("ativo")`, `toggle`, `remove`.\n- Estilo: prefira classes a `el.style`.\n- Criar: `const li = document.createElement("li"); li.textContent = "x"; lista.append(li);`\n\n**Eventos:** `el.addEventListener("click", (evento) => { ... });`\n- Tipos: `click`, `input`, `submit`, `keydown`, `change`.\n- `evento.target` (quem disparou); `evento.preventDefault()` (impede o envio padrão do form).\n\n**Delegação de eventos:** um ouvinte no **pai** trata cliques de muitos filhos (inclusive criados depois): `lista.addEventListener("click", e => { if (e.target.matches("button")) ... })`.\n\n**Carregamento:** o script deve rodar **depois** do HTML (`<script defer>` ou no fim do body).\n\n**Dica:** acessibilidade: use `<button>` (não `<div>`) e mantenha foco e rótulos.',
+    casos:
+      '**Caso 1 — contador.**\nBotão com `addEventListener("click", ...)` que incrementa um número e atualiza `textContent`.\n\n**Caso 2 — formulário.**\n`form.addEventListener("submit", e => { e.preventDefault(); ... })` valida e mostra mensagens sem recarregar.\n\n**Caso 3 — lista dinâmica.**\nItens criados depois não têm ouvinte próprio; um único ouvinte no `ul` (delegação) cobre todos.',
+  },
 });

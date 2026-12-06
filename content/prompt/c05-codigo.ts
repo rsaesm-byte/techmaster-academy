@@ -208,4 +208,12 @@ export const pe15 = montar({
     ],
     profissional: 'Quem usa IA para programar com método ganha velocidade sem perder qualidade.',
   },
+  extra: {
+    contexto:
+      'Programar com IA é um dos usos de maior retorno, mas código gerado **precisa ser lido, testado e entendido**. Prompts bons para código são específicos e incluem contexto técnico.',
+    fundamentos:
+      '**O que informar**\n1. **Linguagem, versão e bibliotecas.**\n2. **Objetivo** e **exemplos de entrada e saída**.\n3. **Código relevante** e a **mensagem de erro completa**.\n4. **Restrições:** estilo, desempenho, sem dependências novas.\n5. **Ambiente:** sistema operacional, framework.\n\n**Padrões úteis**\n- **Gerar** funções/testes a partir de uma especificação.\n- **Explicar** código desconhecido.\n- **Depurar:** causa provável + como confirmar.\n- **Refatorar** mantendo o comportamento (peça testes).\n- **Revisar** segurança e casos de borda.\n- **Testes primeiro:** peça testes e depois a implementação.\n\n**Riscos**\n- **APIs inexistentes**/desatualizadas.\n- **Falhas de segurança** (injeção de SQL, segredos no código).\n- Código que "parece certo" e falha em bordas.\n- **Licenças**.\n\n**Verificação:** execute, rode testes, leia o diff, use linter e revisão humana. **Nunca cole segredos** (chaves, senhas).\n\n**Fluxo seguro:** passos pequenos, commits frequentes, teste a cada mudança.',
+    casos:
+      '**Caso 1 — função com testes.**\n"Escreva `validar_cpf` em Python 3.12 com testes pytest para casos válidos, inválidos e vazios."\n\n**Caso 2 — erro.**\nCole o traceback inteiro e o trecho que o causou.\n\n**Caso 3 — biblioteca inventada.**\nA função sugerida não existe; consulte a documentação oficial.',
+  },
 });

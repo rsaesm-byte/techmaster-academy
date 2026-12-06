@@ -179,4 +179,12 @@ export const w03 = montar({
     profissional:
       'A maior parte do tráfego web vem de celulares; layout responsivo é requisito, e não diferencial.',
   },
+  extra: {
+    contexto:
+      'Antes, alinhar elementos exigia truques. Hoje o **Flexbox** organiza itens em linha ou coluna com poucas linhas, e o design **responsivo** faz a mesma página funcionar bem em celular, tablet e desktop.',
+    fundamentos:
+      '**Flexbox (uma dimensão)**\nNo contêiner: `display: flex;`. Os filhos viram **itens flexíveis**.\n- `flex-direction: row | column` (eixo principal).\n- `justify-content` alinha no **eixo principal** (`center`, `space-between`, `flex-start`).\n- `align-items` alinha no **eixo cruzado** (`center`, `stretch`).\n- `gap: 1rem` espaço entre itens; `flex-wrap: wrap` permite quebrar linha.\n- No item: `flex: 1` ocupa o espaço disponível.\n\n**Centralizar:** `display: flex; justify-content: center; align-items: center;`.\n\n**Design responsivo**\n1. **Meta viewport** no HTML: `<meta name="viewport" content="width=device-width, initial-scale=1">`.\n2. **Mobile-first:** escreva primeiro para tela pequena.\n3. **Unidades flexíveis** (`%`, `rem`, `max-width`) e imagens `max-width: 100%`.\n4. **Media queries** ajustam em pontos de quebra: `@media (min-width: 768px) { ... }`.\n\n**Teste:** F12 > modo dispositivo, e em um celular real.\n\n**Regra:** o layout deve "quebrar" quando o conteúdo exigir, não só em tamanhos de aparelhos específicos.',
+    casos:
+      '**Caso 1 — menu horizontal.**\n`nav ul { display: flex; gap: 1rem; }` coloca os itens lado a lado.\n\n**Caso 2 — cartões em coluna no celular, em linha no desktop.**\nBase: `flex-direction: column`; em `@media (min-width: 768px)`, `flex-direction: row`.\n\n**Caso 3 — tela lateral rolando.**\nEsquecer o meta viewport faz o celular mostrar a página "encolhida" como desktop.',
+  },
 });

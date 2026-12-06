@@ -214,4 +214,12 @@ export const f15 = montar({
     profissional:
       'Ao ver o cadeado no navegador, há criptografia protegendo a conexão. Entender o princípio ajuda a avaliar riscos, como certificados vencidos, chaves vazadas e senhas guardadas sem hash.',
   },
+  extra: {
+    contexto:
+      'Criptografia protege mensagens, senhas, pagamentos e quase tudo na internet (o cadeado do navegador). Entender a ideia básica, com a cifra de César, mostra por que cifras simples são frágeis e por que a segurança moderna depende de **chaves**, não de segredos no método.',
+    fundamentos:
+      '**Conceitos**\n- **Cifrar:** transformar o texto claro em texto ilegível com uma **chave**. **Decifrar:** o inverso.\n- **Cifra de César:** desloca cada letra N posições. Com chave 3: `A`→`D`, `B`→`E`. "OI" → "RL".\n- **Fácil de quebrar:** só há 25 chaves possíveis (força bruta) e a **análise de frequência** revela padrões (em português, `A` e `E` são as letras mais comuns).\n\n**Princípio de Kerckhoffs:** a segurança deve estar na **chave**, não em esconder o método. Algoritmos modernos são públicos e revisados.\n\n**Dois tipos**\n- **Simétrica (AES):** **mesma chave** cifra e decifra. Rápida; o desafio é compartilhar a chave com segurança.\n- **Assimétrica (RSA, curvas elípticas):** **par de chaves**: pública (cifra/verifica) e privada (decifra/assina). Resolve a troca de chaves e permite assinatura digital.\n\n**Hash (SHA-256):** gera uma "impressão digital" do dado; **não tem volta**. Usado para verificar integridade e guardar senhas.\n\n**Na prática:** o HTTPS usa assimétrica para combinar uma chave e simétrica para cifrar o tráfego.\n\n**Cuidado:** nunca invente sua própria criptografia; use bibliotecas consolidadas.',
+    casos:
+      '**Caso 1 — César com chave 3.**\n"CASA" → "FDVD". Para decifrar, volta 3 posições.\n\n**Caso 2 — quebrando César.**\nEm um texto longo, a letra mais frequente provavelmente é `A` ou `E`. Se for `D`, a chave é 3. Basta testar poucas chaves.\n\n**Caso 3 — assinatura digital.**\nVocê "assina" com sua chave privada; qualquer um confere com a pública. Prova autoria e integridade.',
+  },
 });

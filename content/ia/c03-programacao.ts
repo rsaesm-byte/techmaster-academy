@@ -186,4 +186,12 @@ export const ia13 = montar({
     ],
     profissional: 'Programar com IA bem feito multiplica a produtividade de quem entende o básico.',
   },
+  extra: {
+    contexto:
+      'A IA é uma ótima parceira de programação: explica, gera, revisa e depura. Para quem está aprendendo, o risco é **colar código sem entender**; o ganho está em usá-la como mentora.',
+    fundamentos:
+      '**Usos**\n- **Explicar** código ou erro ("o que esta mensagem significa?").\n- **Gerar** esqueletos, funções, testes, expressões regulares, comandos.\n- **Depurar:** colar o erro **e** o código relevante.\n- **Revisar** e refatorar; **converter** entre linguagens; documentar.\n\n**Como pedir bem**\n1. **Linguagem, versão e ambiente.**\n2. **Objetivo** e entradas/saídas esperadas (com exemplos).\n3. **Erro completo** e o que já tentou.\n4. Peça **explicação** linha a linha e **testes**.\n\n**Boas práticas**\n- **Leia e entenda** antes de usar; rode e teste.\n- Código gerado pode ter **bugs, APIs inexistentes** ou falhas de segurança (SQL sem parâmetros, senhas no código).\n- Nunca cole **segredos** (chaves de API, senhas) nem código confidencial sem política clara.\n- Mude pouco por vez e use **controle de versão**.\n- Verifique **licenças** e dependências sugeridas.\n\n**Para aprender:** tente primeiro, peça **dicas** (não a resposta) e depois compare.',
+    casos:
+      '**Caso 1 — erro de Python.**\nCole o traceback e o trecho; peça a causa e a correção.\n\n**Caso 2 — função inventada.**\nA IA usa um método que não existe na biblioteca. Consulte a documentação.\n\n**Caso 3 — chave vazada.**\nColou a chave de API no chat: revogue-a e gere outra.',
+  },
 });

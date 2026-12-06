@@ -188,4 +188,12 @@ export const r08 = montar({
     profissional:
       'Renovar certificados e configurar HTTPS corretamente é tarefa de quem publica sites e APIs.',
   },
+  extra: {
+    contexto:
+      'O **cadeado do navegador** significa que a conexão é cifrada e o site é quem diz ser. Por trás está o **TLS**, base da segurança na web.',
+    fundamentos:
+      '**HTTPS = HTTP + TLS.** TLS dá três garantias:\n1. **Confidencialidade:** dados cifrados (ninguém no caminho lê).\n2. **Integridade:** dados não são alterados sem detecção.\n3. **Autenticidade:** o servidor prova sua identidade por **certificado**.\n\n**Como funciona (resumo)**\n1. O navegador pede a conexão e o servidor envia o **certificado**.\n2. O navegador valida: emitido por **AC (autoridade certificadora)** confiável, **nome** do site correto, **validade**.\n3. Os dois combinam uma **chave de sessão** (criptografia assimétrica na troca; **simétrica** nos dados, que é rápida).\n\n**Certificado:** documento digital com chave pública, domínio, validade e assinatura da AC. **Cadeia de confiança:** raiz → intermediária → certificado do site.\n\n**Erros comuns:** certificado **expirado**, **nome não confere**, AC **desconhecida** (autoassinado), **data/hora errada** no PC.\n\n**O cadeado NÃO garante** que o site é confiável ou honesto (um site de phishing também pode ter HTTPS); só que a conexão é cifrada.\n\n**Ferramentas:** `openssl s_client -connect host:443`, `curl -v`, detalhes do certificado no navegador.',
+    casos:
+      '**Caso 1 — "conexão não é particular".**\nVerifique a data/hora do PC e a validade do certificado.\n\n**Caso 2 — site de phishing com cadeado.**\nCadeado = canal seguro, não site seguro. Confira o domínio.\n\n**Caso 3 — proxy corporativo.**\nPode inspecionar HTTPS com certificado próprio instalado nos PCs da empresa.',
+  },
 });

@@ -175,4 +175,12 @@ export const f18 = montar({
     profissional:
       'A maioria das empresas usa nuvem. Entender os modelos e a responsabilidade compartilhada é base para cargos de TI, dados e segurança.',
   },
+  extra: {
+    contexto:
+      'A "nuvem" é computação alugada: em vez de comprar servidores, você usa os de um provedor (AWS, Azure, Google) e paga pelo uso. Entender os modelos IaaS, PaaS e SaaS ajuda a escolher o que gerenciar e o que deixar para o provedor.',
+    fundamentos:
+      '**Ideia:** recursos (processamento, armazenamento, rede) **sob demanda**, pela internet, com pagamento pelo **uso**.\n\n**Modelos de serviço (quanto você gerencia)**\n- **IaaS (infraestrutura):** você recebe VMs, rede e discos e cuida do SO para cima (ex.: máquinas virtuais).\n- **PaaS (plataforma):** você envia o código; o provedor cuida do servidor e do SO (ex.: serviços de aplicação e bancos gerenciados).\n- **SaaS (software):** você só usa (ex.: Microsoft 365, Gmail).\n\n**Modelos de implantação:** pública, privada, **híbrida** (parte local, parte nuvem), multicloud.\n\n**Benefícios:** elasticidade (aumenta e diminui), sem grande investimento inicial, alcance global.\n\n**Atenção**\n1. **Custo:** é fácil esquecer recursos ligados e pagar à toa.\n2. **Segurança compartilhada:** o provedor protege a infraestrutura; **você** protege dados, acessos e configurações.\n3. **Dependência do provedor** e **latência**.\n\n**Conceitos:** regiões e zonas de disponibilidade, escalabilidade automática, **pague pelo que usar**.',
+    casos:
+      '**Caso 1 — loja online em época de promoção.**\nO tráfego triplica por uma semana. Na nuvem, escala-se automaticamente e depois reduz-se, pagando só o pico.\n\n**Caso 2 — escolhendo o modelo.**\nEquipe pequena que só quer publicar um app, sem cuidar de servidor: PaaS. Quer controle total do SO: IaaS. Quer e-mail pronto: SaaS.\n\n**Caso 3 — conta alta.**\nUma VM de teste ficou ligada um mês. Boa prática: etiquetas, alertas de orçamento e desligar o que não usa.',
+  },
 });

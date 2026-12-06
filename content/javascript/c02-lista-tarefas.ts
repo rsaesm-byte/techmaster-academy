@@ -173,4 +173,12 @@ export const j12 = montar({
     profissional:
       'Esse padrão é a essência de qualquer interface moderna, de um formulário a um app inteiro.',
   },
+  extra: {
+    contexto:
+      'Agora o estado vira interface: a lista de tarefas aparece na tela, com formulário para adicionar, botões para concluir e remover. É o primeiro app interativo completo, e reúne DOM, eventos e estado.',
+    fundamentos:
+      '**Estrutura**\n1. **HTML:** formulário com `<input>` e `<button>`, e `<ul id="lista">` vazia.\n2. **Estado:** array de tarefas.\n3. **`renderizar()`:** limpa a lista e recria um `<li>` para cada tarefa visível.\n4. **Eventos:** envio do formulário, clique em concluir/remover (**delegação** no `<ul>`).\n\n**Renderização segura**\nCrie elementos com `createElement` e use **`textContent`** (não `innerHTML` com texto digitado: risco de XSS).\n\n**Atributos de dados:** `li.dataset.id = tarefa.id` e, no clique, `e.target.closest("li").dataset.id` descobre qual tarefa.\n\n**Acessibilidade**\n- `<label>` associado ao input; botões reais com texto (ou `aria-label`).\n- Marcar concluída com `<input type="checkbox">`.\n- Devolver o **foco** ao campo depois de adicionar.\n\n**Filtros e contador:** valores **derivados** do estado.\n\n**Passos**\n1. Adicionar.\n2. Listar.\n3. Concluir/remover.\n4. Filtrar.\n5. Contador.\n\n**Validação:** ignore títulos vazios (`trim()`) e mostre mensagem.',
+    casos:
+      '**Caso 1 — adicionar.**\nNo `submit`: `e.preventDefault()`, valida, cria `{ id, titulo, feita: false }`, atualiza o estado e chama `renderizar()`.\n\n**Caso 2 — clique em concluir.**\nA delegação lê `closest("li").dataset.id`, chama `alternarFeita(id)` e renderiza.\n\n**Caso 3 — texto malicioso.**\nSe alguém digita `<img onerror=...>`, `textContent` mostra como texto inofensivo; `innerHTML` o executaria.',
+  },
 });

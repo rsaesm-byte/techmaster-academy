@@ -182,4 +182,12 @@ export const inf04 = montar({
     ],
     profissional: 'Arquitetos de nuvem projetam sistemas que crescem e se recuperam sozinhos.',
   },
+  extra: {
+    contexto:
+      'A nuvem permite alugar capacidade sob demanda, em minutos, em vez de comprar servidores. A chave é **escalar** conforme a necessidade e entender **quem cuida de quê**.',
+    fundamentos:
+      '**Características:** autoatendimento, acesso pela rede, recursos compartilhados, **elasticidade**, **pagamento por uso**.\n\n**Modelos de serviço**\n- **IaaS** (infraestrutura): VMs, discos, redes (AWS EC2, Azure VMs). Você gerencia o SO e acima.\n- **PaaS** (plataforma): você envia o código e o provedor cuida do resto.\n- **SaaS** (software): aplicação pronta (Gmail, Microsoft 365).\n- **Serverless/FaaS:** funções executadas sob demanda, sem gerenciar servidores.\n\n**Implantação:** pública, privada, **híbrida**, multicloud.\n\n**Responsabilidade compartilhada:** o provedor protege a infraestrutura; **você** protege dados, identidades, configurações e acessos. A maioria dos vazamentos na nuvem vem de **má configuração** (bucket público).\n\n**Escalabilidade**\n- **Vertical:** máquina maior. **Horizontal:** mais instâncias (com balanceador).\n- **Autoscaling:** ajusta sozinho conforme a carga.\n\n**Custos:** monitore (a conta pode surpreender); use reservas e desligue o que não usa.\n\n**Regiões e zonas de disponibilidade:** distribua para tolerar falhas.\n\n**Cuidados:** dependência do provedor (*lock-in*), latência, conformidade (LGPD, localização de dados).',
+    casos:
+      '**Caso 1 — Black Friday.**\nAutoscaling cria instâncias no pico e remove depois, pagando só o uso.\n\n**Caso 2 — bucket público.**\nDados de clientes expostos por má configuração, culpa do cliente, não do provedor.\n\n**Caso 3 — conta alta.**\nInstâncias esquecidas ligadas; configure alertas de orçamento.',
+  },
 });

@@ -168,4 +168,12 @@ export const r07 = montar({
     profissional:
       'Projetar cobertura e segurança do Wi-Fi é tarefa comum em suporte e infraestrutura de escritórios.',
   },
+  extra: {
+    contexto:
+      'O Wi-Fi leva a rede pelo ar, e isso muda tudo: qualquer pessoa ao alcance pode "ouvir" o sinal. Entender **como funciona e como proteger** evita lentidão e invasões.',
+    fundamentos:
+      '**Como funciona:** ondas de rádio nas bandas **2,4 GHz** (alcance maior, mais interferência, menos velocidade) e **5/6 GHz** (mais rápida, alcance menor).\n- **SSID:** nome da rede. **Canal:** faixa de frequência (em 2,4 GHz use 1, 6 ou 11 para evitar sobreposição).\n- Meio **compartilhado**: dispositivos esperam a vez; muitos usuários = lentidão.\n\n**Problemas comuns:** interferência (micro-ondas, vizinhos), distância/paredes, canal congestionado, muitos clientes.\n- **Melhorias:** reposicionar o AP, escolher o canal menos usado, usar 5 GHz, mais pontos de acesso, **roaming** em redes corporativas.\n\n**Segurança**\n- **WPA3** (melhor) ou **WPA2-AES**; **evite WEP/WPA** antigos e rede aberta.\n- Senha **longa e única**.\n- **Desative o WPS.**\n- **Atualize o firmware** e troque a senha de admin do roteador.\n- **Rede de convidados** separada.\n- Corporativo: **WPA2/3-Enterprise (802.1X)** com usuário individual.\n\n**Riscos:** *evil twin* (rede falsa com o mesmo nome), captura de tráfego em redes abertas.\n\n**Regra:** em Wi-Fi público, use **HTTPS/VPN**.',
+    casos:
+      '**Caso 1 — lento à noite.**\nMuitos usuários/vizinhos no mesmo canal. Troque o canal ou vá para 5 GHz.\n\n**Caso 2 — visitante.**\nRede de convidados isolada da rede interna.\n\n**Caso 3 — rede "Cafe_Gratis".**\nPode ser um *evil twin*; confirme o nome com o estabelecimento e use VPN.',
+  },
 });

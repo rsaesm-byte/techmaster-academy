@@ -201,4 +201,12 @@ export const j04 = montar({
     profissional:
       'Código profissional é feito de funções pequenas com nomes claros. É o que permite que várias pessoas trabalhem no mesmo projeto sem se perder.',
   },
+  extra: {
+    contexto:
+      'Funções são o jeito de reutilizar lógica e de reagir a eventos. Em JavaScript, funções são valores: você as guarda em variáveis, passa a outras funções e devolve. Entender isso destrava todo o resto da linguagem.',
+    fundamentos:
+      '**Formas de declarar**\n- **Declaração:** `function somar(a, b) { return a + b; }`\n- **Expressão:** `const somar = function (a, b) { ... };`\n- **Arrow function:** `const somar = (a, b) => a + b;` (uma expressão devolve o valor sozinha; com chaves, use `return`).\n\n**Parâmetros:** valores padrão `(a, b = 0)`; **rest** `(...nums)` junta o resto em array.\n\n**Retorno:** sem `return`, devolve `undefined`.\n\n**Escopo:** variáveis de `let/const` valem dentro do bloco `{}`; funções enxergam as de fora (**closure**), o que permite criar "contadores" privados.\n\n**Arrow x function:** arrow não tem `this` próprio (usa o do contexto), o que ajuda em callbacks.\n\n**Funções de ordem superior:** recebem ou devolvem funções (`map`, `filter`, `addEventListener`).\n- **Callback:** função passada para ser chamada depois.\n\n**Boas práticas:** nomes com verbo; uma função faz uma coisa; evite alterar variáveis externas; **funções puras** (mesma entrada, mesma saída) são fáceis de testar.\n\n**Hoisting:** declarações de função podem ser chamadas antes de definidas; `const`/`let` não.',
+    casos:
+      '**Caso 1 — arrow function.**\n`const dobro = n => n * 2;` e `[1, 2, 3].map(dobro)` → `[2, 4, 6]`.\n\n**Caso 2 — closure.**\nUma função que cria um contador e devolve outra que incrementa `n` "lembra" o valor entre chamadas.\n\n**Caso 3 — esquecer o return.**\n`const soma = (a, b) => { a + b };` devolve `undefined`. Sem chaves ou com `return`, funciona.',
+  },
 });

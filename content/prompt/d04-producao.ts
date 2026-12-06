@@ -200,4 +200,12 @@ export const pe19 = montar({
     profissional:
       'Engenheiros de IA e de produto valorizam quem consegue operar prompts com a disciplina de software.',
   },
+  extra: {
+    contexto:
+      'Um prompt que funciona no seu teste pode falhar com usuários reais. **Levar a produção** exige versionamento, monitoramento, controle de custo e segurança contínuos.',
+    fundamentos:
+      '**Ciclo de vida de um prompt em produção**\n1. **Versionar:** prompts em controle de versão, com histórico e motivo.\n2. **Testar** com o conjunto de avaliação antes de publicar.\n3. **Implantar gradualmente** (parte dos usuários) e comparar.\n4. **Monitorar:** erros, formato inválido, recusas, latência, custo, feedback dos usuários.\n5. **Registrar (logs)** com cuidado com privacidade (LGPD).\n6. **Reagir:** corrigir, reverter (rollback) e reavaliar.\n\n**Confiabilidade**\n- **Validação** de saída e tentativas (retry) com limite.\n- **Fallbacks:** modelo alternativo, resposta padrão ou humano.\n- **Timeouts** e tratamento de falhas da API.\n- **Cache** para perguntas repetidas.\n\n**Custos e limites:** orçamento por usuário, limites de taxa (*rate limits*), modelo adequado.\n\n**Mudanças de modelo:** atualizações do provedor podem **alterar o comportamento**; fixe a versão e reteste.\n\n**Governança:** responsáveis, revisão de segurança, política de dados, documentação.\n\n**Feedback do usuário:** botões de "útil/não útil" alimentam novos casos de teste.',
+    casos:
+      '**Caso 1 — regressão após atualização.**\nO provedor trocou o modelo; os testes automáticos acusam queda de formato.\n\n**Caso 2 — custo disparado.**\nAlertas por usuário e limite de tokens evitam surpresas.\n\n**Caso 3 — falha de API.**\nFallback para uma resposta padrão e fila para tentar de novo.',
+  },
 });

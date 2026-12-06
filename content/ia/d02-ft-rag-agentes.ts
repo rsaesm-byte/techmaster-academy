@@ -187,4 +187,12 @@ export const ia17 = montar({
     ],
     profissional: 'Escolher a técnica mais simples que resolve é sinal de maturidade técnica.',
   },
+  extra: {
+    contexto:
+      'Como fazer a IA **saber coisas específicas da sua empresa**, ou agir no mundo? Existem três caminhos principais: **prompt, RAG e fine-tuning**, e os **agentes**, que combinam IA com ferramentas.',
+    fundamentos:
+      '**Três formas de adaptar um modelo**\n1. **Prompt (com exemplos):** instruções e exemplos na conversa. Mais simples e barato; comece por aqui.\n2. **RAG (Retrieval-Augmented Generation):** **busca** trechos relevantes em seus documentos e os coloca no prompt para o modelo responder **com base neles**.\n   - Bom para conhecimento que **muda** ou é privado; permite **citar fontes**; reduz alucinação.\n3. **Fine-tuning:** treinar mais o modelo com seus exemplos.\n   - Bom para **estilo, formato, tarefas específicas**; **não** é a melhor forma de "ensinar fatos"; mais caro e difícil de atualizar.\n\n**Como escolher:** primeiro prompt → se faltar conhecimento, **RAG** → se faltar comportamento consistente, **fine-tuning**.\n\n**Passos do RAG:** dividir documentos em trechos → gerar **embeddings** → guardar em um **banco vetorial** → para cada pergunta, buscar os trechos mais parecidos → montar o prompt → responder.\n\n**Agentes:** o modelo **decide** passos e usa **ferramentas** (busca, código, APIs) em ciclo (planejar → agir → observar) até concluir.\n- Poder maior, **risco maior**: limite permissões, registre ações e exija aprovação humana em passos críticos.\n\n**Avaliar sempre:** com perguntas de teste reais.',
+    casos:
+      '**Caso 1 — política da empresa.**\nRAG com o manual de RH responde citando o trecho, e atualizar o manual atualiza as respostas.\n\n**Caso 2 — tom da marca.**\nFine-tuning com centenas de respostas exemplares fixa o estilo.\n\n**Caso 3 — agente com permissão demais.**\nUm agente com acesso de apagar pode causar danos; dê só o necessário.',
+  },
 });

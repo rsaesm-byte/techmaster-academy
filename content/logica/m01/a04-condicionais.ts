@@ -42,6 +42,8 @@ export const aula04: AulaEntrada = {
     },
     {
       id: 'exp-simples',
+      maisInfo:
+        'Condicionais permitem que o programa **escolha um caminho**: "se isto, faça aquilo; senão, faça outra coisa". É o que torna os programas inteligentes e reativos.',
       tipo: 'explicacao',
       nivel: 'simples',
       titulo: 'O programa escolhe um caminho',
@@ -80,6 +82,8 @@ export const aula04: AulaEntrada = {
     },
     {
       id: 'exp-tecnica',
+      maisInfo:
+        '**Estrutura simples:** `se condição entao ... fimse`.\n**Com alternativa:** `se condição entao ... senao ... fimse`.\n**Várias faixas:** `se ... senao se ... senao ... fimse` (testados **em ordem**; o primeiro verdadeiro vence).\n**Escolha por valor:** `escolha ... caso ... outrocaso` (para opções fixas, como menu).\n\n**A condição** é uma expressão que resulta em verdadeiro/falso (use operadores relacionais e lógicos).\n\n**Condições aninhadas:** um `se` dentro de outro; mantenha poucos níveis para não ficar ilegível.\n\n**Cuidados**\n1. **Ordem dos testes** (de `nota >= 9` para baixo; ao contrário, o primeiro teste captura tudo).\n2. **Cobrir todos os casos**, inclusive limites (`>=` x `>`).\n3. Evitar condições repetidas ou impossíveis.\n\n**Teste:** use valores **nos limites** (ex.: nota 5, 6, 7 se a média é 6).\n\n**Dica:** desenhe o fluxograma antes de escrever.',
       tipo: 'explicacao',
       nivel: 'tecnica',
       titulo: 'se, senao se e condições compostas',
@@ -102,6 +106,8 @@ export const aula04: AulaEntrada = {
     },
     {
       id: 'exemplo',
+      maisInfo:
+        '**Caso 1 — aprovado/reprovado.**\n`se media >= 6 entao "aprovado" senao "reprovado"`.\n\n**Caso 2 — faixa com ordem errada.**\nTestar `nota >= 5` antes de `nota >= 9` impede de chegar ao teste do 9.\n\n**Caso 3 — limite.**\nMédia exatamente 6: `>` reprova, `>=` aprova. Decida e teste.',
       tipo: 'exemplo',
       titulo: 'Situação do aluno pela média',
       codigo: {

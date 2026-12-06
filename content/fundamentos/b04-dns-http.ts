@@ -211,4 +211,12 @@ export const f09 = montar({
     profissional:
       'Um chamado "o site não abre" tem causas bem diferentes conforme a etapa: o nome não resolve (DNS), a conexão falha (rede) ou o servidor responde 5xx. Saber a sequência permite descobrir onde quebrou.',
   },
+  extra: {
+    contexto:
+      'Você digita um endereço e a página aparece em segundos. Por trás, há uma sequência de passos (DNS, conexão, pedido, resposta). Conhecer o caminho ajuda a entender erros como 404, 500 ou "site não encontrado" e a depurar qualquer aplicação web.',
+    fundamentos:
+      '**O caminho de abrir um site**\n1. **DNS:** o navegador pergunta qual é o IP do nome (`exemplo.com` → `93.184.216.34`).\n2. **Conexão:** abre uma conexão TCP (e **TLS**, no HTTPS, para criptografar).\n3. **Pedido HTTP:** envia algo como `GET /pagina HTTP/1.1` com cabeçalhos.\n4. **Resposta HTTP:** o servidor devolve **código de status**, cabeçalhos e o conteúdo (HTML).\n5. O navegador monta a página e pede imagens, CSS e scripts.\n\n**Métodos principais:** GET (ler), POST (enviar dados), PUT/PATCH (atualizar), DELETE (remover).\n\n**Códigos de status**\n- **2xx** sucesso: `200 OK`, `201 Created`.\n- **3xx** redirecionamento: `301`, `302`.\n- **4xx** erro do **cliente**: `400` pedido ruim, `401` não autenticado, `403` proibido, `404` não encontrado.\n- **5xx** erro do **servidor**: `500` falha interna, `503` indisponível.\n\n**HTTPS:** HTTP + TLS: criptografa e confirma a identidade do site por certificado.\n\n**Ferramentas:** `nslookup`, `curl -i url` (mostra cabeçalhos) e a aba *Rede* das ferramentas do desenvolvedor do navegador.',
+    casos:
+      '**Caso 1 — "site não encontrado".**\nFalha no passo 1: o DNS não resolveu o nome. Verificar o nome digitado e o DNS.\n\n**Caso 2 — 404 vs 500.**\nPágina inexistente = 404 (o servidor respondeu, não achou). Erro no código do servidor = 500.\n\n**Caso 3 — `curl -i`.**\nMostra `HTTP/1.1 301` e `Location:` para o endereço certo: o site redireciona de http para https.',
+  },
 });

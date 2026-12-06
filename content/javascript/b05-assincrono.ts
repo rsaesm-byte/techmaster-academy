@@ -191,4 +191,12 @@ export const j10 = montar({
     profissional:
       'Quase todo app conversa com servidores. Dominar async/await é essencial para qualquer trabalho com web e APIs.',
   },
+  extra: {
+    contexto:
+      'Buscar dados, salvar, esperar resposta: tudo isso leva tempo, e a página não pode congelar. Promises e `async/await` são o jeito moderno de lidar com operações que terminam depois.',
+    fundamentos:
+      '**O modelo de execução:** o JavaScript roda **uma coisa por vez** (uma thread). Operações lentas (rede, timers) são entregues ao navegador e, ao terminar, seus **callbacks** entram na fila para executar.\n\n**Promise:** representa um resultado **futuro**. Estados: **pending** (pendente), **fulfilled** (cumprida) ou **rejected** (rejeitada).\n- `promessa.then(valor => ...).catch(erro => ...).finally(...)`\n\n**async / await:** escrevem código assíncrono com cara de síncrono.\n`async function carregar() { try { const r = await fetch(url); const dados = await r.json(); ... } catch (e) { ... } }`\n- `await` só funciona dentro de `async`; **pausa a função**, não a página.\n- Uma função `async` **sempre devolve uma Promise**.\n\n**fetch:** **não rejeita** em status 404/500; verifique `r.ok`.\n\n**Várias ao mesmo tempo:** `await Promise.all([a(), b()])` (todas, falha se uma falhar); `Promise.allSettled`; `Promise.race`.\n- Sequenciar sem necessidade desperdiça tempo (`await` um depois do outro).\n\n**Armadilhas:** esquecer o `await` (você recebe uma Promise, não o dado), não tratar erros, e `forEach` com `async` (não espera).\n\n**Timers:** `setTimeout(fn, ms)`, `setInterval`; limpe com `clearTimeout/clearInterval`.',
+    casos:
+      '**Caso 1 — carregar dados.**\n`const r = await fetch("/api/tarefas"); if (!r.ok) throw new Error("falha"); const t = await r.json();`.\n\n**Caso 2 — duas requisições independentes.**\n`const [a, b] = await Promise.all([buscarA(), buscarB()])` leva o tempo da mais lenta, não a soma.\n\n**Caso 3 — esquecer o await.**\n`const dados = fetch(url).json()` falha: `fetch` devolve Promise. Faltou `await`.',
+  },
 });

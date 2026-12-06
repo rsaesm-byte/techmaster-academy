@@ -197,4 +197,12 @@ export const pe01 = montar({
     profissional:
       'Escrever bons prompts economiza tempo em qualquer função e é a base para automações com IA.',
   },
+  extra: {
+    contexto:
+      'Para escrever bons prompts, primeiro entenda **como a IA lê** o que você escreve. Ela não "entende" como uma pessoa: transforma seu texto em números e prevê a continuação mais provável.',
+    fundamentos:
+      '**Tokens:** o texto é quebrado em pedaços (tokens). Cada token consome espaço do **limite de contexto** e entra no **custo**.\n\n**Previsão da próxima palavra:** a IA gera a resposta token a token, escolhendo continuações prováveis dado **tudo o que está no contexto** (suas instruções, a conversa, os arquivos).\n- Consequência: **o que você escreve molda diretamente o que sai**. Detalhes, tom e exemplos do prompt aparecem na resposta.\n\n**A IA não lê mente:** só tem o que está escrito. O que é óbvio para você (público, objetivo, formato) **precisa estar no prompt**.\n\n**Ambiguidade:** "resuma isso" pode virar 1 linha ou 1 página. Quanto mais vago, mais ela **preenche com suposições**.\n\n**Ordem e destaque:** o início e o fim do prompt costumam pesar mais; instruções críticas devem ser **claras e, se importante, repetidas no final**.\n\n**Cada resposta é uma amostra:** o mesmo prompt pode render respostas diferentes (aleatoriedade). Para consistência, seja específico e use exemplos.\n\n**Sem memória implícita:** além do contexto, ela não lembra de conversas anteriores (salvo recursos de memória).\n\n**Regra de ouro:** escreva como se a IA fosse um colega competente que **nunca ouviu falar do seu projeto**.',
+    casos:
+      '**Caso 1 — vago.**\n"Fale sobre segurança" produz algo genérico. "Explique 3 riscos de senhas fracas para um funcionário de escritório" é direcionado.\n\n**Caso 2 — suposição errada.**\nSem dizer o público, a IA escolhe um nível. Informe: "para iniciantes".\n\n**Caso 3 — variação.**\nPediu "ideias de nome" duas vezes e obteve listas diferentes: normal. Peça 10 por vez.',
+  },
 });

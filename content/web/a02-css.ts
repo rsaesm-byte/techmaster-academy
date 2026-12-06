@@ -172,4 +172,12 @@ export const w02 = montar({
     profissional:
       'CSS bem organizado, com classes reutilizáveis, é a diferença entre uma página mantível e um emaranhado de exceções.',
   },
+  extra: {
+    contexto:
+      'CSS dá cor, espaço e personalidade à página. Para escrever CSS previsível, você precisa entender três ideias: a **caixa** em volta de cada elemento, a **cascata** (qual regra vence) e as unidades.',
+    fundamentos:
+      '**Regra CSS:** `seletor { propriedade: valor; }`\n`p { color: #333; font-size: 1.1rem; }`\n\n**Onde colocar:** arquivo externo (`<link rel="stylesheet" href="estilo.css">`, o melhor), `<style>` ou atributo `style` (evite).\n\n**Seletores básicos:** elemento (`p`), classe (`.card`), id (`#topo`), descendente (`nav a`).\n\n**Cores:** nome, `#hex`, `rgb()`, `hsl()`. **Texto:** `font-family`, `font-size`, `line-height` (1.5 é confortável), `text-align`.\n\n**O modelo de caixa**\nTodo elemento é uma caixa: **conteúdo → padding (espaço interno) → border → margin (espaço externo)**.\n- Use `box-sizing: border-box;` para que `width` inclua padding e borda.\n\n**Cascata e herança**\n- Quando regras conflitam, vence a mais **específica** (id > classe > elemento), e, em empate, a **última**.\n- Algumas propriedades são **herdadas** (cor, fonte), outras não (margem, borda).\n\n**Unidades:** `px` (fixo), `rem` (relativo à fonte raiz, ótimo para tipografia e espaçamento), `%`, `vw/vh`.\n\n**Dica:** use as **ferramentas do desenvolvedor** (F12) para ver a caixa e as regras aplicadas.',
+    casos:
+      '**Caso 1 — texto apertado.**\n`line-height: 1.5` e `max-width: 65ch` deixam o parágrafo muito mais legível.\n\n**Caso 2 — largura estourando.**\n`width: 100%` + `padding: 20px` ultrapassa o contêiner; com `box-sizing: border-box`, fica certo.\n\n**Caso 3 — regra que não pega.**\n`#menu a` (id) vence `.link` (classe). Entender a especificidade evita `!important`.',
+  },
 });

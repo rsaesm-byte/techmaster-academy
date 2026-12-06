@@ -177,4 +177,12 @@ export const py18 = montar({
     ],
     profissional: 'Serviços escaláveis dependem de entender onde o tempo é gasto.',
   },
+  extra: {
+    contexto:
+      'Programas que esperam (rede, disco, APIs) desperdiçam tempo se fazem uma coisa de cada vez. Threads e asyncio permitem fazer **outras coisas enquanto se espera**. Entender quando usar cada um evita complexidade desnecessária.',
+    fundamentos:
+      '**Dois tipos de tarefa**\n- **I/O-bound:** passa a maior parte do tempo **esperando** (rede, disco, banco).\n- **CPU-bound:** gasta o tempo **calculando**.\n\n**Threads (`threading`, `ThreadPoolExecutor`)**\nVárias linhas de execução no mesmo processo. Boas para I/O. **GIL:** em CPython só uma thread executa código Python por vez, então threads **não aceleram** cálculo pesado.\n\n**asyncio**\nUma única thread alterna tarefas em pontos de espera.\n- `async def` cria uma **corrotina**; `await` cede o controle enquanto espera.\n- `asyncio.gather(*tarefas)` roda várias ao mesmo tempo; `asyncio.run(main())` inicia.\n- Bibliotecas precisam ser **assíncronas** (ex.: `httpx`, `aiohttp`).\n\n**Processos (`multiprocessing`, `ProcessPoolExecutor`)**\nPara **CPU-bound**: cada processo tem seu próprio interpretador e usa um núcleo.\n\n**Riscos:** condições de corrida e dados compartilhados (use filas ou travas); **depuração** mais difícil.\n\n**Regra:** I/O → asyncio ou threads; CPU → processos; comece simples e meça antes de otimizar.',
+    casos:
+      '**Caso 1 — 20 requisições a uma API.**\nSequencial: 20 × 1 s = 20 s. Com `asyncio.gather` ou threads, leva perto de 1–2 s.\n\n**Caso 2 — cálculo pesado em várias threads.**\nNão acelera por causa do GIL; `ProcessPoolExecutor` distribui entre núcleos.\n\n**Caso 3 — esquecer o `await`.**\nChamar uma corrotina sem `await` devolve um objeto corrotina e **não executa** o trabalho.',
+  },
 });

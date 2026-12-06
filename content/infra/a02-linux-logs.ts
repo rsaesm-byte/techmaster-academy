@@ -178,4 +178,12 @@ export const inf02 = montar({
     profissional:
       'Ler logs com rapidez é uma das habilidades que mais separam quem opera sistemas com confiança.',
   },
+  extra: {
+    contexto:
+      'Boa parte dos servidores roda Linux. Saber **gerenciar serviços e ler logs** é a habilidade do dia a dia de quem cuida de infraestrutura.',
+    fundamentos:
+      '**Serviços (systemd):** `systemctl status nginx`, `start`, `stop`, `restart`, `enable` (inicia no boot), `disable`.\n- **Listar falhos:** `systemctl --failed`.\n\n**Logs: sua principal fonte de diagnóstico**\n- `journalctl -u nginx` (serviço), `-f` (acompanhar), `--since "1 hour ago"`, `-p err` (só erros).\n- Arquivos em `/var/log/`: `syslog`/`messages`, `auth.log` (logins), logs de aplicação (`/var/log/nginx/error.log`).\n- `tail -f arquivo`, `less`, `grep -i erro arquivo`, `grep -c`, `awk`.\n\n**Recursos:** `top`/`htop` (CPU/memória), `free -h`, `df -h` (disco), `du -sh *`, `ss -tulpn` (portas), `ps aux`.\n\n**Permissões e usuários:** `chmod`, `chown`, `sudo` (princípio do menor privilégio); donos e grupos.\n\n**Método de diagnóstico**\n1. O serviço está **rodando**? (`status`)\n2. O que dizem os **logs**?\n3. Há **recursos** (disco cheio, memória)?\n4. A **porta** está escutando? Firewall?\n5. **Configuração** mudou? (valide a sintaxe antes de reiniciar: `nginx -t`).\n\n**Boas práticas:** registrar mudanças, backup de configs, **rotação de logs** (`logrotate`), horário sincronizado (NTP).',
+    casos:
+      '**Caso 1 — site fora do ar.**\n`systemctl status nginx` → falhou → `journalctl -u nginx` mostra erro de sintaxe na configuração.\n\n**Caso 2 — disco cheio.**\n`df -h` acusa 100%; `du` acha logs gigantes; configure rotação.\n\n**Caso 3 — tentativa de invasão.**\n`auth.log` com milhares de falhas de login SSH: bloqueie e use chaves.',
+  },
 });

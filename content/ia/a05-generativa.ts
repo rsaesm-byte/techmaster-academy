@@ -184,4 +184,12 @@ export const ia05 = montar({
     profissional:
       'Saber usar IA com critério já é uma competência valorizada em quase toda profissão de tecnologia.',
   },
+  extra: {
+    contexto:
+      'A IA generativa **cria** texto, imagens, áudio e código novos. É a tecnologia dos assistentes que você usa, e usá-la bem exige conhecer seus **poderes e seus riscos**.',
+    fundamentos:
+      '**Discriminativa x generativa:** a primeira classifica ou prevê; a **generativa produz conteúdo novo** a partir do que aprendeu.\n\n**Como um LLM gera texto:** foi treinado para **prever a próxima palavra (token)** em enormes volumes de texto. Responde gerando uma palavra por vez, escolhendo as mais prováveis.\n- **Não "consulta" fatos**: produz texto estatisticamente plausível.\n\n**Alucinação:** resposta **fluente, confiante e errada** (inventa fontes, números, leis). Mitigação: pedir fontes, **verificar**, fornecer o material de base.\n\n**Outros riscos**\n- **Viés** herdado dos dados.\n- **Privacidade:** não cole dados pessoais ou sigilosos em ferramentas sem saber como são tratados.\n- **Direitos autorais** e originalidade.\n- **Dependência excessiva:** perder a prática de pensar e escrever.\n- **Desinformação e deepfakes.**\n\n**Uso responsável**\n1. Trate a resposta como **rascunho a revisar**.\n2. **Verifique** fatos importantes.\n3. **Proteja** dados sensíveis.\n4. **Declare** o uso quando for relevante (trabalho, estudo).\n5. Você é o **responsável** pelo resultado.\n\n**Bom para:** rascunhos, resumos, explicações, ideias, código de apoio. **Ruim para:** decisões críticas sem revisão.',
+    casos:
+      '**Caso 1 — fonte inventada.**\nA IA cita um artigo que não existe. Procure a fonte antes de usar.\n\n**Caso 2 — dado sigiloso.**\nColar contrato de cliente em ferramenta pública é risco. Anonimize ou use versão corporativa.\n\n**Caso 3 — rascunho.**\nPeça um primeiro texto, depois revise e adapte à sua voz.',
+  },
 });

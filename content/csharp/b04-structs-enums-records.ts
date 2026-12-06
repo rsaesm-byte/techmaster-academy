@@ -171,4 +171,12 @@ export const cz09 = montar({
     ],
     profissional: 'Records são muito usados para DTOs e mensagens em APIs.',
   },
+  extra: {
+    contexto:
+      'Nem todo tipo precisa ser uma classe. Structs, enums e records expressam dados pequenos, valores fixos e objetos imutáveis de forma mais clara, segura e com menos código.',
+    fundamentos:
+      '**Enum:** conjunto nomeado de valores: `enum Status { Aberto, EmAndamento, Fechado }`.\n- Mais seguro e legível que números mágicos. `Enum.Parse`, `Enum.GetValues`; `[Flags]` para combinar valores.\n\n**Struct:** tipo de **valor** (copiado na atribuição), ideal para dados **pequenos e imutáveis** (ponto, cor).\n- `readonly struct Ponto(int X, int Y)`; ficam na pilha/em linha, evitam alocação.\n- Cuidado: copiar structs grandes é caro; **mutáveis** geram bugs sutis.\n\n**Record:** tipo (classe ou struct) com **igualdade por valor**, imutável por padrão, `ToString` pronto e **`with`**.\n`public record Pessoa(string Nome, int Idade);`\n`var p2 = p1 with { Idade = 31 };` (cópia modificada)\n- `record class` (padrão, referência) e `record struct`.\n- Ótimos para **DTOs** e respostas de API.\n\n**Quando usar**\n- **class:** entidades com identidade e comportamento.\n- **record:** dados imutáveis comparados por valor.\n- **struct:** valores pequenos.\n- **enum:** opções fixas.\n\n**Igualdade:** em classes comuns, `==` compara **referência**; em records, compara **valores**.',
+    casos:
+      '**Caso 1 — status de tarefa.**\n`enum Status` impede valores inválidos e permite `switch` completo.\n\n**Caso 2 — DTO.**\n`record TarefaDto(int Id, string Titulo, bool Concluida);` já vem com comparação e `ToString`.\n\n**Caso 3 — alterar cópia.**\n`var nova = tarefa with { Concluida = true };` não modifica a original.',
+  },
 });

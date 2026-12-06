@@ -169,4 +169,12 @@ export const cx01 = montar({
     ],
     profissional: 'C++ está por trás de jogos, navegadores e sistemas de alto desempenho.',
   },
+  extra: {
+    contexto:
+      'C++ está em jogos, sistemas embarcados, navegadores, bancos de dados e software de alto desempenho. Ele dá controle direto sobre memória e velocidade, e exige entender o processo de **compilação** e os tipos desde o início.',
+    fundamentos:
+      '**Do código ao programa**\n1. **Pré-processador:** trata `#include` e `#define`.\n2. **Compilação:** cada `.cpp` vira um arquivo objeto (`.o`).\n3. **Ligação (linker):** junta os objetos e bibliotecas no executável.\n`g++ -std=c++20 -Wall -Wextra main.cpp -o programa` e `./programa`.\n- **`-Wall -Wextra`:** ative sempre os avisos. **`-g`** para depuração.\n\n**Programa mínimo**\n`#include <iostream>` + `int main() { std::cout << "Olá\n"; return 0; }`\n- `std::` é o **namespace** da biblioteca padrão; evite `using namespace std;` em cabeçalhos.\n- `main` devolve `int` (0 = sucesso).\n\n**Tipos fundamentais:** `int`, `long long`, `double`, `float`, `bool`, `char`; `std::string`. **Tamanhos dependem da plataforma** (use `<cstdint>`: `int32_t`, `uint8_t`).\n\n**Linguagem compilada e estática:** erros de tipo aparecem na compilação; **comportamento indefinido** (acessar memória inválida, estouro de inteiro com sinal) **não** é checado e pode "funcionar" por acaso.\n\n**Inicialização:** variável local **não inicializada** tem lixo; prefira `int x{0};`.\n\n**Cabeçalhos e fontes:** declarações em `.hpp/.h`, definições em `.cpp`.\n\n**Padrões:** C++11/14/17/20/23; use o mais recente disponível.',
+    casos:
+      '**Caso 1 — compilar.**\n`g++ -std=c++20 -Wall -Wextra main.cpp -o app` gera `app`. Avisos apontam variáveis não usadas ou conversões suspeitas.\n\n**Caso 2 — variável sem valor.**\n`int x; std::cout << x;` imprime lixo. Inicialize sempre.\n\n**Caso 3 — erro de ligação.**\n"undefined reference to f()": a função foi declarada mas o `.cpp` que a define não entrou na compilação.',
+  },
 });

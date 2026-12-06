@@ -39,6 +39,8 @@ export const aula02: AulaEntrada = {
     },
     {
       id: 'exp-simples',
+      maisInfo:
+        'Variáveis são as **caixinhas com nome** onde o programa guarda informações. Tudo o que um programa lembra está em variáveis.',
       tipo: 'explicacao',
       nivel: 'simples',
       titulo: 'Variável é um lugar com nome para guardar um valor',
@@ -75,6 +77,8 @@ export const aula02: AulaEntrada = {
     },
     {
       id: 'exp-tecnica',
+      maisInfo:
+        '**Variável:** espaço na memória com **nome**, **tipo** e **valor**. O valor pode mudar; o nome e o tipo, não.\n\n**Atribuição:** `idade <- 20` guarda 20 na variável `idade`. Lê-se "recebe". **Não é igualdade matemática:** `x <- x + 1` significa "pegue o valor de x, some 1 e guarde de volta em x".\n\n**Tipos básicos:** inteiro (`10`), real (`3.5`), texto/caractere (`"Ana"`), lógico (`verdadeiro`/`falso`).\n\n**Constante:** valor que **não muda** (`PI`, `TAXA`).\n\n**Nomes bons:** descrevem o conteúdo (`precoFinal`, não `x`); sem espaços; não começam com número; evitam palavras reservadas.\n\n**Erros comuns**\n- Usar uma variável **sem valor inicial**.\n- Misturar tipos (somar texto com número).\n- Trocar o nome (`media` x `Media`).\n- Perder o valor antigo ao atribuir um novo (troca de valores exige uma **variável auxiliar**).\n\n**Teste de mesa:** tabela com uma coluna por variável, para ver os valores mudando.',
       tipo: 'explicacao',
       nivel: 'tecnica',
       titulo: 'Tipos de dados e declaração',
@@ -96,6 +100,8 @@ export const aula02: AulaEntrada = {
     },
     {
       id: 'exemplo',
+      maisInfo:
+        '**Caso 1 — contador.**\n`pontos <- 0` e depois `pontos <- pontos + 10` deixa 10.\n\n**Caso 2 — trocar duas variáveis.**\n`a <- b; b <- a` perde um valor. Use `aux <- a; a <- b; b <- aux`.\n\n**Caso 3 — tipos.**\n`"5" + "3"` pode virar "53" (texto), não 8.',
       tipo: 'exemplo',
       titulo: 'Preço com desconto',
       codigo: {

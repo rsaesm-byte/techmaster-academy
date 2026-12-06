@@ -185,4 +185,12 @@ export const es02 = montar({
     ],
     profissional: 'Git é pré-requisito em praticamente qualquer vaga de desenvolvimento.',
   },
+  extra: {
+    contexto:
+      'Git guarda o **histórico** do seu código: quem mudou o quê e quando, permite voltar atrás e trabalhar em equipe sem sobrescrever o trabalho dos outros. É indispensável em qualquer carreira técnica.',
+    fundamentos:
+      '**Conceitos**\n- **Repositório:** pasta com o histórico. **Commit:** "foto" do projeto com mensagem. **Branch:** linha paralela de desenvolvimento. **Remoto:** cópia no servidor (GitHub, GitLab).\n\n**Áreas:** diretório de trabalho → **staging (index)** → repositório local → remoto.\n\n**Comandos essenciais**\n- `git init` / `git clone <url>`\n- `git status`, `git diff`\n- `git add arquivo` (prepara) e `git commit -m "mensagem"`\n- `git log --oneline`\n- `git branch`, `git switch -c nova-feature`\n- `git merge outra-branch`\n- `git pull` (traz e integra) e `git push` (envia)\n\n**Fluxo de equipe:** criar **branch** → commits pequenos → **push** → **Pull Request** (revisão) → merge na `main`.\n\n**Conflitos de merge:** duas pessoas alteraram o mesmo trecho; o Git marca `<<<<<<<`/`>>>>>>>`; você escolhe o resultado, faz `add` e `commit`.\n\n**Boas práticas**\n- Commits **pequenos e focados**, com mensagens claras ("Corrige cálculo de frete").\n- **`.gitignore`** para arquivos gerados e segredos.\n- **Nunca commitar** senhas/chaves.\n- Evite `git push --force` em branches compartilhadas.\n\n**Desfazer:** `git restore` (arquivo), `git revert` (cria commit que desfaz, seguro), `git reset` (reescreve; cuidado).',
+    casos:
+      '**Caso 1 — nova funcionalidade.**\nBranch `feature/login`, commits, PR, revisão e merge.\n\n**Caso 2 — conflito.**\nResolva mantendo o que importa de cada lado, teste e finalize o merge.\n\n**Caso 3 — chave no repositório.**\nSe foi commitada, **revogue** a chave: apagar o arquivo não limpa o histórico.',
+  },
 });

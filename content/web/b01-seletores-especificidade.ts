@@ -178,4 +178,12 @@ export const cs01 = montar({
     ],
     profissional: 'Dominar a cascata evita horas de depuração de "por que meu estilo não pega".',
   },
+  extra: {
+    contexto:
+      'Você já escreveu uma regra e ela "não pegou", ou uma mudança afetou a página inteira. Em quase todos os casos, o motivo é a cascata e a **especificidade**. Dominar isso acaba com a necessidade de `!important` e de adivinhar.',
+    fundamentos:
+      '**Seletores**\n- Elemento `p`, classe `.card`, id `#topo`, universal `*`.\n- **Combinadores:** descendente `nav a`, filho direto `ul > li`, irmão adjacente `h2 + p`, irmão geral `h2 ~ p`.\n- **Atributo:** `input[type="email"]`, `a[href^="https"]`.\n- **Agrupar:** `h1, h2, h3 { ... }`.\n\n**A cascata decide, nesta ordem**\n1. **Origem e importância** (`!important` vence).\n2. **Especificidade.**\n3. **Ordem:** a última declarada vence em empate.\n\n**Especificidade (pontuação)**\n- Estilo inline: 1000; **id**: 100; **classe/atributo/pseudo-classe**: 10; **elemento/pseudo-elemento**: 1.\n- `#menu a` = 101; `.link` = 10; `nav a.ativo` = 21.\n- `*` e combinadores não contam.\n\n**Herança:** cor, fonte e alinhamento passam aos filhos; margem e borda não. Controle com `inherit`, `initial`, `unset`.\n\n**Boas práticas**\n1. Prefira **classes** a ids em estilos.\n2. Mantenha especificidade **baixa e uniforme**.\n3. Evite `!important` (reserve a utilitários).\n4. Ferramentas do desenvolvedor mostram regras riscadas (perdedoras).',
+    casos:
+      '**Caso 1 — regra ignorada.**\n`.botao { color: white }` perde para `#form button { color: black }` (101 vs 10). Reduza o seletor forte ou use uma classe mais específica na hora certa.\n\n**Caso 2 — empate.**\nDuas classes iguais: vence a que aparece **depois** no CSS. Mudar a ordem dos arquivos muda o resultado.\n\n**Caso 3 — `!important` espalhado.**\nCada novo `!important` exige outro para vencer. Refatore a especificidade.',
+  },
 });

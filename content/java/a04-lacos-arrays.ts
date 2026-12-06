@@ -173,4 +173,12 @@ export const jv04 = montar({
     ],
     profissional: 'Percorrer e agregar dados é a base de relatórios e processamentos.',
   },
+  extra: {
+    contexto:
+      'Repetir ações e guardar vários valores são necessidades constantes: percorrer lista de produtos, somar vendas, procurar um item. Laços e arrays são a base; coleções mais flexíveis aparecem depois.',
+    fundamentos:
+      '**Laços**\n- `for (int i = 0; i < 5; i++) {` ... `}` (contagem conhecida).\n- `while (condicao) {` ... `}` (testa antes) e `do { } while (cond);` (executa ao menos uma vez).\n- `break` sai do laço; `continue` pula para a próxima volta.\n- **for-each:** `for (int n : numeros) {` percorre sem índice.\n\n**Arrays:** tamanho **fixo**, mesmo tipo.\n- `int[] notas = new int[5];` (valores iniciais 0) ou `int[] notas = {7, 8, 9};`.\n- Índices de **0 a length−1**; `notas.length` é o tamanho (sem parênteses).\n- Acessar `notas[5]` em um array de 5 lança `ArrayIndexOutOfBoundsException`.\n\n**Padrões**\n- **Soma/acumulador:** `int soma = 0; for (int n : notas) soma += n;`.\n- **Maior valor:** guarde o maior até agora e compare.\n- **Matriz:** `int[][] m = new int[3][3];`.\n\n**Útil:** `Arrays.toString(arr)` para imprimir; `Arrays.sort(arr)` para ordenar.\n\n**Limite de arrays:** não crescem. Para tamanho variável use `ArrayList` (aula de coleções).',
+    casos:
+      '**Caso 1 — média das notas.**\nPercorra com for-each somando, depois divida por `notas.length` (use `double`).\n\n**Caso 2 — erro de limite.**\n`for (int i = 0; i <= notas.length; i++)` passa do fim e lança exceção. O correto é `i < notas.length`.\n\n**Caso 3 — procurar valor.**\nPercorra comparando; ao achar, guarde a posição e use `break`.',
+  },
 });

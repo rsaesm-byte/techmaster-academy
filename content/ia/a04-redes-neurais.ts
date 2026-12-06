@@ -185,4 +185,12 @@ export const ia04 = montar({
     profissional:
       'Reconhecimento de voz, tradução e visão computacional usam redes neurais profundas.',
   },
+  extra: {
+    contexto:
+      'Redes neurais estão por trás de reconhecimento de imagem, voz e dos assistentes de IA. A ideia básica é simples: **muitas contas pequenas, ajustadas aos poucos**, até acertarem.',
+    fundamentos:
+      '**Neurônio artificial:** recebe números, multiplica cada um por um **peso**, soma, adiciona um **viés (bias)** e aplica uma **função de ativação**.\n`saída = ativação(w1·x1 + w2·x2 + ... + b)`\n\n**Camadas:** entrada → **camadas ocultas** → saída. **"Profundo"** = muitas camadas ocultas.\n\n**Função de ativação:** introduz **não linearidade** (ReLU, sigmoide); sem ela, a rede inteira seria só uma conta linear.\n\n**Como aprende**\n1. **Propagação:** o dado passa pela rede e gera uma previsão.\n2. **Perda (loss):** mede o erro.\n3. **Retropropagação:** calcula quanto cada peso contribuiu para o erro.\n4. **Gradiente descendente:** ajusta os pesos um pouco na direção que reduz o erro.\n5. Repete por muitas **épocas** com muitos exemplos.\n- **Taxa de aprendizado:** tamanho do passo (muito alta: instável; muito baixa: lenta).\n\n**Tipos:** CNN (imagens), RNN e **Transformers** (texto/sequências; base dos LLMs).\n\n**Cuidados:** exige muitos dados e poder de cálculo; é uma "caixa-preta" difícil de explicar; pode sofrer overfitting.\n\n**Parâmetros:** os pesos aprendidos; modelos grandes têm bilhões deles.',
+    casos:
+      '**Caso 1 — dígitos.**\nImagem de 28×28 pixels (784 números) entra; 10 saídas dão a probabilidade de cada dígito.\n\n**Caso 2 — ajuste.**\nSe a rede diz 30% para "7" e o certo era "7", os pesos são empurrados para subir esse valor.\n\n**Caso 3 — explicabilidade.**\nUm banco recusa crédito por um modelo opaco; por isso há interesse em IA explicável.',
+  },
 });

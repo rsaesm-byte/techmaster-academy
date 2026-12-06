@@ -178,4 +178,12 @@ export const cs14 = montar({
     ],
     profissional: 'Páginas rápidas convertem mais e se destacam em buscas.',
   },
+  extra: {
+    contexto:
+      'Um site bonito e lento perde visitantes e posições em buscas. O desempenho depende de como o navegador renderiza a página, e o CSS influencia muito. Core Web Vitals são as métricas que o Google usa para medir a experiência.',
+    fundamentos:
+      '**Como o navegador renderiza:** HTML → DOM; CSS → CSSOM; juntos formam a **árvore de renderização** → **layout** (tamanho/posição) → **pintura** → **composição**.\n- **CSS bloqueia a renderização:** a página só aparece após baixar o CSS crítico.\n\n**Core Web Vitals**\n- **LCP (Largest Contentful Paint):** tempo até o maior conteúdo visível. Bom: **≤ 2,5 s**.\n- **INP (Interaction to Next Paint):** resposta às interações. Bom: **≤ 200 ms**.\n- **CLS (Cumulative Layout Shift):** saltos de layout. Bom: **≤ 0,1**.\n\n**Boas práticas de CSS**\n1. **Reduza e minifique** o CSS; remova o não usado.\n2. **CSS crítico** inline (acima da dobra) e o restante carregado depois.\n3. **Evite `@import`** (cascata de downloads); use `<link>`.\n4. **Fontes:** `font-display: swap`, poucos pesos, `preload` da principal.\n5. **Animações com `transform`/`opacity`.**\n6. **`content-visibility: auto`** pula renderização de blocos fora da tela; `contain` limita o impacto.\n7. **Seletores** simples (o custo raramente importa, mas evite exageros).\n\n**Evitar CLS:** defina **`width/height`** (ou `aspect-ratio`) em imagens, vídeos e anúncios, e reserve espaço para conteúdo dinâmico.\n\n**Ferramentas:** Lighthouse, PageSpeed Insights, aba *Performance* do DevTools, dados reais (CrUX).',
+    casos:
+      '**Caso 1 — LCP alto.**\nA imagem principal tem 3 MB. Comprima, use formato moderno (WebP/AVIF) e `fetchpriority="high"`.\n\n**Caso 2 — página "pula".**\nImagens sem dimensão empurram o texto ao carregar (CLS). `aspect-ratio: 16/9` reserva o espaço.\n\n**Caso 3 — fonte atrasa o texto.**\nSem `font-display: swap` o texto fica invisível. Com ele, aparece com a fonte padrão e troca depois.',
+  },
 });

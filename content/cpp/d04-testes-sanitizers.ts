@@ -173,4 +173,12 @@ export const cx19 = montar({
     ],
     profissional: 'Em C++, testes e sanitizers são parte do dia a dia profissional.',
   },
+  extra: {
+    contexto:
+      'Código C++ que "parece funcionar" pode ter bugs de memória escondidos. Testes automatizados e **sanitizers** encontram problemas cedo, antes que cheguem ao usuário.',
+    fundamentos:
+      '**Testes unitários:** verificam pequenas partes isoladas. Frameworks: **GoogleTest**, **Catch2**, doctest.\n- Estrutura: `TEST(Conta, DepositoAumentaSaldo) { Conta c(100); c.depositar(50); EXPECT_EQ(c.saldo(), 150); }`\n- Padrão **Arrange-Act-Assert**; um comportamento por teste; casos de borda e de erro (`EXPECT_THROW`).\n- Rode com `ctest` e a cada commit.\n\n**Sanitizers (flags do compilador)**\n- **AddressSanitizer** `-fsanitize=address`: estouro de buffer, uso após liberação, vazamentos.\n- **UndefinedBehaviorSanitizer** `-fsanitize=undefined`: overflow de inteiros, desreferência nula.\n- **ThreadSanitizer** `-fsanitize=thread`: corridas de dados (não combina com Address).\n- Use `-g -O1`; deixe ativos nos testes e na integração contínua.\n\n**Outras ferramentas:** **Valgrind** (vazamentos), `clang-tidy` (análise estática), `cppcheck`, `-Wall -Wextra -Werror`, `gdb`/`lldb` (depurador).\n\n**Cobertura:** `--coverage` mostra linhas não testadas.\n\n**Hábito:** corrija o bug, escreva um teste que o reproduz, evite que volte (regressão).',
+    casos:
+      '**Caso 1 — uso após liberação.**\nSem ASan, o programa "funciona" às vezes; com ASan, aponta a linha exata.\n\n**Caso 2 — teste de regressão.**\nBug com saldo negativo corrigido + teste que o cobre.\n\n**Caso 3 — overflow.**\n`int` somando além do limite: UBSan reporta "signed integer overflow".',
+  },
 });

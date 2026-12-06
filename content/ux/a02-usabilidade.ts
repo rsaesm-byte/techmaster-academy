@@ -187,4 +187,12 @@ export const ux02 = montar({
     profissional:
       'Pequenos ajustes de rótulos e de navegação costumam aumentar muito as conversões.',
   },
+  extra: {
+    contexto:
+      'Usabilidade mede **quão fácil e agradável** é usar algo. Uma interface bem organizada faz a pessoa achar o que precisa **sem pensar**.',
+    fundamentos:
+      '**Heurísticas de Nielsen (as principais)**\n1. **Visibilidade do estado do sistema** (carregando, salvo).\n2. **Correspondência com o mundo real** (linguagem do usuário).\n3. **Controle e liberdade** (desfazer, voltar, cancelar).\n4. **Consistência e padrões.**\n5. **Prevenção de erros** (confirmações, restrições).\n6. **Reconhecer em vez de lembrar.**\n7. **Flexibilidade e eficiência** (atalhos).\n8. **Design estético e minimalista.**\n9. **Ajudar a reconhecer e corrigir erros** (mensagens claras).\n10. **Ajuda e documentação.**\n\n**Arquitetura da informação (AI):** como o conteúdo é **organizado, nomeado e navegável**.\n- **Hierarquia** clara, rótulos compreensíveis, menus enxutos, busca eficiente.\n- **Card sorting:** usuários agrupam cartões para revelar a lógica deles.\n- **Teste de árvore:** verifica se acham o item na estrutura.\n\n**Fluxos:** menos passos, um objetivo por tela, **feedback** a cada ação, **hierarquia visual** (o mais importante em destaque).\n\n**Métricas:** taxa de sucesso, tempo na tarefa, erros, satisfação (SUS).',
+    casos:
+      '**Caso 1 — formulário longo.**\nDividir em etapas com barra de progresso e validar enquanto digita.\n\n**Caso 2 — rótulo confuso.**\n"Soluções" não diz nada; "Preços" sim.\n\n**Caso 3 — sem feedback.**\nO botão não mostra que está enviando e o usuário clica várias vezes.',
+  },
 });

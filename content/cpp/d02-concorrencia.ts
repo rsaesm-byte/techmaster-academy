@@ -174,4 +174,12 @@ export const cx17 = montar({
     ],
     profissional: 'Jogos, servidores e bancos de dados exploram vários núcleos com threads.',
   },
+  extra: {
+    contexto:
+      'Processadores têm vários núcleos; programas concorrentes aproveitam isso, mas introduzem **condições de corrida**, difíceis de reproduzir e depurar. A regra: compartilhe o mínimo e proteja o que compartilha.',
+    fundamentos:
+      '**Threads:** `std::thread t(funcao, args); t.join();` (esperar terminar) ou `std::jthread` (C++20, faz `join` sozinho e aceita cancelamento).\n- Se uma `std::thread` é destruída sem `join`/`detach`, o programa termina.\n\n**Condição de corrida (data race):** duas threads acessam a mesma memória e ao menos uma escreve, sem sincronização: **comportamento indefinido**.\n\n**Soluções**\n- **`std::mutex`** com **`std::lock_guard`/`std::scoped_lock`** (RAII; nunca `lock()`/`unlock()` manual).\n- **`std::atomic<T>`:** operações indivisíveis em tipos simples (contadores).\n- **`std::condition_variable`:** esperar por uma condição.\n- **Evite** estado compartilhado: passe dados por valor ou por filas.\n\n**Alto nível:** `std::async` e `std::future` devolvem um resultado calculado em outra thread (`future.get()`).\n\n**Deadlock:** duas threads esperando travas uma da outra. Previna adquirindo travas **sempre na mesma ordem** ou usando `std::scoped_lock(m1, m2)`.\n\n**Desempenho:** criar threads custa; mais threads que núcleos não ajuda tarefas de CPU; paralelismo só compensa com trabalho suficiente.\n\n**Ferramenta:** **ThreadSanitizer** (`-fsanitize=thread`) detecta corridas.',
+    casos:
+      '**Caso 1 — contador.**\nVárias threads fazendo `++total` num `int` perdem incrementos. Use `std::atomic<int>` ou um mutex.\n\n**Caso 2 — trabalho em paralelo.**\nDividir um vetor em partes e somar cada uma com `std::async`, depois somar os resultados.\n\n**Caso 3 — deadlock.**\nA trava `a` depois `b` em uma thread e `b` depois `a` em outra pode travar para sempre. `std::scoped_lock(a, b)` evita.',
+  },
 });

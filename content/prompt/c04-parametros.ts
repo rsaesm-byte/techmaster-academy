@@ -193,4 +193,12 @@ export const pe14 = montar({
     profissional:
       'Entender custo e latência é essencial para colocar IA em produção sem estourar o orçamento.',
   },
+  extra: {
+    contexto:
+      'Além do texto do prompt, há **parâmetros** que controlam a geração e **limites** (janela de contexto, tokens, custo). Entendê-los permite ajustar criatividade, tamanho e orçamento.',
+    fundamentos:
+      '**Parâmetros comuns**\n- **Temperatura:** controle de aleatoriedade. **Baixa (0–0,3):** consistente (fatos, código, extração). **Alta (0,7+):** criativo (ideias, textos).\n- **Top-p:** considera só as opções mais prováveis até somar p; outro modo de controlar variedade (em geral ajuste **um** dos dois).\n- **Máximo de tokens de saída:** limite do tamanho da resposta (pode **cortar** o texto).\n- **Sequências de parada:** textos em que a geração termina.\n\n**Janela de contexto:** total de tokens (entrada + saída) que cabem. Se estourar, é preciso resumir ou usar RAG.\n\n**Custo (APIs):** cobrança por **token de entrada e de saída**; saída costuma custar mais.\n- Reduza com **prompts enxutos**, **modelo adequado**, cache de prompt, limites de saída.\n\n**Latência:** modelos maiores e saídas longas demoram mais; use *streaming* para melhorar a percepção.\n\n**Boas práticas:** meça tokens, defina orçamento, escolha o menor modelo que atende à qualidade exigida, teste temperatura em exemplos reais.\n\n**Aviso:** temperatura baixa **não** garante verdade, só maior consistência.',
+    casos:
+      '**Caso 1 — extração de dados.**\nTemperatura baixa para respostas estáveis.\n\n**Caso 2 — resposta cortada.**\nO limite de saída foi curto; aumente ou peça mais conciso.\n\n**Caso 3 — custo alto.**\nPrompt de 20 mil tokens em toda chamada; use RAG ou cache.',
+  },
 });

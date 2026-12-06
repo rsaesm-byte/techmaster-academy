@@ -168,4 +168,12 @@ export const jv12 = montar({
     ],
     profissional: 'Escolher a coleção certa faz a diferença em desempenho e clareza.',
   },
+  extra: {
+    contexto:
+      'Arrays têm tamanho fixo; o dia a dia pede listas que crescem, conjuntos sem repetição e dicionários. As coleções do Java (`List`, `Set`, `Map`) são usadas em praticamente todo programa.',
+    fundamentos:
+      '**Interfaces e implementações**\n- **`List`**: ordenada, permite repetidos, acesso por índice. `ArrayList` (acesso rápido), `LinkedList`.\n- **`Set`**: **sem repetidos**. `HashSet` (sem ordem), `LinkedHashSet` (ordem de inserção), `TreeSet` (ordenado).\n- **`Map`**: pares **chave → valor**. `HashMap`, `LinkedHashMap`, `TreeMap`.\n\n**Uso básico**\n`List<String> nomes = new ArrayList<>();` `nomes.add("Ana");` `nomes.get(0);` `nomes.size();` `nomes.remove("Ana");`\n`Map<String,Integer> idades = new HashMap<>();` `idades.put("Ana", 30);` `idades.getOrDefault("Beto", 0);`\n\n**Percorrer:** `for (String n : nomes)`; em Map: `for (var e : idades.entrySet())`.\n\n**Declare pela interface** (`List<String> x = new ArrayList<>();`), assim a implementação pode mudar.\n\n**Cuidados**\n- Para usar objetos em `Set`/chave de `Map`, implemente **`equals` e `hashCode`** de forma consistente.\n- **Modificar a lista durante o for-each** gera `ConcurrentModificationException`; use `Iterator.remove()` ou `removeIf`.\n- `List.of(...)` e `Map.of(...)` criam coleções **imutáveis**.\n\n**Ordenação:** `Collections.sort(lista)` ou `lista.sort(Comparator...)`.',
+    casos:
+      '**Caso 1 — eliminar duplicados.**\n`new HashSet<>(lista)` remove repetições; `new TreeSet<>(lista)` ainda ordena.\n\n**Caso 2 — contar ocorrências.**\nUm `Map<String,Integer>` com `merge(palavra, 1, Integer::sum)` conta palavras.\n\n**Caso 3 — remover dentro do laço.**\nEm vez de `for (x : lista) lista.remove(x)`, use `lista.removeIf(x -> x < 0)`.',
+  },
 });

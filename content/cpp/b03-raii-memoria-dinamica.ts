@@ -165,4 +165,12 @@ export const cx08 = montar({
     disciplinas: ['Sistemas Operacionais: recursos.', 'Java: try-with-resources.', 'C#: using.'],
     profissional: 'RAII é a ideia mais importante do C++ moderno.',
   },
+  extra: {
+    contexto:
+      'RAII (Resource Acquisition Is Initialization) é a ideia mais importante do C++: **o objeto que adquire um recurso o libera automaticamente**, mesmo se ocorrer exceção. É o que torna `new/delete` manuais desnecessários.',
+    fundamentos:
+      '**A ideia:** vincular o ciclo de vida de um recurso (memória, arquivo, conexão, trava) ao ciclo de vida de um **objeto na pilha**.\n- **Construtor adquire; destrutor libera.** Como destrutores rodam ao sair do escopo (inclusive por exceção), não há vazamento.\n\n**Exemplos na biblioteca padrão**\n- `std::vector`, `std::string`: gerenciam memória.\n- `std::ifstream`: fecha o arquivo no destrutor.\n- `std::lock_guard`: libera a trava.\n- `std::unique_ptr`, `std::shared_ptr`: liberam objetos do heap.\n\n**Regra dos Três/Cinco/Zero**\n- Se a classe gerencia um recurso, precisa de **destrutor, construtor de cópia e atribuição de cópia** (Três), mais **movimento** (Cinco).\n- **Regra do Zero:** use membros que já gerenciam recursos (`vector`, `unique_ptr`) e **não escreva nenhum** desses.\n\n**Memória dinâmica problemática**\n- `new[]`/`delete[]` manuais, ponteiros "donos" crus: evite.\n- Se precisar, **encapsule em uma classe RAII**.\n\n**Cópia rasa x profunda:** copiar um ponteiro cru duplica o **endereço**, não os dados; dois objetos "donos" liberam duas vezes (double free).\n\n**Segurança contra exceções:** com RAII, o código é seguro mesmo quando algo lança.\n\n**Quando usar o heap:** objetos grandes, vida além do escopo, polimorfismo; sempre com **ponteiros inteligentes**.',
+    casos:
+      '**Caso 1 — arquivo.**\n`std::ifstream f("dados.txt");` fecha sozinho ao sair do escopo, mesmo com exceção.\n\n**Caso 2 — trava.**\n`std::lock_guard<std::mutex> g(m);` libera a trava ao sair, sem esquecer um `unlock`.\n\n**Caso 3 — cópia rasa.**\nUma classe com `int* dados` copiada sem regra própria faz dois objetos apontarem para o mesmo bloco; o segundo destrutor causa double free.',
+  },
 });

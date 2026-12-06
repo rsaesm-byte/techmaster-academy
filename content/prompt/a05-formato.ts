@@ -191,4 +191,12 @@ export const pe05 = montar({
     ],
     profissional: 'Saída estruturada transforma um chat em uma peça de automação confiável.',
   },
+  extra: {
+    contexto:
+      'O mesmo conteúdo pode vir como parágrafo, lista, tabela ou JSON. Definir o **formato de saída** poupa retrabalho e permite usar a resposta direto (em um documento, planilha ou programa).',
+    fundamentos:
+      '**Peça o formato explicitamente**\n- **Listas** com marcadores ou numeradas (passos).\n- **Tabela** com colunas nomeadas.\n- **Tamanho:** "em 3 frases", "até 100 palavras", "5 tópicos".\n- **Estrutura:** títulos e seções ("Resumo / Riscos / Próximos passos").\n- **Tom e estilo:** formal, didático, direto.\n- **Formato de máquina:** JSON, CSV, Markdown.\n\n**Boas práticas**\n1. **Mostre um modelo** do formato desejado.\n2. Informe **o que fazer se faltar informação** ("use \'não informado\'").\n3. Para **processar por programa**, peça **somente** o formato (sem texto extra) e defina os campos.\n4. Peça **ordem** (do mais importante ao menos).\n5. Defina **idioma e nível** de linguagem.\n\n**Estruturar o raciocínio:** "Primeiro liste os fatos, depois conclua".\n\n**Erros comuns:** esquecer o formato; pedir "resumo" sem tamanho; JSON com explicações antes e depois que quebram o programa.\n\n**Verifique** sempre se o formato foi respeitado antes de usar.',
+    casos:
+      '**Caso 1 — ata.**\n"Resuma em: Decisões (lista), Responsáveis (tabela: nome, tarefa, prazo)."\n\n**Caso 2 — JSON.**\n"Responda apenas com JSON: {nome, categoria, urgencia}" para integrar a um sistema.\n\n**Caso 3 — sem tamanho.**\nPediu "resumo" e veio uma página; peça "em 3 frases".',
+  },
 });

@@ -177,4 +177,12 @@ export const py12 = montar({
     profissional:
       'Pipelines de dados eficientes usam geradores para ler e transformar milhões de linhas.',
   },
+  extra: {
+    contexto:
+      'Ao processar milhões de linhas ou fluxos de dados, guardar tudo em uma lista estoura a memória. Iteradores e geradores produzem os valores **sob demanda**, um por vez, e são a base de leituras eficientes.',
+    fundamentos:
+      '**Iterável e iterador**\n- **Iterável:** algo que se pode percorrer (lista, string, dicionário, arquivo).\n- **Iterador:** objeto que entrega o próximo item (`next(it)`) até lançar `StopIteration`. O `for` faz isso por baixo.\n\n**Compreensões**\n- Lista: `[x**2 for x in range(10)]`; com filtro: `if x % 2 == 0`.\n- Dicionário e conjunto: `{k: v for ...}`, `{x for ...}`.\n- **Expressão geradora:** `(x**2 for x in range(10))` com parênteses; **não cria a lista**, gera um por vez.\n\n**Gerador (função com `yield`)**\n`def contar(n):` + `i = 0` + `while i < n:` + `yield i` + `i += 1`. Cada `yield` **pausa** a função e devolve um valor; ao pedir o próximo, ela continua de onde parou.\n\n**Vantagens:** **memória constante**, começa a entregar antes de terminar, aceita fluxos infinitos.\n\n**Limitação:** geradores são **de uso único**: depois de percorridos, ficam vazios.\n\n**Funções úteis:** `sum`, `max`, `any`, `all` aceitam geradores; `itertools` oferece ferramentas (`islice`, `chain`).',
+    casos:
+      '**Caso 1 — arquivo enorme.**\nLer linha a linha com `for linha in f` (ou gerador) mantém a memória baixa; `readlines()` carregaria tudo.\n\n**Caso 2 — soma de quadrados sem lista.**\n`sum(x*x for x in range(1_000_000))` não cria a lista de 1 milhão.\n\n**Caso 3 — gerador esgotado.**\n`g = (x for x in range(3))`; `list(g)` → [0,1,2]; chamar `list(g)` de novo → `[]`.',
+  },
 });

@@ -164,4 +164,12 @@ export const jv16 = montar({
     ],
     profissional: 'Projetos com build e testes confiáveis são a norma em empresas.',
   },
+  extra: {
+    contexto:
+      'Projetos profissionais não são só código: têm dependências, build automatizado e testes. Maven/Gradle cuidam de baixar bibliotecas e empacotar; JUnit garante que o comportamento não quebre quando alguém mexe.',
+    fundamentos:
+      '**Maven**\n- `pom.xml` descreve o projeto, as **dependências** e plugins.\n- **Coordenadas:** `groupId`, `artifactId`, `version`.\n- **Estrutura padrão:** `src/main/java`, `src/main/resources`, `src/test/java`.\n- **Ciclo de vida:** `mvn clean`, `compile`, `test`, `package` (gera o `.jar`), `install`.\n- **Dependências transitivas:** baixadas automaticamente. `mvn dependency:tree` mostra a árvore.\n\n**Gradle:** alternativa com `build.gradle(.kts)`; rápido e flexível; mesmos conceitos.\n\n**JUnit 5**\n- `@Test` marca o teste; `@BeforeEach` prepara; `@DisplayName` descreve.\n- **Asserções:** `assertEquals(esperado, atual)`, `assertTrue`, `assertThrows(Excecao.class, () -> ...)`.\n- **`@ParameterizedTest`** roda com várias entradas.\n\n**Boas práticas de teste**\n1. Nome que descreve o comportamento.\n2. **Arrange–Act–Assert.**\n3. Um conceito por teste; testes independentes.\n4. Teste limites e erros.\n5. **Mockito** para simular dependências (banco, e-mail).\n\n**Cobertura** (JaCoCo) mostra o que é exercitado; não garante qualidade, mas aponta lacunas.\n\n**CI:** rode `mvn test` automaticamente a cada commit.',
+    casos:
+      '**Caso 1 — adicionar biblioteca.**\nColoque a dependência no `pom.xml`; o Maven baixa e configura o classpath.\n\n**Caso 2 — teste de exceção.**\n`assertThrows(IllegalArgumentException.class, () -> conta.depositar(-5))` garante que valores inválidos são rejeitados.\n\n**Caso 3 — build para entrega.**\n`mvn clean package` roda os testes e gera o `.jar` pronto para implantar.',
+  },
 });

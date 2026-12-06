@@ -178,4 +178,12 @@ export const cz13 = montar({
     ],
     profissional: 'Bibliotecas inteiras do .NET são construídas com generics.',
   },
+  extra: {
+    contexto:
+      'Generics permitem escrever código reutilizável e **seguro em tipos**: uma lista de números não aceita texto, uma classe de repositório serve para qualquer entidade. Estão em todo o .NET.',
+    fundamentos:
+      '**A ideia:** parametrizar com um tipo: `List<string>` guarda só textos, verificado **na compilação**.\n\n**Classe genérica**\n`public class Caixa<T> { public T Conteudo { get; set; } }`; `var c = new Caixa<int> { Conteudo = 5 };`.\n\n**Método genérico:** `static T Maior<T>(T a, T b) where T : IComparable<T> => a.CompareTo(b) > 0 ? a : b;`\n\n**Restrições (`where`)**\n- `where T : class` / `struct`, `new()` (construtor padrão), `IComparable<T>` (interface), `BaseClass`.\n- Permitem usar membros do tipo dentro do código genérico.\n\n**Variância:** `IEnumerable<out T>` (covariante), `Action<in T>` (contravariante): permite atribuir `IEnumerable<string>` a `IEnumerable<object>`.\n\n**Genéricos no dia a dia:** `Dictionary<K,V>`, `Task<T>`, `Nullable<T>` (`int?`), `IRepository<T>`, `Func<T,R>`.\n\n**Por que não `object`:** sem generics, há **conversões e boxing** (caro) e erros só em tempo de execução.\n\n**Exemplo de uso:** `IRepositorio<T> where T : Entidade` com métodos `Obter(id)`, `Adicionar(T)`, evitando repetir CRUD para cada entidade.\n\n**Boas práticas:** nomes `T`, `TKey`, `TValue` simples; não exagere em abstrações genéricas sem necessidade real.',
+    casos:
+      '**Caso 1 — erro na compilação.**\n`List<int> n = new(); n.Add("a");` não compila.\n\n**Caso 2 — repositório genérico.**\n`Repositorio<Cliente>` e `Repositorio<Pedido>` reutilizam a mesma classe.\n\n**Caso 3 — restrição.**\nSem `where T : IComparable<T>`, o compilador não deixa usar `CompareTo` em `T`.',
+  },
 });

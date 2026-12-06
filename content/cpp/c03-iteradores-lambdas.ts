@@ -169,4 +169,12 @@ export const cx13 = montar({
     disciplinas: ['JavaScript: arrow functions.', 'C#: lambdas e LINQ.', 'Python: lambda.'],
     profissional: 'Lambdas tornam a STL flexível e expressiva.',
   },
+  extra: {
+    contexto:
+      'Iteradores unificam o modo de percorrer qualquer contêiner, e **lambdas** permitem passar pequenos trechos de comportamento a algoritmos. Juntos, formam o estilo "moderno" do C++.',
+    fundamentos:
+      '**Iterador:** objeto que se comporta como um ponteiro para um elemento.\n- `v.begin()` aponta para o primeiro, `v.end()` para **uma posição depois do último** (não desreferencie).\n- `*it` valor; `++it` avança. O range-for usa iteradores por trás.\n- Categorias: entrada, saída, avanço, bidirecional, acesso aleatório (`vector`).\n- **Invalidação:** alterar o contêiner (inserir/apagar) pode invalidar iteradores; `erase` devolve o próximo iterador válido.\n\n**Lambda:** função anônima.\n`[captura](parâmetros) -> retorno { corpo }`\n- `[](int x){ return x * 2; }`\n- **Captura:** `[=]` por cópia, `[&]` por referência, `[x]`, `[&y]`, `[this]`. Prefira capturas **explícitas**.\n- **Cuidado:** capturar por referência algo que deixa de existir antes da lambda ser chamada (lambda "pendente").\n- `mutable` permite alterar cópias capturadas.\n- `auto f = [](int a){ ... };` guarda a lambda; `std::function` para tipos genéricos de função (com custo).\n\n**Com algoritmos:** `std::sort(v.begin(), v.end(), [](const P& a, const P& b){ return a.idade < b.idade; });`\n\n**Ranges (C++20):** `std::ranges::sort(v);` e *views* (`| std::views::filter(...)`) para encadear operações de forma legível.',
+    casos:
+      '**Caso 1 — ordenar por campo.**\nUma lambda como comparador ordena pessoas por idade.\n\n**Caso 2 — contar com condição.**\n`std::count_if(v.begin(), v.end(), [limite](int x){ return x > limite; });` captura `limite` por cópia.\n\n**Caso 3 — iterador inválido.**\nChamar `v.push_back` dentro de um laço que usa iteradores pode invalidá-los. Use índices ou colete as mudanças e aplique depois.',
+  },
 });

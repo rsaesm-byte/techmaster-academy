@@ -182,4 +182,12 @@ export const cx09 = montar({
     ],
     profissional: 'Motores de jogos e frameworks usam polimorfismo intensamente.',
   },
+  extra: {
+    contexto:
+      'Herança e funções virtuais permitem tratar objetos de tipos diferentes de modo uniforme, com cada um agindo à sua maneira. Em C++, esquecer um detalhe (como o destrutor virtual) causa vazamentos sutis.',
+    fundamentos:
+      '**Herança:** `class Circulo : public Forma { ... };` (herança pública = "é um").\n- Construtor da base primeiro; destrutor da base por último.\n- `protected`: acessível às filhas.\n\n**Funções virtuais e polimorfismo**\n- Base: `virtual double area() const = 0;` (`= 0` torna **pura**; a classe vira **abstrata**).\n- Filha: `double area() const override { ... }`. **`override`** faz o compilador verificar; **`final`** impede novas sobrescritas.\n- Chamando por ponteiro/referência para a base, executa-se a versão do **objeto real** (tabela virtual, *vtable*).\n\n**Destrutor virtual**\n`virtual ~Forma() = default;` **obrigatório** em classes base polimórficas: sem ele, `delete` por ponteiro da base **não** destrói a parte da filha (comportamento indefinido).\n\n**Fatiamento (object slicing):** copiar uma filha para uma variável do tipo base por **valor** descarta a parte da filha e o polimorfismo. Use ponteiros/referências.\n\n**Contêineres de objetos polimórficos:** `std::vector<std::unique_ptr<Forma>>`.\n\n**`dynamic_cast`:** converte com verificação em tempo de execução (precisa de ao menos uma virtual).\n\n**Herança x composição:** prefira composição quando não for claramente "é um". **Interfaces** em C++ = classes abstratas só com virtuais puras.',
+    casos:
+      '**Caso 1 — lista de formas.**\n`std::vector<std::unique_ptr<Forma>>` com círculos e retângulos; um laço soma `f->area()`.\n\n**Caso 2 — sem destrutor virtual.**\n`Forma* f = new Circulo(...); delete f;` não chama o destrutor de `Circulo`, vazando recursos.\n\n**Caso 3 — fatiamento.**\n`Forma f = circulo;` perde a parte do círculo e `f.area()` não é a do círculo.',
+  },
 });

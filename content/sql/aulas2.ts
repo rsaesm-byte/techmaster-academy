@@ -173,6 +173,14 @@ export const s06 = montar({
     ['JavaScript: DISTINCT lembra new Set(lista).', 'Python: drop_duplicates do pandas.'],
     'Tratar NULL corretamente evita relatórios com números errados.',
   ),
+  extra: {
+    contexto:
+      'Com `WHERE` você já filtra. Agora vem o **refinamento**: tirar repetições, testar listas, tratar valores ausentes e deixar a consulta legível.',
+    fundamentos:
+      "**DISTINCT:** remove linhas repetidas do resultado. `SELECT DISTINCT cidade FROM clientes;`\n\n**IN / NOT IN:** testa se o valor está numa lista. `WHERE cidade IN ('SP','RJ','MG')` equivale a vários `OR`.\n- **Cuidado com `NOT IN` e NULL:** se a lista tiver NULL, o resultado pode vir vazio.\n\n**NULL:** `IS NULL`, `IS NOT NULL`; `COALESCE(coluna, 'valor padrão')` substitui nulos.\n\n**Apelidos:** de colunas (`AS`) e de tabelas; úteis em resultados e junções.\n\n**Outros:** `BETWEEN`, `LIKE`, `CASE WHEN ... THEN ... ELSE ... END` (condicional dentro da consulta).\n\n**Dica:** formate em várias linhas, uma cláusula por linha; nomes claros.\n\n**Erros comuns:** `= NULL`; esquecer que DISTINCT vale para a **combinação** de colunas.",
+    casos:
+      "**Caso 1 — cidades atendidas.**\n`SELECT DISTINCT cidade FROM clientes;`\n\n**Caso 2 — telefone ausente.**\n`COALESCE(telefone, 'não informado')`.\n\n**Caso 3 — lista.**\n`WHERE status IN ('pago','enviado')`.",
+  },
 });
 
 export const s07 = montar({
@@ -334,6 +342,14 @@ export const s07 = montar({
     ],
     'Perguntas como "quais clientes compraram mais de 10 vezes" são HAVING.',
   ),
+  extra: {
+    contexto:
+      '`WHERE` filtra linhas, mas e se você quer filtrar **grupos** (ex.: cidades com mais de 10 clientes)? Para isso existe o `HAVING`.',
+    fundamentos:
+      '**Diferença-chave**\n- **WHERE:** filtra **linhas**, **antes** do agrupamento; não aceita funções de agregação.\n- **HAVING:** filtra **grupos**, **depois** do `GROUP BY`; aceita agregações.\n\n**Exemplo:** `SELECT cidade, COUNT(*) AS total FROM clientes GROUP BY cidade HAVING COUNT(*) > 10;`\n\n**Usando os dois:** `WHERE` primeiro reduz as linhas; `HAVING` depois filtra os grupos.\n`... WHERE ativo = 1 GROUP BY cidade HAVING COUNT(*) > 10;`\n\n**Ordem de escrita:** SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.\n\n**Alias:** em muitos bancos não se pode usar o apelido do SELECT no HAVING; repita a expressão.\n\n**Erros comuns:** usar `WHERE COUNT(*) > 10` (erro); filtrar no HAVING algo que poderia estar no WHERE (menos eficiente).',
+    casos:
+      '**Caso 1 — clientes frequentes.**\n`HAVING COUNT(*) >= 5`.\n\n**Caso 2 — vendas altas por vendedor.**\n`HAVING SUM(valor) > 10000`.\n\n**Caso 3 — WHERE com agregação.**\nDá erro; mova a condição para o HAVING.',
+  },
 });
 
 export const s08 = montar({
@@ -516,6 +532,14 @@ export const s08 = montar({
     ],
     'Descobrir "quem NÃO fez algo" é uma das perguntas de negócio mais valiosas.',
   ),
+  extra: {
+    contexto:
+      'O `INNER JOIN` descarta quem não tem par. Mas e os **clientes que nunca compraram**? O `LEFT JOIN` os mantém, preenchendo com NULL o que falta.',
+    fundamentos:
+      '**LEFT JOIN:** traz **todas as linhas da tabela da esquerda** e, quando existe correspondência, os dados da direita; quando não, **NULL**.\n`SELECT c.nome, p.id FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id;`\n\n**Achar quem não tem par (anti-join):** filtre por NULL da direita.\n`... LEFT JOIN pedidos p ON p.cliente_id = c.id WHERE p.id IS NULL;` → clientes **sem pedidos**.\n\n**Resumo dos joins**\n- **INNER:** só correspondências.\n- **LEFT:** todos da esquerda + correspondências.\n- **RIGHT:** todos da direita (é o LEFT com as tabelas trocadas).\n- **FULL:** todos dos dois lados.\n\n**Contagem com LEFT JOIN:** `COUNT(p.id)` (conta só os existentes) em vez de `COUNT(*)` (contaria 1 para quem não tem pedido).\n\n**Armadilha:** filtro na tabela da direita **no WHERE** transforma o LEFT em INNER; ponha a condição no `ON`.',
+    casos:
+      "**Caso 1 — clientes sem compras.**\nLEFT JOIN + `WHERE p.id IS NULL`.\n\n**Caso 2 — pedidos por cliente, incluindo zero.**\n`COUNT(p.id)` com `GROUP BY c.id`.\n\n**Caso 3 — filtro no lugar errado.**\n`WHERE p.status = 'pago'` elimina os clientes sem pedidos; use no ON.",
+  },
 });
 
 export const s09 = montar({
@@ -691,6 +715,14 @@ export const s09 = montar({
     ],
     'Todo cadastro e edição em um app vira INSERT e UPDATE no banco.',
   ),
+  extra: {
+    contexto:
+      'Até aqui você **lia** dados. Agora vai **criar e alterar** registros com `INSERT` e `UPDATE`. É poderoso, e por isso exige cuidado.',
+    fundamentos:
+      "**INSERT:** `INSERT INTO clientes (nome, cidade) VALUES ('Ana', 'Campinas');`\n- **Liste as colunas** (não dependa da ordem da tabela).\n- Várias linhas: `VALUES (...), (...)`.\n- Colunas omitidas recebem **DEFAULT** ou NULL (se permitido).\n- Respeita **constraints** (NOT NULL, UNIQUE, chave estrangeira).\n\n**UPDATE:** `UPDATE produtos SET preco = preco * 1.1 WHERE categoria = 'bebidas';`\n- Pode alterar várias colunas: `SET a = 1, b = 2`.\n- **SEM WHERE, altera TODAS as linhas.**\n\n**Boas práticas de segurança**\n1. **Teste com SELECT** usando o mesmo WHERE antes do UPDATE.\n2. Use **transação** (`BEGIN` ... `ROLLBACK`/`COMMIT`) quando possível.\n3. Confira o número de linhas afetadas.\n4. Faça **backup** antes de mudanças grandes.\n\n**Erros comuns:** UPDATE sem WHERE; tipos incompatíveis; violar a chave estrangeira.",
+    casos:
+      "**Caso 1 — novo cliente.**\n`INSERT INTO clientes (nome, cidade) VALUES ('Bia','SP');`\n\n**Caso 2 — reajuste.**\n`UPDATE produtos SET preco = preco * 1.05 WHERE id = 7;`\n\n**Caso 3 — esqueceu o WHERE.**\nTodos os preços mudaram. Por isso o ensaio com SELECT.",
+  },
 });
 
 export const s10 = montar({
@@ -871,4 +903,12 @@ export const s10 = montar({
     ],
     'Muitos incidentes reais vieram de um DELETE ou UPDATE rodado sem WHERE.',
   ),
+  extra: {
+    contexto:
+      '`DELETE` remove dados e, sem cuidado, **apaga tudo de uma vez**. A regra desta aula pode salvar seu emprego: **sempre confirme o WHERE antes de executar**.',
+    fundamentos:
+      "**DELETE:** `DELETE FROM pedidos WHERE status = 'cancelado';`\n- **SEM WHERE, apaga todas as linhas** da tabela.\n\n**Protocolo de segurança**\n1. Escreva **primeiro um SELECT** com o mesmo WHERE e veja **quais linhas** serão afetadas e **quantas**.\n2. Troque `SELECT *` por `DELETE`.\n3. Execute dentro de **transação** (`BEGIN`), confira as linhas afetadas, depois `COMMIT` ou `ROLLBACK`.\n4. Tenha **backup**.\n\n**Chaves estrangeiras:** não dá para apagar um cliente que possui pedidos (a menos que haja `ON DELETE CASCADE`, que **apaga em cascata**: cuidado).\n\n**Alternativas seguras**\n- **Exclusão lógica (soft delete):** coluna `ativo`/`excluido_em` e `UPDATE` em vez de apagar.\n- **Arquivar** em outra tabela.\n\n**DELETE x TRUNCATE x DROP:** DELETE remove linhas (com WHERE, pode desfazer em transação); **TRUNCATE** esvazia a tabela rapidamente; **DROP** apaga a tabela inteira.\n\n**Permissões:** limite quem pode executar DELETE em produção.",
+    casos:
+      '**Caso 1 — limpar cancelados.**\nConferir com SELECT, depois DELETE com o mesmo WHERE.\n\n**Caso 2 — esqueceu o WHERE.**\nTabela vazia; a restauração do backup salva.\n\n**Caso 3 — cliente com pedidos.**\nO banco impede (chave estrangeira); apague os pedidos antes ou use exclusão lógica.',
+  },
 });

@@ -177,4 +177,12 @@ export const py15 = montar({
     profissional:
       'Quem conhece a biblioteca padrão escreve scripts rápidos e com poucas dependências.',
   },
+  extra: {
+    contexto:
+      'A biblioteca padrão do Python já resolve problemas comuns: ler JSON, trabalhar com datas, contar itens, buscar padrões em texto. Conhecer essas ferramentas evita reinventar a roda e instalar pacotes desnecessários.',
+    fundamentos:
+      '**json:** formato de troca de dados (APIs, configurações).\n- `json.loads(texto)` → objeto Python; `json.dumps(obj, indent=2)` → texto.\n- `json.load(arquivo)` / `json.dump(obj, arquivo)`.\n\n**datetime:** datas e horas.\n- `datetime.now()`, `date.today()`.\n- Formatar: `agora.strftime("%d/%m/%Y")`; ler: `datetime.strptime("25/12/2026", "%d/%m/%Y")`.\n- `timedelta(days=7)` para somar/subtrair; a diferença entre datas é um `timedelta`.\n\n**collections**\n- `Counter(lista)` conta ocorrências; `.most_common(3)`.\n- `defaultdict(list)` cria valor padrão automaticamente.\n- `deque` para filas eficientes.\n\n**re (expressões regulares):** padrões em texto.\n- `re.search(r"\\d{3}-\\d{4}", texto)` acha; `re.findall` lista todas; `re.sub` substitui.\n- Use **strings brutas** (`r"..."`) para não duplicar barras.\n\n**Outras úteis:** `pathlib`, `random`, `statistics`, `itertools`, `logging`, `argparse`.\n\n**Regra:** antes de instalar um pacote, procure se a biblioteca padrão já resolve.',
+    casos:
+      '**Caso 1 — contar palavras.**\n`Counter(texto.lower().split()).most_common(3)` mostra as 3 mais frequentes.\n\n**Caso 2 — prazo em 30 dias.**\n`date.today() + timedelta(days=30)`.\n\n**Caso 3 — extrair e-mails.**\n`re.findall(r"[\\w.]+@[\\w.]+", texto)` devolve os endereços do texto.',
+  },
 });

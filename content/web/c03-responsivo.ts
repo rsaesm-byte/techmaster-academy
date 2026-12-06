@@ -183,4 +183,12 @@ export const cs08 = montar({
     ],
     profissional: 'Mais da metade do tráfego web vem do celular: responsividade é requisito.',
   },
+  extra: {
+    contexto:
+      'Mais da metade dos acessos é por celular. Um site que só funciona no desktop perde usuários. Mobile-first é a abordagem para começar pelo mais restrito e **acrescentar** conforme a tela cresce, resultando em CSS mais simples e leve.',
+    fundamentos:
+      '**Fundamentos**\n1. **Meta viewport** no `<head>` (sem ele o celular finge ser uma tela de desktop).\n2. **Mobile-first:** estilos base para telas pequenas; use `min-width` nas media queries para ampliar.\n`@media (min-width: 48rem) { ... }`\n3. **Pontos de quebra pelo conteúdo:** quebre onde o layout **piora**, não por aparelhos específicos. Use `em`/`rem`.\n\n**Ferramentas**\n- **Layout fluido:** `%`, `fr`, `minmax()`, `auto-fit`, `flex-wrap`.\n- **Tipografia fluida:** `clamp()`.\n- **Imagens responsivas:** `max-width: 100%; height: auto;`, `srcset`/`sizes`, `<picture>` para versões diferentes, `loading="lazy"`.\n- **Container queries** (aula adiante) adaptam o **componente** ao espaço do contêiner.\n\n**Toque x mouse**\n- Alvos de toque de pelo menos **44×44 px**.\n- Não dependa de `:hover`; `@media (hover: hover)` e `(pointer: coarse)` ajudam.\n\n**Preferências do usuário:** `prefers-color-scheme`, `prefers-reduced-motion`.\n\n**Testar:** modo dispositivo do navegador **e** aparelhos reais; teste rotação, zoom e fonte maior.\n\n**Desempenho:** menos CSS/JS e imagens leves importam muito em conexões móveis.',
+    casos:
+      '**Caso 1 — menu.**\nNo celular, itens em coluna (ou botão de menu); a partir de 48rem, em linha com Flexbox.\n\n**Caso 2 — imagem estourando.**\nSem `max-width: 100%`, uma imagem de 1200 px gera rolagem lateral no celular.\n\n**Caso 3 — botões pequenos.**\nLinks de 20 px de altura são difíceis de tocar. Aumente a área com padding.',
+  },
 });

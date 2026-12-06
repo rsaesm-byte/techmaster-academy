@@ -171,4 +171,12 @@ export const cx11 = montar({
     disciplinas: ['Java: generics.', 'C#: generics.', 'Estruturas de Dados: contêineres.'],
     profissional: 'A biblioteca padrão do C++ é um grande conjunto de templates.',
   },
+  extra: {
+    contexto:
+      'Templates deixam você escrever **uma vez** uma função ou classe que funciona para **vários tipos**, sem perder velocidade nem checagem de tipos. Toda a biblioteca padrão (`vector`, `map`, `sort`) é feita com templates.',
+    fundamentos:
+      '**Template de função:** `template <typename T> T maior(T a, T b) { return a > b ? a : b; }`\n- `maior(3, 5)` e `maior(2.5, 1.0)`: o compilador **deduz** `T` e gera uma versão para cada tipo usado (**instanciação**).\n- Explícito: `maior<double>(3, 5)`.\n\n**Template de classe:** `template <typename T> class Caixa { T valor_; public: explicit Caixa(T v) : valor_(std::move(v)) {} T get() const { return valor_; } };` e uso `Caixa<int> c(5);`.\n\n**Como funciona:** resolvido em **tempo de compilação**, sem custo em execução. A definição precisa estar visível onde é usada: normalmente **no cabeçalho**.\n\n**Restrições (C++20 concepts):** `template <typename T> requires std::integral<T>`, ou `std::integral auto x`. Mensagens de erro ficam muito mais claras.\n\n**Erros longos:** sem concepts, usar um tipo que não suporta `>` gera mensagens enormes; leia a **primeira** linha.\n\n**Especialização:** versão própria para um tipo específico (use com moderação).\n\n**`auto` em parâmetros (C++20):** `auto soma(auto a, auto b)` é um template abreviado.\n\n**Quando usar:** algoritmos e contêineres genéricos. **Quando não:** se um único tipo basta ou se a herança resolve melhor.',
+    casos:
+      '**Caso 1 — função genérica.**\n`maior` serve para `int`, `double` e `std::string` sem reescrever.\n\n**Caso 2 — contêiner próprio.**\n`Pilha<T>` guarda qualquer tipo usando `std::vector<T>` por dentro.\n\n**Caso 3 — erro de tipo.**\n`maior(1, 2.5)` falha na dedução (dois tipos diferentes). Use `maior<double>(1, 2.5)`.',
+  },
 });

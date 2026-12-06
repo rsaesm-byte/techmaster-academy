@@ -206,4 +206,12 @@ export const j11 = montar({
     profissional:
       'Separar estado de interface é a base de apps escaláveis e é o que se pede em entrevistas de front-end.',
   },
+  extra: {
+    contexto:
+      'Em qualquer app, a tela é um reflexo dos dados. Se o **estado** (os dados) está bem modelado, a interface fica simples e previsível; se está bagunçado, nascem bugs. Modelar o estado é a decisão mais importante do projeto.',
+    fundamentos:
+      '**Estado:** todos os dados que o app precisa lembrar para desenhar a tela (lista de tarefas, filtro ativo, texto digitado).\n\n**Princípio: uma única fonte de verdade**\nGuarde o estado em **um lugar**, e **derive** o resto. Ex.: guarde `tarefas` e `filtro`; **calcule** as visíveis e o contador, em vez de guardá-los também (evita dessincronia).\n\n**Fluxo recomendado**\n1. **Estado** (dados).\n2. **Ações** (funções que alteram o estado: adicionar, concluir, remover).\n3. **Renderização** (função que lê o estado e desenha a tela).\n4. **Eventos** chamam ações e depois **renderizam de novo**.\n\n**Modelagem**\n- Cada tarefa: `{ id, titulo, feita }`. **IDs únicos e estáveis** (`crypto.randomUUID()` ou contador), nunca o índice.\n- Ações **imutáveis** (criar novos arrays/objetos).\n\n**Validação:** regras (título não vazio) ficam nas **ações**, não espalhadas pela interface.\n\n**Esboço:** `let estado = { tarefas: [], filtro: "todas" };` `function adicionar(t) { estado = { ...estado, tarefas: [...estado.tarefas, t] }; renderizar(); }`\n\n**Benefício:** a tela pode mudar sem mexer na lógica, e a lógica é testável sem navegador.',
+    casos:
+      '**Caso 1 — valor derivado.**\nEm vez de guardar `quantidadePendentes`, calcule `tarefas.filter(t => !t.feita).length` ao renderizar.\n\n**Caso 2 — ID por índice.**\nRemover um item desloca os índices e as ações passam a atingir a tarefa errada. Use ID único.\n\n**Caso 3 — lógica separada.**\n`concluir(id)` é testável como função pura, sem DOM.',
+  },
 });

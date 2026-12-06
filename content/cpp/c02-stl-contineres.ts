@@ -169,4 +169,12 @@ export const cx12 = montar({
     ],
     profissional: 'Dominar a STL é o que separa o C++ moderno do C com classes.',
   },
+  extra: {
+    contexto:
+      'A STL (Standard Template Library) traz contêineres e algoritmos prontos, testados e otimizados. Escolher o contêiner certo muda muito a velocidade e a clareza do programa.',
+    fundamentos:
+      '**Contêineres principais**\n- **`std::vector`:** padrão para sequências; acesso por índice O(1), inserir no fim O(1) amortizado.\n- **`std::array`:** tamanho fixo.\n- **`std::deque`:** inserção rápida nas duas pontas.\n- **`std::list`:** inserção no meio O(1) com iterador, mas sem acesso por índice e pouco amigável ao cache.\n- **`std::map` / `std::set`:** ordenados (árvore), busca O(log n).\n- **`std::unordered_map` / `std::unordered_set`:** tabela hash, busca média O(1), sem ordem.\n\n**Uso de `map`:** `m["ana"] = 10;` (cria se não existir; cuidado ao apenas **consultar**); `m.find(k)`, `m.count(k)`, `m.contains(k)` (C++20), `m.at(k)` lança se ausente.\n- Percorrer: `for (const auto& [chave, valor] : m)` (structured bindings C++17).\n\n**Algoritmos (`<algorithm>`, `<numeric>`):** `sort`, `find`, `find_if`, `count_if`, `transform`, `copy`, `remove_if`, `accumulate`, `min_element`, `reverse`, `unique`.\n- Idioma **erase-remove**: `v.erase(std::remove_if(...), v.end());` (ou `std::erase_if` em C++20).\n\n**Regra prática:** comece com `vector`; só troque se medir ou se o problema pedir (busca por chave → `unordered_map`).\n\n**Complexidade:** conhecer Big-O ajuda a escolher.\n\n**`std::pair` e `std::tuple`:** agrupar valores.',
+    casos:
+      '**Caso 1 — contagem de palavras.**\n`std::unordered_map<std::string,int> freq; for (auto& p : palavras) ++freq[p];`.\n\n**Caso 2 — remover itens.**\n`std::erase_if(v, [](int x){ return x < 0; });` remove todos os negativos.\n\n**Caso 3 — armadilha do operador `[]`.**\n`if (m["x"] == 0)` **insere** a chave "x". Para só consultar use `find` ou `contains`.',
+  },
 });

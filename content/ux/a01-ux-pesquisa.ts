@@ -189,4 +189,12 @@ export const ux01 = montar({
     profissional:
       'Empresas que investem em UX costumam ter menos retrabalho e clientes mais satisfeitos.',
   },
+  extra: {
+    contexto:
+      'UX (experiência do usuário) é o que a pessoa **sente e consegue fazer** ao usar um produto. Bom UX começa **entendendo os usuários**, e não opinando sobre o que "parece bom".',
+    fundamentos:
+      '**UX x UI:** UI é a **aparência** (botões, cores, telas); **UX** é a experiência completa (facilidade, utilidade, emoção, resultado).\n\n**Princípio:** você **não é o usuário**. Pesquisar evita construir o que ninguém precisa.\n\n**Métodos de pesquisa**\n- **Qualitativos** (o *porquê*): **entrevistas**, observação, testes de usabilidade, diário de uso.\n- **Quantitativos** (o *quanto*): pesquisas (surveys), analytics, testes A/B.\n- **Entrevista:** perguntas **abertas** e sobre **comportamento passado** ("conte a última vez que..."), sem induzir.\n\n**Artefatos**\n- **Persona:** perfil representativo baseado em **dados reais**.\n- **Jornada do usuário:** etapas, ações, emoções e **pontos de dor**.\n- **Mapa de empatia**, **cenários**, **jobs to be done**.\n\n**Processo:** descobrir → definir o problema → idear → prototipar → testar (**Design Thinking** / Double Diamond).\n\n**Erros comuns:** perguntar "você usaria?" (opinião vale pouco), pesquisar só com amigos, ignorar os dados que contrariam a ideia.\n\n**Foco:** resolver o problema da pessoa de forma simples.',
+    casos:
+      '**Caso 1 — app de entregas.**\nA entrevista revela que o maior problema é não saber o horário de chegada, não o cardápio.\n\n**Caso 2 — pergunta induzida.**\n"Você não acha o app confuso?" x "Como foi achar o seu pedido?".\n\n**Caso 3 — persona inventada.**\nSem dados, é estereótipo; baseie-se em pesquisa.',
+  },
 });

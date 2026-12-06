@@ -170,4 +170,12 @@ export const cx06 = montar({
     ],
     profissional: 'Os erros de memória são grande parte das falhas de segurança.',
   },
+  extra: {
+    contexto:
+      'Ponteiros são a ferramenta mais poderosa e perigosa do C++: dão acesso direto à memória. Entendê-los é essencial para ler código existente, evitar travamentos e compreender o que as abstrações modernas fazem por baixo.',
+    fundamentos:
+      '**Memória:** cada variável ocupa posições com um **endereço**. **Ponteiro** é uma variável que **guarda um endereço**.\n- `int x = 10; int* p = &x;` (`&x` = endereço de `x`).\n- **Desreferenciar:** `*p` acessa o valor; `*p = 20;` altera `x`.\n- **`nullptr`:** ponteiro que não aponta para nada; **desreferenciá-lo é erro**. Verifique antes: `if (p) { ... }`.\n- **Aritmética de ponteiros:** `p + 1` avança o tamanho do tipo; arrays decaem para ponteiros.\n\n**Pilha (stack) x heap**\n- **Pilha:** variáveis locais; criadas e destruídas automaticamente.\n- **Heap:** memória alocada manualmente com `new`/`delete`; vive até você liberar.\n- `int* q = new int(5); ... delete q;`; `new int[10]` com `delete[]`.\n\n**Bugs clássicos**\n1. **Vazamento de memória:** `new` sem `delete`.\n2. **Ponteiro pendente (dangling):** usar memória já liberada.\n3. **Dupla liberação (double free).**\n4. **Estouro de buffer:** escrever além do array.\n5. **Ponteiro não inicializado.**\n\n**Ponteiro x referência:** referência é mais segura (não nula, não reatribuível); ponteiro é mais flexível.\n\n**Ferramentas:** AddressSanitizer (`-fsanitize=address`) e Valgrind detectam esses erros.\n\n**Regra moderna:** **evite `new/delete` diretos**; use contêineres e **ponteiros inteligentes**.',
+    casos:
+      '**Caso 1 — alterar via ponteiro.**\n`void zerar(int* p) { if (p) *p = 0; }` altera a variável do chamador.\n\n**Caso 2 — vazamento.**\n`new` dentro de um laço sem `delete` consome memória a cada volta.\n\n**Caso 3 — dangling.**\n`delete p; *p = 1;` usa memória liberada. Defina `p = nullptr;` após liberar.',
+  },
 });

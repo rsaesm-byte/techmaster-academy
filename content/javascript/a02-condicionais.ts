@@ -194,4 +194,12 @@ export const j02 = montar({
     profissional:
       'A maior parte da lógica de negócio (descontos, permissões, validações) é feita de condicionais. Escrever condições claras evita erros caros em produção.',
   },
+  extra: {
+    contexto:
+      'Páginas e apps tomam decisões o tempo todo: mostrar ou esconder, validar, escolher mensagem. Condicionais e comparações em JavaScript têm armadilhas de tipo que valem ser conhecidas desde o início.',
+    fundamentos:
+      '**if / else if / else**\n`if (idade >= 18) { ... } else if (idade >= 16) { ... } else { ... }`\n\n**Comparação:** `===`, `!==`, `<`, `>`, `<=`, `>=`.\n**Lógicos:** `&&` (E), `||` (OU), `!` (NÃO). Têm **curto-circuito** e devolvem um dos operandos:\n- `nome || "visitante"` usa o padrão se `nome` for falsy.\n- `usuario && usuario.nome` evita erro se `usuario` for nulo.\n\n**Operador ternário:** `const msg = logado ? "Bem-vindo" : "Entre";`.\n\n**Nullish `??`:** só usa o padrão se for `null`/`undefined` (mantém `0` e `""`): `quantidade ?? 1`.\n**Encadeamento opcional `?.`:** `usuario?.endereco?.cidade` não quebra se algo for nulo.\n\n**switch:** `switch (dia) { case "sab": ... break; default: ... }`; lembre do `break`.\n\n**Truthy/falsy em condições:** `if (lista.length)` testa se não está vazia.\n\n**Armadilha:** `if (x = 5)` atribui; use `===`.',
+    casos:
+      '**Caso 1 — valor padrão.**\n`const qtd = entrada ?? 1;` mantém 0 se o usuário digitou 0; com `||` viraria 1.\n\n**Caso 2 — evitar erro com dado ausente.**\n`pedido?.cliente?.nome` devolve `undefined` em vez de lançar `TypeError`.\n\n**Caso 3 — falsy confuso.**\n`if (saldo)` trata 0 como falso. Se 0 é válido, compare explicitamente.',
+  },
 });

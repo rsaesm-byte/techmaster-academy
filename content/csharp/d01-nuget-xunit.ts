@@ -168,4 +168,12 @@ export const cz16 = montar({
     ],
     profissional: 'Testes automatizados são requisito em equipes profissionais.',
   },
+  extra: {
+    contexto:
+      'Projetos reais usam bibliotecas de terceiros e precisam de testes que protejam o comportamento. NuGet gerencia pacotes; xUnit é o framework de testes mais usado em .NET.',
+    fundamentos:
+      '**Solução e projetos**\n- **Solução (`.sln`)** reúne projetos: `Api`, `Dominio`, `Testes`. `dotnet new sln`, `dotnet sln add ...`.\n- **Referências entre projetos:** `dotnet add reference`.\n- O `.csproj` lista alvo (`net8.0`), pacotes e opções (`Nullable`, `ImplicitUsings`).\n\n**NuGet**\n- Repositório de pacotes: `dotnet add package Serilog`, `dotnet list package --outdated`.\n- **Versionamento semântico:** major.minor.patch; fixe versões e atualize com cuidado.\n- Avalie **licença, manutenção e segurança** dos pacotes (`dotnet list package --vulnerable`).\n\n**xUnit**\n- `[Fact]` teste simples; `[Theory]` + `[InlineData(2, 3, 5)]` roda com vários dados.\n- **Asserções:** `Assert.Equal(esperado, atual)`, `Assert.True`, `Assert.Throws<ArgumentException>(() => ...)`.\n- Rode com `dotnet test`.\n\n**Boas práticas de teste**\n1. **Arrange–Act–Assert.**\n2. Nome que descreve comportamento: `Sacar_ComSaldoInsuficiente_LancaExcecao`.\n3. Um conceito por teste; independentes e rápidos.\n4. Teste **limites e erros**.\n5. **Mocks** (Moq/NSubstitute) para dependências externas; interfaces facilitam.\n6. **Cobertura** (coverlet) mostra lacunas.\n\n**CI:** execute `dotnet build` e `dotnet test` a cada commit.',
+    casos:
+      '**Caso 1 — teste de regra.**\n`Assert.Throws<InvalidOperationException>(() => conta.Sacar(500))` com saldo 100.\n\n**Caso 2 — vários valores.**\n`[Theory]` com `[InlineData(0, 0)]`, `[InlineData(100, 10)]` cobre limites com um teste.\n\n**Caso 3 — pacote vulnerável.**\n`dotnet list package --vulnerable` mostra a biblioteca com falha conhecida; atualize antes de publicar.',
+  },
 });

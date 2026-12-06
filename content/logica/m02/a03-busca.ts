@@ -46,6 +46,8 @@ export const m02a03: AulaEntrada = {
     },
     {
       id: 'exp-simples',
+      maisInfo:
+        'Procurar um valor em uma lista é uma das tarefas mais comuns em computação. A escolha do algoritmo de busca muda **muito** o tempo gasto quando os dados são grandes.',
       tipo: 'explicacao',
       nivel: 'simples',
       titulo: 'Duas formas de procurar',
@@ -87,6 +89,8 @@ export const m02a03: AulaEntrada = {
     },
     {
       id: 'exp-tecnica',
+      maisInfo:
+        '**Busca linear:** compara elemento por elemento do início ao fim.\n- Funciona em **qualquer** vetor (ordenado ou não).\n- No pior caso olha **todos os n** elementos.\n\n**Busca binária:** exige vetor **ordenado**. Olha o **meio**; se o valor é menor, descarta a metade de cima; se maior, a de baixo; repete.\n- Cada passo **divide por dois**: 1.000.000 de elementos em cerca de **20 comparações**.\n\n**Passos da binária:** `inicio`, `fim`, `meio = (inicio + fim) div 2`; compare `v[meio]` com o alvo e ajuste `inicio` ou `fim`; pare quando achar ou quando `inicio > fim`.\n\n**Comparação (n = 1.000.000, pior caso):** linear ≈ 1.000.000; binária ≈ 20.\n\n**Quando usar:** linear para listas pequenas ou desordenadas; binária para listas grandes **já ordenadas** (ou que serão buscadas muitas vezes).\n\n**Erros comuns:** usar binária em vetor **desordenado** (resultado errado); erro no cálculo do meio; laço infinito por não ajustar `inicio/fim`.\n\n**Complexidade:** linear O(n), binária O(log n).',
       tipo: 'explicacao',
       nivel: 'tecnica',
       titulo: 'Como escrever cada uma',
@@ -112,6 +116,8 @@ export const m02a03: AulaEntrada = {
     },
     {
       id: 'exemplo',
+      maisInfo:
+        '**Caso 1 — achar um CPF numa lista pequena.**\nLinear resolve.\n\n**Caso 2 — dicionário de milhões de palavras.**\nBinária (a lista já está ordenada).\n\n**Caso 3 — binária em lista desordenada.**\nPode "não encontrar" um valor que existe. Ordene antes.',
       tipo: 'exemplo',
       titulo: 'Procurando o 23 com busca binária',
       codigo: {

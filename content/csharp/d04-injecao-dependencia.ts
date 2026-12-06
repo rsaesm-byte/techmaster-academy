@@ -168,4 +168,12 @@ export const cz19 = montar({
     disciplinas: ['Engenharia de Software: SOLID.', 'Java: Spring.', 'Arquitetura: camadas.'],
     profissional: 'O contêiner de DI está embutido em todo projeto ASP.NET Core.',
   },
+  extra: {
+    contexto:
+      'Código com dependências "fixas" (new em todo lugar) é difícil de testar e de mudar. A injeção de dependências (DI), nativa no ASP.NET Core, entrega a cada classe o que ela precisa e organiza a arquitetura em camadas claras.',
+    fundamentos:
+      '**Ideia:** uma classe **declara** do que depende (pelo construtor, normalmente como interface) e o **contêiner de DI** fornece a instância.\n`public class TarefaService(ITarefaRepositorio repo) { ... }`\n\n**Registro (`Program.cs`)**\n`builder.Services.AddScoped<ITarefaRepositorio, TarefaRepositorio>();`\n- **Tempos de vida:** **Transient** (nova a cada uso), **Scoped** (uma por requisição; padrão para `DbContext`), **Singleton** (uma para a aplicação, precisa ser **thread-safe**).\n- **Armadilha:** serviço singleton dependendo de scoped.\n\n**Benefícios:** baixo acoplamento, testes com **dublês** (fakes/mocks), troca de implementação sem alterar consumidores, configuração centralizada.\n\n**Arquitetura em camadas**\n- **Api** (controllers) → **Aplicação** (casos de uso/serviços) → **Domínio** (entidades e regras) ← **Infraestrutura** (EF, e-mail, APIs externas).\n- Dependências apontam **para o domínio**, que não conhece infraestrutura (**Clean/Hexagonal**).\n\n**Princípios SOLID:** responsabilidade única, aberto/fechado, substituição de Liskov, segregação de interfaces e **inversão de dependência**.\n\n**Padrões úteis:** Repositório, Unit of Work (o `DbContext` já é), Options (`IOptions<T>`), Mediator (MediatR).\n\n**Cuidado:** não crie camadas "por tradição"; simplicidade primeiro.',
+    casos:
+      '**Caso 1 — teste com falso.**\n`new TarefaService(new RepoEmMemoria())` testa a regra sem banco.\n\n**Caso 2 — troca de implementação.**\nRegistrar `EmailSmtp` em produção e `EmailFake` em desenvolvimento, sem mexer no serviço.\n\n**Caso 3 — tempo de vida errado.**\nUm `DbContext` Singleton compartilhado entre requisições causa erros de concorrência. Use Scoped.',
+  },
 });

@@ -198,4 +198,12 @@ export const pe08 = montar({
     profissional:
       'Quem monta assistentes para uma equipe escreve, sobretudo, um bom prompt de sistema.',
   },
+  extra: {
+    contexto:
+      'Você pode configurar **como a IA se comporta** antes mesmo da pergunta: com instruções de **sistema** e **papéis**. Isso garante tom, regras e limites consistentes em todas as respostas.',
+    fundamentos:
+      '**Prompt de sistema:** instruções de alto nível, fixas, que definem o comportamento (identidade, regras, estilo, limites). Em APIs é um campo separado (`system`); em apps, são as instruções personalizadas ou de um projeto.\n\n**Papéis (roles):** `system` (regras), `user` (pedido da pessoa), `assistant` (respostas anteriores do modelo).\n\n**Persona:** "Você é um engenheiro sênior que ensina iniciantes". Define vocabulário, profundidade e tom.\n- **Útil:** ajusta o nível e o estilo.\n- **Limite:** não dá conhecimento que o modelo não tem.\n\n**O que colocar no sistema**\n1. **Papel e objetivo.**\n2. **Regras e limites** (o que fazer e **não** fazer).\n3. **Tom e formato** padrão.\n4. **Como lidar com dúvida** ("se não souber, diga").\n5. **Escopo** (assuntos permitidos).\n\n**Boas práticas**\n- Seja **claro e conciso**; priorize as regras mais importantes.\n- **Explique o porquê** das regras: o modelo generaliza melhor.\n- **Teste** com entradas difíceis e tentativas de contorno.\n- **Não coloque segredos** no prompt de sistema (podem vazar).\n\n**Hierarquia:** instruções do sistema devem prevalecer, mas **não são infalíveis** contra manipulação.',
+    casos:
+      '**Caso 1 — tutor.**\nSistema: "Ensine passo a passo, sem dar o gabarito; peça que o aluno tente primeiro".\n\n**Caso 2 — suporte.**\nSistema com escopo: só responder sobre o produto; fora disso, indicar o canal humano.\n\n**Caso 3 — segredo no sistema.**\nChaves ou senhas no prompt podem ser extraídas. Mantenha-as fora.',
+  },
 });

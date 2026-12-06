@@ -190,4 +190,12 @@ export const j13 = montar({
     profissional:
       'Persistência é requisito de quase todo app. Saber a diferença entre guardar local e no servidor orienta boas decisões de arquitetura.',
   },
+  extra: {
+    contexto:
+      'Sem persistência, recarregar a página apaga tudo. Salvar no navegador faz o app lembrar os dados entre visitas, sem servidor. É a base para apps pessoais e para entender o que o armazenamento local pode (e não pode) fazer.',
+    fundamentos:
+      '**localStorage**\n- Guarda **pares chave → texto** no navegador, **sem prazo de validade**, por origem (site).\n- API: `localStorage.setItem(chave, valor)`, `getItem(chave)` (devolve `null` se não existe), `removeItem`, `clear()`.\n- **Só aceita strings:** converta com `JSON.stringify` ao salvar e `JSON.parse` ao ler.\n- Limite de poucos MB. É **síncrono** (não guarde volumes grandes).\n\n**sessionStorage:** igual, mas some ao fechar a aba.\n\n**Fluxo**\n1. Ao iniciar: `const salvo = localStorage.getItem("tarefas");` e `estado.tarefas = salvo ? JSON.parse(salvo) : [];`\n2. A cada mudança de estado: `localStorage.setItem("tarefas", JSON.stringify(estado.tarefas));`\n\n**Cuidados**\n- **Valide e proteja a leitura** com `try/catch` (dados corrompidos ou modo privado).\n- **Versione o formato** (`{ versao: 1, ... }`) para migrar depois.\n- **Não guarde dados sensíveis** (senhas, tokens): qualquer script da página lê o localStorage.\n- Os dados ficam **só naquele navegador/dispositivo**; limpar o cache os apaga: ofereça exportar/importar JSON.\n\n**Alternativas:** IndexedDB (dados maiores/estruturados), cookies (enviados ao servidor), e servidor/banco para sincronizar entre aparelhos.',
+    casos:
+      '**Caso 1 — lembrar tarefas.**\nSalve após cada alteração e carregue ao abrir: a lista sobrevive ao recarregar.\n\n**Caso 2 — dado corrompido.**\n`JSON.parse` falha em um valor estragado. O `try/catch` volta ao estado inicial em vez de quebrar o app.\n\n**Caso 3 — backup.**\nBotão "Exportar" baixa o JSON; "Importar" o lê e restaura, protegendo o usuário da perda de dados.',
+  },
 });

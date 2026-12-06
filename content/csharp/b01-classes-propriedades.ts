@@ -163,4 +163,12 @@ export const cz06 = montar({
     ],
     profissional: 'A orientação a objetos organiza sistemas grandes em partes pequenas.',
   },
+  extra: {
+    contexto:
+      'Classes modelam entidades (Cliente, Pedido, Tarefa). Em C#, **propriedades** substituem getters e setters e dão controle sobre como os dados são acessados. É a base de ASP.NET, Entity Framework e praticamente todo código profissional.',
+    fundamentos:
+      '**Classe e objeto:** a classe é o molde; `new` cria uma instância.\n`public class Cliente { public string Nome { get; set; } = ""; public int Idade { get; private set; } }`\n\n**Propriedades**\n- **Auto-implementada:** `public string Nome { get; set; }`.\n- Controle: `private set` (só a classe altera), `init` (só na criação/inicialização), `required` (obrigatória ao criar).\n- Com lógica: `public int Idade { get => _idade; set { if (value < 0) throw ...; _idade = value; } }`.\n- **Calculada:** `public bool Maior => Idade >= 18;`.\n\n**Campos:** `private readonly` para valores definidos no construtor.\n\n**Construtores:** `public Cliente(string nome, int idade) { Nome = nome; Idade = idade; }`; **primary constructors** em C# 12. **Inicializador de objeto:** `new Cliente { Nome = "Ana" }`.\n\n**Modificadores de acesso:** `public`, `private`, `protected`, `internal` (mesmo assembly).\n\n**Encapsulamento:** exponha o mínimo e **valide** na entrada.\n\n**`ToString()`:** sobrescreva para exibir; **`Equals`/`GetHashCode`** para comparação por valor.\n\n**Referências:** `Cliente a = ...; Cliente b = a;` apontam para o mesmo objeto; `null` = sem objeto (`NullReferenceException` ao usar).',
+    casos:
+      '**Caso 1 — idade protegida.**\n`Idade { get; private set; }` e um método `FazerAniversario()` que incrementa; ninguém de fora seta valor inválido.\n\n**Caso 2 — propriedade calculada.**\n`public decimal Total => Itens.Sum(i => i.Preco);` sempre reflete os itens atuais.\n\n**Caso 3 — `required`.**\n`required string Nome` obriga informar o nome ao criar: o compilador reclama se esquecer.',
+  },
 });

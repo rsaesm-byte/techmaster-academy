@@ -41,6 +41,8 @@ export const aula05: AulaEntrada = {
     },
     {
       id: 'exp-simples',
+      maisInfo:
+        'Repetição permite fazer algo **muitas vezes** sem escrever o mesmo código várias vezes. É o que faz computadores serem rápidos em tarefas repetitivas.',
       tipo: 'explicacao',
       nivel: 'simples',
       titulo: 'Repetir sem reescrever',
@@ -86,6 +88,8 @@ export const aula05: AulaEntrada = {
     },
     {
       id: 'exp-tecnica',
+      maisInfo:
+        '**Três estruturas**\n- **`para`** (contagem conhecida): `para i de 1 ate 10 faca ... fimpara`.\n- **`enquanto`** (testa **antes**; pode não executar nenhuma vez): `enquanto condição faca ... fimenquanto`.\n- **`repita ... ate`** (testa **depois**; executa **pelo menos uma vez**).\n\n**Elementos de um laço:** **inicialização**, **condição** de continuidade, **atualização** (mudança que leva ao fim).\n\n**Padrões muito usados**\n- **Contador:** `cont <- cont + 1`.\n- **Acumulador:** `soma <- soma + valor`.\n- **Maior/menor:** guarde o melhor até agora e compare.\n- **Validação de entrada:** repita até o valor ser aceitável.\n\n**Laço infinito:** a condição nunca se torna falsa (esqueceu de atualizar a variável). Sempre confirme que o laço **termina**.\n\n**Teste de mesa:** acompanhe as variáveis a cada volta.\n\n**Cuidado com o limite:** `de 1 ate n` executa n vezes; erros de "um a mais/menos" (*off-by-one*) são comuns.',
       tipo: 'explicacao',
       nivel: 'tecnica',
       titulo: 'Os três laços e quando usar cada um',
@@ -108,6 +112,8 @@ export const aula05: AulaEntrada = {
     },
     {
       id: 'exemplo',
+      maisInfo:
+        '**Caso 1 — soma de 1 a 100.**\nAcumulador `soma` e `para i de 1 ate 100`.\n\n**Caso 2 — validar senha.**\n`repita leia(senha) ate senha = correta`.\n\n**Caso 3 — laço infinito.**\n`enquanto i < 10` sem aumentar `i` nunca termina.',
       tipo: 'exemplo',
       titulo: 'Somar de 1 a 5 com um acumulador',
       codigo: {

@@ -193,4 +193,12 @@ export const ia03 = montar({
     profissional:
       'Um modelo que parece ótimo no laboratório mas não foi avaliado direito é um dos erros mais comuns em projetos de IA.',
   },
+  extra: {
+    contexto:
+      'Um modelo que acerta nos dados que já viu pode falhar no mundo real. Avaliar bem é o que separa um modelo útil de uma ilusão: **como saber se ele realmente aprendeu?**',
+    fundamentos:
+      '**Separar os dados:** **treino** (aprender) e **teste** (avaliar com dados que o modelo **nunca viu**). Muitas vezes há também **validação** (ajustar parâmetros).\n- Avaliar no mesmo dado do treino é como dar ao aluno a prova com o gabarito.\n\n**Overfitting x underfitting**\n- **Overfitting (sobreajuste):** decora o treino e erra em dados novos (modelo complexo demais).\n- **Underfitting:** simples demais, erra até no treino.\n- Sinal de overfitting: **ótimo no treino, ruim no teste**.\n\n**Métricas de classificação**\n- **Acurácia:** acertos / total. Enganosa com classes desbalanceadas (99% de e-mails não são fraude: um modelo que sempre diz "não fraude" tem 99%).\n- **Matriz de confusão:** verdadeiros/falsos positivos e negativos.\n- **Precisão:** dos que ele marcou como positivos, quantos eram. **Revocação (recall):** dos positivos reais, quantos achou.\n- **F1:** equilíbrio entre precisão e recall.\n\n**Escolha pela consequência do erro:** em diagnóstico médico, deixar escapar um doente (falso negativo) é pior; em filtro de spam, perder e-mail importante (falso positivo) é pior.\n\n**Validação cruzada:** repetir com divisões diferentes para resultado mais confiável.',
+    casos:
+      '**Caso 1 — fraude.**\nAcurácia de 99% com 1% de fraudes pode ser um modelo inútil. Veja o recall.\n\n**Caso 2 — overfitting.**\n99% no treino e 70% no teste: decorou. Simplifique ou use mais dados.\n\n**Caso 3 — vazamento.**\nNormalizar usando todos os dados antes de dividir "vaza" informação do teste para o treino.',
+  },
 });

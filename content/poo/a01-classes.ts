@@ -195,4 +195,12 @@ export const o01 = montar({
     profissional:
       'Quase todo sistema corporativo (Java, C#, Python, TypeScript) é organizado em classes e objetos.',
   },
+  extra: {
+    contexto:
+      'Programação Orientada a Objetos organiza o código imitando coisas do mundo real: cada **objeto** junta **dados e comportamentos**. É a base de Java, C#, Python, C++ e da maioria dos sistemas.',
+    fundamentos:
+      '**Classe:** o **molde/planta** (define atributos e métodos). **Objeto (instância):** algo criado a partir da classe (a casa construída da planta).\n\n**Atributos:** dados do objeto (`nome`, `saldo`). **Métodos:** ações (`depositar()`, `sacar()`).\n**Construtor:** método especial que inicializa o objeto ao criá-lo.\n\n**Exemplo (conceitual)**\n`class Conta { titular; saldo; depositar(valor) {...} }`\n`c1 = new Conta("Ana", 100)`, `c2 = new Conta("Bruno", 50)`: dois objetos, cada um com **seus próprios dados**.\n\n**Estado e comportamento:** o estado (valores dos atributos) muda por meio dos métodos.\n\n**`this`/`self`:** referência ao próprio objeto.\n\n**Membros de classe (static):** pertencem à classe, não a cada objeto (um contador de contas criadas).\n\n**Por que usar:** organização, reuso, manutenção mais fácil, modelagem próxima do problema.\n\n**Como encontrar classes:** os **substantivos** do problema (Cliente, Pedido) viram classes; os **verbos**, métodos.\n\n**Cuidado:** nem tudo precisa ser classe; funções simples também são válidas.',
+    casos:
+      '**Caso 1 — Conta bancária.**\nCada objeto guarda o próprio saldo; depositar em `c1` não altera `c2`.\n\n**Caso 2 — Produto.**\nAtributos nome e preço; método `aplicarDesconto(%)`.\n\n**Caso 3 — contador de instâncias.**\nAtributo estático que cresce a cada `new` conta quantos objetos existem.',
+  },
 });

@@ -192,4 +192,12 @@ export const cs15 = montar({
     profissional:
       'Uma landing page bem feita é um ótimo item de portfólio para vagas de front-end.',
   },
+  extra: {
+    contexto:
+      'Este projeto fecha o curso: uma landing page responsiva baseada em um **design system** (cores, tipografia, espaçamento e componentes reutilizáveis). É o tipo de entrega que mostra domínio real de CSS.',
+    fundamentos:
+      '**Estrutura da landing page**\n1. **Hero:** título, subtítulo e chamada para ação (CTA).\n2. **Benefícios:** 3–4 cartões.\n3. **Prova/Detalhes:** depoimentos, números ou etapas.\n4. **Preços ou formulário de contato.**\n5. **Rodapé.**\n\n**Design system mínimo**\n- **Tokens (variáveis):** cores (primária, neutros, estados), escala de tipografia, escala de espaçamento (4, 8, 16, 24, 32), raios e sombras.\n- **Componentes:** botão (primário/secundário), cartão, campo de formulário, cabeçalho/navegação.\n- **Regras:** contraste ≥ 4,5:1, foco visível, alvos de toque ≥ 44 px.\n\n**Técnicas a aplicar**\n- Mobile-first com Grid + Flexbox.\n- `clamp()` para tipografia fluida; `auto-fit/minmax` para galerias.\n- Modo escuro com variáveis; `prefers-reduced-motion`.\n- Arquitetura: `@layer` e nomes BEM.\n- Imagens com `width/height`, `loading="lazy"` e `srcset`.\n\n**Checklist de entrega**\n- Lighthouse ≥ 90 em acessibilidade e desempenho.\n- Teste de teclado completo; zoom 200%; 320 px sem rolagem lateral.\n- HTML validado; sem erros no console.\n- Publicado (GitHub Pages) com README e capturas.',
+    casos:
+      '**Caso 1 — botão como componente.**\n`.btn`, `.btn--secundario`, `.btn--grande` usam tokens; mudar a cor primária atualiza todos.\n\n**Caso 2 — escala de espaçamento.**\nEm vez de margens aleatórias, só valores `--esp-1..--esp-6`. O visual fica coerente.\n\n**Caso 3 — auditoria final.**\nO Lighthouse aponta contraste baixo no rodapé e imagem sem `alt`. Corrija, repita e anote a melhoria no README.',
+  },
 });

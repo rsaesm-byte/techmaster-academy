@@ -192,4 +192,12 @@ export const pe03 = montar({
     profissional:
       'Quem especifica bem recebe respostas úteis na primeira tentativa e economiza revisões.',
   },
+  extra: {
+    contexto:
+      'Clareza é a habilidade número 1 do prompt. Um pedido claro economiza tentativas: é a diferença entre "mais ou menos" e "exatamente o que eu queria".',
+    fundamentos:
+      '**Princípios**\n1. **Seja específico:** em vez de "um texto curto", "3 parágrafos de até 4 linhas".\n2. **Um pedido, uma tarefa:** tarefas misturadas confundem; divida em etapas.\n3. **Diga o que fazer** (melhor do que só o que evitar): "escreva em frases curtas" funciona melhor que "não escreva frases longas".\n4. **Defina termos ambíguos** ("bom", "simples", "profissional"): explique o que significam.\n5. **Dê o contexto necessário**, sem encher de irrelevâncias.\n6. **Critérios de sucesso:** "a resposta é boa se tiver X, Y e Z".\n7. **Permita dúvida:** "se faltar informação, pergunte antes".\n\n**Verbos fortes:** liste, compare, classifique, resuma em N pontos, reescreva para [público], explique passo a passo.\n\n**Evite:** pedidos longos e contraditórios, instruções escondidas no meio de parágrafos, adjetivos vagos.\n\n**Teste:** mostre o prompt a um colega. Se ele ficaria em dúvida sobre o que fazer, a IA também ficará.\n\n**Refine:** leia a resposta, identifique o que faltou e **ajuste o prompt**, não apenas repita.',
+    casos:
+      '**Caso 1 — vago x específico.**\n"Melhore este texto" x "Reescreva em tom formal, mantendo os fatos, em até 120 palavras".\n\n**Caso 2 — tarefas misturadas.**\n"Resuma, traduza e crie 5 perguntas" rende resultado irregular; faça em etapas.\n\n**Caso 3 — "profissional".**\nDefina: "frases curtas, sem gírias, tratamento por \'você\'".',
+  },
 });

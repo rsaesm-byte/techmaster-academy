@@ -204,4 +204,12 @@ export const j03 = montar({
     profissional:
       'Quase todo dado chega em forma de lista (usuários, pedidos, logs). Percorrer e acumular é o dia a dia de quem programa.',
   },
+  extra: {
+    contexto:
+      'Listas de dados estão em toda parte: produtos, mensagens, tarefas. Arrays guardam coleções e laços as percorrem. Também é a porta de entrada para os métodos funcionais que você usará todo dia.',
+    fundamentos:
+      '**Arrays:** `const nums = [10, 20, 30];`\n- Índices desde 0; `nums.length`; `nums[nums.length - 1]` é o último (ou `nums.at(-1)`).\n- Mutáveis, mesmo com `const`.\n- **Métodos que alteram:** `push`, `pop`, `shift`, `unshift`, `splice`, `sort`, `reverse`.\n- **Que não alteram:** `slice`, `concat`, `map`, `filter`, `includes`, `indexOf`.\n\n**Laços**\n- `for (let i = 0; i < nums.length; i++) { ... }`\n- **`for...of`:** valores — `for (const n of nums)` (preferido).\n- `for...in`: chaves de objetos (evite em arrays).\n- `while`, `do...while`; `break` e `continue`.\n- **`forEach`:** `nums.forEach(n => console.log(n))`.\n\n**Atenção**\n- `sort()` sem função ordena **como texto** (`[10, 2, 1]` vira `[1, 10, 2]`). Use `nums.sort((a, b) => a - b)`.\n- **Laços infinitos** travam a aba.\n- Alterar o array enquanto o percorre pode pular elementos.\n\n**Total de elementos:** `length`; para conferir se algo existe: `includes`.',
+    casos:
+      '**Caso 1 — somar.**\n`let total = 0; for (const n of nums) total += n;` → 60.\n\n**Caso 2 — ordenação numérica.**\n`[10, 2, 1].sort()` → `[1, 10, 2]` (como texto). Com `(a, b) => a - b` → `[1, 2, 10]`.\n\n**Caso 3 — achar um item.**\n`nums.includes(20)` → `true`; `nums.indexOf(99)` → `-1`.',
+  },
 });

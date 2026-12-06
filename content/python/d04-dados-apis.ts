@@ -175,4 +175,12 @@ export const py19 = montar({
     ],
     profissional: 'Engenharia de dados une limpeza de dados e serviços que os entregam.',
   },
+  extra: {
+    contexto:
+      'Duas tarefas muito frequentes: **analisar tabelas** (vendas, logs, cadastros) e **expor dados por uma API** para outros sistemas. pandas e FastAPI são as ferramentas mais usadas para isso e levam você direto ao mundo de dados e back-end.',
+    fundamentos:
+      '**pandas**\n- **DataFrame:** tabela com linhas e colunas. **Series:** uma coluna.\n- Ler/gravar: `pd.read_csv("vendas.csv")`, `df.to_csv(...)`, `read_excel`.\n- Explorar: `df.head()`, `df.info()`, `df.describe()`.\n- Selecionar: `df["preco"]`, `df[["nome","preco"]]`; filtrar: `df[df["preco"] > 100]`.\n- Criar coluna: `df["total"] = df["preco"] * df["qtd"]`.\n- Agrupar: `df.groupby("cidade")["total"].sum()`.\n- Limpar: `dropna()`, `fillna(0)`, `drop_duplicates()`, `astype(...)`.\n\n**API REST com FastAPI**\n- Rotas com decoradores: `@app.get("/clientes/{id}")`.\n- **Pydantic** valida automaticamente: `class Cliente(BaseModel):` com `nome: str` e `idade: int`. Entrada inválida gera erro 422 claro.\n- **Documentação automática** em `/docs` (Swagger).\n- Rode com `uvicorn main:app --reload`.\n\n**Códigos HTTP:** 200 OK, 201 criado, 404 não encontrado, 422 dados inválidos.\n\n**Boas práticas:** validar entradas, não expor dados sensíveis, separar lógica (funções) das rotas e testar com `TestClient`.',
+    casos:
+      '**Caso 1 — vendas por cidade.**\n`df.groupby("cidade")["total"].sum().sort_values(ascending=False)` mostra o ranking.\n\n**Caso 2 — limpar dados.**\n`df.dropna(subset=["cpf"])` remove linhas sem CPF; `drop_duplicates()` remove repetidas.\n\n**Caso 3 — endpoint com validação.**\nPOST em `/clientes` com `idade="abc"` recebe 422 automaticamente, sem escrever código de validação.',
+  },
 });

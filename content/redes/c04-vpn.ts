@@ -198,4 +198,12 @@ export const r09 = montar({
     ],
     profissional: 'Quem presta suporte a trabalho remoto resolve problemas de VPN o tempo todo.',
   },
+  extra: {
+    contexto:
+      'A **VPN** cria um "túnel" cifrado entre você e uma rede, mesmo passando pela internet. Permite trabalhar de casa como se estivesse no escritório ou proteger o tráfego em redes inseguras.',
+    fundamentos:
+      '**Ideia de túnel:** o pacote original é **encapsulado** e **cifrado** dentro de outro pacote que cruza a internet.\n\n**Tipos**\n- **Acesso remoto (cliente → empresa):** o funcionário se conecta à rede corporativa.\n- **Site a site:** liga duas redes (matriz e filial) permanentemente.\n- **VPN comercial:** protege o tráfego em redes públicas e esconde o IP do site (**não** dá anonimato total).\n\n**Protocolos:** **IPsec**, **OpenVPN**, **WireGuard** (moderno e rápido), SSL/TLS VPN.\n\n**Split tunneling x túnel total**\n- **Total:** todo o tráfego passa pela VPN (mais controle, mais carga).\n- **Split:** só o tráfego da empresa vai pelo túnel.\n\n**Boas práticas:** autenticação **multifator**, acesso por **menor privilégio**, atualizar o software de VPN, registrar acessos.\n\n**Problemas comuns:** conflito de faixa de IP (rede de casa igual à do escritório), MTU, firewall bloqueando, DNS interno não resolvendo.\n\n**Limites:** a VPN não protege contra malware nem contra site de phishing.',
+    casos:
+      '**Caso 1 — home office.**\nConecta à VPN e acessa o sistema interno.\n\n**Caso 2 — conflito de rede.**\nCasa 192.168.1.0/24 e escritório 192.168.1.0/24: rotas conflitam; mude uma das faixas.\n\n**Caso 3 — Wi-Fi de aeroporto.**\nVPN cifra o tráfego entre você e o servidor da VPN.',
+  },
 });

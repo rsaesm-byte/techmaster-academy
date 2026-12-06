@@ -187,4 +187,12 @@ export const o04 = montar({
     profissional:
       'Plugins, drivers e meios de pagamento são polimorfismo: o sistema só conhece o contrato.',
   },
+  extra: {
+    contexto:
+      'Polimorfismo ("muitas formas") permite tratar objetos **diferentes** de modo uniforme, cada um respondendo à sua maneira. É o que torna o código flexível e fácil de estender.',
+    fundamentos:
+      '**Ideia:** chamar o mesmo método em objetos diferentes e cada um executar a **sua** versão.\n`for (Forma f : formas) { f.area(); }` calcula corretamente círculos, retângulos e triângulos.\n\n**Como se obtém:** através de **herança + sobrescrita** ou de **interfaces**.\n\n**Interface:** um **contrato** (lista de métodos) sem implementação. Quem a implementa **promete** cumprir.\n- `interface Pagamento { processar(valor); }` → `Pix`, `Cartao`, `Boleto` implementam.\n- Uma classe pode implementar **várias** interfaces (herdar, em geral, de uma só classe).\n\n**Benefícios**\n1. **Extensibilidade:** adicione `Cripto` sem alterar o código que usa `Pagamento` (princípio **aberto/fechado**).\n2. **Menos `if/else`/`switch`** por tipo.\n3. **Testabilidade:** troque por implementações falsas (mocks).\n4. **Programar para a interface**, não para a implementação.\n\n**Tipos de polimorfismo:** de **subtipo** (acima), **sobrecarga** (mesmo nome, parâmetros diferentes) e **paramétrico** (genéricos).\n\n**Cuidado:** o contrato deve ser respeitado por todas as implementações (**substituição de Liskov**).',
+    casos:
+      '**Caso 1 — pagamentos.**\nO carrinho chama `pagamento.processar(total)` sem saber se é Pix ou cartão.\n\n**Caso 2 — novo tipo.**\nAdicionar `Boleto` exige criar uma classe, sem mexer no resto.\n\n**Caso 3 — `if` por tipo.**\nUma cadeia `if (tipo == ...)` que cresce é sinal para usar polimorfismo.',
+  },
 });

@@ -201,4 +201,12 @@ export const j01 = montar({
     profissional:
       'Ler mensagens de erro como "Assignment to constant variable" é rotina de quem programa. Saber que significa tentar mudar um const economiza muito tempo de depuração.',
   },
+  extra: {
+    contexto:
+      'JavaScript é a linguagem da web: roda em todo navegador e também em servidores (Node.js). Variáveis e tipos são o primeiro passo para tornar uma página interativa, e algumas particularidades da linguagem confundem quem está começando.',
+    fundamentos:
+      '**Declarar variáveis**\n- **`const`:** não pode ser **reatribuída** (padrão recomendado).\n- **`let`:** pode mudar de valor.\n- **`var`:** forma antiga; evite (escopo confuso).\n`const nome = "Ana";` `let idade = 30; idade = 31;`\n- `const` não torna o conteúdo imutável: um objeto `const` ainda pode ter propriedades alteradas.\n\n**Tipos primitivos:** `number` (inteiros e decimais), `string`, `boolean`, `null` (vazio intencional), `undefined` (sem valor atribuído), `bigint`, `symbol`. **Objetos** (incluindo arrays e funções) são o resto.\n- `typeof x` mostra o tipo (cuidado: `typeof null` é `"object"`, um erro histórico).\n\n**Template strings:** `` `Olá, ${nome}!` `` (com crase) inserem expressões.\n\n**Coerção e igualdade**\n- `==` converte tipos (`"5" == 5` é verdadeiro); **`===`** compara valor **e** tipo. **Use sempre `===`**.\n- Valores "falsy": `false`, `0`, `""`, `null`, `undefined`, `NaN`.\n\n**Números:** `0.1 + 0.2` não é exatamente `0.3` (ponto flutuante). Converta com `Number("12")` ou `parseInt`.\n\n**Console:** `console.log(x)` para depurar.',
+    casos:
+      '**Caso 1 — const vs let.**\n`const taxa = 0.1;` tentar `taxa = 0.2` gera erro. Para contadores, use `let`.\n\n**Caso 2 — comparação.**\n`0 == ""` é verdadeiro e `0 === ""` é falso. O `===` evita surpresas.\n\n**Caso 3 — somar texto.**\n`"5" + 3` dá `"53"` (concatenação). Converta antes: `Number("5") + 3` → 8.',
+  },
 });

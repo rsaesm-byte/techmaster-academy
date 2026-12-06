@@ -172,4 +172,12 @@ export const cz01 = montar({
     ],
     profissional: 'C# é muito usada em sistemas corporativos, APIs e jogos com Unity.',
   },
+  extra: {
+    contexto:
+      'C# é a linguagem da Microsoft para aplicações web, desktop, jogos (Unity) e serviços na nuvem. Entender o que acontece entre escrever código e vê-lo rodar (.NET, compilação) ajuda a interpretar erros e a usar o `dotnet` com segurança.',
+    fundamentos:
+      '**.NET e C#:** C# é a **linguagem**; **.NET** é a plataforma (runtime, bibliotecas, ferramentas). Roda em Windows, Linux e macOS.\n\n**Do código à execução**\n1. Código `.cs` → **compilador** gera **IL** (linguagem intermediária) em um `.dll`/`.exe`.\n2. O **CLR** (runtime) compila o IL para código de máquina na execução (**JIT**), gerencia memória e coleta lixo.\n\n**CLI `dotnet`**\n- `dotnet new console -n MeuApp` cria o projeto; `dotnet run` compila e executa; `dotnet build`; `dotnet test`.\n- O arquivo `.csproj` descreve o projeto (versão do .NET, pacotes).\n\n**Programa mínimo (top-level statements)**\n`Console.WriteLine("Olá");` — em versões recentes, não é preciso `class Program` nem `Main`.\n\n**Tipos principais:** `int`, `long`, `double`, `decimal` (dinheiro), `bool`, `char`, `string`. Tipagem **estática e forte**; `var` deixa o compilador **inferir** o tipo (continua estático).\n\n**Valor x referência:** tipos primitivos e `struct` são **valores** (copiados); classes e `string` são **referências**.\n\n**Convenções:** `PascalCase` para classes e métodos, `camelCase` para variáveis locais; **C# diferencia maiúsculas**.\n\n**Erros:** o compilador aponta antes de rodar (CS0103 nome inexistente, CS0029 conversão inválida).',
+    casos:
+      '**Caso 1 — criar e executar.**\n`dotnet new console -n Ola`, `cd Ola`, `dotnet run` imprime a mensagem. O `.csproj` já indica o .NET alvo.\n\n**Caso 2 — decimal vs double.**\n`0.1 + 0.2` em `double` não dá exatamente 0.3; use `decimal` para valores monetários.\n\n**Caso 3 — var.**\n`var x = 5;` é `int`. Atribuir `x = "texto"` gera erro de compilação: continua tipado.',
+  },
 });

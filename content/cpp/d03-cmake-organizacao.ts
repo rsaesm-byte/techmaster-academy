@@ -163,4 +163,12 @@ export const cx18 = montar({
     disciplinas: ['Engenharia de Software: build e CI.', 'Java: Maven.', 'C#: dotnet e NuGet.'],
     profissional: 'Projetos C++ reais dependem de um build bem organizado.',
   },
+  extra: {
+    contexto:
+      'Projetos reais têm muitos arquivos, bibliotecas e testes. CMake descreve como compilar tudo de forma **portável**, e uma boa organização torna o projeto fácil de entender e crescer.',
+    fundamentos:
+      '**Estrutura típica**\n- `include/` (cabeçalhos públicos), `src/` (fontes), `tests/`, `CMakeLists.txt`, `.gitignore`, `README.md`.\n\n**CMake mínimo**\n`cmake_minimum_required(VERSION 3.20)`, `project(App LANGUAGES CXX)`, `set(CMAKE_CXX_STANDARD 20)`, `add_executable(app src/main.cpp src/conta.cpp)`, `target_include_directories(app PRIVATE include)`.\n- **Bibliotecas:** `add_library(nucleo ...)` + `target_link_libraries(app PRIVATE nucleo)`.\n- **Avisos:** `target_compile_options(app PRIVATE -Wall -Wextra)`.\n\n**Compilar fora da árvore (out-of-source):** `cmake -S . -B build` e `cmake --build build`. Apagar `build/` não afeta o código.\n- **Tipos de build:** `-DCMAKE_BUILD_TYPE=Debug` ou `Release`.\n\n**Cabeçalhos:** `#pragma once` ou include guards; inclua só o necessário; **declare** no `.hpp`, **defina** no `.cpp`.\n- Dependências externas: `FetchContent` ou gerenciadores (vcpkg, Conan).\n\n**Organização do código:** uma classe por par `.hpp/.cpp`, nomes de arquivos claros, namespaces para evitar colisões.\n\n**Automatize:** testes com `ctest`, integração contínua rodando build e testes a cada commit.',
+    casos:
+      '**Caso 1 — adicionar arquivo.**\nNovo `src/relatorio.cpp`? Inclua em `add_executable` (ou use uma biblioteca) e recompile.\n\n**Caso 2 — erro "undefined reference".**\nQuase sempre faltou listar o `.cpp` ou a biblioteca no CMake.\n\n**Caso 3 — Debug x Release.**\nDebug para depurar (sem otimização); Release para medir desempenho.',
+  },
 });

@@ -187,4 +187,12 @@ export const ia07 = montar({
     ],
     profissional: 'Escolher o modo certo economiza tempo e dinheiro no uso diário de IA.',
   },
+  extra: {
+    contexto:
+      'Nem todo pedido precisa do modelo mais forte ou do modo mais demorado. Escolher bem **modelo e modo** economiza tempo e custo e melhora o resultado.',
+    fundamentos:
+      '**Compromissos**\n- **Qualidade x velocidade x custo:** modelos maiores raciocinam melhor, mas são mais lentos e caros.\n- Modelos menores: rápidos para tarefas simples (reescrever, classificar, resumir curto).\n- Modelos maiores: raciocínio complexo, código difícil, análise longa.\n\n**Modos comuns**\n- **Resposta rápida:** perguntas simples.\n- **Raciocínio estendido/"pensar":** problemas de lógica, matemática, planejamento, depuração.\n- **Pesquisa na web:** informação atual com fontes.\n- **Pesquisa profunda:** relatórios longos com vários passos (mais demorado).\n\n**Como escolher**\n1. Tarefa **simples e repetitiva** → modelo rápido.\n2. Tarefa que exige **etapas ou precisão** → modelo mais forte ou modo de raciocínio.\n3. Informação **recente** → ative busca.\n4. **Teste e compare** com o mesmo prompt.\n\n**Dica de custo:** em API, o preço depende de tokens de entrada e saída; prompts enxutos e modelo adequado reduzem custo.\n\n**Sempre:** confirme o que importa, qualquer que seja o modo.',
+    casos:
+      '**Caso 1 — corrigir ortografia.**\nModelo pequeno basta.\n\n**Caso 2 — depurar código difícil.**\nModelo forte com raciocínio ativado encontra a causa mais confiavelmente.\n\n**Caso 3 — notícia de hoje.**\nSem busca ativada, a resposta tende a ser desatualizada.',
+  },
 });

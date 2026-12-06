@@ -181,4 +181,12 @@ export const r01 = montar({
     profissional:
       'Dizer "o problema está na camada 2 ou na 3?" acelera muito o diagnóstico de rede.',
   },
+  extra: {
+    contexto:
+      'Toda comunicação na rede é dividida em **camadas**, cada uma com uma função. É o que permite que seu navegador converse com um servidor do outro lado do mundo sem se preocupar com cabos, sinais ou rotas.',
+    fundamentos:
+      '**Por que camadas:** dividir um problema grande em partes pequenas e independentes. Cada camada **usa** a de baixo e **oferece** serviço à de cima. Dá para trocar Wi-Fi por cabo sem mexer no navegador.\n\n**Modelo TCP/IP (4 camadas) e OSI (7)**\n- **Aplicação** (HTTP, DNS, SMTP): o que o programa fala.\n- **Transporte** (TCP, UDP): entrega entre programas, portas.\n- **Internet/Rede** (IP): endereçamento e roteamento entre redes.\n- **Enlace/Física** (Ethernet, Wi-Fi, MAC): entrega no mesmo segmento, bits no meio físico.\n\n**Encapsulamento:** ao descer as camadas, cada uma **acrescenta um cabeçalho** (como envelopes dentro de envelopes). No destino, o processo inverso (**desencapsulamento**).\n- Dado → **segmento** (transporte) → **pacote** (rede) → **quadro** (enlace) → bits.\n\n**Unidades e endereços**\n- MAC (enlace), IP (rede), **porta** (transporte).\n\n**Uso prático:** diagnosticar por camada. Sem link? Física. Sem IP? Rede. Porta bloqueada? Transporte. Site com erro? Aplicação.',
+    casos:
+      '**Caso 1 — abrir um site.**\nHTTP (aplicação) → TCP porta 443 (transporte) → IP (rede) → Wi-Fi (enlace).\n\n**Caso 2 — diagnóstico.**\n"Sem internet": cabo/Wi-Fi conectado? Tem IP? Ping ao gateway? Ping a 8.8.8.8? DNS responde? Subir camada a camada.\n\n**Caso 3 — trocar o meio.**\nPassar de Wi-Fi para cabo muda só as camadas de baixo; o navegador continua igual.',
+  },
 });

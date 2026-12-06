@@ -167,4 +167,12 @@ export const cz11 = montar({
     disciplinas: ['Lógica de Programação: validação.', 'Java: exceções.', 'Python: try e except.'],
     profissional: 'Tratar falhas bem separa software amador de profissional.',
   },
+  extra: {
+    contexto:
+      'Arquivo inexistente, rede fora, entrada inválida: exceções fazem parte da vida de qualquer sistema. Tratá-las bem evita travamentos, protege dados e gera mensagens úteis para usuários e para quem mantém o código.',
+    fundamentos:
+      '**try / catch / finally**\n`try { ... } catch (FileNotFoundException ex) { ... } catch (Exception ex) { ... } finally { ... }`\n- Capture o **mais específico primeiro**; `catch (Exception)` por último (ou só no topo da aplicação).\n- **`finally`** roda sempre (limpeza).\n- **Filtros:** `catch (HttpRequestException ex) when (ex.StatusCode == 404)`.\n\n**Lançar:** `throw new ArgumentException("idade inválida", nameof(idade));`\n- **Relançar** preservando a pilha: `throw;` (não `throw ex;`).\n- Validações: `ArgumentNullException.ThrowIfNull(x);`.\n\n**Exceções comuns:** `ArgumentException`, `InvalidOperationException`, `NullReferenceException`, `IndexOutOfRangeException`, `FormatException`, `IOException`.\n\n**Personalizadas:** `public class SaldoInsuficienteException : Exception { ... }`.\n\n**`using` para recursos:** `using var conexao = ...;` garante `Dispose` mesmo com exceção.\n\n**Boas práticas**\n1. **Não use exceções para controle de fluxo normal**: prefira `TryParse` e verificações.\n2. **Não engula** (catch vazio); registre com **log** e a exceção inteira.\n3. Trate onde você sabe **o que fazer**; deixe subir o resto.\n4. Mensagens claras, sem vazar detalhes sensíveis ao usuário final.\n5. Em APIs, converta exceções em respostas HTTP padronizadas (middleware).\n\n**Desempenho:** lançar é caro; não use em laços comuns.',
+    casos:
+      '**Caso 1 — ler arquivo.**\n`catch (FileNotFoundException)` avisa "arquivo não encontrado"; `catch (UnauthorizedAccessException)` avisa sobre permissão.\n\n**Caso 2 — relançar.**\n`catch (Exception ex) { _log.LogError(ex, "falha"); throw; }` registra e mantém a pilha original.\n\n**Caso 3 — evitar exceção.**\n`int.TryParse` em vez de `int.Parse` com `try/catch` para entrada do usuário.',
+  },
 });

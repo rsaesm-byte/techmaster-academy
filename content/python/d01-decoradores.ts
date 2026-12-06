@@ -174,4 +174,12 @@ export const py16 = montar({
     ],
     profissional: 'Decoradores aparecem em quase todo framework Python moderno.',
   },
+  extra: {
+    contexto:
+      'Decoradores e gerenciadores de contexto estão em frameworks (Flask, FastAPI, pytest) e em código profissional. Eles permitem **adicionar comportamento** (log, cache, medição de tempo) e **garantir limpeza** de recursos sem repetir código.',
+    fundamentos:
+      '**Decorador:** função que recebe uma função e devolve outra, "embrulhando-a".\n`@medir_tempo` acima de `def processar():` equivale a `processar = medir_tempo(processar)`.\n\n**Esqueleto**\n`def medir_tempo(func):` + `def wrapper(*args, **kwargs):` + (executa antes) + `resultado = func(*args, **kwargs)` + (executa depois) + `return resultado` + `return wrapper`.\n- Use `functools.wraps(func)` no wrapper para preservar nome e docstring.\n\n**Usos comuns:** log, cache (`functools.lru_cache`), autenticação, medição de tempo, repetição em caso de falha.\n\n**Decorador com argumentos:** uma função a mais por fora (`@repetir(3)`).\n\n**Gerenciador de contexto (`with`)**\nGarante **entrada e saída** de um recurso: abre e fecha arquivo, conexão, trava.\n- Classe com `__enter__` e `__exit__`; ou função com `@contextmanager` (de `contextlib`) e `yield`.\n\n**Por que importa:** a limpeza acontece **mesmo com erro**.\n\n**Cuidado:** abusar de decoradores dificulta a depuração; use onde reduzem repetição de verdade.',
+    casos:
+      '**Caso 1 — medir tempo.**\n`@medir_tempo` em várias funções imprime quanto cada uma levou, sem alterar o corpo delas.\n\n**Caso 2 — cache.**\n`@lru_cache` em uma função de cálculo pesado devolve instantaneamente o resultado de chamadas repetidas.\n\n**Caso 3 — conexão segura.**\n`with conectar() as conn:` fecha a conexão ao sair do bloco, inclusive se der exceção.',
+  },
 });

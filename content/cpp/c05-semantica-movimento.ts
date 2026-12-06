@@ -175,4 +175,12 @@ export const cx15 = montar({
     ],
     profissional: 'A semântica de movimento tornou o C++ moderno mais rápido e seguro.',
   },
+  extra: {
+    contexto:
+      'Copiar é caro quando o objeto guarda muitos dados. A **semântica de movimento** permite "roubar" os recursos de um objeto temporário em vez de copiá-los, tornando programas modernos muito mais rápidos.',
+    fundamentos:
+      '**Lvalue x rvalue**\n- **lvalue:** tem nome/endereço (`x`). **rvalue:** temporário sem nome (`x + 1`, resultado de função).\n- **Referência rvalue:** `T&&`.\n\n**Mover:** transferir os recursos internos (ponteiro, buffer) para o novo objeto, deixando o original **válido, mas vazio/indeterminado**.\n- `std::move(x)` **não move nada**: apenas **converte** `x` em rvalue, autorizando o movimento.\n\n**Construtor e atribuição de movimento:** `Buffer(Buffer&& o) noexcept : dados_(o.dados_), n_(o.n_) { o.dados_ = nullptr; o.n_ = 0; }`\n- Marque `noexcept`: contêineres só usam movimento se ele não lançar.\n\n**Regra do Zero/Cinco:** se usar membros que já gerenciam recursos (`vector`, `unique_ptr`), o compilador gera tudo corretamente. Se escrever um dos cinco (destrutor, cópia ×2, movimento ×2), escreva todos (ou use `= default` / `= delete`).\n\n**Retorno por valor:** `return v;` com local usa movimento ou **elisão de cópia (RVO)**; **não escreva `return std::move(v);`** (atrapalha).\n\n**Após mover:** não use o objeto, exceto para atribuir ou destruir.\n\n**Passagem de parâmetros:** por valor + `std::move` quando a função guarda o argumento.\n\n**Semântica de valor:** objetos independentes, copiam-se de verdade; movimento é só otimização.',
+    casos:
+      '**Caso 1 — vetor grande.**\n`std::vector<int> b = std::move(a);` leva o buffer em O(1), sem copiar milhões de elementos.\n\n**Caso 2 — usar após mover.**\nImprimir `a.size()` depois do move é permitido, mas o valor não é garantido; trate como vazio.\n\n**Caso 3 — `return std::move(local)`.**\nImpede a elisão de cópia e pode ser mais lento. Apenas `return local;`.',
+  },
 });

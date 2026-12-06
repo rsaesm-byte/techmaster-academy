@@ -175,4 +175,12 @@ export const cz12 = montar({
     ],
     profissional: 'LINQ aparece em quase todo código C# profissional.',
   },
+  extra: {
+    contexto:
+      'LINQ transforma a forma de trabalhar com listas: filtrar, ordenar, agrupar e somar com expressões curtas e legíveis. É usado diariamente em C#, inclusive para consultar bancos com Entity Framework.',
+    fundamentos:
+      '**Coleções principais**\n- `List<T>` (lista), `Dictionary<TKey,TValue>` (chave → valor), `HashSet<T>` (sem repetidos), `Queue<T>`, `Stack<T>`.\n- Declare pelo tipo mais genérico quando possível: `IEnumerable<T>`, `IReadOnlyList<T>`.\n\n**LINQ (`using System.Linq;`)**\n- **Filtrar:** `Where(x => x.Idade >= 18)`.\n- **Transformar:** `Select(x => x.Nome)`.\n- **Ordenar:** `OrderBy`, `OrderByDescending`, `ThenBy`.\n- **Agrupar:** `GroupBy(x => x.Cidade)`.\n- **Agregar:** `Count()`, `Sum()`, `Average()`, `Min()`, `Max()`.\n- **Elementos:** `First`, `FirstOrDefault`, `Single`, `Any`, `All`.\n- **Conjuntos:** `Distinct`, `Union`, `Intersect`; **paginação:** `Skip`, `Take`.\n- **Junção:** `Join`.\n- Materialize com `ToList()`, `ToArray()`, `ToDictionary()`.\n\n**Execução adiada (lazy):** a consulta só roda ao ser **enumerada** (`foreach`, `ToList`). Enumerar duas vezes executa duas vezes: materialize se for reutilizar.\n\n**Sintaxe de consulta:** `from x in lista where ... select ...` (equivalente), menos comum.\n\n**`First` x `FirstOrDefault`:** o primeiro lança exceção se não houver; o segundo devolve `default` (null).\n\n**Cuidados:** não faça LINQ pesado dentro de laços; com EF Core, o LINQ vira SQL (nem toda função é traduzível).',
+    casos:
+      '**Caso 1 — relatório.**\n`pedidos.Where(p => p.Pago).GroupBy(p => p.Cliente).Select(g => new { g.Key, Total = g.Sum(p => p.Valor) })`.\n\n**Caso 2 — top 3.**\n`produtos.OrderByDescending(p => p.Vendas).Take(3).ToList()`.\n\n**Caso 3 — execução adiada.**\nAlterar a lista depois de definir a consulta e antes de enumerar muda o resultado; `ToList()` congela.',
+  },
 });

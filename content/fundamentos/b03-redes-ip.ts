@@ -193,4 +193,12 @@ export const f08 = montar({
     profissional:
       'Em chamados de "sem acesso à rede", conferir IP, máscara e gateway é o início do diagnóstico: um IP em outra sub-rede explica por que o equipamento não alcança os demais.',
   },
+  extra: {
+    contexto:
+      'Todo equipamento conectado precisa de um endereço, como a casa precisa de rua e número. Entender IP e sub-redes é essencial para qualquer área de TI: explica por que dois computadores se enxergam ou não, e como as redes são divididas.',
+    fundamentos:
+      '**Endereço IPv4:** 32 bits em 4 números de 0–255 (`192.168.1.10`).\n\n**Máscara de sub-rede:** separa a parte da **rede** da parte do **equipamento**. `255.255.255.0` = **/24** (24 bits de rede).\n\n**Calculando uma rede** (exemplo `192.168.1.130/25`)\n- Em /25, 25 bits são rede; o último octeto é dividido em blocos de 128.\n- Rede: `192.168.1.128`. Broadcast: `192.168.1.255`. Hosts úteis: .129 a .254 (**126**).\n- **Hosts úteis = 2^(32−prefixo) − 2** (tira rede e broadcast).\n\n**Tabela rápida:** /24 = 254; /25 = 126; /26 = 62; /27 = 30; /28 = 14; /30 = 2.\n\n**Mesma rede?** Se o bloco de rede é igual, conversam direto; senão, passam pelo **gateway**.\n\n**IPs privados:** 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.\n\n**Conferir no computador:** `ipconfig` (Windows) ou `ip a` (Linux).',
+    casos:
+      '**Caso 1 — quantos IPs em /27?**\n2^(32−27) − 2 = 2^5 − 2 = 30 equipamentos.\n\n**Caso 2 — estão na mesma rede?**\n`10.0.0.20/24` e `10.0.1.20/24`: terceiros octetos diferentes (0 vs 1) → redes diferentes; precisam de gateway.\n\n**Caso 3 — escolher a máscara.**\nPara 40 computadores, /26 (62 hosts) atende; /27 (30) não.',
+  },
 });

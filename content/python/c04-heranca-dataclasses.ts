@@ -179,4 +179,12 @@ export const py14 = montar({
     profissional:
       'Escolher bem entre herança e composição evita sistemas rígidos e difíceis de manter.',
   },
+  extra: {
+    contexto:
+      'Quando classes se relacionam, surgem duas ideias: **herança** (é um tipo de) e **composição** (tem um). Escolher bem evita hierarquias confusas. `dataclass` corta o código repetitivo de classes que só guardam dados.',
+    fundamentos:
+      '**Herança:** uma classe filha reaproveita a mãe.\n`class Poupanca(Conta):` herda atributos e métodos de `Conta`.\n- **Sobrescrever:** definir o mesmo método na filha com outro comportamento.\n- **`super()`:** chama a versão da mãe: `super().__init__(titular, saldo)`.\n\n**Composição:** uma classe **contém** objetos de outra. `class Pedido:` com uma lista de `Item`. Mais flexível que herança.\n\n**Regra prática:** use herança só quando a relação for realmente "**é um**" (Poupança **é uma** Conta). Para "**tem um**" (Pedido **tem** itens), use composição. **Prefira composição** na dúvida.\n\n**Polimorfismo:** objetos diferentes respondendo ao mesmo método (`forma.area()`), cada um do seu jeito.\n\n**dataclass**\n`from dataclasses import dataclass` e `@dataclass` sobre a classe: gera sozinho `__init__`, `__repr__` e `__eq__`.\n`class Ponto:` com `x: float` e `y: float`.\n- `field(default_factory=list)` para padrões mutáveis.\n- `@dataclass(frozen=True)` torna imutável.\n\n**Cuidado:** hierarquias profundas ficam difíceis de manter.',
+    casos:
+      '**Caso 1 — herança adequada.**\n`ContaPoupanca(Conta)` adiciona `render_juros()`, reaproveitando depósito e saque.\n\n**Caso 2 — composição.**\n`Carro` tem um `Motor`. Trocar o motor não exige mudar a "árvore" de classes.\n\n**Caso 3 — dataclass.**\n`Produto(nome="Mouse", preco=50)` já vem com `__init__`, `__repr__` legível e comparação por valores.',
+  },
 });

@@ -199,4 +199,12 @@ export const f05 = montar({
     profissional:
       'No suporte e na infraestrutura, o terminal é a ferramenta mais rápida para investigar um problema, repetir tarefas em várias máquinas e automatizar rotinas. Quem domina o básico já se destaca.',
   },
+  extra: {
+    contexto:
+      'O terminal parece antigo, mas é a forma mais rápida e precisa de falar com o sistema. Servidores, nuvem e automação usam texto, não botões. Dominar poucos comandos já economiza muito tempo e abre caminho para Linux, Git e administração de sistemas.',
+    fundamentos:
+      '**Arquivos e pastas em árvore**\nTudo parte de uma **raiz** (`/` no Linux, `C:\\` no Windows). Pastas contêm arquivos e outras pastas.\n- **Caminho absoluto:** completo desde a raiz (`/home/ana/doc.txt`).\n- **Caminho relativo:** a partir de onde você está (`../doc.txt`; `..` = pasta de cima, `.` = pasta atual).\n\n**Comandos essenciais**\n- `pwd`: mostra onde você está. `ls`: lista (`ls -l` detalhado).\n- `cd pasta`: entra; `cd ..` volta; `cd` sozinho vai para a pasta pessoal.\n- `mkdir nome`: cria pasta. `touch arq`: cria arquivo vazio.\n- `cat arq`: mostra o conteúdo. `echo "texto" > arq`: grava texto.\n- `cp origem destino`, `mv origem destino` (move/renomeia), `rm arq` (**apaga sem lixeira**).\n\n**Atalhos úteis:** **Tab** completa nomes; **seta para cima** repete comandos; **Ctrl+C** interrompe.\n\n**Cuidados**\n- Confirme a pasta (`pwd`) antes de apagar.\n- `rm -r` apaga pastas inteiras; use com muito cuidado.\n- Nomes com espaço pedem aspas: `cd "Meus Documentos"`.',
+    casos:
+      '**Caso 1 — criar uma estrutura de projeto.**\n`mkdir projeto`, `cd projeto`, `mkdir src docs`, `touch README.md`. Em 4 comandos, está pronto.\n\n**Caso 2 — onde estou?**\nApós vários `cd`, você se perde. `pwd` mostra o caminho; `ls` mostra o que há ali.\n\n**Caso 3 — renomear e organizar.**\n`mv relatorio.txt docs/relatorio-2026.txt` move **e** renomeia ao mesmo tempo.',
+  },
 });

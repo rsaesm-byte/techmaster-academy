@@ -181,4 +181,12 @@ export const b03 = montar({
     profissional:
       'Bancos sem restrições acumulam dados sujos; com elas, os erros aparecem cedo, perto da causa.',
   },
+  extra: {
+    contexto:
+      'Chaves e restrições são as **regras do banco** que impedem dados inválidos. Em vez de confiar que o programa sempre acerta, o banco **garante** a integridade.',
+    fundamentos:
+      '**Chave primária (PK):** identifica cada linha de forma **única** e **não nula**. Pode ser natural (CPF) ou **substituta** (id numérico/UUID, mais estável).\n**Chave estrangeira (FK):** coluna que referencia a PK de outra tabela; garante que o registro referido **existe**.\n**Chave composta:** formada por mais de uma coluna.\n\n**Restrições (constraints)**\n- `NOT NULL`: obrigatório.\n- `UNIQUE`: sem repetição (e-mail).\n- `CHECK`: regra (`preco >= 0`).\n- `DEFAULT`: valor padrão.\n- `FOREIGN KEY ... REFERENCES`.\n\n**Integridade referencial:** não dá para inserir um pedido de cliente inexistente, nem apagar um cliente que tem pedidos (a menos que se defina a ação).\n- **Ações:** `RESTRICT`/`NO ACTION` (impede), `CASCADE` (propaga a exclusão/atualização), `SET NULL`.\n- Use `CASCADE` com cuidado: pode apagar muita coisa.\n\n**Exemplo:** `CREATE TABLE pedido (id INT PRIMARY KEY, cliente_id INT NOT NULL REFERENCES cliente(id), total NUMERIC CHECK (total >= 0));`\n\n**Boa prática:** coloque as regras no **banco**, além da aplicação.',
+    casos:
+      '**Caso 1 — e-mail duplicado.**\n`UNIQUE` impede dois cadastros com o mesmo e-mail.\n\n**Caso 2 — órfãos.**\nSem FK, sobram pedidos de clientes apagados.\n\n**Caso 3 — CASCADE perigoso.**\nApagar um cliente com cascata remove todos os pedidos; avalie se é isso que quer.',
+  },
 });

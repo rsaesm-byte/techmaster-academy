@@ -170,4 +170,12 @@ export const p03 = montar({
     ],
     profissional: 'Listas e laços estão em todo script de automação e análise de dados.',
   },
+  extra: {
+    contexto:
+      'Repetir tarefas é onde o computador brilha: processar mil linhas, somar preços, percorrer arquivos. Listas guardam vários valores juntos e laços repetem ações. Juntas, são a base de quase todo programa útil.',
+    fundamentos:
+      '**Lista:** coleção **ordenada** e **mutável**, entre colchetes: `frutas = ["maçã", "uva", "pera"]`.\n- **Índice:** começa em **0**. `frutas[0]` = "maçã"; `frutas[-1]` = último.\n- **Fatias:** `frutas[0:2]` = os dois primeiros.\n- **Métodos:** `append(x)` (adiciona), `remove(x)`, `len(lista)` (tamanho), `sorted(lista)`.\n\n**for:** percorre cada item. \n`for fruta in frutas:` + `print(fruta)` (recuado).\n- `range(5)` gera 0 a 4: `for i in range(5):`.\n\n**while:** repete **enquanto** a condição for verdadeira. Cuidado com laço infinito: algo dentro precisa mudar a condição.\n`while saldo > 0:` + `saldo -= 10`.\n\n**Acumuladores:** variável que vai somando.\n`total = 0`; `for p in precos: total += p`.\n\n**Controle:** `break` sai do laço; `continue` pula para a próxima volta.\n\n**Padrão comum:** filtrar (`if` dentro do `for`) e acumular. Para casos simples existem `sum()`, `max()`, `min()`.',
+    casos:
+      '**Caso 1 — somar preços.**\n`total = 0`, `for p in [10, 20, 5]: total += p` → 35.\n\n**Caso 2 — só os pares.**\n`for n in range(1, 11): if n % 2 == 0: print(n)` mostra 2, 4, 6, 8, 10.\n\n**Caso 3 — laço infinito.**\n`while x > 0:` sem alterar `x` nunca termina. Sempre garanta que algo muda; interrompa com Ctrl+C.',
+  },
 });

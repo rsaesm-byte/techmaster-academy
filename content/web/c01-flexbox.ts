@@ -179,4 +179,12 @@ export const cs06 = montar({
     ],
     profissional: 'Flexbox resolve a maior parte dos alinhamentos do dia a dia com poucas linhas.',
   },
+  extra: {
+    contexto:
+      'Flexbox é a ferramenta de layout mais usada: barras de navegação, cartões, centralização, rodapés. Entender como o espaço é distribuído (e encolhido) elimina tentativa e erro.',
+    fundamentos:
+      '**Eixos:** o **principal** (direção do `flex-direction`) e o **cruzado** (perpendicular).\n\n**No contêiner**\n- `flex-direction`: `row` | `column` (+ `-reverse`).\n- `justify-content` (eixo **principal**): `flex-start`, `center`, `space-between`, `space-around`, `space-evenly`.\n- `align-items` (eixo **cruzado**): `stretch` (padrão), `center`, `flex-start`, `baseline`.\n- `flex-wrap: wrap` permite várias linhas; `align-content` alinha as linhas.\n- `gap` para espaçamento.\n\n**Nos itens**\n- **`flex-grow`** (quanto cresce com o espaço livre), **`flex-shrink`** (quanto encolhe) e **`flex-basis`** (tamanho inicial). Atalho: `flex: 1` = `1 1 0`.\n- `align-self` muda o alinhamento de um item; `order` muda a ordem visual (cuidado com acessibilidade: o foco segue a ordem do HTML).\n- **`margin-left: auto`** empurra o item para a direita (ótimo em barras de navegação).\n\n**Problema clássico:** itens não encolhem com texto longo → `min-width: 0` no item.\n\n**Flexbox x Grid:** Flexbox é **uma dimensão** (linha **ou** coluna, guiado pelo conteúdo); Grid é **duas dimensões** (linhas **e** colunas, guiado pelo layout).\n\n**Centralizar tudo:** `display: grid; place-items: center;` também funciona.',
+    casos:
+      '**Caso 1 — logo à esquerda, menu à direita.**\n`header { display: flex; align-items: center; } .menu { margin-left: auto; }`.\n\n**Caso 2 — três cartões iguais.**\n`.cards { display: flex; gap: 1rem; } .card { flex: 1; }`.\n\n**Caso 3 — texto longo estoura o item.**\nItens flex têm `min-width: auto`; aplique `min-width: 0` e `overflow-wrap: anywhere`.',
+  },
 });

@@ -180,4 +180,12 @@ export const jv14 = montar({
     ],
     profissional: 'Streams deixam o código de coleções mais curto e fácil de ler.',
   },
+  extra: {
+    contexto:
+      'Lambdas e Streams mudaram o jeito de escrever Java: em vez de laços longos e variáveis auxiliares, você descreve **o que quer** (filtrar, transformar, somar) de forma curta e legível.',
+    fundamentos:
+      '**Lambda:** função anônima: `(a, b) -> a + b`.\n- Usada onde se espera uma **interface funcional** (um único método abstrato): `Runnable`, `Comparator`, `Predicate<T>` (testa), `Function<T,R>` (transforma), `Consumer<T>` (consome), `Supplier<T>` (fornece).\n- **Referência de método:** `String::toUpperCase`, `System.out::println`.\n- Variáveis externas usadas dentro devem ser **efetivamente finais**.\n\n**Stream:** sequência de elementos com operações em **pipeline**.\n`lista.stream()` → **operações intermediárias** (`filter`, `map`, `sorted`, `distinct`, `limit`) → **operação terminal** (`collect`, `forEach`, `count`, `sum`, `reduce`, `anyMatch`).\n- `nomes.stream().filter(n -> n.startsWith("A")).map(String::toUpperCase).toList();`\n- **Preguiçosas:** nada executa até a operação terminal.\n- Um stream **só pode ser usado uma vez**.\n\n**Agrupar:** `Collectors.groupingBy(Pessoa::cidade)` e `Collectors.counting()`.\n\n**Streams numéricos:** `IntStream.rangeClosed(1, 5).sum()`.\n\n**Cuidados:** não use stream para tudo; se a lógica ficar confusa, um laço é melhor. Evite efeitos colaterais dentro de `map`/`filter`.',
+    casos:
+      '**Caso 1 — filtrar e transformar.**\nDe uma lista de pedidos, pegue os acima de 100, extraia o valor e some, em uma expressão.\n\n**Caso 2 — agrupar.**\n`groupingBy(Cliente::cidade, counting())` devolve quantos clientes por cidade.\n\n**Caso 3 — reutilizar stream.**\nChamar uma segunda operação terminal no mesmo stream lança `IllegalStateException`. Crie outro com `.stream()`.',
+  },
 });

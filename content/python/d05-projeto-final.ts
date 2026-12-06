@@ -179,4 +179,12 @@ export const py20 = montar({
     ],
     profissional: 'Um projeto de automação bem entregue é um ótimo item de portfólio.',
   },
+  extra: {
+    contexto:
+      'Neste projeto você junta tudo: ler dados, processar, validar, tratar erros, testar e gerar um relatório em uma ferramenta de linha de comando. Esse é o tipo de automação que economiza horas no trabalho e vira portfólio.',
+    fundamentos:
+      '**Anatomia de uma boa ferramenta**\n1. **Entrada:** argumentos de linha de comando com `argparse` (`--entrada dados.csv --saida relatorio.csv`).\n2. **Leitura:** CSV/JSON com módulos da biblioteca padrão ou pandas.\n3. **Validação:** conferir colunas e tipos; **reportar linhas inválidas** em vez de quebrar.\n4. **Processamento:** funções pequenas e puras (fáceis de testar).\n5. **Saída:** relatório (CSV, texto, JSON).\n6. **Logs:** `logging` com nível (INFO, ERROR) em vez de `print`.\n7. **Testes:** pytest para as funções centrais.\n8. **Código de saída:** `sys.exit(0)` ok; diferente de 0 em erro (útil para automação).\n\n**Estrutura de pastas sugerida:** `src/` (código), `tests/`, `README.md`, `requirements.txt`, `.gitignore`.\n\n**Passo a passo recomendado**\n- Comece com uma versão mínima que lê e imprime.\n- Adicione validação, depois o relatório, depois testes.\n- Teste com dados **sujos** (campos vazios, tipos errados).\n- Documente no README: o que faz, como instalar e como usar, com exemplo.\n\n**Qualidade:** type hints, ruff/mypy, commits pequenos no Git.',
+    casos:
+      '**Caso 1 — rodar a ferramenta.**\n`python -m app --entrada vendas.csv --saida resumo.csv` lê, valida e gera o resumo, imprimindo quantas linhas foram rejeitadas.\n\n**Caso 2 — arquivo sujo.**\nCom 3 linhas sem preço em 1.000, a ferramenta registra "3 linhas ignoradas (linhas 14, 77, 402)" e segue.\n\n**Caso 3 — automatizar.**\nAgende no Agendador de Tarefas/cron; o código de saída diferente de zero dispara um alerta.',
+  },
 });

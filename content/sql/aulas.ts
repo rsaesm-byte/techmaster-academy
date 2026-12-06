@@ -174,6 +174,14 @@ export const s01 = montar({
     ],
     'SELECT é a primeira habilidade pedida em vagas de dados e back-end.',
   ),
+  extra: {
+    contexto:
+      'SQL é a linguagem para **conversar com bancos de dados**. Quase todo sistema guarda dados em tabelas; saber consultá-las é uma habilidade valiosa em suporte, dados e desenvolvimento.',
+    fundamentos:
+      '**Tabela:** colunas (campos, com tipo) e linhas (registros). **Chave primária:** identifica cada linha.\n\n**SELECT básico:** `SELECT coluna1, coluna2 FROM tabela;`\n- `SELECT *` traz todas as colunas (bom para explorar; em sistemas reais, liste as colunas necessárias).\n- **Ordem de escrita:** `SELECT` → `FROM` → (`WHERE` → `GROUP BY` → `ORDER BY`).\n- **Ponto e vírgula** encerra o comando; maiúsculas/minúsculas nas palavras-chave não importam, mas **padronize**.\n- **Apelidos:** `SELECT nome AS cliente FROM clientes;`.\n- **Comentários:** `-- texto`.\n\n**Lendo o resultado:** cada linha é um registro; as colunas seguem a ordem do SELECT.\n\n**Erros comuns:** nome de coluna ou tabela errado, vírgula sobrando antes do `FROM`, esquecer o `FROM`.\n\n**Dica:** consulte primeiro com `LIMIT 10` para ver a estrutura sem trazer milhões de linhas.',
+    casos:
+      '**Caso 1 — lista de clientes.**\n`SELECT nome, cidade FROM clientes;`\n\n**Caso 2 — vírgula a mais.**\n`SELECT nome, FROM clientes` dá erro de sintaxe.\n\n**Caso 3 — explorar.**\n`SELECT * FROM pedidos LIMIT 5;`.',
+  },
 });
 
 export const s02 = montar({
@@ -330,6 +338,14 @@ export const s02 = montar({
     ],
     'Saber filtrar bem é o que separa consultas úteis de despejos enormes de dados.',
   ),
+  extra: {
+    contexto:
+      'Raramente você quer **todas** as linhas. `WHERE` filtra só as que atendem a uma condição, como uma peneira.',
+    fundamentos:
+      "**Sintaxe:** `SELECT ... FROM tabela WHERE condição;`\n\n**Operadores:** `= <> (ou !=) < > <= >=`, `BETWEEN a AND b`, `IN (...)`, `LIKE`, `IS NULL`.\n- **Texto entre aspas simples:** `WHERE cidade = 'Campinas'`.\n- **Combinação:** `AND` (todas verdadeiras), `OR` (alguma verdadeira), `NOT`. **Use parênteses** quando misturar AND e OR (AND tem precedência).\n- **LIKE:** `'A%'` (começa com A), `'%silva'` (termina), `'%ana%'` (contém); `_` é um caractere.\n\n**NULL:** ausência de valor. **Não** se compara com `=`; use `IS NULL` / `IS NOT NULL`.\n\n**Erros comuns**\n- `WHERE cidade = Campinas` (faltam as aspas).\n- `WHERE x = NULL` (nunca é verdadeiro).\n- `A OR B AND C` sem parênteses faz algo diferente do esperado.\n\n**Atenção:** `WHERE` filtra **linhas** antes de agrupar (para filtrar grupos, `HAVING`).",
+    casos:
+      "**Caso 1 — clientes de Campinas com mais de 30 anos.**\n`WHERE cidade = 'Campinas' AND idade > 30`.\n\n**Caso 2 — sem telefone.**\n`WHERE telefone IS NULL`.\n\n**Caso 3 — AND/OR.**\n`WHERE (cidade='SP' OR cidade='RJ') AND ativo = 1` precisa dos parênteses.",
+  },
 });
 
 export const s03 = montar({
@@ -497,6 +513,14 @@ export const s03 = montar({
     ],
     'Rankings do tipo "top 10" aparecem em todo relatório de negócio.',
   ),
+  extra: {
+    contexto:
+      'Dados voltam em ordem qualquer se você não pedir. `ORDER BY` organiza o resultado e `LIMIT` pega só os primeiros, como num ranking.',
+    fundamentos:
+      '**ORDER BY:** `ORDER BY coluna ASC|DESC` (ASC é o padrão).\n- **Várias colunas:** `ORDER BY cidade ASC, nome ASC` (desempata pela segunda).\n- Textos ordenam alfabeticamente; datas, cronologicamente.\n- **Sem ORDER BY não há ordem garantida.**\n\n**LIMIT:** `LIMIT 5` traz as 5 primeiras linhas (em SQL Server: `TOP 5`; em Oracle: `FETCH FIRST 5 ROWS ONLY`).\n- **Top N:** `ORDER BY total DESC LIMIT 3`.\n- **Paginação:** `LIMIT 10 OFFSET 20` (ignora as 20 primeiras).\n\n**Posição na consulta:** `ORDER BY` e `LIMIT` ficam **no fim**: `SELECT ... FROM ... WHERE ... ORDER BY ... LIMIT ...`.\n\n**Ordem dos NULLs:** varia por banco.\n\n**Erro comum:** usar `LIMIT` sem `ORDER BY` e esperar "os maiores".',
+    casos:
+      '**Caso 1 — 3 produtos mais caros.**\n`ORDER BY preco DESC LIMIT 3`.\n\n**Caso 2 — alfabética por cidade e nome.**\n`ORDER BY cidade, nome`.\n\n**Caso 3 — página 3 com 10 itens.**\n`LIMIT 10 OFFSET 20`.',
+  },
 });
 
 export const s04 = montar({
@@ -658,6 +682,14 @@ export const s04 = montar({
     ],
     'Relatórios, dashboards e análises de negócio são feitos de GROUP BY.',
   ),
+  extra: {
+    contexto:
+      'Muitas perguntas de negócio são sobre **totais**: quanto vendemos? quantos clientes por cidade? `GROUP BY` e as funções de agregação respondem isso.',
+    fundamentos:
+      '**Funções de agregação:** `COUNT(*)` (linhas), `COUNT(coluna)` (não nulos), `SUM`, `AVG`, `MIN`, `MAX`.\n- Sem `GROUP BY`, resumem a tabela inteira em **uma linha**.\n\n**GROUP BY:** divide em **grupos** e agrega cada um.\n`SELECT cidade, COUNT(*) AS total FROM clientes GROUP BY cidade;`\n\n**Regra de ouro:** toda coluna no `SELECT` que **não** é agregada deve estar no `GROUP BY`.\n\n**WHERE x HAVING:** `WHERE` filtra **linhas** antes de agrupar; `HAVING` filtra **grupos** depois (ver próximas aulas).\n\n**Ordem de execução lógica:** FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.\n\n**NULL:** funções ignoram nulos (exceto `COUNT(*)`).\n\n**Erros comuns:** coluna fora do GROUP BY; usar agregação dentro do WHERE.',
+    casos:
+      '**Caso 1 — vendas por mês.**\n`SELECT mes, SUM(valor) FROM vendas GROUP BY mes;`\n\n**Caso 2 — média geral.**\n`SELECT AVG(preco) FROM produtos;` devolve uma linha.\n\n**Caso 3 — erro de agrupamento.**\n`SELECT cidade, nome, COUNT(*) ... GROUP BY cidade` falha por causa de `nome`.',
+  },
 });
 
 export const s05 = montar({
@@ -840,4 +872,12 @@ export const s05 = montar({
     ],
     'JOIN é a habilidade que separa quem só lê uma tabela de quem responde perguntas reais de negócio.',
   ),
+  extra: {
+    contexto:
+      'Bancos organizados dividem dados em várias tabelas (clientes, pedidos). `JOIN` **junta tabelas** pelas chaves para responder perguntas que cruzam informações.',
+    fundamentos:
+      '**Ideia:** combinar linhas de duas tabelas quando uma coluna corresponde (normalmente **chave estrangeira = chave primária**).\n\n**INNER JOIN:** só as linhas com **par nas duas** tabelas.\n`SELECT c.nome, p.total FROM clientes c INNER JOIN pedidos p ON p.cliente_id = c.id;`\n- **`ON`** define a condição de junção.\n- **Apelidos** (`c`, `p`) encurtam e evitam ambiguidade de colunas com o mesmo nome (`c.id`, `p.id`).\n\n**Junção de três ou mais tabelas:** encadeie vários `JOIN`.\n\n**Esquecer o ON** gera **produto cartesiano** (todas as combinações; milhões de linhas).\n\n**Boas práticas:** use sempre apelidos, qualifique colunas, confira a contagem de linhas esperada.\n\n**Erros comuns:** condição de junção errada (resultado duplicado ou vazio); ambiguidade `column "id" is ambiguous`.',
+    casos:
+      '**Caso 1 — pedidos com nome do cliente.**\n`JOIN` entre `pedidos` e `clientes`.\n\n**Caso 2 — resultado duplicado.**\nCondição errada multiplicou linhas.\n\n**Caso 3 — esqueceu o ON.**\n10 clientes × 100 pedidos = 1000 linhas sem sentido.',
+  },
 });

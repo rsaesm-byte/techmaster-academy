@@ -170,4 +170,12 @@ export const jv07 = montar({
     ],
     profissional: 'Código encapsulado muda sem quebrar quem o usa.',
   },
+  extra: {
+    contexto:
+      'Se qualquer parte do programa pode mudar qualquer dado, bugs são inevitáveis. Encapsulamento protege o estado dos objetos e deixa cada classe responsável pelas suas regras. Também entram `static` (pertence à classe) e `this`.',
+    fundamentos:
+      '**Encapsulamento**\n- Atributos **`private`** (só a própria classe acessa) e acesso por **métodos públicos** (getters/setters) que **validam**.\n`private double saldo;` + `public void depositar(double v) { if (v <= 0) throw new IllegalArgumentException(...); saldo += v; }` + `public double getSaldo() { return saldo; }`\n\n**Modificadores de acesso:** `private` (classe), *(padrão)* (pacote), `protected` (pacote + subclasses), `public` (todos).\n\n**Vantagens:** garante invariantes (saldo nunca negativo), permite mudar a implementação sem quebrar quem usa, facilita testes.\n\n**`static`:** pertence à **classe**, não ao objeto.\n- Atributo `static`: compartilhado por todas as instâncias (ex.: contador de objetos).\n- Método `static`: chamado pela classe (`Math.sqrt`), sem acesso direto a atributos de instância.\n- `static final` = constante.\n\n**`this`:** referência ao objeto atual; `this(...)` chama outro construtor da classe.\n\n**Imutabilidade:** classes sem setters e com `final` são mais seguras (ex.: `String`).\n\n**Regra:** exponha o **mínimo necessário**.',
+    casos:
+      '**Caso 1 — saldo protegido.**\nCom `private double saldo`, a única forma de alterar é `depositar/sacar`, que validam. Impossível deixar saldo negativo por engano.\n\n**Caso 2 — contador de objetos.**\n`static int total;` incrementado no construtor conta quantas contas existem.\n\n**Caso 3 — confusão de nomes.**\nNo construtor, `nome = nome;` não faz nada útil. Use `this.nome = nome;`.',
+  },
 });

@@ -185,4 +185,12 @@ export const inf01 = montar({
     profissional:
       'Engenheiros de infraestrutura e SRE vivem de equilibrar disponibilidade e custo.',
   },
+  extra: {
+    contexto:
+      'Servidores são computadores feitos para **servir** outros, 24 horas por dia. A pergunta principal da infraestrutura é: **quanto tempo o serviço fica disponível?**',
+    fundamentos:
+      '**Servidor:** máquina (física ou virtual) que oferece serviços (web, banco, arquivos, e-mail). Foca em **confiabilidade**: fontes redundantes, discos em RAID, memória ECC, gerenciamento remoto.\n\n**Disponibilidade:** % do tempo em que o serviço funciona.\n- 99% = ~3,65 dias fora por ano; **99,9%** = ~8,8 horas; **99,99%** = ~53 minutos.\n- **SLA:** compromisso contratual de disponibilidade.\n\n**Pontos únicos de falha (SPOF):** componentes sem reserva que derrubam tudo (um disco, uma fonte, um switch, um link). Elimine com **redundância**.\n\n**Técnicas**\n- **RAID:** 1 (espelho), 5/6 (paridade), 10 (espelho + faixas). **RAID não é backup.**\n- **Redundância** de energia (nobreak, gerador), rede e servidores.\n- **Balanceador de carga:** distribui requisições entre servidores.\n- **Cluster e failover:** outro nó assume se um falhar.\n- **Backup** e **plano de recuperação de desastres (DR)**.\n\n**Métricas:** **RTO** (tempo máximo para voltar), **RPO** (quanta perda de dados é aceitável).\n\n**Escalar:** vertical (máquina maior) x horizontal (mais máquinas).',
+    casos:
+      '**Caso 1 — um servidor só.**\nSe a fonte queimar, o sistema para: SPOF. Duas fontes e dois servidores resolvem.\n\n**Caso 2 — "RAID é backup".**\nUm erro humano ou ransomware apaga nos dois discos. Backup é separado.\n\n**Caso 3 — RTO e RPO.**\nLoja online: voltar em 1h (RTO) perdendo no máximo 5 min de pedidos (RPO).',
+  },
 });

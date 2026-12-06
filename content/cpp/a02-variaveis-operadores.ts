@@ -176,4 +176,12 @@ export const cx02 = montar({
     ],
     profissional: 'Em C++, os detalhes numéricos importam muito para a segurança do programa.',
   },
+  extra: {
+    contexto:
+      'Variáveis, operadores e entrada de dados são os blocos básicos de qualquer programa. Em C++, detalhes como divisão de inteiros, conversões e leitura de strings causam bugs frequentes.',
+    fundamentos:
+      '**Declaração e inicialização:** `int idade = 30;` `double preco{19.9};` `std::string nome = "Ana";` `const double IVA = 0.18;` `auto x = 5;` (tipo deduzido).\n\n**Operadores**\n- Aritméticos `+ - * / %`; **divisão de inteiros é inteira** (`7/2` = 3); `7/2.0` = 3.5.\n- Atribuição composta `+=`, `++`/`--`; comparação `== != < > <= >=`; lógicos `&& || !` com **curto-circuito**.\n- **Bit a bit:** `& | ^ ~ << >>`.\n- **Estouro (overflow):** inteiros com sinal que estouram = **comportamento indefinido**.\n\n**Conversões:** `static_cast<int>(3.9)` (explícito, preferido a `(int)3.9`); conversões implícitas que perdem dados geram avisos.\n\n**Entrada e saída**\n- `std::cin >> n;` lê até o espaço; `std::getline(std::cin, linha);` lê a linha toda.\n- Depois de `cin >> n`, a quebra de linha fica no buffer; use `std::cin.ignore()` antes de `getline`.\n- Verifique falhas: `if (!(std::cin >> n)) { ... }`.\n- `std::cout << a << "\n";` (prefira `"\n"` a `std::endl`, que descarrega o buffer).\n- Formatação: `std::format` (C++20) ou `<iomanip>` (`std::fixed << std::setprecision(2)`).\n\n**Strings:** `std::string` gerencia memória; `.size()`, `+`, `.substr()`, `.find()`, comparação com `==`.\n\n**Escopo:** a variável vive até o fim do bloco `{}`.',
+    casos:
+      '**Caso 1 — média.**\n`double media = (a + b) / 2.0;`. Com `/ 2` em inteiros, perde-se a parte decimal.\n\n**Caso 2 — getline depois de cin.**\nApós ler um número, `getline` devolve vazio por causa do `\\n` pendente. Use `cin.ignore()` antes.\n\n**Caso 3 — conversão segura.**\n`static_cast<int>(preco)` deixa clara a intenção de truncar.',
+  },
 });

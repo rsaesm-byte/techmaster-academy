@@ -173,4 +173,12 @@ export const p06 = montar({
     profissional:
       'Dados reais chegam sujos: espaços, caixas diferentes e separadores. Os métodos de texto resolvem a maior parte.',
   },
+  extra: {
+    contexto:
+      'Textos estão em todo lugar: nomes, e-mails, logs, arquivos. Saber manipular strings (limpar, cortar, substituir, formatar) é uma das habilidades mais usadas em automação e análise de dados.',
+    fundamentos:
+      '**Strings são sequências imutáveis:** podem ser indexadas e fatiadas, mas **não alteradas no lugar**; métodos devolvem uma **nova** string.\n\n**Acesso:** `s[0]` primeiro caractere; `s[-1]` último; `s[2:5]` fatia; `len(s)` tamanho.\n\n**Métodos úteis**\n- `s.upper()`, `s.lower()`, `s.title()`.\n- `s.strip()` remove espaços das pontas (essencial ao tratar entradas).\n- `s.replace("a", "b")`.\n- `s.split(",")` → lista; `",".join(lista)` → texto.\n- `s.startswith("x")`, `s.endswith("y")`, `"abc" in s`.\n- `s.find("x")` (posição ou -1), `s.count("a")`.\n\n**Formatação:** f-strings: `f"{preco:.2f}"` (2 casas), `f"{n:05d}"` (zeros à esquerda), `f"{x:>10}"` (alinhar à direita).\n\n**Escapes:** `\\n` (nova linha), `\\t` (tab). Textos longos com aspas triplas.\n\n**Comparar:** use `.lower()` dos dois lados para ignorar maiúsculas.\n\n**Cuidado:** concatenar muitas strings em laço é lento; prefira `"".join(...)`.',
+    casos:
+      '**Caso 1 — limpar entrada.**\n`email = "  ANA@Exemplo.com ".strip().lower()` vira `"ana@exemplo.com"`.\n\n**Caso 2 — separar CSV simples.**\n`"Ana,30,Sorocaba".split(",")` → `["Ana", "30", "Sorocaba"]`.\n\n**Caso 3 — formatar moeda.**\n`f"R$ {1234.5:.2f}"` mostra `R$ 1234.50`.',
+  },
 });

@@ -178,4 +178,12 @@ export const p02 = montar({
     profissional:
       'A legibilidade imposta pelo recuo é um dos motivos de o Python ser tão usado em equipes.',
   },
+  extra: {
+    contexto:
+      'Programas precisam tomar decisões: aprovar ou reprovar, cobrar ou não frete, liberar ou negar acesso. Em Python isso se faz com `if`, e a **indentação** (recuo) faz parte da sintaxe: é o que define o que está dentro de cada decisão.',
+    fundamentos:
+      '**Estrutura**\n`if nota >= 7:` seguido de linhas **recuadas** (4 espaços) que só rodam se a condição for verdadeira. `elif` testa outra condição; `else` cobre o resto.\n\n**Condições:** comparações dão `True/False`: `==` (igual), `!=`, `<`, `>`, `<=`, `>=`.\n- Atenção: `=` atribui; `==` compara.\n\n**Operadores lógicos:** `and` (ambos), `or` (pelo menos um), `not` (inverte).\n- `if idade >= 18 and tem_documento:`\n\n**Indentação é obrigatória:** blocos são definidos pelo recuo; misturar tabs e espaços ou recuar errado gera `IndentationError`.\n\n**Ordem importa:** o Python testa de cima para baixo e executa **o primeiro** bloco verdadeiro.\n`if nota >= 9: ... elif nota >= 7: ... else: ...`\n\n**Valores "falsos":** `0`, `""`, `[]`, `None` contam como falso em condições (`if lista:` testa se não está vazia).\n\n**Dica:** escreva primeiro as regras em português; depois traduza para `if`.',
+    casos:
+      '**Caso 1 — classificar nota.**\n`if nota >= 9:` → "Excelente"; `elif nota >= 7:` → "Aprovado"; `else:` → "Reprovado". Com nota 8, imprime "Aprovado".\n\n**Caso 2 — ordem errada.**\nSe o primeiro teste for `nota >= 5`, uma nota 9 cai nele e nunca chega ao "Excelente". Teste do mais restrito ao mais amplo.\n\n**Caso 3 — erro de recuo.**\nLinha dentro do `if` sem recuo vira `IndentationError`. Mantenha 4 espaços.',
+  },
 });

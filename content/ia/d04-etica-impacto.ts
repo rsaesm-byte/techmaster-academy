@@ -192,4 +192,12 @@ export const ia19 = montar({
     ],
     profissional: 'Profissionais que entendem riscos éticos são essenciais para adoção de IA.',
   },
+  extra: {
+    contexto:
+      'IA afeta pessoas reais: pode discriminar, desinformar, substituir tarefas e levantar dúvidas sobre autoria. Um profissional bom **conhece e gerencia esses impactos**.',
+    fundamentos:
+      '**Viés e justiça:** modelos refletem os dados e a sociedade que os produziu; podem prejudicar grupos (seleção de candidatos, crédito, reconhecimento facial).\n- Mitigar: dados representativos, **testar por grupos**, revisão humana, transparência.\n\n**Transparência e explicabilidade:** as pessoas afetadas devem saber que há IA e, quando possível, **por que** a decisão foi tomada.\n\n**Direitos autorais:** modelos são treinados com muito conteúdo; há disputas legais. Cuidado ao reproduzir obras, estilos e marcas; verifique políticas e licenças.\n\n**Desinformação e deepfakes:** conteúdo falso convincente. Verifique a origem, desconfie de imagens/áudios fortes demais.\n\n**Trabalho:** automatização muda funções; trabalhar **com** IA e aprender continuamente protege a carreira.\n\n**Meio ambiente:** treino e uso consomem energia e água.\n\n**Responsabilidade:** quem usa a IA responde pelo resultado; **humano no circuito** em decisões que afetam pessoas.\n\n**Princípios de uso responsável:** benefício, justiça, transparência, privacidade, segurança, responsabilização, supervisão humana.\n\n**Perguntas antes de adotar:** quem pode ser prejudicado? como detectamos erros? quem responde?',
+    casos:
+      '**Caso 1 — triagem de currículos.**\nTreinado com histórico enviesado, o modelo repete o viés. Teste resultados por grupo.\n\n**Caso 2 — conteúdo gerado.**\nPublicar texto da IA sem revisar e com trecho parecido a uma obra existente gera risco.\n\n**Caso 3 — deepfake.**\nÁudio "do chefe" pedindo transferência: confirme por outro canal.',
+  },
 });

@@ -185,4 +185,12 @@ export const cs03 = montar({
     ],
     profissional: 'Interfaces legíveis reduzem erros e aumentam a retenção de usuários.',
   },
+  extra: {
+    contexto:
+      'Cor e tipografia criam personalidade e, principalmente, **legibilidade**. Um texto bonito que ninguém consegue ler falha no objetivo. Contraste e tamanho adequados são requisitos de acessibilidade e melhoram a experiência de todos.',
+    fundamentos:
+      '**Formatos de cor:** `#rrggbb`, `rgb()`, **`hsl()`** (matiz, saturação, luminosidade; fácil de variar tons), `oklch()` (moderno), com **transparência** (`rgb(0 0 0 / 50%)`). `currentColor` usa a cor do texto.\n\n**Contraste (WCAG)**\n- Texto normal: razão mínima **4,5:1**; texto grande: **3:1**; elementos de interface: 3:1.\n- Verifique com ferramentas de contraste; não dependa só de cor para transmitir informação.\n\n**Tipografia**\n- `font-family` com **alternativas**: `font-family: "Inter", system-ui, sans-serif;`.\n- **`line-height`** 1.4–1.6 para texto corrido; **tamanho** base de 16 px (1rem) ou mais.\n- **Largura de linha** ideal: 45–75 caracteres.\n- `font-weight`, `letter-spacing`, `text-transform`.\n- **Hierarquia** clara: tamanhos e pesos diferentes para título, subtítulo, texto.\n\n**Fontes web:** `@font-face` ou serviços; use `font-display: swap` (texto aparece logo) e poucos pesos para ser leve.\n\n**Boas práticas:** poucas cores (primária, neutros, destaque); defina-as como **variáveis** (`--cor-primaria`); teste o modo escuro e em tela com brilho alto.',
+    casos:
+      '**Caso 1 — cinza claro sobre branco.**\nParece elegante, mas o contraste é 2:1. Escureça para atingir 4,5:1.\n\n**Caso 2 — erro só em vermelho.**\nAdicione ícone e texto ("Campo obrigatório"); daltônicos percebem.\n\n**Caso 3 — texto longo cansativo.**\nLinhas com 120 caracteres: limite com `max-width: 65ch` e use `line-height: 1.6`.',
+  },
 });

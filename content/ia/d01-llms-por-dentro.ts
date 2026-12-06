@@ -213,4 +213,12 @@ export const ia16 = montar({
     profissional:
       'Entender o mecanismo ajuda a prever limites e a depurar comportamentos estranhos.',
   },
+  extra: {
+    contexto:
+      'Para usar bem os LLMs, ajuda saber **o que acontece por dentro**: como o texto vira números, como o modelo decide a próxima palavra e por que ele erra do jeito que erra.',
+    fundamentos:
+      '**Tokens:** o texto é dividido em pedaços (palavras ou partes de palavras). O modelo trabalha com **tokens**, não com letras. Idiomas diferentes gastam mais ou menos tokens.\n\n**Embeddings:** cada token vira um vetor de números que representa **significado**; palavras parecidas ficam próximas.\n\n**Transformer e atenção:** o mecanismo de **atenção** deixa o modelo pesar quais partes do texto importam para cada palavra (por exemplo, a que "ela" se refere).\n\n**Treino em etapas**\n1. **Pré-treino:** prever a próxima palavra em enorme quantidade de texto.\n2. **Ajuste fino/instruções:** aprender a seguir pedidos.\n3. **Alinhamento (RLHF e similares):** preferir respostas úteis e seguras segundo avaliações humanas.\n\n**Geração:** a cada passo calcula-se uma **distribuição de probabilidade** sobre o próximo token e escolhe-se um.\n- **Temperatura:** baixa = mais previsível; alta = mais variada/criativa.\n\n**Janela de contexto:** quantos tokens o modelo considera de uma vez.\n\n**Consequências práticas:** erros em contas e contagem de letras (pensa em tokens), alucinações (plausível ≠ verdadeiro), sensibilidade à forma do prompt, **sem memória própria** além do contexto.\n\n**Parâmetros:** bilhões de números aprendidos; ninguém os lê para entender uma decisão.',
+    casos:
+      '**Caso 1 — contar letras.**\nErrar quantos "r" há em uma palavra: o modelo vê tokens, não letras.\n\n**Caso 2 — temperatura.**\nPara respostas de fatos use baixa; para ideias de nomes, alta.\n\n**Caso 3 — contexto.**\nEm conversa longa, reafirme as regras importantes.',
+  },
 });

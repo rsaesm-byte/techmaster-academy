@@ -201,4 +201,12 @@ export const pe04 = montar({
     profissional:
       'Classificar chamados, e-mails e documentos com few-shot é um uso comum no trabalho.',
   },
+  extra: {
+    contexto:
+      'Mostrar é mais forte do que descrever. **Exemplos** dentro do prompt ensinam à IA o padrão exato que você quer, e muitas vezes substituem parágrafos de explicação.',
+    fundamentos:
+      '**Zero-shot:** sem exemplos; só a instrução. Funciona para tarefas comuns.\n\n**Few-shot:** inclui **alguns exemplos** de entrada → saída antes do pedido real.\n`Texto: "Adorei!" → Positivo` / `Texto: "Odiei" → Negativo` / `Texto: "Chegou rápido" →`\n- O modelo **imita o padrão**: formato, tom, rótulos.\n\n**Quando usar few-shot**\n- Formato de saída específico ou incomum.\n- Classificação com rótulos próprios.\n- Estilo/tom particulares.\n- Quando a instrução sozinha não "pega".\n\n**Boas práticas**\n1. **2 a 5 exemplos** costumam bastar.\n2. **Variados** (cubra casos diferentes, incluindo difíceis), mas **consistentes** no formato.\n3. **Corretos:** erros nos exemplos são copiados.\n4. **Delimitados** claramente (ver delimitadores).\n5. Cuidado com **viés de repetição**: se 4 de 5 exemplos têm a mesma classe, ela será favorecida.\n\n**Exemplo negativo:** mostrar também o que **não** quer, com rótulo claro.\n\n**Custo:** exemplos consomem tokens; use só o necessário.',
+    casos:
+      '**Caso 1 — classificar.**\nTrês exemplos de reclamações com a categoria; a IA classifica a nova no mesmo formato.\n\n**Caso 2 — estilo.**\nDois e-mails seus como exemplo: "escreva o próximo neste estilo".\n\n**Caso 3 — exemplo errado.**\nUm exemplo com a resposta incorreta ensina o erro. Revise-os.',
+  },
 });

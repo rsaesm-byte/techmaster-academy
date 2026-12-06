@@ -196,4 +196,12 @@ export const j07 = montar({
     profissional:
       'Código imutável é padrão em frameworks modernos e diminui erros difíceis de achar.',
   },
+  extra: {
+    contexto:
+      'Desestruturação e spread deixam o código mais curto e claro, e a imutabilidade evita uma categoria inteira de bugs em que alguém altera um dado sem querer. São práticas centrais em React e em código moderno.',
+    fundamentos:
+      '**Desestruturação:** "abrir" arrays e objetos em variáveis.\n- Objeto: `const { nome, idade } = cliente;` (renomear: `{ nome: n }`; padrão: `{ pais = "BR" }`).\n- Array: `const [primeiro, segundo] = lista;`; troca: `[a, b] = [b, a]`.\n- Em parâmetros: `function exibir({ nome, idade }) {...}`.\n\n**Spread (`...`):** espalha elementos.\n- Copiar array: `const copia = [...lista];`; juntar: `[...a, ...b]`.\n- Copiar/atualizar objeto: `const novo = { ...cliente, idade: 31 };` (o que vem depois sobrescreve).\n\n**Rest:** o contrário, junta o resto: `const [a, ...resto] = lista;`.\n\n**Cópia rasa (shallow):** spread copia **o primeiro nível**; objetos aninhados continuam **compartilhados**. Para profundo, `structuredClone`.\n\n**Imutabilidade**\nEm vez de alterar, crie **novas versões**.\n- Adicionar: `[...lista, item]`. Remover: `lista.filter(x => x.id !== id)`. Atualizar: `lista.map(x => x.id === id ? { ...x, feito: true } : x)`.\n- `Object.freeze` impede mudanças (superficial).\n\n**Por que importa:** frameworks detectam mudança comparando referências; mutar escondido causa telas desatualizadas.',
+    casos:
+      '**Caso 1 — atualizar tarefa.**\n`tarefas.map(t => t.id === 3 ? { ...t, feito: true } : t)` devolve nova lista sem tocar na original.\n\n**Caso 2 — parâmetros legíveis.**\n`function criar({ titulo, prioridade = "média" })` aceita um objeto de opções com padrão.\n\n**Caso 3 — cópia que ainda compartilha.**\n`const b = { ...a }` com `a.endereco` aninhado: `b.endereco.rua = "X"` altera também `a`.',
+  },
 });

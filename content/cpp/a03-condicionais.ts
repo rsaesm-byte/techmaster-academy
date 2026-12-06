@@ -172,4 +172,12 @@ export const cx03 = montar({
     ],
     profissional: 'Regras de negócio são, em essência, decisões bem escritas.',
   },
+  extra: {
+    contexto:
+      'Decidir é essencial em qualquer programa. Em C++, `if`, `switch` e operadores lógicos parecem simples, mas armadilhas como `=` no lugar de `==` e fall-through do `switch` pegam muita gente.',
+    fundamentos:
+      '**if / else if / else**\n`if (nota >= 7) { ... } else if (nota >= 5) { ... } else { ... }`\n- A condição converte para `bool`: **0 é falso, qualquer outro valor é verdadeiro**.\n- Sempre use **chaves**, mesmo para uma linha.\n\n**Operadores lógicos:** `&&`, `||`, `!` (curto-circuito). **Cuidado:** `if (x = 5)` **atribui** (e é sempre verdadeiro). O `-Wall` avisa.\n\n**Ternário:** `std::string s = idade >= 18 ? "adulto" : "menor";`.\n\n**switch:** para valores **inteiros/enum/char**.\n`switch (op) { case 1: ...; break; case 2: ...; break; default: ...; }`\n- **Sem `break`, a execução cai** no próximo case (fall-through); use `[[fallthrough]];` quando intencional.\n- Declarar variáveis em cases exige chaves `{ }`.\n- Não funciona com `std::string`.\n\n**if com inicializador (C++17):** `if (auto it = m.find(k); it != m.end()) { ... }` restringe o escopo.\n\n**Comparar `float/double`:** não use `==` (erros de arredondamento); compare com tolerância: `std::abs(a - b) < 1e-9`.\n\n**Boas práticas:** retorne cedo (guard clauses), nomeie condições complexas, prefira `enum class` a números mágicos.',
+    casos:
+      '**Caso 1 — faixas.**\n`if/else if` do maior para o menor evita que o primeiro teste capture tudo.\n\n**Caso 2 — `=` por `==`.**\n`if (saldo = 0)` zera o saldo e entra no `else`. Ativar `-Wall` revela.\n\n**Caso 3 — esquecer o `break`.**\nO case 1 executa também o case 2. Adicione `break`.',
+  },
 });

@@ -187,4 +187,12 @@ export const ux04 = montar({
     profissional:
       'Grandes produtos mantêm design systems para entregar rápido sem perder consistência.',
   },
+  extra: {
+    contexto:
+      'Bom visual é **hierarquia e consistência**: o olhar sabe onde ir e a interface parece "do mesmo produto" em todas as telas. **Design systems** padronizam isso para equipes inteiras.',
+    fundamentos:
+      '**Tipografia**\n- Poucas famílias (1–2); **escala tipográfica** (ex.: 12, 14, 16, 20, 24, 32).\n- Corpo de texto ≥ 16px; **entrelinha** ~1,4–1,6; **linhas** de 45–75 caracteres.\n- Hierarquia com **tamanho e peso**, não só cor.\n\n**Layout**\n- **Grid** e **espaçamento** consistente (escala de 4/8 px).\n- **Alinhamento**, **proximidade** (itens relacionados juntos), **contraste**, **repetição**.\n- **Espaço em branco** ajuda a respirar e agrupar.\n- **Responsivo:** adapta a telas pequenas (mobile first).\n\n**Design system:** conjunto de **componentes reutilizáveis** e **regras**.\n- **Tokens:** valores nomeados (cores, fontes, espaçamentos).\n- **Componentes:** botão, campo, cartão, modal, com estados (normal, foco, hover, desativado, erro).\n- **Padrões e diretrizes:** quando e como usar; tom de voz; acessibilidade.\n- Exemplos: Material Design, Carbon, Polaris.\n\n**Benefícios:** consistência, velocidade, menos retrabalho, colaboração design–desenvolvimento.\n\n**Cuidado:** um sistema precisa de manutenção e de pessoas responsáveis.',
+    casos:
+      '**Caso 1 — botões diferentes.**\nCada tela com um estilo. O componente único do sistema resolve.\n\n**Caso 2 — texto apertado.**\nAumentar entrelinha e espaçamento melhora a leitura.\n\n**Caso 3 — tokens.**\nMudar a cor da marca em um lugar atualiza todo o produto.',
+  },
 });

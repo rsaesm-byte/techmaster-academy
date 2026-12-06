@@ -181,4 +181,12 @@ export const b02 = montar({
     profissional:
       'Normalização é o que separa um banco confiável de uma planilha gigante com dados divergentes.',
   },
+  extra: {
+    contexto:
+      'Repetir a mesma informação em muitos lugares causa erros: você muda em um e esquece os outros. **Normalização** organiza as tabelas para que cada fato fique em **um só lugar**.',
+    fundamentos:
+      '**Anomalias que a normalização evita**\n- **Atualização:** mudar o telefone de um cliente em 50 linhas.\n- **Inserção:** não poder cadastrar um produto sem pedido.\n- **Exclusão:** apagar o último pedido e perder os dados do cliente.\n\n**Formas normais (as essenciais)**\n- **1FN:** cada célula guarda **um valor** (sem listas "a, b, c" nem colunas repetidas telefone1, telefone2) e existe uma chave.\n- **2FN:** (já em 1FN) todo atributo depende da **chave inteira**, não de parte dela (importa em chaves compostas).\n- **3FN:** (já em 2FN) nenhum atributo depende de **outro atributo não-chave** (dependência transitiva). Ex.: `cidade` e `estado` no pedido: o estado depende da cidade → tabela própria.\n\n**Regra de bolso:** "a chave, **toda** a chave e **nada além** da chave".\n\n**Passo a passo:** identificar a chave → separar valores múltiplos → mover atributos que dependem de parte da chave → mover os que dependem de não-chave.\n\n**Desnormalização:** voltar a repetir dados **de propósito** por desempenho (relatórios, análises), sabendo o custo.',
+    casos:
+      '**Caso 1 — telefones.**\nColuna "telefones" com "1111, 2222" viola 1FN; crie a tabela Telefone.\n\n**Caso 2 — pedido com nome do produto.**\nPreço e nome ficam na tabela Produto; o item guarda só a referência (e o preço praticado, se for histórico).\n\n**Caso 3 — cidade/estado.**\nTabela Cidade (id, nome, uf) e referência a ela.',
+  },
 });

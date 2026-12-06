@@ -178,4 +178,12 @@ export const p09 = montar({
     profissional:
       'Programas profissionais tratam erros de entrada, rede e arquivos e deixam mensagens claras nos logs.',
   },
+  extra: {
+    contexto:
+      'Erros acontecem: arquivo que não existe, divisão por zero, usuário digitando letra onde se esperava número. `try/except` permite que o programa **reaja** em vez de quebrar, e é essencial para ferramentas confiáveis.',
+    fundamentos:
+      '**Estrutura**\n`try:` bloco que pode falhar; `except TipoDeErro:` o que fazer; `else:` roda se **não** houve erro; `finally:` roda **sempre** (limpeza).\n\n**Erros comuns:** `ValueError` (valor inválido), `TypeError`, `KeyError`, `IndexError`, `FileNotFoundError`, `ZeroDivisionError`.\n\n**Capture o erro específico**\n`except ValueError as e:` + `print(f"Entrada inválida: {e}")`. Evite `except:` genérico, que esconde problemas.\n\n**Lançar erros:** `raise ValueError("idade não pode ser negativa")` para sinalizar uso inválido.\n\n**Padrão: validar entrada**\n`while True:` + `try: n = int(input("Número: "))` + `break` + `except ValueError: print("Digite um número")`.\n\n**Boas práticas**\n1. Trate só o que você sabe tratar.\n2. **Mensagens claras** e, em ferramentas, **registre logs**.\n3. Não use `try/except` para esconder bugs.\n4. Prefira `with` para recursos que precisam ser fechados.\n\n**Leitura do traceback:** a **última linha** diz o tipo e a mensagem; as de cima mostram o caminho até lá.',
+    casos:
+      '**Caso 1 — número digitado errado.**\n`int("abc")` gera `ValueError`; o programa captura e pede de novo.\n\n**Caso 2 — arquivo ausente.**\n`except FileNotFoundError:` avisa "arquivo não encontrado" e segue com um padrão ou encerra com mensagem útil.\n\n**Caso 3 — `finally`.**\nFecha uma conexão ou apaga um arquivo temporário, aconteça erro ou não.',
+  },
 });

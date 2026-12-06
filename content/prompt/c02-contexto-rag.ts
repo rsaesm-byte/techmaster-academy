@@ -197,4 +197,12 @@ export const pe12 = montar({
     ],
     profissional: 'Assistentes internos que respondem com base em documentos da empresa usam RAG.',
   },
+  extra: {
+    contexto:
+      'IAs têm limite de texto que cabem no contexto, e não conhecem seus documentos privados. **RAG e boas práticas de contexto longo** resolvem os dois problemas: entregam só o que importa, na hora certa.',
+    fundamentos:
+      '**Contexto longo:** modelos aceitam muito texto, mas **mais não é sempre melhor**: o custo sobe, a resposta pode ficar mais lenta e informações no meio podem ser "esquecidas".\n\n**Boas práticas**\n1. Coloque **documentos longos no início** e a **pergunta no fim**.\n2. **Delimite** cada documento (`<documento id="1">`).\n3. Peça para **citar trechos** antes de responder.\n4. Inclua **só o relevante**.\n5. Para conversas longas, **resuma** periodicamente.\n\n**RAG (geração com recuperação)**\n1. **Indexar:** dividir os documentos em trechos (*chunks*) e gerar **embeddings** (vetores de significado).\n2. **Recuperar:** para cada pergunta, buscar os trechos mais próximos (banco vetorial).\n3. **Aumentar:** colocar esses trechos no prompt.\n4. **Gerar:** responder **com base nos trechos**, citando a fonte.\n\n**Decisões de projeto:** tamanho dos trechos, sobreposição, quantos trechos recuperar, busca híbrida (palavras + vetores).\n\n**Prompt de RAG:** "Responda apenas com base nos trechos. Se não houver a informação, diga que não sabe."\n\n**Riscos:** recuperar o trecho errado; documentos desatualizados; **prompt injection** em documentos.',
+    casos:
+      '**Caso 1 — manual interno.**\nPergunta sobre férias recupera a seção de RH e a resposta cita a política.\n\n**Caso 2 — trecho errado.**\nA busca trouxe a regra antiga; mantenha a base atualizada e peça citação.\n\n**Caso 3 — resposta sem base.**\nInstrua: "se não estiver nos trechos, diga que não encontrou".',
+  },
 });

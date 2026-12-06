@@ -169,4 +169,12 @@ export const jv09 = montar({
     ],
     profissional: 'Interfaces são a base de arquiteturas flexíveis e testáveis.',
   },
+  extra: {
+    contexto:
+      'Interfaces e classes abstratas definem **contratos**: o que algo deve saber fazer, sem dizer como. São a base de código flexível, testável e de frameworks como o Spring.',
+    fundamentos:
+      '**Classe abstrata**\n`abstract class Forma {` `abstract double area();` `void descrever() {...}` `}`\n- Não pode ser instanciada (`new Forma()` é erro).\n- Pode ter **métodos abstratos** (sem corpo) e **concretos**, e atributos/estado.\n- A subclasse concreta **deve implementar** os abstratos.\n\n**Interface**\n`interface Pagavel { double calcularPagamento(); }` e `class Boleto implements Pagavel {...}`\n- Define **só o contrato** (e métodos `default` opcionais).\n- Uma classe pode **implementar várias** interfaces (compensa a herança única).\n- Permite polimorfismo entre classes **sem parentesco**: `List<Pagavel>` com Boleto, Cartão, Pix.\n\n**Quando usar**\n- **Interface:** capacidade/papel ("pode ser pago", "pode ser comparado"). Prefira "programar para a interface".\n- **Classe abstrata:** compartilhar **código e estado** entre classes relacionadas.\n\n**Interfaces importantes:** `Comparable<T>` (ordenação natural), `Runnable`, `Comparator<T>`.\n\n**Benefício:** quem usa só conhece a interface, então a implementação pode ser trocada (ou simulada em testes).',
+    casos:
+      '**Caso 1 — formas.**\n`Circulo` e `Retangulo` estendem `Forma` e implementam `area()`. Um laço soma as áreas de uma lista de `Forma`.\n\n**Caso 2 — meios de pagamento.**\n`Pix`, `Boleto` e `Cartao` implementam `Pagavel`; o carrinho trabalha só com `Pagavel`.\n\n**Caso 3 — teste com simulação.**\nEm vez do serviço real de e-mail, o teste usa uma implementação falsa da mesma interface.',
+  },
 });

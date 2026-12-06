@@ -189,4 +189,12 @@ export const f19 = montar({
     profissional:
       'Toda equipe de software usa Git. Um portfólio no GitHub é, muitas vezes, o primeiro cartão de visita de quem busca vaga.',
   },
+  extra: {
+    contexto:
+      'Git guarda o histórico de um projeto, permite voltar atrás e trabalhar em equipe sem sobrescrever o trabalho dos outros. Para quem programa, administra sistemas ou escreve documentação, é praticamente obrigatório.',
+    fundamentos:
+      '**Ideia:** cada alteração importante vira um **commit**, uma "foto" do projeto com mensagem explicando o que mudou.\n\n**Áreas do Git**\n1. **Diretório de trabalho:** seus arquivos.\n2. **Área de preparação (staging):** o que irá no próximo commit (`git add`).\n3. **Repositório:** histórico de commits (`git commit`).\n\n**Comandos essenciais**\n- `git init` (começa), `git clone url` (copia um remoto).\n- `git status`, `git diff` (o que mudou).\n- `git add arq`, `git commit -m "mensagem"`.\n- `git log --oneline` (histórico).\n- `git branch nome`, `git switch nome` (ramos); `git merge nome` (junta).\n- `git push` / `git pull` (enviar/receber do remoto, ex.: GitHub).\n\n**Ramos (branches):** linhas paralelas de trabalho. Crie um ramo para cada funcionalidade e junte quando pronta.\n\n**Conflito de merge:** duas pessoas mudaram a mesma linha; o Git pede que você decida. Edite o arquivo, remova os marcadores e faça um commit.\n\n**Boas práticas:** commits pequenos, mensagens claras ("Corrige cálculo do desconto"), **nunca** versionar senhas ou chaves (`.gitignore`).',
+    casos:
+      '**Caso 1 — fluxo diário.**\n`git status` > `git add .` > `git commit -m "Adiciona validação de CPF"` > `git push`.\n\n**Caso 2 — voltei atrás.**\nQuebrei algo: `git log --oneline` acha o commit bom e `git restore` ou `git revert` desfaz sem perder o histórico.\n\n**Caso 3 — conflito.**\nO arquivo mostra `<<<<<<<` e `>>>>>>>`: as duas versões. Escolha o resultado final, apague os marcadores, `git add` e `git commit`.',
+  },
 });

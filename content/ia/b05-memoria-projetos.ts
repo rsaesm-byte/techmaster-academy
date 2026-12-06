@@ -195,4 +195,12 @@ export const ia10 = montar({
     ],
     profissional: 'Um bom conjunto de projetos poupa horas de prompts repetidos.',
   },
+  extra: {
+    contexto:
+      'Repetir o mesmo contexto em toda conversa cansa. **Memória, projetos e instruções personalizadas** deixam o assistente já saber quem você é, como gosta de respostas e do que trata cada trabalho.',
+    fundamentos:
+      '**Recursos comuns (os nomes variam)**\n- **Instruções personalizadas:** regras fixas ("responda em português, direto, com exemplos").\n- **Memória:** o assistente guarda fatos duradouros entre conversas.\n- **Projetos:** espaço com **instruções e arquivos próprios** de um tema; todas as conversas do projeto herdam esse contexto.\n\n**Quando usar cada um**\n- Preferências **gerais** → instruções personalizadas.\n- Contexto **de um trabalho/estudo** → projeto (com documentos de referência).\n- Fatos **sobre você** que valem sempre → memória.\n\n**Boas práticas**\n1. **Seja específico e curto** nas instruções.\n2. Coloque em projetos **material de referência confiável** e atualizado.\n3. **Revise a memória** de tempos em tempos; apague o que ficou errado.\n4. **Não guarde dados sensíveis** (senhas, documentos, saúde).\n\n**Cuidados:** instruções antigas podem atrapalhar novas tarefas; contexto demais dilui o essencial; você pode desativar ou limpar memória.',
+    casos:
+      '**Caso 1 — estudo.**\nProjeto "Redes" com seu resumo da matéria e a regra "ensine passo a passo com analogias".\n\n**Caso 2 — preferência errada.**\nA memória guardou algo antigo; corrija ou apague.\n\n**Caso 3 — dado sensível.**\nNão coloque senhas nas instruções ou no projeto.',
+  },
 });

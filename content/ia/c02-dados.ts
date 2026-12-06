@@ -191,4 +191,12 @@ export const ia12 = montar({
     ],
     profissional: 'Analisar dados com rigor é a base de áreas como engenharia de dados e IA.',
   },
+  extra: {
+    contexto:
+      'A IA ajuda a **entender, limpar e explicar dados**, mesmo para quem não domina planilhas avançadas. Mas números exigem conferência: ela pode errar contas e interpretar mal.',
+    fundamentos:
+      '**Tarefas úteis**\n- **Explorar:** "que colunas existem? há valores ausentes ou duplicados?"\n- **Limpar:** padronizar datas, nomes, remover duplicatas.\n- **Calcular:** totais, médias, variações, tabelas dinâmicas.\n- **Visualizar:** sugerir e gerar gráficos adequados.\n- **Interpretar:** apontar tendências e **perguntas** que os dados levantam.\n- **Fórmulas:** gerar e explicar fórmulas de Excel/Sheets e consultas SQL.\n\n**Como pedir**\n1. Descreva as **colunas** e o **objetivo**.\n2. Peça o **método** passo a passo.\n3. Prefira ferramentas com **execução de código** (cálculo real) a "cálculo de cabeça" do modelo.\n\n**Verificar sempre**\n- Refaça um cálculo manualmente.\n- Cheque totais e contagem de linhas.\n- Desconfie de conclusões **causais** (correlação ≠ causa).\n\n**Privacidade:** remova nomes, CPFs e dados sensíveis antes de enviar.\n\n**Comunicar:** peça uma frase de **conclusão** e um gráfico simples para o público.',
+    casos:
+      '**Caso 1 — vendas.**\n"Quais meses tiveram queda acima de 10%? Mostre o cálculo." Confira dois meses.\n\n**Caso 2 — fórmula.**\nPeça uma fórmula de PROCV/XLOOKUP e que ela explique cada parte.\n\n**Caso 3 — correlação.**\nSorvete e afogamentos sobem juntos no verão; a causa é o calor, não o sorvete.',
+  },
 });

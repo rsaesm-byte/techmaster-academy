@@ -182,4 +182,12 @@ export const cs10 = montar({
     ],
     profissional: 'Movimento bem usado melhora a compreensão e passa qualidade ao produto.',
   },
+  extra: {
+    contexto:
+      'Movimento bem usado orienta o olhar, dá feedback e deixa a interface viva; mal usado, cansa e atrapalha (ou até causa mal-estar em algumas pessoas). Transições e animações em CSS são leves e fáceis, desde que usadas com critério.',
+    fundamentos:
+      '**Transição:** muda **suavemente** entre dois estados.\n`.botao { transition: background-color .2s ease, transform .2s ease; }` e `.botao:hover { transform: translateY(-2px); }`\n- Propriedades: o que anima, duração, **easing** (`ease`, `ease-in-out`, `cubic-bezier`) e atraso.\n\n**Animação com keyframes**\n`@keyframes pulsar { from { transform: scale(1); } to { transform: scale(1.1); } }`\n`.icone { animation: pulsar 1s ease-in-out infinite alternate; }`\n- `animation-iteration-count`, `animation-direction`, `animation-fill-mode`, `animation-play-state`.\n\n**Desempenho:** anime **`transform`** e **`opacity`** (rodam na GPU, sem recalcular layout). Evite animar `width`, `height`, `top`, `left`.\n\n**Transform:** `translate`, `scale`, `rotate`; `transform-origin`.\n\n**Acessibilidade**\n- **`@media (prefers-reduced-motion: reduce)`** → reduza ou desligue animações.\n- Evite piscar mais de 3 vezes por segundo.\n- Dê controle de pausa em movimentos longos.\n\n**Boas práticas**\n- Duração curta: **150–300 ms** para interações.\n- Movimento com **propósito** (feedback, orientação), não decoração excessiva.\n- Teste em aparelhos modestos.',
+    casos:
+      '**Caso 1 — botão responsivo ao toque.**\n`transition: transform .15s` e `:active { transform: scale(.97); }` dão sensação física.\n\n**Caso 2 — animação travando.**\nAnimar `left` força recálculo de layout. Troque por `transform: translateX()`.\n\n**Caso 3 — respeito à preferência.**\n`@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }`.',
+  },
 });

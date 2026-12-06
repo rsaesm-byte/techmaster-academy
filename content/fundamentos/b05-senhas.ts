@@ -218,4 +218,12 @@ export const f10 = montar({
     profissional:
       'Num suporte de TI, a maioria dos incidentes de conta começa com senha fraca, repetida ou entregue em golpe de phishing. Orientar o uso de gerenciador e 2FA é uma das ações de maior impacto.',
   },
+  extra: {
+    contexto:
+      'Senhas protegem quase tudo, e a maioria das invasões usa senhas fracas, repetidas ou roubadas. Entender **por que o tamanho importa** (e não só símbolos esquisitos) muda a forma de criar e guardar senhas, e protege você e a empresa.',
+    fundamentos:
+      '**Entropia: medindo a imprevisibilidade**\nMedida em **bits**: cada bit dobra o número de tentativas de um atacante. Para uma senha aleatória, **entropia ≈ tamanho × log2(tamanho do alfabeto)**.\n- 8 caracteres com 62 símbolos (letras e números): ~48 bits.\n- 4 palavras aleatórias de uma lista de 2.000: ~44 bits (e fáceis de lembrar).\n- 16 caracteres aleatórios: ~95 bits.\n\n**Tamanho vence complexidade.** "Tr0ub4dor&3" é difícil de lembrar e relativamente fraca; uma **frase longa** é forte e fácil.\n\n**Como os ataques funcionam**\n- **Força bruta:** testa tudo. **Dicionário:** testa senhas comuns e variações. **Credential stuffing:** usa senhas vazadas em outros sites.\n- **Hash:** senhas são guardadas **embaralhadas** (hash com sal); um vazamento não deveria expor o texto.\n\n**Boas práticas**\n1. **Gerenciador de senhas:** senhas únicas e longas para cada site.\n2. **Verificação em duas etapas (2FA/MFA):** mesmo com a senha vazada, o invasor não entra.\n3. **Nunca reutilizar** senhas.\n4. Desconfie de pedidos de senha (phishing).',
+    casos:
+      '**Caso 1 — qual é mais forte?**\n`Abc123!` (7 caracteres) vs `cafe-bicicleta-lua-tijolo` (25 caracteres, palavras aleatórias). A segunda é muito mais forte, e mais fácil de lembrar.\n\n**Caso 2 — vazamento em um site.**\nQuem reutiliza a senha em outros serviços perde várias contas. Com senha única e 2FA, o estrago fica restrito.\n\n**Caso 3 — por que o 2FA ajuda.**\nO invasor tem a senha, mas o código vem do celular do usuário. O acesso é barrado.',
+  },
 });

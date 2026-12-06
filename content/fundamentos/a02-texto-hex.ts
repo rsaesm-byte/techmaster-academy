@@ -195,4 +195,12 @@ export const f02 = montar({
     profissional:
       'Quem faz suporte já viu texto quebrado como "AtenÃ§Ã£o": é UTF-8 lido como se fosse outra codificação. Saber que texto é número com regra de tradução ajuda a diagnosticar e corrigir isso.',
   },
+  extra: {
+    contexto:
+      'O computador só entende números, mas escrevemos letras, emojis e acentos. A ponte é uma tabela que associa cada caractere a um número. Quando você já viu "Ã§" no lugar de "ç" em um texto, estava vendo essa tabela sendo lida do jeito errado.',
+    fundamentos:
+      '**Texto vira número**\n- **ASCII:** tabela antiga de 128 caracteres (letras sem acento, dígitos, símbolos). `A` = 65, `a` = 97, `0` = 48.\n- **Unicode:** tabela gigante com praticamente todos os caracteres do mundo, incluindo acentos e emojis.\n- **UTF-8:** forma de **guardar** o Unicode em bytes. Caracteres ASCII usam 1 byte; acentos usam 2; emojis, 4.\n\n**Mojibake:** texto aparece quebrado ("ção" vira "Ã§Ã£o") quando é gravado em um formato e lido como outro.\n\n**Hexadecimal (base 16)**\nUsa 16 símbolos: 0–9 e A–F (A=10 ... F=15). **1 dígito hex = 4 bits**, então **2 dígitos = 1 byte**. É uma forma curta de escrever binário.\n- `FF` = 255 = `1111 1111`.\n- `0x41` = 65 = letra `A`.\n\n**Onde aparece:** cores (`#FF8800` = vermelho 255, verde 136, azul 0), endereços MAC, endereços de memória, códigos de erro.\n\n**Regra prática:** para converter hex em binário, troque cada dígito por 4 bits: `A3` = `1010 0011`.',
+    casos:
+      '**Caso 1 — letra para número.**\n`B` vem depois de `A` (65), logo vale 66; `b` vale 98. A diferença entre maiúscula e minúscula é 32.\n\n**Caso 2 — cor em hexadecimal.**\n`#00FF00`: R=00, G=FF (255), B=00 → verde puro.\n\n**Caso 3 — texto quebrado.**\nUm arquivo salvo em UTF-8 e aberto como Latin-1 mostra "Ã§". Escolher a codificação correta (UTF-8) ao abrir resolve.',
+  },
 });

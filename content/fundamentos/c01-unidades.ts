@@ -184,4 +184,12 @@ export const f11 = montar({
     profissional:
       'Em chamados de "disco cheio" ou "download lento", converter unidades corretamente evita diagnósticos errados e ajuda a dimensionar espaço e banda.',
   },
+  extra: {
+    contexto:
+      'Por que seu disco de "500 GB" mostra 465 GB? Por que a internet de 100 "mega" baixa a 12 por segundo? Tudo isso é confusão de unidades. Saber a diferença entre bits e bytes e entre KB e KiB evita surpresas e ajuda a dimensionar espaço e velocidade.',
+    fundamentos:
+      '**Bit x byte**\n- **b minúsculo = bit; B maiúsculo = byte.** 1 B = 8 b.\n- **Velocidade de rede** é em **bits/s** (Mbps); **tamanho de arquivo** é em **bytes** (MB).\n- **100 Mbps ÷ 8 ≈ 12,5 MB/s.**\n\n**Prefixos**\n- **Decimais (SI):** KB = 1.000 B, MB = 1.000.000, GB = 10^9, TB = 10^12. Usados por **fabricantes**.\n- **Binários (IEC):** KiB = 1.024 B, MiB = 1.024², GiB = 1.024³. Usados por **sistemas operacionais** (muitas vezes escritos como GB).\n\n**Por que o disco "perde" espaço:** o fabricante anuncia 500 GB (500·10^9 bytes); o sistema mostra em GiB: 500·10^9 ÷ 1024³ ≈ **465 GiB**. Nada some, só mudou a unidade.\n\n**Cálculos úteis**\n- Tempo de download = tamanho (em bits) ÷ velocidade (em bits/s). 1 GB (8 Gb) a 100 Mbps ≈ 80 s.\n- Um arquivo de 4 GB cabe em um pendrive de 4 GB? Em geral **não**, pela formatação e conversão.\n\n**Ordem de grandeza:** texto é pequeno; fotos têm MB; vídeos, GB; bancos de dados, TB.',
+    casos:
+      '**Caso 1 — tempo de baixar.**\nArquivo de 600 MB em internet de 50 Mbps (≈ 6,25 MB/s): 600 ÷ 6,25 ≈ 96 segundos.\n\n**Caso 2 — disco anunciado e visto.**\nHD de 1 TB (10^12 bytes) aparece como ~931 GiB no Windows.\n\n**Caso 3 — comprar plano de internet.**\n"500 mega" são 500 Mbps ≈ 62 MB/s de teto. Wi-Fi e servidor podem limitar antes disso.',
+  },
 });

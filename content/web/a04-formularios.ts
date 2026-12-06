@@ -183,4 +183,12 @@ export const w04 = montar({
     profissional:
       'No Brasil, a LBI exige acessibilidade em sites e aplicativos; além de ser lei, amplia o público do produto.',
   },
+  extra: {
+    contexto:
+      'Formulários são como o usuário conversa com o site: login, cadastro, busca, pagamento. Se forem difíceis ou inacessíveis, as pessoas desistem. Rótulos claros, tipos corretos e mensagens úteis fazem enorme diferença.',
+    fundamentos:
+      '**Estrutura**\n`<form action="/enviar" method="post">` com campos e um `<button type="submit">`.\n\n**Campos**\n- `<input type="text|email|tel|number|password|date|checkbox|radio">`, `<textarea>`, `<select>` + `<option>`.\n- **Tipos certos** abrem o teclado adequado no celular e validam automaticamente (`type="email"`).\n- `name` é o nome do dado enviado; `id` liga ao rótulo.\n\n**Rótulos (essencial)**\n`<label for="email">E-mail</label>` + `<input id="email" name="email">`. O clique no rótulo foca o campo e leitores de tela o anunciam. **Placeholder não substitui rótulo.**\n\n**Validação nativa:** `required`, `minlength`, `maxlength`, `min`, `max`, `pattern`. Valide também **no servidor** (a do navegador é contornável).\n\n**Agrupar:** `<fieldset>` com `<legend>` para conjuntos (ex.: opções de entrega).\n\n**Acessibilidade**\n- Ordem de tabulação lógica; **foco visível**.\n- Erros **descritos em texto** e ligados ao campo (`aria-describedby`), não só por cor.\n- Botões com texto claro ("Criar conta").\n- Autocomplete: `autocomplete="email"`.\n\n**Dica:** peça só o necessário; formulários curtos convertem mais.',
+    casos:
+      '**Caso 1 — campo de e-mail.**\n`<input type="email" required>` já impede enviar "abc" e mostra mensagem do navegador.\n\n**Caso 2 — só placeholder.**\nAo digitar, o placeholder some e o usuário esquece o que era o campo. Use `<label>` visível.\n\n**Caso 3 — erro só em vermelho.**\nQuem não distingue cores não percebe. Escreva "Senha precisa de 8 caracteres" ao lado do campo.',
+  },
 });

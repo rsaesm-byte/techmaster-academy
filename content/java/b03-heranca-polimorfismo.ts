@@ -179,4 +179,12 @@ export const jv08 = montar({
     ],
     profissional: 'Polimorfismo bem usado elimina cadeias de if/else por tipo.',
   },
+  extra: {
+    contexto:
+      'Herança e polimorfismo evitam repetir código e permitem tratar objetos diferentes de forma uniforme: uma lista de `Funcionario` com gerentes e vendedores, cada um calculando o bônus do seu jeito.',
+    fundamentos:
+      '**Herança (`extends`):** a subclasse reaproveita atributos e métodos da superclasse.\n`class Gerente extends Funcionario {`\n- **`super(...)`** chama o construtor da mãe (deve ser a primeira linha); `super.metodo()` chama a versão da mãe.\n- **Sobrescrita (`@Override`):** redefine um método herdado. O `@Override` faz o compilador conferir.\n- Java permite **uma única superclasse** direta; toda classe herda de `Object`.\n\n**Relação "é um":** `Gerente` **é um** `Funcionario`. Se não é, use composição.\n\n**Polimorfismo**\n`Funcionario f = new Gerente(...);` — variável do tipo da mãe, objeto da filha. Ao chamar `f.calcularBonus()`, a JVM executa a versão do **objeto real** (ligação dinâmica).\n- Permite listas heterogêneas: `List<Funcionario>`.\n\n**Cast e `instanceof`:** para usar recursos específicos da filha: `if (f instanceof Gerente g) { g.aprovar(); }`.\n\n**`final`:** em classe impede herança; em método impede sobrescrita.\n\n**Cuidado:** hierarquias profundas são frágeis. **Prefira composição** quando a relação não é claramente "é um".',
+    casos:
+      '**Caso 1 — bônus por cargo.**\nPara cada `Funcionario f` da lista, `f.calcularBonus()` usa a regra de Gerente ou de Vendedor automaticamente.\n\n**Caso 2 — sem @Override.**\nVocê digita `calcularBonos` (errado): vira um método novo, não sobrescreve. Com `@Override`, o compilador acusa o erro.\n\n**Caso 3 — acesso específico.**\nPara chamar `aprovar()`, que só existe em `Gerente`, verifique com `instanceof` antes do cast.',
+  },
 });

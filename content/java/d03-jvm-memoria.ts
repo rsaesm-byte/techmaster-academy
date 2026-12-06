@@ -171,4 +171,12 @@ export const jv18 = montar({
     ],
     profissional: 'Entender a memória é essencial para diagnosticar lentidão e quedas em produção.',
   },
+  extra: {
+    contexto:
+      'Quando um sistema Java "come memória" ou dá `OutOfMemoryError`, entender como a JVM organiza a memória e coleta lixo permite diagnosticar em vez de apenas aumentar a máquina.',
+    fundamentos:
+      '**Áreas de memória**\n- **Heap:** onde ficam **os objetos** (`new`). Dividida em **jovem** (objetos recentes) e **antiga** (os que sobrevivem).\n- **Stack (pilha):** uma por thread; guarda chamadas de método, variáveis locais e referências.\n- **Metaspace:** metadados das classes.\n\n**Coleta de lixo (GC)**\nRemove automaticamente objetos **inalcançáveis** (sem referência).\n- **Geracional:** a maioria dos objetos morre jovem; coleta frequente e barata na jovem, mais rara na antiga.\n- **Pausas (stop-the-world):** a aplicação para brevemente durante a coleta.\n- **Coletores:** **G1** (padrão), **ZGC** e **Shenandoah** (pausas muito curtas).\n\n**Problemas comuns**\n1. **Vazamento de memória:** objetos que continuam referenciados sem necessidade (caches sem limite, listeners, `static` coleções).\n2. **`OutOfMemoryError`:** heap cheio.\n3. **Pausas longas** do GC.\n\n**Ajustes:** `-Xms`, `-Xmx` (tamanho do heap), `-XX:+UseG1GC`.\n\n**Ferramentas:** `jcmd`, `jstat`, `jmap`, **VisualVM**, **JFR (Java Flight Recorder)**, heap dump com Eclipse MAT.\n\n**Boas práticas:** evite criar objetos desnecessários em laços, limite caches e **meça antes de otimizar**.',
+    casos:
+      '**Caso 1 — memória só sobe.**\nUm `static Map` guarda dados sem nunca remover. O heap dump mostra milhões de entradas: vazamento lógico. Usar cache com limite resolve.\n\n**Caso 2 — travadas periódicas.**\nLogs de GC mostram pausas de 2 s na geração antiga. Ajustar o heap ou trocar para G1/ZGC reduz.\n\n**Caso 3 — `StackOverflowError`.**\nRecursão sem caso base esgota a pilha, diferente do `OutOfMemoryError` do heap.',
+  },
 });

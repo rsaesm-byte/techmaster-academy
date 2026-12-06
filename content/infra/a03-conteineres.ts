@@ -177,4 +177,12 @@ export const inf03 = montar({
     ],
     profissional: 'Docker e Kubernetes aparecem em quase toda vaga de DevOps e backend moderno.',
   },
+  extra: {
+    contexto:
+      'Em vez de uma máquina por serviço, **virtualização e contêineres** permitem aproveitar melhor o hardware e criar ambientes idênticos e rápidos.',
+    fundamentos:
+      '**Máquinas virtuais (VMs):** um **hipervisor** (VMware, Hyper-V, KVM) divide o hardware em computadores virtuais, cada um com **seu próprio sistema operacional**.\n- Isolamento forte; mais pesadas (GBs, boot em minutos).\n\n**Contêineres (Docker):** compartilham o **kernel** do sistema e isolam apenas os processos e arquivos.\n- Leves (MBs), iniciam em segundos, **portáveis** ("funciona na minha máquina" vira "funciona em qualquer lugar").\n\n**Conceitos do Docker**\n- **Imagem:** modelo imutável (app + dependências). **Contêiner:** instância em execução.\n- **Dockerfile:** receita para construir a imagem. **Registro** (Docker Hub): repositório de imagens.\n- **Volumes:** dados persistentes (o contêiner é descartável). **Redes e portas** (`-p 8080:80`).\n- **Compose:** vários contêineres juntos (app + banco).\n\n**Comandos:** `docker build`, `docker run`, `docker ps`, `docker logs`, `docker exec -it`, `docker compose up`.\n\n**Orquestração:** **Kubernetes** gerencia muitos contêineres (escala, reinício automático).\n\n**VM x contêiner:** VM = isolamento e SO diferentes; contêiner = eficiência e agilidade.\n\n**Segurança:** use imagens oficiais, atualizadas, sem rodar como root, sem segredos na imagem.',
+    casos:
+      '**Caso 1 — mesmo ambiente.**\nA equipe usa a mesma imagem e elimina diferenças de configuração.\n\n**Caso 2 — dados perdidos.**\nApagar o contêiner apaga o que estava dentro; use volume.\n\n**Caso 3 — Windows e Linux no mesmo servidor.**\nVMs permitem sistemas diferentes; contêineres compartilham o kernel.',
+  },
 });

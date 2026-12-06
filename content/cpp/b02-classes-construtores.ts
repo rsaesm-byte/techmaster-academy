@@ -164,4 +164,12 @@ export const cx07 = montar({
     ],
     profissional: 'A orientação a objetos organiza projetos de qualquer tamanho.',
   },
+  extra: {
+    contexto:
+      'Classes juntam dados e comportamentos e permitem **garantir que um objeto esteja sempre em um estado válido**. Construtores e destrutores controlam o início e o fim da vida do objeto, uma das ideias centrais do C++.',
+    fundamentos:
+      '**Classe:** `class Conta { public: Conta(std::string t, double s); void depositar(double v); double saldo() const; private: std::string titular_; double saldo_; };`\n- **`public`/`private`/`protected`**; em `struct` o padrão é público, em `class`, privado.\n- Convenção: membros privados terminam com `_`.\n\n**Construtor:** inicializa o objeto. Use **lista de inicialização**:\n`Conta::Conta(std::string t, double s) : titular_(std::move(t)), saldo_(s) {}`\n- Mais eficiente que atribuir no corpo e **obrigatória** para membros `const` e referências.\n- **`explicit`** em construtores de um argumento evita conversões implícitas.\n- Construtor padrão: `Conta() = default;`.\n\n**Destrutor `~Conta()`:** executado ao fim da vida do objeto (saída do escopo ou `delete`). Libera recursos.\n\n**Métodos `const`:** não alteram o estado (`double saldo() const`).\n\n**`this`:** ponteiro para o objeto atual.\n\n**Encapsulamento:** mantenha dados privados e valide nos métodos (invariantes).\n\n**Membros `static`:** pertencem à classe.\n\n**Separação:** declaração da classe no `.hpp`, definição dos métodos no `.cpp`; use **include guards** ou `#pragma once`.\n\n**Regra de ouro:** objetos devem ser **válidos desde a construção**; lance exceção se não for possível.',
+    casos:
+      '**Caso 1 — validação.**\nO construtor lança `std::invalid_argument` se o saldo inicial for negativo, garantindo invariantes.\n\n**Caso 2 — ordem.**\nMembros são inicializados na **ordem da declaração**, não da lista; manter a mesma ordem evita avisos.\n\n**Caso 3 — fim da vida.**\nUm objeto local é destruído automaticamente ao sair do bloco: o destrutor roda.',
+  },
 });

@@ -181,4 +181,12 @@ export const cs11 = montar({
     ],
     profissional: 'CSS organizado reduz bugs visuais e acelera a evolução do produto.',
   },
+  extra: {
+    contexto:
+      'Com poucos estilos, qualquer organização serve. Com centenas de regras e várias pessoas, o CSS vira um emaranhado frágil, onde mexer em uma coisa quebra outra. Arquitetura e convenções mantêm o projeto sustentável.',
+    fundamentos:
+      '**Problemas típicos:** seletores profundos (`.menu ul li a span`), especificidade em escalada, dependência da estrutura HTML, regras repetidas.\n\n**BEM (Bloco, Elemento, Modificador)**\n- **Bloco:** componente independente (`.card`).\n- **Elemento:** parte dele (`.card__titulo`).\n- **Modificador:** variação (`.card--destaque`).\n- Resultado: **seletores de uma classe**, especificidade baixa e nomes autoexplicativos.\n\n**Camadas com `@layer`**\n`@layer reset, base, componentes, utilitarios;` — define a **ordem de prioridade** independentemente da especificidade e da ordem de arquivo. Camadas declaradas **depois** vencem.\n\n**Organização de arquivos (ex.):** `reset/base` (tipografia, variáveis) → `layout` → `componentes` → `utilitários`.\n\n**Princípios**\n1. **Classes, não elementos nem ids**, para estilização.\n2. **Um componente, um arquivo/bloco.**\n3. **Variáveis** para valores de design.\n4. **Evite aninhar demais** (máx. 2–3 níveis).\n5. **Documente** e padronize nomes.\n6. Remova CSS não usado.\n\n**Outras abordagens:** utilitários (Tailwind), CSS Modules, CSS-in-JS: cada uma troca regras globais por **escopo** ou **classes atômicas**; entenda a base antes.',
+    casos:
+      '**Caso 1 — componente sem conflito.**\n`.card`, `.card__titulo`, `.card--destaque`: alterar o card não afeta outros blocos.\n\n**Caso 2 — prioridade previsível.**\nCom `@layer`, os utilitários sempre vencem os componentes, sem `!important`.\n\n**Caso 3 — seletor frágil.**\n`.sidebar ul li a` quebra se o HTML mudar. Dê uma classe ao link: `.menu__link`.',
+  },
 });

@@ -179,4 +179,12 @@ export const py11 = montar({
     ],
     profissional: 'APIs bem desenhadas aceitam opções nomeadas sem quebrar quem já usa a função.',
   },
+  extra: {
+    contexto:
+      'Quando as funções crescem, você precisa de flexibilidade: aceitar quantidades variáveis de argumentos, passar funções como valores, entender de onde vêm as variáveis. Esses recursos aparecem em bibliotecas, frameworks e decoradores.',
+    fundamentos:
+      '**Argumentos**\n- **Posicionais:** pela ordem. **Nomeados:** `f(valor=10, taxa=0.1)`, mais legíveis.\n- **Padrão:** `def f(a, b=2)`. **Nunca use lista ou dicionário mutável como padrão** (`def f(x=[])`): ele é compartilhado entre chamadas. Use `None` e crie dentro.\n- `*args`: recebe vários posicionais como **tupla**. `**kwargs`: recebe vários nomeados como **dicionário**.\n- `f(*lista)` e `f(**dic)` "desempacotam" na chamada.\n\n**Funções são objetos:** podem ser guardadas em variáveis, passadas a outras funções e devolvidas.\n- `sorted(itens, key=len)` usa `len` como critério.\n\n**lambda:** função anônima de uma linha: `lambda x: x * 2`. Boa para `key=` e `map/filter` simples. Se ficar complexa, use `def`.\n\n**Escopo (LEGB):** Local, Enclosing (função externa), Global, Built-in. Dentro da função, atribuir a uma variável cria uma **local**. `global` e `nonlocal` mudam isso (use com muita moderação).\n\n**Closure:** função interna que "lembra" variáveis da externa, base dos decoradores.\n\n**Boas práticas:** poucos parâmetros, nomes claros, **funções puras** (mesma entrada, mesma saída, sem efeitos colaterais) são mais fáceis de testar.',
+    casos:
+      '**Caso 1 — somar qualquer quantidade.**\n`def somar(*nums): return sum(nums)`; `somar(1, 2, 3)` → 6.\n\n**Caso 2 — ordenar por critério.**\n`sorted(clientes, key=lambda c: c["idade"])` ordena dicionários pela idade.\n\n**Caso 3 — armadilha do padrão mutável.**\n`def add(x, lista=[])` acumula valores entre chamadas. Correto: `lista=None` e `if lista is None: lista = []`.',
+  },
 });

@@ -186,4 +186,12 @@ export const w01 = montar({
     profissional:
       'Todo desenvolvedor web começa por um HTML bem estruturado; é a base de acessibilidade e de bom ranqueamento em buscas.',
   },
+  extra: {
+    contexto:
+      'Toda página que você visita começa com HTML. Ele não decide a aparência (isso é do CSS), e sim a **estrutura e o significado** do conteúdo: o que é título, parágrafo, lista, link. Um HTML bem feito ajuda leitores de tela, buscadores e quem for mexer no código depois.',
+    fundamentos:
+      '**Elementos e atributos**\n- Elemento: `<p>Texto</p>` (tag de abertura, conteúdo, tag de fechamento). Alguns são vazios: `<img>`, `<br>`, `<input>`.\n- **Atributos** dão informação: `<a href="https://...">link</a>`, `<img src="foto.jpg" alt="descrição">`.\n\n**Esqueleto da página**\n`<!DOCTYPE html>` + `<html lang="pt-BR">` + `<head>` (`<meta charset="utf-8">`, `<meta name="viewport" ...>`, `<title>`) + `<body>` (o que aparece).\n\n**HTML semântico:** use a tag que **significa** o conteúdo.\n- Estrutura: `<header>`, `<nav>`, `<main>` (um por página), `<section>`, `<article>`, `<aside>`, `<footer>`.\n- Texto: `<h1>` a `<h6>` (**hierarquia** sem pular níveis; um `<h1>` por página), `<p>`, `<ul>/<ol>/<li>`, `<strong>`, `<em>`.\n- `<div>` e `<span>` não têm significado: só quando não há tag adequada.\n\n**Imagens:** sempre `alt` (texto alternativo); decorativas usam `alt=""`.\n**Links:** texto descritivo ("Ver preços", não "clique aqui").\n\n**Por que importa:** leitores de tela navegam por títulos e regiões; buscadores entendem a página; e o CSS fica mais simples.\n\n**Valide:** o validador do W3C aponta erros de marcação.',
+    casos:
+      '**Caso 1 — menu.**\n`<nav>` com `<ul>` de `<li><a>`: um leitor de tela anuncia "navegação, lista com 4 itens".\n\n**Caso 2 — hierarquia.**\n`<h1>` título da página, `<h2>` seções, `<h3>` subseções. Usar `<h3>` só porque a fonte é menor quebra a estrutura; ajuste o tamanho no CSS.\n\n**Caso 3 — imagem sem alt.**\nUm usuário cego ouve só o nome do arquivo. Com `alt="Gráfico de vendas de 2026"`, entende o conteúdo.',
+  },
 });

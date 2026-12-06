@@ -200,4 +200,12 @@ export const c03 = montar({
     profissional:
       'Equipes de segurança treinam pessoas com simulações de phishing, e quem trabalha em TI é alvo frequente.',
   },
+  extra: {
+    contexto:
+      'A maior parte dos ataques começa **enganando uma pessoa**, não quebrando um sistema. **Engenharia social e phishing** exploram urgência, medo e confiança. Reconhecer os sinais é a melhor defesa.',
+    fundamentos:
+      '**Engenharia social:** manipular pessoas para obter acesso ou informações.\n\n**Variações**\n- **Phishing:** e-mail falso em massa.\n- **Spear phishing:** direcionado a uma pessoa/cargo, com dados reais.\n- **Smishing** (SMS), **vishing** (telefone), **QR phishing**.\n- **BEC / fraude do CEO:** "faça uma transferência urgente".\n- **Pretexting:** invenção de uma história (falso suporte de TI).\n- Iscas físicas (pendrive) e *tailgating* (entrar atrás de alguém).\n\n**Gatilhos emocionais:** urgência ("sua conta será bloqueada"), autoridade, medo, curiosidade, ganho fácil.\n\n**Sinais de alerta**\n1. Remetente estranho ou domínio quase igual (`banc0.com`).\n2. **Links** cujo destino difere do texto (passe o mouse).\n3. Pedido de senha, código ou pagamento.\n4. Erros e saudação genérica.\n5. Anexos inesperados.\n\n**Como agir**\n- **Pare e verifique** por **outro canal** (ligue para o número conhecido).\n- Não clique; acesse o site **digitando** o endereço.\n- **Nunca** informe códigos de MFA.\n- **Reporte** ao time de segurança.\n- Se clicou: troque a senha, avise a TI, revise a conta.\n\n**Defesas técnicas:** filtros de e-mail, SPF/DKIM/DMARC, MFA resistente a phishing, treinamento e simulações.',
+    casos:
+      '**Caso 1 — "TI" pedindo senha.**\nTI de verdade não pede sua senha. Ligue para o ramal oficial.\n\n**Caso 2 — boleto alterado.**\nConfirme dados com o fornecedor por telefone antes de pagar um novo boleto.\n\n**Caso 3 — urgência do chefe.**\n"Compre vales-presente agora": confirme por outro canal.',
+  },
 });

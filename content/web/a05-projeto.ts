@@ -184,4 +184,12 @@ export const w05 = montar({
     profissional:
       'Um portfólio publicado, com projetos reais, é o cartão de visitas de quem busca estágio ou o primeiro emprego em tecnologia.',
   },
+  extra: {
+    contexto:
+      'Este projeto reúne HTML, CSS e responsividade em algo seu: um portfólio publicado, com link para mostrar a recrutadores. Colocar uma página no ar é mais simples do que parece e é um marco para quem está começando.',
+    fundamentos:
+      '**Estrutura sugerida da página**\n1. **Cabeçalho** com seu nome e navegação.\n2. **Apresentação:** quem você é e o que faz, em 2–3 frases.\n3. **Projetos:** cartões com imagem, título, descrição curta e link.\n4. **Contato:** e-mail e redes.\n5. **Rodapé.**\n\n**Arquivos:** `index.html`, `style.css` e pasta `img/` (imagens **otimizadas**, com `alt`).\n\n**Checklist de qualidade**\n- HTML semântico e **um `<h1>`**.\n- Responsivo (teste em 360 px).\n- Contraste legível e fonte confortável.\n- Links funcionam; título e descrição (`<title>`, `<meta name="description">`).\n- Sem erros no console e validação do HTML.\n\n**Publicar com GitHub Pages**\n1. Crie um repositório e envie os arquivos (`git push`).\n2. Em *Settings > Pages*, escolha a branch e a pasta raiz.\n3. Em alguns minutos, o site fica em `https://usuario.github.io/repositorio/`.\n- Use **caminhos relativos** (`img/foto.jpg`) para funcionar em subpastas.\n\n**Depois:** peça feedback, atualize com novos projetos e escreva um README.',
+    casos:
+      '**Caso 1 — imagem não aparece publicada.**\nO caminho era `/img/foto.jpg` (absoluto); no Pages o site está em subpasta. Use `img/foto.jpg`.\n\n**Caso 2 — página lenta.**\nFoto de 5 MB no topo. Redimensione e comprima para algumas centenas de KB.\n\n**Caso 3 — pronto para mostrar.**\nLink do portfólio no currículo e no LinkedIn, com 2–3 projetos bem descritos.',
+  },
 });

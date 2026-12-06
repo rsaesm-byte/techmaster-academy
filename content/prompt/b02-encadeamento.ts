@@ -193,4 +193,12 @@ export const pe07 = montar({
     ],
     profissional: 'Cadeias de prompts são a base de automações e agentes usados em empresas.',
   },
+  extra: {
+    contexto:
+      'Tarefas grandes falham quando pedidas de uma vez. **Decompor** o trabalho em etapas, e encadear os prompts, produz resultados muito melhores e mais controláveis.',
+    fundamentos:
+      '**Decomposição:** quebrar um objetivo grande em passos menores, cada um com uma entrada e uma saída claras.\n\n**Encadeamento (prompt chaining):** a **saída de um prompt** vira a **entrada do próximo**.\nExemplo (artigo): 1) listar pontos-chave → 2) montar estrutura → 3) redigir cada seção → 4) revisar tom e consistência.\n\n**Vantagens**\n- **Qualidade:** foco em uma coisa por vez.\n- **Controle:** você revisa e corrige entre as etapas.\n- **Depuração:** descobre em qual passo falhou.\n- Facilita **automatizar**.\n\n**Boas práticas**\n1. Defina o **formato de saída** de cada etapa para servir de entrada à próxima.\n2. Verifique a saída antes de seguir (erros se propagam).\n3. Etapas **independentes** podem rodar em paralelo.\n4. Reenvie só o **contexto necessário** a cada passo (economiza tokens).\n5. Em conversa, diga "agora o passo 2".\n\n**Padrões úteis:** rascunhar → criticar → melhorar; extrair → transformar → formatar; planejar → executar.\n\n**Quando não dividir:** perguntas simples.',
+    casos:
+      '**Caso 1 — relatório.**\n1) extrair dados; 2) identificar 3 tendências; 3) redigir resumo executivo.\n\n**Caso 2 — erro que se propaga.**\nEstrutura ruim no passo 2 estraga tudo; corrija antes do passo 3.\n\n**Caso 3 — rascunho e crítica.**\nPeça um texto, depois "critique segundo estes critérios", depois "reescreva aplicando a crítica".',
+  },
 });

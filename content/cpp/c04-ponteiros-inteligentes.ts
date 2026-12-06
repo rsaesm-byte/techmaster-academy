@@ -170,4 +170,12 @@ export const cx14 = montar({
     disciplinas: ['Sistemas Operacionais: memória.', 'Java: coleta de lixo.', 'Rust: ownership.'],
     profissional: 'Ponteiros inteligentes eliminam a maior parte dos vazamentos em C++ moderno.',
   },
+  extra: {
+    contexto:
+      'Ponteiros inteligentes aplicam RAII aos objetos do heap: **ninguém precisa lembrar de dar `delete`**. Eles respondem à pergunta central da memória em C++: **quem é o dono deste objeto?**',
+    fundamentos:
+      '**`std::unique_ptr<T>`:** **dono único**. Não pode ser copiado, apenas **movido**.\n- `auto p = std::make_unique<Conta>("Ana", 100);`\n- `p->depositar(10);` `p.get()` (ponteiro cru, sem posse), `p.reset()`.\n- Sem custo extra em relação a um ponteiro cru. **É o padrão.**\n- Transferir posse: `std::move(p)`.\n\n**`std::shared_ptr<T>`:** **dono compartilhado** com contagem de referências; o objeto é destruído quando o último dono some.\n- `std::make_shared<T>(...)`.\n- Tem custo (contador atômico); use quando a posse é realmente compartilhada.\n\n**`std::weak_ptr<T>`:** observa um `shared_ptr` **sem** manter vivo; quebra **ciclos** (A aponta para B e B para A com `shared_ptr` nunca são liberados). `lock()` devolve um `shared_ptr` ou nulo.\n\n**Regras**\n1. Prefira **`make_unique`/`make_shared`** a `new`.\n2. **Posse única por padrão**; `shared_ptr` só se necessário.\n3. Para apenas **usar** um objeto, receba **referência** ou ponteiro cru (sem posse), não o ponteiro inteligente.\n4. `auto_ptr` é obsoleto e removido.\n\n**Polimorfismo:** `std::vector<std::unique_ptr<Base>>`.\n\n**Arrays:** prefira `std::vector`.',
+    casos:
+      '**Caso 1 — fábrica.**\nUma função devolve `std::unique_ptr<Forma>`; quem recebe passa a ser o dono.\n\n**Caso 2 — ciclo.**\nPai com `shared_ptr` para filho e filho com `shared_ptr` para o pai: vazamento. Use `weak_ptr` no filho.\n\n**Caso 3 — cópia proibida.**\n`auto q = p;` com `unique_ptr` não compila: use `std::move(p)` e entenda que `p` fica vazio.',
+  },
 });

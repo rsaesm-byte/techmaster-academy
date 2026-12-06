@@ -180,4 +180,12 @@ export const j06 = montar({
     profissional:
       'Integrar sistemas é, em boa parte, ler e escrever JSON. Entender o formato evita muitos erros de integração.',
   },
+  extra: {
+    contexto:
+      'JSON é o idioma que sistemas falam pela internet: APIs enviam e recebem JSON, apps guardam configurações em JSON. Saber ler, gerar e depurar JSON é básico para qualquer desenvolvedor.',
+    fundamentos:
+      '**O que é:** texto que descreve dados, com sintaxe parecida com a de objetos JS, porém **mais rígida**.\n`{ "nome": "Ana", "idade": 30, "ativo": true, "tags": ["a", "b"] }`\n\n**Regras do JSON**\n- **Chaves entre aspas duplas** (`"nome"`); strings também.\n- **Sem comentários, sem vírgula sobrando** no final, sem `undefined` nem funções.\n- Valores permitidos: string, número, boolean, `null`, array e objeto.\n\n**No JavaScript**\n- `JSON.stringify(obj)` → texto. `JSON.stringify(obj, null, 2)` → formatado.\n- `JSON.parse(texto)` → objeto. **Lança `SyntaxError`** se inválido: use `try/catch`.\n\n**Limites:** datas viram **strings**; `undefined` e funções são ignorados; referências circulares dão erro.\n\n**Cópia profunda simples:** `JSON.parse(JSON.stringify(obj))` (com os limites acima) ou `structuredClone(obj)`.\n\n**Em APIs:** a resposta `fetch` usa `await resposta.json()`. O cabeçalho `Content-Type: application/json` avisa o formato.\n\n**Depurar:** validadores online e a aba *Rede* do navegador mostram o JSON recebido.',
+    casos:
+      '**Caso 1 — salvar configuração.**\n`localStorage.setItem("config", JSON.stringify(config))` e depois `JSON.parse(localStorage.getItem("config"))`.\n\n**Caso 2 — JSON inválido.**\n`{ nome: "Ana", }` falha: chave sem aspas e vírgula sobrando. `JSON.parse` lança `SyntaxError`.\n\n**Caso 3 — datas.**\nUma `Date` vira texto ISO; ao ler de volta, é string. Converta com `new Date(texto)`.',
+  },
 });

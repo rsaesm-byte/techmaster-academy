@@ -36,6 +36,8 @@ export const aula03: AulaEntrada = {
     },
     {
       id: 'exp-simples',
+      maisInfo:
+        'Operadores são os **verbos** do programa: somam, comparam, combinam condições. Entender a **ordem em que são calculados** evita resultados surpreendentes.',
       tipo: 'explicacao',
       nivel: 'simples',
       titulo: 'Operadores fazem contas e comparações',
@@ -80,6 +82,8 @@ export const aula03: AulaEntrada = {
     },
     {
       id: 'exp-tecnica',
+      maisInfo:
+        '**Aritméticos:** `+ - * /`, e **divisão inteira** (`div`) e **resto** (`mod`, `%`).\n- `7 div 2 = 3`, `7 mod 2 = 1`. O resto serve para saber se um número é **par** (`n mod 2 = 0`) ou se um valor é divisível por outro.\n\n**Relacionais (comparação):** `= <> < > <= >=`. Resultado **lógico** (verdadeiro/falso).\n\n**Lógicos:** `E` (and), `OU` (or), `NÃO` (not).\n- `E`: os dois precisam ser verdadeiros. `OU`: basta um. `NÃO`: inverte.\n- **Tabela-verdade** lista todos os casos possíveis.\n\n**Precedência (ordem de cálculo):** parênteses → `NÃO` → `* / div mod` → `+ -` → relacionais → `E` → `OU`. **Use parênteses** para deixar a intenção clara.\n\n**Armadilhas**\n- `idade >= 18 E idade <= 65` (correto) x `18 <= idade <= 65` (inválido em muitas linguagens).\n- Confundir `=` (comparar) com `<-` (atribuir).\n- Divisão por zero.',
       tipo: 'explicacao',
       nivel: 'tecnica',
       titulo: 'Os operadores e a precedência',
@@ -106,6 +110,8 @@ export const aula03: AulaEntrada = {
     },
     {
       id: 'exemplo',
+      maisInfo:
+        '**Caso 1 — par ou ímpar.**\n`n mod 2 = 0` → par.\n\n**Caso 2 — faixa de idade.**\n`idade >= 18 E idade <= 65`.\n\n**Caso 3 — precedência.**\n`2 + 3 * 4` = 14, não 20. Com parênteses `(2+3)*4` = 20.',
       tipo: 'exemplo',
       titulo: 'Par ou ímpar com o resto da divisão',
       codigo: {

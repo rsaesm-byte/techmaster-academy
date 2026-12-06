@@ -199,4 +199,12 @@ export const pe18 = montar({
     ],
     profissional: 'Quem sabe reduzir e sinalizar erros torna o uso de IA confiável e responsável.',
   },
+  extra: {
+    contexto:
+      'IAs podem **inventar fatos** e refletir **vieses**. Saber reduzir esses problemas é essencial para qualquer uso profissional.',
+    fundamentos:
+      '**Alucinação:** resposta fluente e confiante, mas **falsa** (citações, números, leis inexistentes). Surge porque o modelo gera o que é **plausível**, não necessariamente verdadeiro.\n\n**Reduzir alucinações**\n1. **Forneça a fonte** (RAG ou texto) e exija resposta **baseada nela**.\n2. Peça **citações/trechos** e **confira**.\n3. Permita "**não sei**": "se não tiver certeza, diga".\n4. Use **busca/ferramentas** para fatos atuais.\n5. **Divida** perguntas complexas.\n6. Peça **verificação** da própria resposta (ajuda, mas não basta).\n7. **Revisão humana** em conteúdo crítico.\n\n**Viés:** o modelo reproduz estereótipos dos dados de treino (gênero, raça, região).\n- Mitigar: instruções de neutralidade, **testar variações** (trocar o gênero/nome e comparar), exemplos diversos, revisão humana.\n\n**Sinais de alerta:** fontes muito convenientes, números redondos, detalhes sem origem, tom excessivamente confiante.\n\n**Nunca use sem verificar** em saúde, direito, finanças e segurança.',
+    casos:
+      '**Caso 1 — jurisprudência.**\nCitou processos inexistentes. Confirme no site do tribunal.\n\n**Caso 2 — teste de viés.**\nMesmo currículo com nomes diferentes gerou avaliações diferentes: sinal de viés.\n\n**Caso 3 — base fornecida.**\nInstrua a IA a responder só com o texto fornecido e a dizer que não consta quando a informação não estiver lá.',
+  },
 });

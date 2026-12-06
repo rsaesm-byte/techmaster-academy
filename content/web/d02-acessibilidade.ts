@@ -180,4 +180,12 @@ export const cs12 = montar({
     ],
     profissional: 'Acessibilidade amplia o público e, em muitos casos, é obrigação legal.',
   },
+  extra: {
+    contexto:
+      'Acessibilidade não é "extra": é qualidade básica. Milhões de pessoas usam teclado, leitores de tela, ampliação ou têm sensibilidade a movimento. O CSS influencia diretamente se elas conseguem usar o site.',
+    fundamentos:
+      '**Foco**\n- O **foco visível** mostra a quem usa teclado onde está.\n- **Nunca** `outline: none` sem substituto. Prefira `:focus-visible` com contorno de contraste suficiente (3:1) e `outline-offset`.\n- Ordem visual coerente com a ordem do HTML (cuidado com `order` e `position`).\n\n**Contraste**\n- Texto: 4,5:1 (3:1 se for grande); componentes de interface e foco: 3:1.\n- Verifique estados (`hover`, `disabled`) e **modo escuro**.\n- Não use só cor para indicar estado; combine com texto, ícone ou sublinhado.\n\n**Movimento**\n- `prefers-reduced-motion: reduce` para reduzir animações.\n- Evite paralaxe e rolagem "sequestrada".\n\n**Tamanho e espaço**\n- Respeite zoom de 200% e **reflow** em 320 px sem rolagem horizontal.\n- Texto em `rem`; evite alturas fixas que cortem texto ampliado.\n- Alvos de toque ≥ 44 px (WCAG recomenda 24 px no mínimo).\n\n**Ocultar corretamente**\n- `display: none` / `visibility: hidden` escondem **de todos**, inclusive leitores de tela.\n- Classe **`.sr-only`** esconde visualmente, mas mantém para leitores de tela (posicionamento absoluto, 1px, `clip`).\n\n**Outros:** `forced-colors` (modo de alto contraste), `prefers-contrast`, e **teste com teclado** (Tab/Shift+Tab/Enter/Espaço) e com leitor de tela.',
+    casos:
+      '**Caso 1 — link sem foco.**\nO reset do projeto removeu os contornos. Resultado: usuários de teclado se perdem. Restaure com `:focus-visible`.\n\n**Caso 2 — animação de rolagem.**\nPara quem tem sensibilidade vestibular, o efeito causa enjoo. A media query desliga o movimento.\n\n**Caso 3 — texto cortado ao ampliar.**\nAltura fixa em px esconde parte do conteúdo. Use `min-height` e unidades relativas.',
+  },
 });

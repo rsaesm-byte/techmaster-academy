@@ -178,4 +178,12 @@ export const jv20 = montar({
     ],
     profissional: 'Uma API completa, testada e documentada é um excelente item de portfólio.',
   },
+  extra: {
+    contexto:
+      'Este projeto reúne tudo: POO, coleções, exceções, testes e API REST em uma aplicação de **chamados**. É o tipo de projeto que você mostra em entrevista e em que se enxerga como as camadas se conversam.',
+    fundamentos:
+      '**Visão do sistema**\nEntidade `Chamado` (id, título, descrição, status, prioridade, abertura) com **enum** de `Status` e `Prioridade`.\n\n**Camadas**\n1. **Controller:** recebe HTTP, valida DTO, devolve status corretos.\n2. **Service:** regras (ex.: só abrir/fechar conforme o status; prioridade padrão).\n3. **Repository:** guarda os dados (em memória no começo, depois banco com JPA).\n4. **Exceções de domínio** e tratamento central.\n\n**Endpoints sugeridos:** `POST /chamados`, `GET /chamados?status=ABERTO`, `GET /chamados/{id}`, `PATCH /chamados/{id}/status`.\n\n**Regras de negócio exemplo:** não fechar chamado já fechado; título obrigatório; prioridade alta exige descrição.\n\n**Plano de trabalho**\n1. Modele a entidade e os enums.\n2. Implemente o service com testes JUnit **antes** da API.\n3. Exponha a API e teste com MockMvc/curl.\n4. Adicione validação e tratamento de erros.\n5. Documente no README e inclua exemplos de requisição.\n\n**Qualidade:** nomes claros, métodos pequenos, sem lógica no controller, commits frequentes.',
+    casos:
+      '**Caso 1 — fluxo completo.**\n`POST /chamados` cria com status ABERTO; `PATCH .../status` com FECHADO muda; novo PATCH FECHADO retorna 409/400 pela regra.\n\n**Caso 2 — teste do service.**\n`assertThrows(...)` ao tentar fechar um chamado já fechado, garantindo a regra sem subir o servidor.\n\n**Caso 3 — evolução.**\nTrocar o repositório em memória por JPA sem mudar controller nem service, graças à interface do repositório.',
+  },
 });

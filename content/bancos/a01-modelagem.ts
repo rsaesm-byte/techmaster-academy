@@ -186,4 +186,12 @@ export const b01 = montar({
     profissional:
       'Um bom modelo de dados é a decisão técnica mais duradoura de um sistema; erros de modelagem custam anos.',
   },
+  extra: {
+    contexto:
+      'Antes de criar tabelas, é preciso **modelar**: decidir quais coisas o sistema guarda e como se relacionam. Um bom modelo evita retrabalho; um ruim gera dados duplicados e inconsistentes.',
+    fundamentos:
+      '**Entidade:** algo sobre o qual se guardam dados (Cliente, Pedido, Produto). Vira uma **tabela**.\n**Atributo:** característica da entidade (nome, e-mail, preço). Vira uma **coluna**.\n**Instância:** um registro (uma linha).\n\n**Relacionamento e cardinalidade**\n- **1:1:** um para um (Pessoa — Passaporte).\n- **1:N:** um para muitos (Cliente — Pedidos). O mais comum.\n- **N:N:** muitos para muitos (Aluno — Curso). Resolve-se com uma **tabela associativa** (Matrícula) com as chaves dos dois lados.\n\n**Processo de modelagem**\n1. Levantar requisitos e **substantivos** (candidatos a entidades).\n2. Definir **atributos** e o **identificador** de cada entidade.\n3. Definir **relacionamentos** e cardinalidades (e se são obrigatórios).\n4. Desenhar o **diagrama ER (DER)**.\n5. Converter para tabelas (modelo lógico) e depois para SQL (físico).\n\n**Boas práticas:** nomes claros e consistentes, um atributo = um valor, evitar guardar o que se calcula, pensar nas perguntas que o sistema vai responder.\n\n**Erro comum:** colocar tudo em uma tabela só.',
+    casos:
+      '**Caso 1 — loja.**\nCliente 1:N Pedido; Pedido N:N Produto via ItemPedido (quantidade, preço).\n\n**Caso 2 — escola.**\nAluno N:N Disciplina: tabela Matrícula (aluno, disciplina, semestre, nota).\n\n**Caso 3 — tabela única.**\nCliente e pedido juntos repetem o endereço em cada pedido; separe.',
+  },
 });

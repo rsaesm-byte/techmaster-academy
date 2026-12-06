@@ -177,4 +177,12 @@ export const cz10 = montar({
     ],
     profissional: 'A organização é o que mantém projetos grandes compreensíveis.',
   },
+  extra: {
+    contexto:
+      'À medida que o projeto cresce, é preciso organizar: namespaces para evitar conflitos, arquivos por responsabilidade e membros estáticos para o que não depende de instância. Boa organização é metade da manutenibilidade.',
+    fundamentos:
+      '**Namespaces**\n- Agrupam tipos e evitam conflito de nomes: `namespace Empresa.Chamados.Dominio;` (**file-scoped**, uma linha no topo).\n- **`using System.Collections.Generic;`** importa. **`global using`** vale para o projeto todo. **Implicit usings** já incluem os comuns.\n- Convenção: `Empresa.Projeto.Camada`, refletindo as pastas.\n\n**Organização típica:** `Dominio` (entidades), `Aplicacao` (casos de uso/serviços), `Infraestrutura` (banco, APIs externas), `Api` (controllers). Um tipo público por arquivo, com o nome da classe.\n\n**`static`**\n- Membros estáticos pertencem ao **tipo**, não à instância: `Math.Sqrt`, `Console.WriteLine`.\n- **Classe estática:** só membros estáticos (utilitários, métodos de extensão).\n- **Construtor estático:** inicializa o tipo.\n- `static readonly`/`const` para constantes.\n- **Cuidado com estado estático mutável:** é global e difícil de testar.\n\n**Métodos de extensão:** `public static string Capitalizar(this string s)` permite `"ana".Capitalizar()`.\n\n**Modificadores de acesso por assembly:** `internal` (só no projeto), `public` (para outros).\n\n**Boas práticas:** dependências **em um sentido** (API → Aplicação → Domínio), nomes claros, evite "pasta Utils" gigante.',
+    casos:
+      '**Caso 1 — conflito de nomes.**\nDuas classes `Cliente` em namespaces diferentes: use o nome qualificado ou um alias (`using Dominio = Empresa.Dominio;`).\n\n**Caso 2 — utilitário.**\n`static class Moeda { public static string Formatar(decimal v) => v.ToString("C"); }`.\n\n**Caso 3 — estado estático global.**\nUma lista `static` compartilhada vira fonte de bugs em testes paralelos. Prefira injetar a dependência.',
+  },
 });

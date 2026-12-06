@@ -204,4 +204,12 @@ export const r05 = montar({
     profissional:
       'Configurar DHCP, regras de firewall e redirecionamento de portas é rotina de quem administra redes.',
   },
+  extra: {
+    contexto:
+      'Três serviços invisíveis fazem a rede doméstica e corporativa funcionar: **DHCP** dá o endereço, **NAT** compartilha a internet e **firewall** filtra o que entra e sai.',
+    fundamentos:
+      '**DHCP:** entrega automaticamente **IP, máscara, gateway e DNS**.\n- Processo **DORA:** Discover → Offer → Request → Acknowledge.\n- **Concessão (lease):** tempo de uso do IP; renovada.\n- **Reserva:** associa um IP fixo a um MAC (ideal para impressoras e servidores).\n- Sem DHCP o PC fica com IP **169.254.x.x** (APIPA).\n- **Conflito de IP:** dois dispositivos com o mesmo IP.\n\n**NAT:** traduz IPs **privados** em um IP **público**; permite que muitos dispositivos compartilhem um endereço.\n- **PAT (NAT por porta):** diferencia as conexões por porta.\n- Efeito: dispositivos internos não são alcançáveis de fora sem **redirecionamento de portas**.\n\n**Firewall:** aplica **regras** de permitir/bloquear por origem, destino, porta e protocolo.\n- **Stateful:** lembra as conexões; respostas a pedidos internos são permitidas automaticamente.\n- Regras são lidas **em ordem**; costuma haver "negar tudo" ao final (**menor privilégio**).\n\n**Sintomas**\n- 169.254.x.x → DHCP inacessível.\n- Pinga IP mas não o nome → DNS.\n- Internet ok, serviço específico não → firewall/porta.',
+    casos:
+      '**Caso 1 — impressora some.**\nIP mudou por DHCP; crie reserva por MAC.\n\n**Caso 2 — 169.254.x.x.**\nVerifique cabo, VLAN e se o servidor DHCP responde.\n\n**Caso 3 — acessar câmera de fora.**\nExige redirecionamento de porta no NAT e regra de firewall; avalie o risco (prefira VPN).',
+  },
 });

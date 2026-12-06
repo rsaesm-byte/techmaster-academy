@@ -175,4 +175,12 @@ export const cz03 = montar({
     ],
     profissional: 'Regras de negócio são, em essência, decisões bem escritas.',
   },
+  extra: {
+    contexto:
+      'Decidir é o coração de qualquer programa. C# oferece `if`, `switch` (com **pattern matching** moderno) e operadores lógicos. Escolher bem deixa o código mais claro e evita erros em regras de negócio.',
+    fundamentos:
+      '**if / else if / else**\n`if (nota >= 7) { ... } else if (nota >= 5) { ... } else { ... }`\n- A condição deve ser **`bool`** (C# não aceita número como condição).\n\n**Lógicos e curto-circuito:** `&&`, `||` e `!`. Em `a && b`, `b` só é avaliado se `a` for verdadeiro.\n\n**Ternário:** `var msg = idade >= 18 ? "adulto" : "menor";`.\n\n**switch**\n- Clássico: `case 1: ...; break;` (o `break` é **obrigatório**; C# não "cai" para o próximo case).\n- **Switch expression (moderno):** `var nome = dia switch { 1 => "Seg", 2 => "Ter", _ => "?" };` (o `_` é o padrão).\n- **Pattern matching:** `if (obj is string s && s.Length > 0)`; padrões relacionais `x is >= 5 and < 10`; `when` em cases.\n\n**Null:** `??` (padrão se nulo), `??=` (atribui se nulo), `?.`.\n\n**Boas práticas**\n1. **Retorne cedo** (cláusulas de guarda) em vez de aninhar muitos `if`.\n2. Prefira `switch expression` para mapeamentos.\n3. Dê nomes a condições complexas (`bool ehMaiorDeIdade = ...;`).\n\n**Armadilha:** `=` atribui, `==` compara.',
+    casos:
+      '**Caso 1 — faixa de notas.**\n`switch` expression com `>= 9 => "A"`, `>= 7 => "B"`, `_ => "C"`.\n\n**Caso 2 — cláusula de guarda.**\n`if (usuario is null) return;` no início evita aninhar o resto do método.\n\n**Caso 3 — valor padrão.**\n`var cidade = cliente?.Endereco?.Cidade ?? "não informada";`.',
+  },
 });

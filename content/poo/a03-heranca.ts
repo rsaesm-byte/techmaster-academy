@@ -179,4 +179,12 @@ export const o03 = montar({
     profissional:
       'Frameworks usam herança para você estender comportamentos prontos, como componentes e controladores.',
   },
+  extra: {
+    contexto:
+      'Herança permite criar uma classe **a partir de outra**, reaproveitando atributos e métodos. É útil quando existe uma relação clara de **"é um"**, mas mal usada gera sistemas rígidos e confusos.',
+    fundamentos:
+      '**Ideia:** a **subclasse (filha)** herda da **superclasse (mãe)** e pode **acrescentar** ou **modificar** comportamento.\n- `Cachorro` **é um** `Animal`; `Gerente` **é um** `Funcionario`.\n\n**Exemplo:** `class Animal { nome; fazerSom() }`; `class Cachorro extends Animal { fazerSom() { latir } }`.\n\n**Conceitos**\n- **Reuso:** o código comum fica na mãe.\n- **Sobrescrita (override):** a filha redefine um método.\n- **`super`:** acessa a mãe (chamar o construtor ou método dela).\n- **Classe abstrata:** não pode ser instanciada; define o que as filhas devem implementar.\n- **Hierarquia:** cadeia de heranças.\n\n**Teste "é um":** só use herança se a frase fizer sentido **sempre** (Quadrado "é um" Retângulo? Cuidado: pode violar comportamento esperado).\n\n**Problemas**\n- **Acoplamento forte:** mudança na mãe afeta todas as filhas.\n- **Hierarquias profundas** difíceis de entender.\n- Herdar só para reaproveitar código (sem relação "é um").\n\n**Regra de ouro:** **prefira composição à herança** (próxima aula).',
+    casos:
+      '**Caso 1 — funcionários.**\n`Funcionario` com `calcularSalario()`; `Gerente` herda e sobrescreve, adicionando bônus.\n\n**Caso 2 — herança errada.**\n`Pilha` herdando de `Lista` expõe métodos que quebram o comportamento de pilha.\n\n**Caso 3 — classe abstrata.**\n`Forma` com `area()` abstrato; `Circulo` e `Retangulo` implementam.',
+  },
 });

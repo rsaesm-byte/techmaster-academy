@@ -166,4 +166,12 @@ export const cz17 = montar({
     disciplinas: ['Redes de Computadores: HTTP e REST.', 'Java: Spring Boot.', 'Python: FastAPI.'],
     profissional: 'ASP.NET Core é uma das bases de APIs corporativas.',
   },
+  extra: {
+    contexto:
+      'Web APIs em ASP.NET Core são a base de muitos sistemas corporativos: front-ends, apps móveis e outros serviços as consomem por HTTP e JSON. É um dos caminhos mais comuns para vagas em C#.',
+    fundamentos:
+      '**REST e HTTP:** recursos em URLs e verbos: `GET` (ler), `POST` (criar), `PUT/PATCH` (atualizar), `DELETE`. Status: 200, 201, 204, 400, 401, 403, 404, 409, 500.\n\n**Minimal API:** `app.MapGet("/tarefas/{id}", (int id) => ...);` — direto e enxuto.\n**Controllers:** `[ApiController]`, `[Route("api/[controller]")]`, `[HttpGet("{id}")]`, retornando `ActionResult<T>` (`Ok()`, `NotFound()`, `Created()`).\n\n**Binding e validação**\n- `[FromBody]`, `[FromRoute]`, `[FromQuery]`.\n- **DataAnnotations:** `[Required]`, `[StringLength(100)]`, `[Range(1,5)]`; `[ApiController]` devolve **400 automaticamente** quando inválido.\n- **DTOs** (records) em vez de expor entidades.\n\n**Pipeline e middleware:** a requisição passa por componentes (`UseAuthentication`, `UseAuthorization`, tratamento de erros, CORS, logging).\n\n**Tratamento de erros:** `ProblemDetails` (padrão RFC 7807) e `UseExceptionHandler`.\n\n**Segurança:** HTTPS, **autenticação** (JWT/OAuth), **autorização** por papéis/políticas, **nunca** segredos no código (use User Secrets/variáveis de ambiente).\n\n**Documentação:** Swagger/OpenAPI (`/swagger`) gera interface para testar.\n\n**Configuração:** `appsettings.json` e variáveis por ambiente.\n\n**Testes:** `WebApplicationFactory` para testes de integração.',
+    casos:
+      '**Caso 1 — endpoint com 404.**\n`GET /tarefas/99` devolve `NotFound()` se não existir, com status 404 e corpo padronizado.\n\n**Caso 2 — validação automática.**\nPOST com título vazio retorna 400 e detalhes por campo, sem código manual.\n\n**Caso 3 — não expor a entidade.**\nA resposta usa `TarefaDto`; campos internos (como hash de senha) nunca vazam.',
+  },
 });

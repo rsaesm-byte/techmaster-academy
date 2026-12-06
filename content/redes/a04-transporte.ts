@@ -175,4 +175,12 @@ export const r04 = montar({
     profissional:
       'Quando um serviço "não conecta", testar se a porta está aberta é um dos primeiros passos.',
   },
+  extra: {
+    contexto:
+      'Na camada de transporte, o **TCP** entrega com confiabilidade e o **UDP** entrega rápido, sem garantias. As **portas** dizem a qual programa o dado se destina.',
+    fundamentos:
+      '**Portas:** número (0–65535) que identifica o **serviço/programa**. IP + porta = **socket**.\n- Bem conhecidas (0–1023): 80 HTTP, 443 HTTPS, 22 SSH, 53 DNS, 25 SMTP, 3389 RDP, 21 FTP.\n\n**TCP:** orientado a conexão, **confiável**.\n- **Handshake de 3 vias:** SYN → SYN/ACK → ACK.\n- Confirma recebimento (**ACK**), retransmite perdidos, ordena e controla fluxo/congestionamento.\n- Usado em web, e-mail, arquivos.\n\n**UDP:** sem conexão, **sem garantia**, cabeçalho leve, baixa latência.\n- Usado em DNS, voz/vídeo em tempo real, jogos, streaming.\n\n**Escolha:** precisa de todos os dados corretos? TCP. Prefere velocidade e tolera perdas? UDP.\n\n**Estados e ferramentas:** `ss -tulpn` / `netstat -an` mostram portas abertas e conexões; `Test-NetConnection host -Port 443` (Windows) ou `nc -zv host 443` testam portas.\n\n**Firewall e portas:** bloqueio de porta explica "pinga mas o serviço não abre".',
+    casos:
+      '**Caso 1 — site não abre, mas pinga.**\nO ICMP passa; a porta 443 está bloqueada. Teste a porta.\n\n**Caso 2 — videochamada.**\nUDP: perder um pacote causa um pequeno falha, melhor do que atrasar tudo para retransmitir.\n\n**Caso 3 — handshake.**\nMuitos SYN sem ACK indicam ataque (SYN flood) ou servidor inalcançável.',
+  },
 });

@@ -184,4 +184,12 @@ export const cz07 = montar({
     ],
     profissional: 'Frameworks usam herança e polimorfismo o tempo todo.',
   },
+  extra: {
+    contexto:
+      'Herança e polimorfismo reaproveitam código e permitem tratar tipos diferentes de modo uniforme: uma lista de `Funcionario` onde cada cargo calcula o bônus à sua maneira.',
+    fundamentos:
+      '**Herança:** `public class Gerente : Funcionario { ... }` (só **uma** classe base; todo tipo herda de `object`).\n- **`base(...)`** chama o construtor da base: `public Gerente(string n) : base(n) { }`.\n\n**Polimorfismo**\n- Na base: **`virtual`** — `public virtual decimal Bonus() => Salario * 0.1m;`\n- Na filha: **`override`** — `public override decimal Bonus() => Salario * 0.3m;`\n- `Funcionario f = new Gerente(...); f.Bonus();` executa a versão **do objeto real**.\n- **`abstract`:** método sem corpo que a filha **deve** implementar (classe base abstrata não instancia).\n- **`sealed`:** impede mais herança/override.\n- **`new`** (ocultar membro) é diferente de `override`: evite.\n\n**Verificação de tipo:** `if (f is Gerente g) { g.Aprovar(); }` e `as`.\n\n**Relação "é um":** use herança só quando for **verdade**; para "tem um", prefira **composição**.\n\n**Acesso:** `protected` permite que filhas usem o membro.\n\n**Boas práticas:** hierarquias rasas, comportamento previsível (**princípio de substituição de Liskov**: onde se usa a base, a filha deve funcionar).',
+    casos:
+      '**Caso 1 — folha de pagamento.**\n`foreach (var f in funcionarios) total += f.Bonus();` funciona para qualquer cargo.\n\n**Caso 2 — esqueceu `virtual`/`override`.**\nSem `virtual` na base, não há polimorfismo: sempre roda a versão da base.\n\n**Caso 3 — acesso específico.**\n`if (f is Gerente g) g.Aprovar();` usa recursos só do gerente com segurança.',
+  },
 });

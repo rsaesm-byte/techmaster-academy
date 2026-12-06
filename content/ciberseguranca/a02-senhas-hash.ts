@@ -199,4 +199,12 @@ export const c02 = montar({
     profissional:
       'Guardar senhas corretamente é obrigação de quem desenvolve sistemas; usar MFA é o hábito de maior retorno de quem os usa.',
   },
+  extra: {
+    contexto:
+      'Senhas continuam sendo a primeira barreira, e a mais atacada. Entender **como são guardadas (hash e sal)** e por que o **MFA** muda o jogo ajuda você a proteger contas e a construir sistemas seguros.',
+    fundamentos:
+      '**Senhas fortes:** **longas** (frases de 14+ caracteres) importam mais que símbolos; **únicas** por serviço; use **gerenciador de senhas**.\n\n**Ataques:** força bruta, dicionário, **credential stuffing** (reuso de senhas vazadas), phishing, keylogger.\n\n**Como o sistema deve guardar**\n- **Nunca em texto puro.** Guardar o **hash** (resumo de mão única): não dá para "desfazer".\n- **Sal (salt):** valor aleatório por usuário somado à senha antes do hash; impede o uso de **tabelas pré-calculadas (rainbow tables)** e faz senhas iguais terem hashes diferentes.\n- Use algoritmos **lentos e próprios para senha**: **bcrypt, scrypt, Argon2**. **Não** use MD5/SHA-1/SHA-256 simples.\n- No login: calcula o hash da senha digitada e compara.\n\n**MFA (multifator):** combina algo que você **sabe** (senha), **tem** (celular, token, chave FIDO2) e **é** (biometria).\n- Mais forte: **chaves de segurança/passkeys**; app autenticador; **SMS é o mais fraco** (troca de chip).\n- Mesmo com a senha vazada, o atacante precisa do segundo fator.\n\n**Boas práticas:** bloqueio/limite de tentativas, verificação de senhas vazadas, não obrigar trocas periódicas sem motivo, recuperação de conta segura.',
+    casos:
+      '**Caso 1 — vazamento do banco.**\nCom bcrypt + sal, o atacante precisa de muito tempo por senha; com MD5 sem sal, quebra-se em minutos.\n\n**Caso 2 — mesma senha em tudo.**\nUm vazamento num site fraco abre sua conta de e-mail. Use senhas únicas.\n\n**Caso 3 — SMS.**\nPrefira app autenticador ou chave física para contas importantes.',
+  },
 });

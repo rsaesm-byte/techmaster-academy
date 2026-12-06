@@ -189,4 +189,12 @@ export const ia08 = montar({
     ],
     profissional: 'Quem protege dados ao usar IA ganha a confiança da empresa e dos clientes.',
   },
+  extra: {
+    contexto:
+      'Assistentes modernos entendem **arquivos, imagens e planilhas**, não só texto. Isso permite resumir um PDF, ler um gráfico ou analisar dados, mas pede cuidado com privacidade e com a conferência dos números.',
+    fundamentos:
+      '**O que se pode enviar:** documentos (PDF, Word), imagens (foto, print, gráfico), planilhas/CSV, às vezes áudio.\n\n**Usos**\n- **Documentos:** resumir, extrair pontos, comparar versões, responder perguntas sobre o conteúdo.\n- **Imagens:** descrever, ler texto da imagem (OCR), interpretar gráficos e telas de erro.\n- **Dados:** limpar, calcular, gerar gráficos (com ferramenta de análise/código).\n\n**Boas práticas**\n1. Diga **o que quer** do arquivo e **o formato** da resposta.\n2. Peça para **citar o trecho/página** de onde tirou a informação (facilita conferir).\n3. Para planilhas, **confira os cálculos** (por amostragem ou refazendo); peça para mostrar o método.\n4. Em imagens, forneça **boa qualidade** e contexto.\n5. Arquivos muito longos podem ser **truncados**: divida ou peça por seções.\n\n**Privacidade:** não envie documentos com dados pessoais, financeiros ou sigilosos sem saber a política da ferramenta; anonimize quando possível.\n\n**Limites:** pode **ler mal** tabelas complexas e gráficos pequenos; erros numéricos acontecem.',
+    casos:
+      '**Caso 1 — contrato.**\n"Liste prazos e multas, citando a cláusula." Depois confira nas cláusulas.\n\n**Caso 2 — print de erro.**\nEnvie a captura da mensagem e diga o que tentava fazer.\n\n**Caso 3 — planilha.**\nPeça a média por mês e confira um mês manualmente.',
+  },
 });

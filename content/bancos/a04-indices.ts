@@ -178,4 +178,12 @@ export const b04 = montar({
     profissional:
       'Um único índice bem escolhido já transformou consultas de minutos em milissegundos em muitos sistemas.',
   },
+  extra: {
+    contexto:
+      'Uma consulta lenta pode ser resolvida em segundos com um **índice**. É como o índice de um livro: em vez de ler tudo, você vai direto à página.',
+    fundamentos:
+      "**Sem índice:** o banco faz **varredura completa** (full scan), lendo todas as linhas.\n**Com índice:** estrutura ordenada (geralmente **B-tree**) que localiza valores rapidamente.\n\n**Criar:** `CREATE INDEX idx_cliente_email ON cliente(email);`\n- PK e UNIQUE já criam índice.\n\n**Quando ajuda:** colunas usadas em `WHERE`, `JOIN`, `ORDER BY`, principalmente com **muitos registros** e filtros **seletivos**.\n\n**Custo:** ocupa espaço e **torna escritas mais lentas** (INSERT/UPDATE/DELETE precisam atualizar o índice). Não indexe tudo.\n\n**Índice composto:** `(cidade, nome)` serve para filtros começando por `cidade` (a **ordem importa**).\n\n**Quando não ajuda**\n- Tabela pequena.\n- Coluna com poucos valores distintos (sexo, status booleano).\n- Funções na coluna: `WHERE UPPER(nome) = ...` ignora o índice comum.\n- `LIKE '%texto'` (curinga no começo).\n\n**Verificar:** `EXPLAIN` mostra o plano (se usou índice ou varredura).\n\n**Processo:** medir → criar o índice → medir de novo.",
+    casos:
+      '**Caso 1 — busca por e-mail.**\nLogin lento com 1 milhão de usuários: índice em `email`.\n\n**Caso 2 — índice inútil.**\nIndexar uma coluna "ativo" (sim/não) pouco ajuda.\n\n**Caso 3 — escrita lenta.**\nDez índices numa tabela de muitos inserts: remova os que não são usados.',
+  },
 });

@@ -42,6 +42,8 @@ export const m02a01: AulaEntrada = {
     },
     {
       id: 'exp-simples',
+      maisInfo:
+        'Quando há **muitos valores do mesmo tipo** (notas de 30 alunos), criar 30 variáveis é inviável. O **vetor** guarda todos sob um nome só, acessados por posição.',
       tipo: 'explicacao',
       nivel: 'simples',
       titulo: 'Uma fileira de gavetas numeradas',
@@ -82,6 +84,8 @@ export const m02a01: AulaEntrada = {
     },
     {
       id: 'exp-tecnica',
+      maisInfo:
+        '**Vetor (array):** sequência de **posições numeradas** (índices) que guardam valores do mesmo tipo.\n- `notas[3]` acessa a posição 3. **Atenção ao início:** pseudocódigo costuma começar em 1; muitas linguagens (Python, Java, C) começam em **0**.\n- **Tamanho** fixo ao declarar (em algumas linguagens, dinâmico).\n\n**Percorrer com laço:** `para i de 1 ate tamanho faca ... notas[i] ... fimpara`.\n\n**Operações comuns:** preencher, **somar**, calcular **média**, achar **maior/menor**, contar quantos atendem a uma condição, inverter.\n\n**Erros comuns**\n- **Índice fora dos limites** (acessar `notas[31]` num vetor de 30): erro ou comportamento indefinido.\n- Confundir **índice** (posição) com **valor** (conteúdo).\n- Esquecer de zerar o acumulador.\n\n**Matrizes:** vetores de vetores (tabelas, com linha e coluna).\n\n**Teste de mesa:** mostre o conteúdo do vetor a cada passo.',
       tipo: 'explicacao',
       nivel: 'tecnica',
       titulo: 'Declarar, acessar, percorrer',
@@ -104,6 +108,8 @@ export const m02a01: AulaEntrada = {
     },
     {
       id: 'exemplo',
+      maisInfo:
+        '**Caso 1 — média da turma.**\nSomar `notas[i]` no laço e dividir pelo tamanho.\n\n**Caso 2 — maior nota.**\n`maior <- notas[1]` e comparar com cada elemento.\n\n**Caso 3 — fora dos limites.**\nLaço indo até `tamanho + 1` causa erro; confira o limite.',
       tipo: 'exemplo',
       titulo: 'Média e quantos ficaram acima dela',
       codigo: {

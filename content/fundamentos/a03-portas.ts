@@ -181,4 +181,12 @@ export const f03 = montar({
     profissional:
       'Ao montar um filtro de busca, uma regra de firewall ou uma condição num sistema, você está usando AND, OR e NOT. Entender a lógica por baixo evita regras erradas, como confundir "A e B" com "A ou B".',
   },
+  extra: {
+    contexto:
+      'Portas lógicas são os "tijolos" do hardware: bilhões delas dentro do processador decidem tudo. Entendê-las mostra como uma máquina de ligar e desligar consegue somar números, comparar e tomar decisões. Também é a base do raciocínio lógico usado em `if`, `&&` e `||` dos programas.',
+    fundamentos:
+      '**As portas básicas**\n- **AND (E):** saída 1 **só se todas** as entradas são 1.\n- **OR (OU):** saída 1 se **pelo menos uma** entrada é 1.\n- **NOT (NÃO):** inverte (0 vira 1 e 1 vira 0).\n- **XOR (OU exclusivo):** 1 se as entradas são **diferentes**.\n- **NAND / NOR:** AND/OR seguidos de NOT. Com só NAND dá para construir qualquer circuito.\n\n**Tabela-verdade:** lista todas as combinações de entrada e a saída.\n- AND: 0·0=0, 0·1=0, 1·0=0, 1·1=1.\n- XOR: 0,1 → 1; 1,1 → 0.\n\n**Meio somador (soma de 2 bits)**\n- **Soma = A XOR B** e **vai-um (carry) = A AND B**.\n- 1 + 1 = `10` em binário: soma 0, vai-um 1.\n\nEncadeando somadores, soma-se números de qualquer tamanho. É assim que a ALU da CPU calcula.\n\n**Lógica nos programas:** `idade >= 18 and tem_documento` é um AND; `chovendo or frio` é um OR.',
+    casos:
+      '**Caso 1 — alarme.**\nO alarme soa se a porta abre **E** o sistema está armado: AND. Se qualquer um falha, fica em silêncio.\n\n**Caso 2 — quando XOR é útil.**\nEm uma escada com dois interruptores (um em cada ponta), a luz muda a cada clique em qualquer um: comportamento XOR.\n\n**Caso 3 — somar 1 + 1.**\nSoma = 1 XOR 1 = 0; carry = 1 AND 1 = 1 → resultado `10` (dois). O vai-um vira o próximo bit.',
+  },
 });

@@ -206,4 +206,12 @@ export const pe09 = montar({
     profissional:
       'Quem itera com método chega a prompts confiáveis mais rápido do que quem tenta no improviso.',
   },
+  extra: {
+    contexto:
+      'Raramente o primeiro prompt é perfeito. **Iterar** (testar, observar, ajustar) é o processo normal, e quem faz isso de forma sistemática melhora muito mais rápido.',
+    fundamentos:
+      '**Ciclo de iteração**\n1. **Escreva** o prompt.\n2. **Teste** em casos variados (não só um).\n3. **Observe** o que falhou e por quê.\n4. **Ajuste** uma coisa por vez.\n5. **Reteste** e compare com a versão anterior.\n\n**Diagnóstico por sintoma**\n- Muito genérico → mais contexto/exemplos.\n- Longo demais → limite de tamanho.\n- Ignorou uma regra → destaque/repita no final, simplifique.\n- Formato errado → mostre um modelo.\n- Inconsistente → exemplos e menor temperatura.\n\n**Boas práticas**\n- **Uma mudança por vez** (senão não sabe o que ajudou).\n- Mantenha um **conjunto de casos de teste** (inclua os difíceis).\n- **Versione** os prompts (v1, v2) com notas.\n- Peça à própria IA: "o que está ambíguo no meu prompt?" ou "reescreva-o melhor".\n- Em conversa, dê feedback **específico**: "o segundo parágrafo ficou técnico; simplifique" (não só "melhore").\n\n**Pare quando:** atingir o critério de qualidade definido.',
+    casos:
+      '**Caso 1 — feedback vago x específico.**\n"Não gostei" não ajuda; "troque os termos técnicos por exemplos do dia a dia" sim.\n\n**Caso 2 — mudar tudo.**\nAlterou 5 coisas e piorou: reverta e mude uma por vez.\n\n**Caso 3 — caso difícil.**\nFunciona em 9 de 10 exemplos; investigue o 10º e ajuste.',
+  },
 });

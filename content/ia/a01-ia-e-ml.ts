@@ -174,4 +174,12 @@ export const ia01 = montar({
     profissional:
       'Cada vez mais produtos têm um modelo de ML por trás: busca, recomendação, detecção de fraude.',
   },
+  extra: {
+    contexto:
+      'IA está em tudo: filtro de spam, recomendação de vídeos, tradutor, assistentes. Antes de usar bem, vale entender **o que ela realmente é**: programas que **aprendem padrões a partir de dados**, em vez de seguir regras escritas à mão.',
+    fundamentos:
+      '**Programação tradicional x aprendizado de máquina (ML)**\n- Tradicional: você escreve as **regras** → entra dado → sai resposta.\n- ML: você entrega **dados com respostas** (exemplos) → o algoritmo **descobre as regras** (o **modelo**) → o modelo responde para dados novos.\n\n**Termos essenciais**\n- **IA:** campo amplo (máquinas que fazem tarefas que exigem inteligência). **ML:** parte da IA que aprende com dados. **Deep learning:** ML com redes neurais profundas.\n- **Dados de treino:** exemplos para aprender. **Modelo:** o resultado do treino. **Inferência:** usar o modelo treinado.\n- **Características (features):** informações de entrada (ex.: tamanho do imóvel). **Rótulo (label):** a resposta correta.\n\n**Tipos de aprendizado**\n- **Supervisionado:** com rótulos (classificação: spam/não spam; regressão: prever preço).\n- **Não supervisionado:** sem rótulos; encontra grupos/padrões (clusterização).\n- **Por reforço:** aprende por tentativa, recebendo recompensas (jogos, robôs).\n\n**Limites importantes**\n- O modelo é tão bom quanto os **dados**: dados ruins ou enviesados geram resultados ruins ou injustos.\n- Aprende **correlação**, não entende causa.\n- Pode errar com confiança em situações que nunca viu.\n\n**IA "estreita" x "geral":** tudo que existe hoje é estreito (bom em tarefas específicas).',
+    casos:
+      '**Caso 1 — spam.**\nEm vez de listar regras de palavras, treina-se com milhares de e-mails marcados como spam ou não.\n\n**Caso 2 — preço de imóvel.**\nFeatures: área, bairro, quartos; rótulo: preço. O modelo aprende a relação e estima imóveis novos.\n\n**Caso 3 — viés.**\nUm modelo treinado só com fotos de um tipo de pessoa funciona mal com outras. A culpa é dos dados.',
+  },
 });

@@ -237,4 +237,12 @@ export const c05 = montar({
     profissional:
       'Equipes de TI e de segurança vivem de rotina: atualizar, fazer backup, monitorar e ensaiar a resposta.',
   },
+  extra: {
+    contexto:
+      'Muita segurança é **hábito básico bem feito**: atualizar, fazer backup e saber o que fazer quando algo dá errado. Incidentes acontecem; o preparo define o tamanho do estrago.',
+    fundamentos:
+      '**Higiene básica**\n1. **Atualizações:** sistema, navegador, aplicativos e firmware; muitas invasões usam falhas **já corrigidas**. Ative as automáticas.\n2. **Backup 3-2-1:** **3** cópias, em **2** tipos de mídia, **1** fora do local (ou imutável). **Teste a restauração.** Protege contra ransomware.\n3. **Antimalware/EDR** atualizado.\n4. **MFA** e senhas únicas.\n5. **Menor privilégio:** conta comum no dia a dia, admin só quando necessário.\n6. **Criptografia** de disco em notebooks.\n7. **Inventário** e remoção do que não é usado.\n\n**Resposta a incidentes (fases)**\n1. **Preparação** (plano, contatos, ferramentas).\n2. **Detecção e análise** (o que houve? qual o alcance?).\n3. **Contenção** (isolar máquinas, bloquear contas).\n4. **Erradicação** (remover a causa).\n5. **Recuperação** (restaurar e monitorar).\n6. **Lições aprendidas** (melhorar processos).\n\n**Na prática:** ao suspeitar de incidente, **não apague evidências**, desconecte da rede (sem desligar, se orientado), **comunique** a equipe responsável e **registre** o que foi observado.\n\n**Legal:** incidentes com dados pessoais podem exigir comunicação (LGPD).',
+    casos:
+      '**Caso 1 — ransomware.**\nCom backup 3-2-1 testado, restaura-se sem pagar resgate.\n\n**Caso 2 — falha antiga.**\nSistema sem atualizar por 1 ano é invadido por uma vulnerabilidade com patch disponível.\n\n**Caso 3 — PC suspeito.**\nIsole da rede, avise a TI e não formate antes da análise.',
+  },
 });

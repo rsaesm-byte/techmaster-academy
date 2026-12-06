@@ -192,4 +192,12 @@ export const o05 = montar({
     profissional:
       'Frameworks modernos (React, Spring, Angular) são montados por composição e injeção de dependência.',
   },
+  extra: {
+    contexto:
+      'Herança é só uma ferramenta. **Composição** (um objeto **tem** outros) costuma gerar projetos mais flexíveis. Esta aula fecha a POO com princípios de **bom projeto**.',
+    fundamentos:
+      '**Composição:** um objeto é formado por outros e **delega** trabalho a eles. Relação **"tem um"** (Carro **tem um** Motor).\n- Mais flexível: troque a peça em tempo de execução (outro motor, outra estratégia).\n\n**Herança x composição**\n- Herança: "é um"; acoplamento forte; hierarquia fixa.\n- Composição: "tem um"; acoplamento fraco; combinações livres. **Prefira composição.**\n\n**Princípios SOLID (resumo)**\n- **S** (Responsabilidade Única): uma classe, um motivo para mudar.\n- **O** (Aberto/Fechado): aberto para extensão, fechado para modificação.\n- **L** (Substituição de Liskov): subtipos substituem o tipo base sem quebrar.\n- **I** (Segregação de Interfaces): interfaces pequenas e específicas.\n- **D** (Inversão de Dependência): dependa de abstrações (interfaces), não de classes concretas.\n\n**Outros pontos:** **baixo acoplamento e alta coesão**; evitar classes "faz-tudo"; **injeção de dependência** (recebe as dependências em vez de criá-las); **padrões de projeto** (Strategy, Factory, Observer) como soluções conhecidas.\n\n**Sinais de projeto ruim:** classes enormes, muitas dependências, `if` por tipo, mudanças que afetam tudo.\n\n**Equilíbrio:** simplicidade primeiro; abstraia quando houver necessidade real.',
+    casos:
+      '**Caso 1 — notificações.**\n`Pedido` recebe uma interface `Notificador` (e-mail, SMS) por composição; troca-se sem mexer no pedido.\n\n**Caso 2 — classe faz-tudo.**\n`Sistema` que valida, salva e envia e-mails viola o S; divida em partes.\n\n**Caso 3 — testes.**\nCom dependências injetadas, o teste usa um notificador falso.',
+  },
 });

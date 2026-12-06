@@ -178,4 +178,12 @@ export const p04 = montar({
     profissional:
       'Funções bem nomeadas e curtas são o que torna um script de automação fácil de manter.',
   },
+  extra: {
+    contexto:
+      'Funções permitem **reutilizar** código e dar nome a uma ideia ("calcular desconto"). Programas sem funções viram um bloco enorme e difícil de entender e corrigir. Dividir em funções é o primeiro passo para escrever código profissional.',
+    fundamentos:
+      '**Definir e chamar**\n`def saudacao(nome):` + linha recuada `return f"Olá, {nome}!"`. Depois chame: `saudacao("Ana")`.\n\n**Partes**\n- **Parâmetros:** nomes que a função recebe (`nome`).\n- **Argumentos:** valores passados na chamada (`"Ana"`).\n- **return:** devolve um resultado; **print** só mostra na tela. Sem `return`, a função devolve `None`.\n\n**Valor padrão:** `def juros(valor, taxa=0.02):` — se não passar a taxa, usa 0.02.\n\n**Escopo:** variáveis criadas dentro da função **existem só nela** (locais).\n\n**Boas práticas**\n1. **Uma função, uma tarefa.**\n2. Nome com verbo e que diga o que faz (`calcular_total`).\n3. Evite depender de variáveis globais: passe por parâmetro e devolva com `return`.\n4. **Docstring** (texto entre aspas triplas no começo) explica o que ela faz.\n\n**Testar:** chame com valores simples e confira o resultado esperado.',
+    casos:
+      '**Caso 1 — desconto reutilizável.**\n`def aplicar_desconto(preco, pct): return preco * (1 - pct/100)`. `aplicar_desconto(200, 10)` devolve 180.0.\n\n**Caso 2 — print vs return.**\nSe a função só faz `print`, você não consegue usar o resultado em outro cálculo. Com `return`, `total = aplicar_desconto(200, 10) + frete` funciona.\n\n**Caso 3 — variável local.**\nUm `resultado` criado dentro da função não existe fora dela: usar fora gera `NameError`.',
+  },
 });

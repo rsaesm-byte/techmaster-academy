@@ -192,4 +192,12 @@ export const inf05 = montar({
     profissional:
       'O trabalho de SRE e DevOps gira em torno de métricas, alertas e boa resposta a incidentes.',
   },
+  extra: {
+    contexto:
+      'Não dá para consertar o que não se vê. **Monitoramento** detecta problemas cedo, e uma boa **recuperação** limita o dano quando algo falha.',
+    fundamentos:
+      '**O que monitorar:** disponibilidade, **CPU, memória, disco, rede**, tempo de resposta, taxa de erros, filas, certificados (validade), backups.\n\n**Pilares da observabilidade:** **métricas** (números no tempo), **logs** (eventos), **traces** (caminho de uma requisição).\n\n**Ferramentas:** Zabbix, Nagios, **Prometheus + Grafana**, Datadog, CloudWatch.\n\n**Alertas bons**\n- **Acionáveis** (alguém sabe o que fazer) e com **prioridade**.\n- Evite **fadiga de alertas** (alerta demais = ninguém lê).\n- Limites com histerese; foco em **sintomas ao usuário** (site fora) e não só em causas.\n\n**Recuperação**\n- **Backup:** completo, incremental, diferencial; regra **3-2-1**; **teste de restauração**.\n- **RTO e RPO** definem a estratégia.\n- **Runbooks:** passo a passo para incidentes comuns.\n- **Plano de DR:** site alternativo, ordem de restauração.\n- **Pós-incidente (post-mortem sem culpa):** o que houve, por quê, como evitar.\n\n**Rotina:** manutenção programada, janelas de mudança, atualizações testadas.',
+    casos:
+      '**Caso 1 — disco enchendo.**\nAlerta em 80% evita a queda por 100%.\n\n**Caso 2 — backup nunca testado.**\nNa hora do problema, a restauração falha; teste periodicamente.\n\n**Caso 3 — alerta demais.**\nCem alertas por dia são ignorados; reduza para os que exigem ação.',
+  },
 });

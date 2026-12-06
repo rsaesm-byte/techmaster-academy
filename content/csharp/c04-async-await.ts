@@ -172,4 +172,12 @@ export const cz14 = montar({
     ],
     profissional: 'Quase toda API moderna em C# é assíncrona.',
   },
+  extra: {
+    contexto:
+      'Chamadas a banco, APIs e arquivos esperam. `async/await` libera a thread durante a espera, deixando servidores atenderem muito mais usuários e interfaces responderem sem travar. É essencial em ASP.NET e apps modernos.',
+    fundamentos:
+      '**Conceitos**\n- **`Task` / `Task<T>`:** representam uma operação em andamento que terminará depois.\n- **`async`** no método e **`await`** na espera: `public async Task<string> BaixarAsync(string url) { var texto = await cliente.GetStringAsync(url); return texto; }`\n- **Convenção:** métodos terminam com `Async`.\n\n**O que o `await` faz:** se a tarefa não terminou, **devolve a thread ao pool** e retoma quando pronta (não bloqueia).\n\n**Paralelismo de tarefas:** `await Task.WhenAll(t1, t2, t3);` espera todas juntas (muito mais rápido que `await` um por um quando independentes). `Task.WhenAny`.\n\n**I/O x CPU:** `async` é para **esperas** (I/O). Para cálculo pesado, `Task.Run(...)` em outra thread.\n\n**Cancelamento:** `CancellationToken` passado e verificado; essencial em requisições web.\n\n**Erros comuns**\n1. **`.Result` / `.Wait()`** bloqueiam e podem causar **deadlock**; use `await` ("async o caminho todo").\n2. **`async void`:** só para manipuladores de evento; erros não são capturáveis.\n3. Esquecer o `await` (a tarefa roda "solta", e exceções somem).\n4. **Exceções:** `try/catch` ao redor do `await` captura normalmente.\n\n**Boas práticas:** evite `async` sem `await`; use `ConfigureAwait(false)` em bibliotecas; `IAsyncEnumerable<T>` para fluxos.',
+    casos:
+      '**Caso 1 — três chamadas independentes.**\n`await Task.WhenAll(ObterA(), ObterB(), ObterC());` leva o tempo da mais lenta.\n\n**Caso 2 — deadlock.**\nChamar `.Result` em um método async dentro de um contexto de UI trava a aplicação. Troque por `await`.\n\n**Caso 3 — esquecer o `await`.**\n`SalvarAsync();` sem `await` segue sem esperar e perde a exceção; o compilador avisa.',
+  },
 });

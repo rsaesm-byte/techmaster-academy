@@ -206,4 +206,12 @@ export const ia06 = montar({
     profissional:
       'Saber comparar ferramentas de IA por critérios ajuda a defender escolhas na empresa.',
   },
+  extra: {
+    contexto:
+      'Assistentes como Claude e ChatGPT são a porta de entrada da IA no dia a dia. Conhecer como funcionam a conversa, o contexto e os limites faz uma enorme diferença na qualidade das respostas.',
+    fundamentos:
+      '**O que são:** programas de conversa baseados em LLMs. Você escreve (o **prompt**), eles respondem.\n\n**Conceitos-chave**\n- **Contexto:** o assistente só "vê" o que está na conversa (mais instruções/arquivos). **Janela de contexto** é o limite desse espaço; conversas muito longas podem perder detalhes iniciais.\n- **Cada conversa é separada** (salvo recursos de memória/projetos).\n- **Não é buscador:** pode ter ferramenta de busca ligada ou não; confira.\n- **Conhecimento com data de corte:** pode não saber fatos recentes sem busca.\n\n**Como conversar bem**\n1. Diga **o objetivo** e para **quem** é.\n2. Dê **contexto** e exemplos.\n3. Peça o **formato** (lista, tabela, passo a passo).\n4. **Refine** em turnos: "mais curto", "explique como para um iniciante".\n5. Se errar, **corrija** e explique o motivo.\n\n**Limites:** pode errar (alucinar), depende do que você escreveu, e não substitui profissional em decisões de saúde, jurídicas ou financeiras.\n\n**Privacidade:** conheça as configurações de uso de dados da ferramenta.\n\n**Comparar:** mesmo pedido em dois assistentes pode render respostas diferentes; avalie pelo seu objetivo.',
+    casos:
+      '**Caso 1 — pedido vago x claro.**\n"Fale de redes" rende texto genérico; "Explique sub-redes para quem estuda suporte, em 5 passos com exemplo" rende algo útil.\n\n**Caso 2 — conversa longa.**\nDepois de muitas mensagens ele ignora uma regra do início. Resuma e recomece com o essencial.\n\n**Caso 3 — fato recente.**\nPergunte se a ferramenta pode pesquisar; do contrário, a resposta pode estar desatualizada.',
+  },
 });

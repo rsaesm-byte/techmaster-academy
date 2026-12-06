@@ -181,4 +181,12 @@ export const c01 = montar({
     profissional:
       'Toda decisão de segurança parte de entender o que se protege e do que, e não de comprar ferramentas.',
   },
+  extra: {
+    contexto:
+      'Segurança não é "instalar um antivírus": é decidir **o que proteger, de quem e como**. A tríade CIA e o modelo de ameaças dão o vocabulário e o método.',
+    fundamentos:
+      '**Tríade CIA**\n- **Confidencialidade:** só quem deve acessa (criptografia, controle de acesso).\n- **Integridade:** os dados não são alterados indevidamente (hash, assinaturas, permissões).\n- **Disponibilidade:** o serviço funciona quando preciso (backup, redundância, proteção contra DDoS).\n- Ataques e controles se classificam por qual pilar atingem.\n\n**Termos:** **ativo** (o que vale proteger), **ameaça** (o que pode acontecer), **vulnerabilidade** (fraqueza), **risco** = probabilidade × impacto, **controle** (medida que reduz o risco).\n\n**Modelo de ameaças (4 perguntas)**\n1. O que estamos protegendo?\n2. Do que/quem (atacantes, erros, falhas)?\n3. O que pode dar errado?\n4. O que fazemos a respeito?\n- Método **STRIDE:** falsificação, adulteração, repúdio, vazamento de informação, negação de serviço, elevação de privilégio.\n\n**Princípios:** **menor privilégio**, **defesa em profundidade** (várias camadas), falhar de forma segura, simplicidade, **segurança não é obscuridade**.\n\n**Fator humano:** a maioria dos incidentes envolve erro ou engano de pessoas.\n\n**Não existe 100%:** o objetivo é reduzir o risco a um nível aceitável.',
+    casos:
+      '**Caso 1 — notebook roubado.**\nConfidencialidade: disco criptografado. Disponibilidade: backup.\n\n**Caso 2 — arquivo alterado.**\nIntegridade: hash/assinatura detecta; permissões evitam.\n\n**Caso 3 — priorizar.**\nO que mais vale proteger com o orçamento? Risco = probabilidade × impacto.',
+  },
 });

@@ -182,4 +182,12 @@ export const f01 = montar({
     profissional:
       'Quem trabalha com TI lê binário o tempo todo sem perceber: permissões de arquivo no Linux, máscaras de rede e flags de configuração são bits. Saber a faixa de cada tipo evita bugs sutis e vulnerabilidades.',
   },
+  extra: {
+    contexto:
+      'Todo texto, foto, vídeo e programa que você usa é, lá no fundo, uma sequência de zeros e uns. Entender bits e binário é como aprender o alfabeto antes de ler: tudo que vem depois (memória, redes, arquivos, programação) usa essas ideias.',
+    fundamentos:
+      '**Bit e byte**\n- **Bit:** o menor pedaço de informação: 0 ou 1 (como um interruptor desligado/ligado).\n- **Byte:** grupo de 8 bits. Com 8 bits há 2^8 = **256** combinações (0 a 255).\n\n**Como ler um número binário**\nCada posição vale uma potência de 2, da direita para a esquerda: 1, 2, 4, 8, 16, 32, 64, 128. Some os pesos das posições com 1.\n- `1011` = 8 + 0 + 2 + 1 = **11**.\n- `1111 1111` = 255 (o máximo de 1 byte).\n\n**Decimal para binário (divisões por 2):** divida por 2 e anote os restos, lendo de baixo para cima. 13 ÷ 2 = 6 resto 1; 6 ÷ 2 = 3 resto 0; 3 ÷ 2 = 1 resto 1; 1 ÷ 2 = 0 resto 1 → **1101**.\n\n**Quantidade de combinações:** com **n** bits há **2^n** valores. 10 bits = 1024.\n\n**Overflow (estouro):** quando o resultado não cabe nos bits disponíveis. Em 8 bits, 255 + 1 volta a **0**, como o hodômetro de um carro que zera.\n\n**Por que isso importa:** limites de tipos de dados, endereços IP, cores e bugs de "número virou negativo" vêm daqui.',
+    casos:
+      '**Caso 1 — converter 45 para binário.**\nPesos: 32 + 8 + 4 + 1 = 45 → posições 32, 8, 4 e 1 ligadas: `101101`.\n\n**Caso 2 — quantos valores cabem em 6 bits?**\n2^6 = 64 valores (0 a 63).\n\n**Caso 3 — overflow.**\nUm contador de 8 bits em 255 recebe +1. Não existe o bit 9, então o resultado é `0000 0000`. Programas que contam itens sem prever isso podem "zerar" de repente.',
+  },
 });

@@ -185,4 +185,12 @@ export const f07 = montar({
     profissional:
       'Quando um site mostra "403 Forbidden" ou um script falha com "permission denied", a causa quase sempre é uma permissão. Saber ler rwx acelera o diagnóstico.',
   },
+  extra: {
+    contexto:
+      'Em um sistema com vários usuários, é preciso decidir **quem pode ler, alterar e executar** cada arquivo. Permissões erradas causam dois problemas opostos: "acesso negado" para quem precisa e acesso demais para quem não deve. É um dos fundamentos da segurança.',
+    fundamentos:
+      '**Os três poderes**\n- **r (read):** ler. **w (write):** escrever/alterar. **x (execute):** executar (ou entrar em uma pasta).\n\n**Três grupos de pessoas**\n- **Dono (user), grupo (group) e outros (others).** `ls -l` mostra algo como `-rwxr-xr--`:\n  - dono: `rwx`; grupo: `r-x`; outros: `r--`.\n\n**Forma octal:** r=4, w=2, x=1; some por grupo.\n- `rwx` = 7; `rw-` = 6; `r-x` = 5; `r--` = 4; `---` = 0.\n- `-rwxr-xr--` = **754**.\n\n**Comandos:** `chmod 754 arq` (muda), `chown ana:time arq` (dono/grupo).\n\n**Boas práticas**\n1. **Mínimo necessário:** comece restrito e abra só o preciso.\n2. **Evite 777** (todo mundo faz tudo).\n3. Scripts precisam de `x`; arquivos de dados normalmente não.\n4. Chaves privadas: `600` (só o dono).\n\n**Em pastas,** `x` significa poder **entrar**; sem ele, não se acessa o que há dentro.',
+    casos:
+      '**Caso 1 — ler 640.**\nDono `rw-` (6), grupo `r--` (4), outros `---` (0): o dono edita, o grupo só lê, o resto não vê nada.\n\n**Caso 2 — script que não executa.**\n"Permission denied" ao rodar `./backup.sh`: faltava `x`. `chmod +x backup.sh` resolve.\n\n**Caso 3 — chave SSH com erro.**\nO cliente recusa a chave com permissão 644 ("too open"). `chmod 600 chave` corrige.',
+  },
 });

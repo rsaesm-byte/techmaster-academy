@@ -172,4 +172,12 @@ export const r02 = montar({
     profissional:
       'Planejar o endereçamento de uma empresa ou de uma VPC na nuvem é tarefa de rotina em redes e DevOps.',
   },
+  extra: {
+    contexto:
+      'Sub-redes dividem uma rede grande em partes menores, organizadas e mais seguras. Entender **máscara e CIDR** é uma das habilidades mais cobradas em suporte e infraestrutura.',
+    fundamentos:
+      '**Endereço IPv4:** 32 bits, escrito como quatro números (0–255). Tem parte de **rede** e parte de **host**.\n\n**Máscara:** diz onde termina a rede. `255.255.255.0` = `/24` (24 bits de rede).\n- **CIDR:** `192.168.1.0/24`.\n\n**Contas rápidas** (n = bits de host = 32 − prefixo)\n- Total de endereços = 2ⁿ; **hosts utilizáveis = 2ⁿ − 2** (menos endereço de rede e de **broadcast**).\n- `/24` → 256 / 254 hosts; `/25` → 128 / 126; `/26` → 64 / 62; `/27` → 32 / 30; `/30` → 4 / 2.\n\n**Passos para achar a rede de um IP:** converta IP e máscara em binário e faça **AND**. Atalho: veja o "salto" (256 − octeto da máscara).\n- `192.168.1.77/26`: salto 64 → redes 0, 64, 128, 192 → pertence à rede `192.168.1.64`, faixa .65–.126, broadcast .127.\n\n**Mesma rede ou não?** Hosts na mesma sub-rede conversam direto; em redes diferentes, **via roteador (gateway)**.\n\n**IPs privados:** `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`.\n\n**Por que dividir:** organização por setor, menos broadcast, segurança, uso eficiente de endereços.',
+    casos:
+      '**Caso 1 — dividir /24 em 4.**\n`/26`: 62 hosts em cada uma das 4 sub-redes.\n\n**Caso 2 — gateway fora da rede.**\nPC `192.168.1.10/24` com gateway `192.168.2.1`: não alcança o gateway (rede diferente). Configuração errada.\n\n**Caso 3 — quantos hosts?**\nPrecisa de 50 máquinas: `/26` (62) serve; `/27` (30) não.',
+  },
 });

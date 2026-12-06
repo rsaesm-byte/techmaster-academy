@@ -183,4 +183,12 @@ export const p01 = montar({
     profissional:
       'Python é a linguagem mais usada em dados, automação e IA. Saber seus tipos e conversões evita os erros mais comuns de iniciantes.',
   },
+  extra: {
+    contexto:
+      'Variáveis são a primeira ferramenta de qualquer programa: guardam valores com um nome para você usar depois. Python é uma das linguagens mais usadas em automação, dados e IA, e as variáveis são o primeiro passo para fazê-las trabalhar por você.',
+    fundamentos:
+      '**Variável:** um nome ligado a um valor. Python usa `=` para **atribuir** (não é igualdade matemática).\n`nome = "Ana"` guarda o texto; `idade = 30` guarda um número.\n\n**Tipos básicos**\n- **int:** inteiros (`10`, `-3`). **float:** decimais (`3.14`, escritos com ponto).\n- **str:** texto, entre aspas (`"olá"` ou `\'olá\'`).\n- **bool:** `True` ou `False` (com maiúscula).\n- `type(x)` mostra o tipo.\n\n**Python é de tipagem dinâmica:** o tipo vem do valor, e você pode reatribuir. Mas **tipos diferentes não se misturam**: `"5" + 3` dá erro; use `int("5") + 3` ou `str(3)`.\n\n**Mostrar e montar texto**\n- `print("Olá")` escreve na tela.\n- **f-string:** `print(f"{nome} tem {idade} anos")` insere variáveis no texto.\n\n**Nomes:** minúsculas com sublinhado (`preco_total`), sem espaços, sem começar com número, e que **expliquem o conteúdo**.\n\n**Operações:** `+ - * /` (divisão dá float), `//` (divisão inteira), `%` (resto), `**` (potência).',
+    casos:
+      '**Caso 1 — calcular total.**\n`preco = 25.5`, `qtd = 4`, `total = preco * qtd`, `print(f"Total: {total}")` mostra `Total: 102.0`.\n\n**Caso 2 — erro de tipo.**\n`idade = input("Idade: ")` devolve **texto**. `idade + 1` falha; use `int(idade) + 1`.\n\n**Caso 3 — resto da divisão.**\n`17 % 5` vale 2. Útil para saber se um número é par (`n % 2 == 0`).',
+  },
 });

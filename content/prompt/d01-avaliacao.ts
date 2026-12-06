@@ -199,4 +199,12 @@ export const pe16 = montar({
     profissional:
       'Quem mede a qualidade dos prompts consegue evoluir e defender suas escolhas com dados.',
   },
+  extra: {
+    contexto:
+      'Como saber se um prompt é **realmente bom**? Sem avaliação, você depende de impressão. Com um conjunto de testes e critérios, você melhora com **evidência**.',
+    fundamentos:
+      '**Ideia:** tratar prompts como software: ter **testes**.\n\n**Passos**\n1. **Defina o que é "bom":** critérios (correção, formato, tom, segurança, tamanho).\n2. **Monte um conjunto de casos** (20 a 100): típicos, bordas, difíceis, adversariais, com respostas esperadas quando existirem.\n3. **Rode** o prompt em todos e **pontue**.\n4. **Compare versões** (A/B) no mesmo conjunto.\n5. **Registre** resultados e mantenha o conjunto crescendo (todo bug vira caso).\n\n**Formas de pontuar**\n- **Automática:** comparação exata, regex, validação de JSON, execução de testes de código.\n- **Humana:** rubrica com notas.\n- **IA como juiz (LLM-as-judge):** um modelo avalia segundo uma rubrica; é rápido, mas tem **vieses** (favorece respostas longas, o próprio estilo); calibre com amostras humanas.\n\n**Métricas:** taxa de acerto, de formato válido, de recusas indevidas, custo, latência.\n\n**Cuidados**\n- Não "ajustar demais" ao conjunto (overfitting); mantenha casos **separados** de validação.\n- Variação aleatória: rode mais de uma vez.\n- Reavalie ao **trocar de modelo**.',
+    casos:
+      '**Caso 1 — nova versão.**\nv2 acerta 88% contra 80% da v1 no mesmo conjunto: decisão baseada em dados.\n\n**Caso 2 — regressão.**\nA v2 melhorou o tom mas quebrou o formato em 10% dos casos; o teste revela.\n\n**Caso 3 — juiz viciado.**\nO juiz IA sempre prefere a resposta mais longa; ajuste a rubrica.',
+  },
 });

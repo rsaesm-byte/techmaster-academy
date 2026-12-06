@@ -175,4 +175,12 @@ export const jv01 = montar({
     ],
     profissional: 'Java está entre as linguagens mais usadas em sistemas corporativos e Android.',
   },
+  extra: {
+    contexto:
+      'Java está em sistemas bancários, apps Android, grandes empresas e back-ends. Antes de escrever código, vale entender o caminho do arquivo `.java` até a execução, e porque a linguagem é tão rígida com tipos: isso evita muitos erros antes do programa rodar.',
+    fundamentos:
+      '**Do código à execução**\n1. Você escreve `Main.java` (código-fonte).\n2. O **compilador `javac`** gera `Main.class` (**bytecode**).\n3. A **JVM** (`java Main`) executa o bytecode em qualquer sistema: "escreva uma vez, rode em qualquer lugar".\n\n**JDK, JRE, JVM:** a **JVM** executa; o **JRE** inclui bibliotecas; o **JDK** inclui tudo isso **mais** o compilador. Para programar, instale o JDK.\n\n**Estrutura mínima**\n`public class Main {` + `public static void main(String[] args) {` + `System.out.println("Olá");` + `}` + `}`\n- O arquivo deve ter o **mesmo nome** da classe pública.\n- Cada comando termina com **ponto e vírgula**; blocos usam **chaves**.\n- `main` é o ponto de entrada.\n\n**Tipagem estática e forte:** declare o tipo ao criar a variável.\n- Primitivos: `int`, `long`, `double`, `boolean`, `char`.\n- Referência: `String` (maiúscula, é uma classe).\n\n**Erros de compilação** aparecem antes de rodar (ponto e vírgula faltando, tipo incompatível); **erros de execução** (exceções) aparecem durante.\n\n**Maiúsculas importam:** `String` ≠ `string`; `System` ≠ `system`.',
+    casos:
+      '**Caso 1 — rodar o primeiro programa.**\n`javac Main.java` gera `Main.class`; `java Main` imprime "Olá".\n\n**Caso 2 — erro de compilação.**\n`int x = "texto";` não compila: tipo incompatível. O erro é pego antes de rodar.\n\n**Caso 3 — nome do arquivo.**\nClasse `public class Calculadora` em `Main.java` não compila. Deve ser `Calculadora.java`.',
+  },
 });

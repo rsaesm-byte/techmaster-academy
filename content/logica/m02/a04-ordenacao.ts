@@ -45,6 +45,8 @@ export const m02a04: AulaEntrada = {
     },
     {
       id: 'exp-simples',
+      maisInfo:
+        'Ordenar dados é a base de muitas outras tarefas (busca binária, relatórios, rankings). Os algoritmos simples ensinam **como pensar em trocas e comparações**.',
       tipo: 'explicacao',
       nivel: 'simples',
       titulo: 'Comparar e trocar',
@@ -90,6 +92,8 @@ export const m02a04: AulaEntrada = {
     },
     {
       id: 'exp-tecnica',
+      maisInfo:
+        '**Por que ordenar:** facilita busca, comparação e apresentação.\n\n**Bubble sort (bolha):** compara **pares vizinhos** e troca se estiverem fora de ordem; repete até não haver trocas. Os maiores "sobem" ao fim.\n**Selection sort (seleção):** acha o **menor** do trecho restante e o coloca na posição certa.\n**Insertion sort (inserção):** vai inserindo cada elemento na posição correta da parte já ordenada (como ordenar cartas na mão).\n\n**Troca:** sempre com variável auxiliar (`aux <- a; a <- b; b <- aux`).\n\n**Custo:** esses três são O(n²): lentos para dados grandes (dobrar n quadruplica o trabalho).\n**Algoritmos eficientes:** **merge sort** e **quick sort** (O(n log n)); as linguagens trazem ordenação pronta (`sort`) e **você deve usá-la** na prática.\n\n**Estabilidade:** mantém a ordem relativa de iguais (importante ao ordenar por vários critérios).\n\n**Teste de mesa:** mostre o vetor após cada passada.',
       tipo: 'explicacao',
       nivel: 'tecnica',
       titulo: 'Os três algoritmos clássicos',
@@ -115,6 +119,8 @@ export const m02a04: AulaEntrada = {
     },
     {
       id: 'exemplo',
+      maisInfo:
+        '**Caso 1 — bolha em [5, 3, 8, 1].**\nPassada 1: [3, 5, 1, 8]; passada 2: [3, 1, 5, 8]; passada 3: [1, 3, 5, 8].\n\n**Caso 2 — esqueceu o auxiliar.**\n`a <- b; b <- a` deixa os dois iguais.\n\n**Caso 3 — milhões de itens.**\nUse a função de ordenação da linguagem, não bolha.',
       tipo: 'exemplo',
       titulo: 'Passadas da bolha em [7, 3, 9, 1]',
       codigo: {

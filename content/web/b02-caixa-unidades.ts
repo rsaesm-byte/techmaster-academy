@@ -184,4 +184,12 @@ export const cs02 = montar({
     ],
     profissional: 'Quem domina a caixa e as unidades reduz muito o vai e vem de ajustes de layout.',
   },
+  extra: {
+    contexto:
+      'Espaçamentos, larguras e tamanhos estranhos vêm de não entender o modelo de caixa e as unidades. Conhecê-los permite criar layouts previsíveis e escaláveis para qualquer tela e para usuários que aumentam a fonte.',
+    fundamentos:
+      '**Modelo de caixa:** conteúdo + **padding** + **border** + **margin**.\n- **`box-sizing: border-box`** faz `width` incluir padding e borda (use em tudo: `*, *::before, *::after { box-sizing: border-box; }`).\n- **Colapso de margens:** margens verticais de blocos vizinhos **se fundem** (vale a maior).\n- Margem horizontal `auto` centraliza um bloco com largura definida: `margin-inline: auto`.\n\n**Unidades**\n- **Absoluta:** `px`.\n- **Relativas à fonte:** `em` (do elemento pai) e **`rem`** (da raiz, normalmente 16 px): ótimas para tipografia e espaçamento, respeitando o zoom do usuário.\n- **Relativas à tela:** `%`, `vw`, `vh`, `dvh` (altura dinâmica em celulares).\n- **`ch`** (largura do "0"): `max-width: 65ch` para linhas legíveis.\n- `fr` no Grid.\n\n**Funções:** `calc(100% - 2rem)`, `min()`, `max()`, `clamp(1rem, 2.5vw, 2rem)` (tamanho fluido com limites).\n\n**Overflow:** `overflow: hidden | auto`; conteúdo que estoura geralmente é largura fixa em px.\n\n**Propriedades lógicas:** `margin-inline`, `padding-block` funcionam bem em vários idiomas.\n\n**Regra:** prefira unidades relativas a pixels para tamanhos de texto.',
+    casos:
+      '**Caso 1 — título "colado".**\nDuas margens de 20 px e 30 px entre blocos viram 30 px (colapso), não 50.\n\n**Caso 2 — texto fluido.**\n`font-size: clamp(1.25rem, 2vw + 1rem, 2rem)` cresce com a tela, dentro de limites.\n\n**Caso 3 — usuário aumentou a fonte.**\nCom `px` o texto não acompanha; com `rem`, o layout respeita a preferência.',
+  },
 });

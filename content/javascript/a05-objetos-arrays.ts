@@ -196,4 +196,12 @@ export const j05 = montar({
     profissional:
       'Em equipes de dados e web, encadear filter, map e reduce é uma forma clara e compacta de processar informações sem laços longos.',
   },
+  extra: {
+    contexto:
+      'Dados reais são objetos (um cliente, um produto) em listas. `map`, `filter` e `reduce` transformam essas listas de forma declarativa, sem laços manuais, e são o padrão em código JavaScript moderno.',
+    fundamentos:
+      '**Objetos:** pares chave-valor.\n`const cliente = { nome: "Ana", idade: 30 };`\n- Ler: `cliente.nome` ou `cliente["nome"]`; alterar: `cliente.idade = 31`; remover: `delete cliente.idade`.\n- Listar: `Object.keys(obj)`, `Object.values(obj)`, `Object.entries(obj)`.\n- Métodos: funções dentro do objeto.\n\n**Os três métodos essenciais (não alteram o original)**\n- **`map`:** transforma cada item e devolve novo array do **mesmo tamanho**.\n  `nomes = clientes.map(c => c.nome)`\n- **`filter`:** mantém só os que passam no teste.\n  `adultos = clientes.filter(c => c.idade >= 18)`\n- **`reduce`:** reduz a **um valor** (soma, objeto, contagem).\n  `total = pedidos.reduce((acc, p) => acc + p.valor, 0)`\n\n**Outros:** `find` (primeiro que atende), `some`, `every`, `sort`, `flatMap`.\n\n**Encadeamento:** `pedidos.filter(p => p.pago).map(p => p.valor).reduce((a, b) => a + b, 0)`.\n\n**Cuidado:** esqueça o valor inicial do `reduce` e ele usa o primeiro item (erro em arrays vazios). Dê sempre o inicial.',
+    casos:
+      '**Caso 1 — total dos pedidos pagos.**\n`filter(p => p.pago)` + `map(p => p.valor)` + `reduce` → soma.\n\n**Caso 2 — contar por categoria.**\n`reduce((acc, p) => { acc[p.cat] = (acc[p.cat] ?? 0) + 1; return acc; }, {})`.\n\n**Caso 3 — achar um.**\n`clientes.find(c => c.id === 7)` devolve o objeto (ou `undefined`).',
+  },
 });

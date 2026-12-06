@@ -36,6 +36,8 @@ export const m02a05: AulaEntrada = {
     },
     {
       id: 'exp-simples',
+      maisInfo:
+        'Recursividade resolve um problema **reduzindo-o a uma versão menor do mesmo problema**. Parece mágica no início, mas segue um padrão simples.',
       tipo: 'explicacao',
       nivel: 'simples',
       titulo: 'Resolver usando uma versão menor do problema',
@@ -73,6 +75,8 @@ export const m02a05: AulaEntrada = {
     },
     {
       id: 'exp-tecnica',
+      maisInfo:
+        '**Função recursiva:** chama **a si mesma**. Precisa de duas partes:\n1. **Caso base:** quando para (resposta direta).\n2. **Passo recursivo:** reduz o problema e chama a si mesma.\nSem caso base ou sem avançar para ele, **nunca termina** (estouro de pilha).\n\n**Exemplo: fatorial.** `fat(n) = 1` se n ≤ 1; senão `n * fat(n - 1)`. `fat(4) = 4 * fat(3) = 4 * 3 * fat(2) = ... = 24`.\n\n**Pilha de chamadas:** cada chamada espera a seguinte; no caso base, os resultados voltam multiplicando/somando.\n\n**Outro exemplo: Fibonacci** (`fib(n) = fib(n-1) + fib(n-2)`); a versão ingênua **recalcula muito** (lenta).\n\n**Recursão x repetição:** tudo que é recursivo pode ser feito com laço. A recursão é mais natural em estruturas **em árvore** e em divisão e conquista (busca binária, merge sort); o laço costuma ser mais eficiente.\n\n**Como pensar:** (1) qual o caso mais simples? (2) como reduzir o problema? (3) como combinar o resultado?\n\n**Teste de mesa:** desenhe a pilha de chamadas.',
       tipo: 'explicacao',
       nivel: 'tecnica',
       titulo: 'Como pensar recursivamente',
@@ -95,6 +99,8 @@ export const m02a05: AulaEntrada = {
     },
     {
       id: 'exemplo',
+      maisInfo:
+        '**Caso 1 — soma de 1 a n.**\n`soma(n) = n + soma(n-1)`, com `soma(0) = 0`.\n\n**Caso 2 — sem caso base.**\n`f(n) = f(n-1)` nunca para; estoura a pilha.\n\n**Caso 3 — Fibonacci lenta.**\n`fib(40)` recursiva ingênua faz milhões de chamadas repetidas.',
       tipo: 'exemplo',
       titulo: 'Ida e volta de fat(4)',
       codigo: {

@@ -171,4 +171,12 @@ export const py17 = montar({
     ],
     profissional: 'Projetos com testes e CI inspiram confiança em equipes e entrevistas.',
   },
+  extra: {
+    contexto:
+      'Código sem testes quebra silenciosamente quando alguém altera algo. Testes automáticos e tipagem dão **confiança para mudar** e pegam erros antes do usuário. São marca de projetos profissionais.',
+    fundamentos:
+      '**pytest**\n- Arquivos `test_*.py` com funções `test_*`.\n- Use `assert` simples: `assert somar(2, 3) == 5`.\n- Rode com `pytest`; falhas mostram o valor esperado e o recebido.\n\n**Boas práticas de teste**\n1. **Arrange–Act–Assert:** prepare, execute, confira.\n2. Teste **casos normais, limites e erros** (lista vazia, zero, valor negativo).\n3. `pytest.raises(ValueError)` verifica que o erro certo é lançado.\n4. `@pytest.mark.parametrize` roda o mesmo teste com várias entradas.\n5. **Fixtures** preparam dados reutilizáveis.\n6. Testes **independentes e rápidos**.\n\n**Tipagem estática**\n- **Type hints:** `def somar(a: int, b: int) -> int:`; `list[str]`, `dict[str, int]`, `str | None`.\n- **Não são checados em tempo de execução**; **mypy** (ou pyright) analisa o código e acusa incoerências.\n\n**Qualidade:** **ruff** faz lint e formatação rápida. Automatize com `pre-commit` e CI.\n\n**Ordem prática:** escreva o teste de um bug antes de corrigi-lo; ele garante que não volta.',
+    casos:
+      '**Caso 1 — teste simples.**\n`def test_desconto(): assert aplicar_desconto(200, 10) == 180`.\n\n**Caso 2 — vários casos.**\n`@pytest.mark.parametrize("entrada,esperado", [(0, 0), (10, 9), (100, 90)])` cobre limites com um só teste.\n\n**Caso 3 — tipo errado detectado.**\n`somar("a", 1)` passa despercebido ao rodar o código, mas o `mypy` avisa que `str` não é `int`.',
+  },
 });

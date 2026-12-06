@@ -172,4 +172,12 @@ export const jv05 = montar({
     profissional:
       'Dividir o problema em métodos é a habilidade central de quem programa profissionalmente.',
   },
+  extra: {
+    contexto:
+      'Métodos organizam o código em partes reutilizáveis. A recursão (um método que chama a si mesmo) resolve elegantemente problemas que se repetem em versões menores, como fatorial, árvores e pastas dentro de pastas.',
+    fundamentos:
+      '**Declaração:** `static int somar(int a, int b) { return a + b; }`\n- Partes: **tipo de retorno** (`void` se nada devolve), **nome**, **parâmetros**, **corpo**.\n- **Sobrecarga:** mesmo nome com parâmetros diferentes (`somar(int,int)` e `somar(double,double)`).\n- Java passa argumentos **por valor**: alterar o parâmetro primitivo não muda o original. Em objetos, passa-se a **referência** (alterações no objeto aparecem fora).\n\n**Boas práticas:** um método, uma responsabilidade; nomes com verbo; poucos parâmetros.\n\n**Recursão**\nTodo método recursivo tem:\n1. **Caso base:** quando para.\n2. **Passo recursivo:** chama a si mesmo com um problema **menor**.\n`static int fatorial(int n) { if (n <= 1) return 1; return n * fatorial(n - 1); }`\n\n**Pilha de chamadas:** cada chamada ocupa espaço; sem caso base (ou muito profunda), ocorre `StackOverflowError`.\n\n**Quando usar:** estruturas recursivas (árvores, pastas), divisão e conquista. Para contagens simples, um laço é mais eficiente.\n\n**Dica:** teste com valores pequenos (n=0, 1, 2) e acompanhe a pilha no papel.',
+    casos:
+      '**Caso 1 — fatorial(4).**\n4 × fatorial(3) → 4 × 3 × fatorial(2) → 4 × 3 × 2 × fatorial(1) = 24.\n\n**Caso 2 — sem caso base.**\n`f(n) { return f(n-1); }` nunca para: `StackOverflowError`.\n\n**Caso 3 — sobrecarga.**\n`imprimir(int)` e `imprimir(String)` com o mesmo nome; o compilador escolhe pelo tipo do argumento.',
+  },
 });

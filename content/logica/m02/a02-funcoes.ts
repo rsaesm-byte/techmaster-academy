@@ -43,6 +43,8 @@ export const m02a02: AulaEntrada = {
     },
     {
       id: 'exp-simples',
+      maisInfo:
+        'Funções permitem **dar nome a um trecho de código** e reutilizá-lo. Dividem um problema grande em partes pequenas, testáveis e fáceis de entender.',
       tipo: 'explicacao',
       nivel: 'simples',
       titulo: 'Dar nome a um pedaço de código',
@@ -80,6 +82,8 @@ export const m02a02: AulaEntrada = {
     },
     {
       id: 'exp-tecnica',
+      maisInfo:
+        '**Função:** bloco com nome, **parâmetros** (entradas) e, em geral, **retorno** (saída).\n- **Procedimento:** executa algo mas não devolve valor.\n- `funcao quadrado(n: inteiro): inteiro  retorne n * n`.\n\n**Parâmetros x argumentos:** parâmetros são os nomes na definição; **argumentos** são os valores passados na chamada.\n\n**Escopo:** variáveis **locais** existem só dentro da função; **globais** valem em todo o programa (use com moderação).\n\n**Passagem de parâmetros:** por **valor** (cópia; não altera o original) ou por **referência** (altera o original).\n\n**Vantagens**\n1. **Reuso** (escreva uma vez, use muitas).\n2. **Organização** e leitura mais fácil.\n3. **Teste isolado.**\n4. **Manutenção:** corrige em um lugar.\n\n**Boas práticas:** uma função faz **uma coisa**; nome com verbo (`calcularMedia`); poucos parâmetros.\n\n**Erros comuns:** esquecer o `retorne`; ordem errada dos argumentos; usar variável que só existe em outro escopo.',
       tipo: 'explicacao',
       nivel: 'tecnica',
       titulo: 'Anatomia de uma função',
@@ -102,6 +106,8 @@ export const m02a02: AulaEntrada = {
     },
     {
       id: 'exemplo',
+      maisInfo:
+        '**Caso 1 — média.**\n`media(a, b)` usada para cada aluno sem repetir a fórmula.\n\n**Caso 2 — escopo.**\nVariável criada dentro da função não existe fora dela.\n\n**Caso 3 — sem retorno.**\nFunção que calcula mas não retorna devolve vazio.',
       tipo: 'exemplo',
       titulo: 'Uma função usando outra',
       codigo: {

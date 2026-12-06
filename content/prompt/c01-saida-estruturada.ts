@@ -192,4 +192,12 @@ export const pe11 = montar({
     profissional:
       'Extrair dados de documentos e e-mails é um dos usos de IA que mais economiza trabalho manual.',
   },
+  extra: {
+    contexto:
+      'Quando a resposta vai alimentar um programa, planilha ou banco de dados, ela precisa ter **estrutura previsível**. Saída estruturada (JSON, CSV) transforma a IA em uma peça confiável de um sistema.',
+    fundamentos:
+      '**Formatos:** JSON (campos nomeados), CSV, XML, Markdown com seções fixas.\n\n**Como pedir**\n1. Defina o **esquema:** campos, tipos e valores permitidos (`urgencia: "baixa" | "media" | "alta"`).\n2. Dê **um exemplo** do resultado.\n3. Diga "**responda somente com o JSON**, sem texto extra".\n4. Defina o que fazer com **dados ausentes** (`null` ou "não informado").\n5. Peça para **não inventar** valores.\n\n**Recursos das plataformas:** muitas APIs têm **modo JSON / saída estruturada** com esquema, que **garante** formato válido; prefira-os a depender só do prompt.\n\n**Validar sempre no código:** faça `parse`, confira campos e tipos, e **tente de novo** em caso de falha.\n\n**Cuidados**\n- Aspas e caracteres especiais quebram JSON: peça escape correto.\n- Listas longas podem ser cortadas por limite de tokens.\n- Mesmo estruturada, a saída pode ter **conteúdo errado**: valide as regras de negócio.\n\n**Boa prática:** nomes de campos claros e descrição de cada um no prompt.',
+    casos:
+      '**Caso 1 — extrair pedido.**\nDo texto do cliente: `{"produto":..., "quantidade":..., "prazo":...}`.\n\n**Caso 2 — texto extra.**\nA IA escreveu "Claro! Aqui está:" antes do JSON e o programa quebrou. Use "somente JSON" ou saída estruturada.\n\n**Caso 3 — valor inventado.**\nCampo faltando virou um telefone fictício. Exija `null`.',
+  },
 });

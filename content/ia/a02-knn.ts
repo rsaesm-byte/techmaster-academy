@@ -214,4 +214,12 @@ export const ia02 = montar({
     profissional:
       'Sistemas de recomendação usam a ideia de vizinhança: pessoas parecidas gostam de coisas parecidas.',
   },
+  extra: {
+    contexto:
+      'O k-NN (k vizinhos mais próximos) é o algoritmo de ML mais fácil de entender: para classificar algo novo, **pergunta aos vizinhos mais parecidos**. Serve para sentir como a máquina "aprende" sem matemática pesada.',
+    fundamentos:
+      '**A ideia:** "diga-me com quem andas e direi quem és". Para classificar um ponto novo:\n1. Calcule a **distância** até todos os exemplos conhecidos.\n2. Pegue os **k mais próximos**.\n3. Classe = a **mais frequente** entre eles (voto da maioria).\n\n**Distância:** a mais comum é a **euclidiana** (linha reta): raiz de (Δx² + Δy²).\n\n**Escolha de k**\n- **k pequeno (1):** sensível a ruído (decora os dados).\n- **k grande:** suaviza demais e ignora detalhes.\n- Use valor **ímpar** para evitar empates em 2 classes; teste vários.\n\n**Pontos importantes**\n- **Escala:** se uma característica vai de 0 a 100000 e outra de 0 a 1, a grande domina a distância. **Normalize** os dados.\n- Não há "treino" real: guarda os exemplos e calcula na hora (lento com muitos dados).\n- Funciona mal com muitas características irrelevantes.\n\n**Onde se usa:** recomendações simples, reconhecimento básico, protótipos rápidos.',
+    casos:
+      '**Caso 1 — fruta.**\nPeso e cor de uma fruta nova; os 3 vizinhos mais próximos são 2 laranjas e 1 limão: classe laranja.\n\n**Caso 2 — escala.**\nSalário (milhares) e idade (dezenas) sem normalizar: só o salário decide. Normalize.\n\n**Caso 3 — k=1.**\nUm único exemplo errado ao lado muda a resposta. Aumente k.',
+  },
 });

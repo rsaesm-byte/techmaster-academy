@@ -181,4 +181,12 @@ export const jv02 = montar({
     profissional:
       'Erros de arredondamento em dinheiro custam caro: conhecer os tipos evita bugs financeiros.',
   },
+  extra: {
+    contexto:
+      'Programas guardam dados em variáveis, calculam com operadores e recebem informações do usuário. Em Java, cada tipo tem um tamanho e comportamento definidos, e escolher o tipo certo evita erros sutis como perder casas decimais.',
+    fundamentos:
+      '**Declaração:** `tipo nome = valor;` → `int idade = 30;` `double preco = 19.9;` `String nome = "Ana";`.\n\n**Tipos principais:** `int` (inteiro de 32 bits, até ~2,1 bilhões), `long` (64 bits, sufixo `L`), `double` (decimais), `float` (sufixo `f`), `boolean`, `char` (aspas **simples**).\n\n**Operadores**\n- Aritméticos: `+ - * / %`. **Divisão de inteiros é inteira:** `7 / 2` = 3. Para decimal: `7 / 2.0` = 3.5.\n- Atribuição composta: `x += 5`, `x++`.\n- Comparação: `== != < > <= >=`; lógicos: `&& || !`.\n\n**Conversão (cast):** de menor para maior é automática (`int` → `double`); de maior para menor exige cast: `int n = (int) 3.9;` (vira 3, perde a parte decimal).\n\n**Comparar textos:** use `texto.equals("x")`, **não** `==` (que compara referências).\n\n**Entrada de dados**\n`Scanner sc = new Scanner(System.in);` + `int n = sc.nextInt();` + `String linha = sc.nextLine();`.\nApós `nextInt()`, chame `nextLine()` para consumir a quebra de linha pendente.\n\n**Constantes:** `final double IVA = 0.18;`.',
+    casos:
+      '**Caso 1 — média.**\n`double media = (a + b) / 2.0;` Com `/ 2` e a e b inteiros, a parte decimal se perde.\n\n**Caso 2 — comparar Strings.**\n`"ana".equals(nome)` funciona; `nome == "ana"` pode dar falso mesmo com o mesmo texto.\n\n**Caso 3 — Scanner.**\nLer um número e depois um nome com `nextLine()` pula o nome por causa da quebra de linha. Consuma-a antes com um `nextLine()` extra.',
+  },
 });

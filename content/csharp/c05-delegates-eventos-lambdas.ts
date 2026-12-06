@@ -173,4 +173,12 @@ export const cz15 = montar({
     ],
     profissional: 'Eventos e lambdas sustentam interfaces gráficas e processamento de dados.',
   },
+  extra: {
+    contexto:
+      'Delegates, eventos e lambdas permitem passar **comportamento** como dado: reagir a cliques, notificar quando algo acontece, configurar filtros. Estão por trás de LINQ, de eventos de interface e de muitas APIs.',
+    fundamentos:
+      '**Delegate:** tipo que representa uma **referência a método**.\n- `delegate int Operacao(int a, int b);` e `Operacao op = Somar; op(2, 3);`.\n- Prontos: **`Action<...>`** (sem retorno), **`Func<..., R>`** (com retorno), **`Predicate<T>`** (bool).\n\n**Lambda:** função anônima: `(a, b) => a + b`; com bloco `{ ... }`.\n- `Func<int,int,int> soma = (a, b) => a + b;`\n- Captura variáveis do contexto (**closure**); cuidado com variáveis alteradas depois.\n\n**Eventos:** **publicador/assinante**.\n- Publicador: `public event EventHandler<PedidoEventArgs>? PedidoCriado;` e dispara com `PedidoCriado?.Invoke(this, args);`.\n- Assinante: `servico.PedidoCriado += Handler;` e `-=` para cancelar (**evita vazamento de memória**).\n- Convenção `(object? sender, EventArgs e)`.\n- Só a classe dona dispara o evento (diferente de um delegate público).\n\n**Usos comuns:** callbacks, estratégias configuráveis (`Func<T, bool>` de filtro), notificações, LINQ (`Where(x => ...)`).\n\n**Boas práticas**\n- Prefira `Func`/`Action` a declarar delegates novos.\n- Cancele inscrições quando o objeto não for mais usado.\n- Cuidado com exceções dentro de manipuladores.\n- Em aplicações modernas, considere também `IObservable<T>` ou mensageria.',
+    casos:
+      '**Caso 1 — filtro configurável.**\n`Filtrar(lista, x => x.Idade > 30)` recebe a regra como `Func<Pessoa,bool>`.\n\n**Caso 2 — evento de pedido.**\n`PedidoCriado` notifica serviços de e-mail e estoque sem que o criador conheça cada um.\n\n**Caso 3 — vazamento.**\nAssinar um evento de um objeto de vida longa e nunca cancelar mantém o assinante na memória.',
+  },
 });

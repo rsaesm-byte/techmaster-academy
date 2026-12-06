@@ -189,4 +189,12 @@ export const f20 = montar({
     profissional:
       'SQL é uma das habilidades mais pedidas em vagas de dados, back-end e análise. Quem domina SELECT e WHERE já resolve boa parte do trabalho.',
   },
+  extra: {
+    contexto:
+      'Quase todo sistema guarda dados em um banco: cadastros, pedidos, mensagens. SQL é a linguagem para perguntar a esses dados. Mesmo quem não será DBA precisa ler e escrever consultas simples para analisar e conferir informações.',
+    fundamentos:
+      "**Banco relacional:** dados em **tabelas** (linhas = registros, colunas = campos). Tabelas se relacionam por **chaves**: a **chave primária** identifica cada linha; a **chave estrangeira** aponta para outra tabela.\n\n**Comandos básicos (CRUD)**\n- `SELECT nome, cidade FROM clientes WHERE cidade = 'Sorocaba' ORDER BY nome;`\n- `INSERT INTO clientes (nome, cidade) VALUES ('Ana', 'Sorocaba');`\n- `UPDATE clientes SET cidade = 'Campinas' WHERE id = 3;`\n- `DELETE FROM clientes WHERE id = 3;`\n\n**Atenção:** `UPDATE` e `DELETE` **sem WHERE** afetam **todas** as linhas.\n\n**Agregação:** `COUNT`, `SUM`, `AVG`, `MIN`, `MAX` com `GROUP BY`.\n- `SELECT cidade, COUNT(*) FROM clientes GROUP BY cidade;`\n\n**JOIN:** combina tabelas relacionadas.\n- `SELECT p.id, c.nome FROM pedidos p JOIN clientes c ON c.id = p.cliente_id;`\n\n**Boas práticas:** teste o `SELECT` antes do `UPDATE/DELETE`, use transações, e **nunca monte SQL concatenando texto do usuário** (risco de injeção de SQL).",
+    casos:
+      '**Caso 1 — quantos clientes por cidade?**\n`SELECT cidade, COUNT(*) FROM clientes GROUP BY cidade;` devolve uma linha por cidade com a contagem.\n\n**Caso 2 — nome do cliente em cada pedido.**\nUm JOIN liga `pedidos.cliente_id` a `clientes.id`, trazendo o nome ao lado de cada pedido.\n\n**Caso 3 — o erro clássico.**\n`DELETE FROM clientes;` apagou tudo por esquecer o WHERE. Sempre confira com `SELECT` antes e use transação.',
+  },
 });

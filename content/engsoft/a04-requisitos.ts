@@ -188,4 +188,12 @@ export const es04 = montar({
     ],
     profissional: 'Boa parte dos projetos que falham tem a origem em requisitos mal entendidos.',
   },
+  extra: {
+    contexto:
+      'A maioria dos fracassos de software não é por código ruim, mas por **construir a coisa errada**. Requisitos e histórias de usuário garantem que todos entendam o que precisa ser feito.',
+    fundamentos:
+      '**Requisitos funcionais:** o que o sistema **faz** ("o usuário pode redefinir a senha").\n**Não funcionais:** **como** ele se comporta (desempenho, segurança, usabilidade, disponibilidade, acessibilidade).\n\n**História de usuário:** "**Como** [papel], **quero** [ação], **para** [benefício]."\n- Ex.: "Como cliente, quero filtrar produtos por preço, para encontrar o que cabe no meu orçamento."\n\n**INVEST:** Independente, Negociável, de Valor, Estimável, Pequena (*Small*), Testável.\n\n**Critérios de aceitação:** condições objetivas para dizer que está pronto; formato **Dado/Quando/Então**.\n- *Dado* que estou na lista, *quando* seleciono "até R$100", *então* vejo só produtos até R$100.\n\n**Boas práticas**\n1. Converse com os usuários/clientes.\n2. Foque no **problema**, não na solução.\n3. **Priorize** (MoSCoW: Must, Should, Could, Won\'t).\n4. **Divida** histórias grandes.\n5. Escreva **critérios testáveis** (evite "rápido", "fácil").\n\n**Ambiguidade** é a principal fonte de retrabalho.',
+    casos:
+      '**Caso 1 — requisito vago.**\n"Sistema rápido" vira "a busca responde em até 2 segundos para 95% das consultas".\n\n**Caso 2 — história grande.**\n"Gerenciar usuários" divide-se em cadastrar, editar, desativar, redefinir senha.\n\n**Caso 3 — falta de "para quê".**\nSem o benefício, não se sabe o que realmente importa.',
+  },
 });

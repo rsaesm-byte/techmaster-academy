@@ -190,4 +190,12 @@ export const ia15 = montar({
     ],
     profissional: 'Assistentes sob medida são uma habilidade de alto valor em equipes de TI.',
   },
+  extra: {
+    contexto:
+      'Assistentes personalizados (GPTs, Projects, agentes) são IAs **configuradas para uma tarefa específica**: com instruções, conhecimento e, às vezes, ferramentas. Um bom assistente especializado vale mais que um prompt repetido.',
+    fundamentos:
+      '**Componentes**\n1. **Papel e objetivo:** quem ele é e para quem trabalha.\n2. **Instruções:** passos, tom, o que fazer e **o que não fazer**.\n3. **Conhecimento:** documentos de referência (manuais, FAQ, políticas).\n4. **Formato de saída:** padrão das respostas.\n5. **Ferramentas:** busca, cálculo, integrações (opcional).\n\n**Como construir**\n1. Defina **um único propósito** claro.\n2. Escreva as instruções com **exemplos de boas respostas**.\n3. Forneça conhecimento **curto, confiável e atualizado**.\n4. **Teste** com perguntas típicas e **difíceis**; ajuste.\n5. Defina **limites**: quando dizer "não sei" ou escalar para um humano.\n\n**Boas práticas**\n- Instruções **específicas** superam instruções longas e vagas.\n- Peça que cite a fonte do material.\n- Evite colocar **dados sensíveis** no conhecimento.\n- **Versione** e revise periodicamente.\n\n**Limites:** continua podendo errar; não substitui especialistas.',
+    casos:
+      '**Caso 1 — assistente de estudo.**\nRecebe sua matéria e responde com analogias, sem entregar o gabarito de exercícios.\n\n**Caso 2 — FAQ de suporte.**\nResponde com base no manual e, se não achar, orienta abrir chamado.\n\n**Caso 3 — resposta fora do escopo.**\nSem limites, ele "inventa" política da empresa. Instrua a admitir o que não sabe.',
+  },
 });

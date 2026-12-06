@@ -195,4 +195,12 @@ export const ia18 = montar({
     ],
     profissional: 'Conhecer a LGPD é diferencial para qualquer profissional que lide com dados.',
   },
+  extra: {
+    contexto:
+      'Dados pessoais em ferramentas de IA têm regras: no Brasil, a **LGPD** (Lei Geral de Proteção de Dados). Conhecer o básico protege você, seus clientes e sua empresa.',
+    fundamentos:
+      '**Conceitos da LGPD**\n- **Dado pessoal:** identifica ou pode identificar uma pessoa (nome, CPF, e-mail, localização, IP).\n- **Dado sensível:** saúde, origem racial/étnica, religião, opinião política, biometria, vida sexual; exige cuidado reforçado.\n- **Titular:** a pessoa dos dados. **Controlador:** quem decide o uso. **Operador:** quem trata em nome do controlador.\n- **Base legal:** toda coleta e uso precisam de uma (consentimento, execução de contrato, obrigação legal, legítimo interesse, etc.).\n\n**Princípios:** finalidade, adequação, **necessidade (minimização)**, transparência, segurança, prevenção, não discriminação, responsabilização.\n\n**Direitos do titular:** confirmar o tratamento, acessar, corrigir, eliminar, portar, revogar o consentimento, ser informado; pedir revisão de **decisões automatizadas**.\n\n**IA na prática**\n1. **Não cole dados pessoais** em ferramentas sem base legal e contrato adequado.\n2. **Minimize e anonimize** antes de enviar.\n3. Use planos **corporativos** com garantias sobre treino e retenção.\n4. Defina **políticas internas** claras e treine a equipe.\n5. Registre e **avalie riscos** em novos usos.\n\n**Incidentes:** vazamentos devem ser tratados e, quando houver risco relevante, comunicados à ANPD e aos titulares.\n\n**Observação:** isto é orientação geral; casos concretos pedem apoio jurídico.',
+    casos:
+      '**Caso 1 — currículo.**\nAntes de pedir análise, remova nome, CPF e contato.\n\n**Caso 2 — dados de cliente.**\nFerramenta pessoal e gratuita pode reter dados; use a versão contratada pela empresa.\n\n**Caso 3 — decisão automatizada.**\nRecusar crédito só por IA: o titular pode pedir revisão.',
+  },
 });

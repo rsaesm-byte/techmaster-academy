@@ -194,4 +194,12 @@ export const j09 = montar({
     profissional:
       'Sistemas reais recebem dados ruins o tempo todo. Tratar erros bem separa um app confiável de um que quebra.',
   },
+  extra: {
+    contexto:
+      'Erros acontecem: JSON inválido, rede fora, campo vazio. Um app que trata erros mostra mensagens úteis em vez de simplesmente travar ou ficar em branco, e dá pistas para você corrigir o problema.',
+    fundamentos:
+      '**try / catch / finally**\n`try { ... } catch (erro) { console.error(erro.message); } finally { ... }`\n- O `catch` recebe um objeto de erro (`name`, `message`, `stack`).\n- `finally` roda sempre (esconder um "carregando").\n\n**Lançar erros:** `throw new Error("Preço inválido");` Use as classes específicas (`TypeError`, `RangeError`) ou crie a sua: `class ValidacaoError extends Error {}`.\n\n**Tipos comuns**\n- `TypeError`: usar algo que não existe (`undefined.nome`).\n- `ReferenceError`: variável não definida.\n- `SyntaxError`: código/JSON inválido.\n\n**Como ler o erro:** a mensagem diz o que, o **stack** diz onde. Abra o **Console** e clique na linha indicada.\n\n**Depuração**\n- `console.log`, `console.table`, `debugger` (pausa) e o painel *Sources*.\n- Pontos de interrupção para inspecionar variáveis passo a passo.\n\n**Boas práticas**\n1. Trate o que você consegue tratar; **não engula erros** (catch vazio).\n2. Mostre **mensagem amigável** ao usuário e registre o detalhe técnico.\n3. Valide entradas **antes** (não use exceção para fluxo normal).\n4. Erros em código assíncrono precisam de `try/catch` com `await` ou `.catch()`.',
+    casos:
+      '**Caso 1 — JSON inválido.**\n`try { dados = JSON.parse(texto); } catch { mostrarMensagem("Arquivo inválido"); }`.\n\n**Caso 2 — tela em branco.**\nO console mostra `TypeError: Cannot read properties of undefined (reading \'nome\')`, indicando exatamente a linha e a propriedade.\n\n**Caso 3 — carregando infinito.**\nSe o erro ocorre antes de esconder o indicador, ele fica para sempre; o `finally` garante que seja escondido.',
+  },
 });

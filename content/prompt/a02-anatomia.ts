@@ -191,4 +191,12 @@ export const pe02 = montar({
     profissional:
       'Um modelo de prompt reutilizável com essas partes poupa tempo em tarefas repetidas.',
   },
+  extra: {
+    contexto:
+      'Todo bom prompt tem as mesmas peças. Conhecer a **anatomia** permite montar prompts eficazes rapidamente e descobrir **qual peça faltou** quando o resultado decepciona.',
+    fundamentos:
+      '**Peças de um prompt completo**\n1. **Papel (persona):** "Você é um professor de redes".\n2. **Tarefa:** o que fazer, com um **verbo claro** (explique, compare, classifique, reescreva).\n3. **Contexto:** situação, material, o que já se sabe.\n4. **Público:** para quem é.\n5. **Restrições:** tamanho, o que evitar, idioma, nível.\n6. **Formato de saída:** lista, tabela, JSON, passos.\n7. **Exemplos** (opcional): mostram o padrão desejado.\n\n**Modelo**\n"Você é [papel]. Tarefa: [verbo + objeto]. Contexto: [...]. Público: [...]. Restrições: [...]. Formato: [...]."\n\n**Diagnóstico**\n- Resposta genérica → falta **contexto/público**.\n- Resposta longa demais → falta **restrição de tamanho**.\n- Formato errado → falta **formato de saída**.\n- Tom inadequado → falta **papel/público**.\n- Não segue o padrão → faltam **exemplos**.\n\n**Nem todo prompt precisa de tudo:** perguntas simples pedem poucas peças; tarefas importantes pedem mais.\n\n**Prioridade:** tarefa + contexto + formato são as peças que mais fazem diferença.',
+    casos:
+      '**Caso 1 — antes e depois.**\nAntes: "Escreva um e-mail". Depois: papel (assistente de suporte), contexto (cliente atrasou), tom (cordial), tamanho (5 linhas).\n\n**Caso 2 — diagnosticar.**\nResposta cheia de jargão: faltou o público ("para leigos").\n\n**Caso 3 — modelo reutilizável.**\nSalve sua estrutura e troque apenas tarefa e contexto.',
+  },
 });

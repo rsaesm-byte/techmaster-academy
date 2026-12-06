@@ -170,4 +170,12 @@ export const cz20 = montar({
     ],
     profissional: 'Uma API completa, testada e documentada é um excelente item de portfólio.',
   },
+  extra: {
+    contexto:
+      'O projeto final junta tudo em uma **API de tarefas**: modelagem, validação, persistência, injeção de dependências, testes e documentação. É um portfólio completo de back-end em C#.',
+    fundamentos:
+      '**Escopo sugerido**\n- Entidade `Tarefa` (Id, Título, Descrição, Status, Prioridade, Criada em, Prazo) com **enums**.\n- **Endpoints:** `POST /tarefas`, `GET /tarefas?status=&pagina=`, `GET /tarefas/{id}`, `PUT /tarefas/{id}`, `PATCH /tarefas/{id}/concluir`, `DELETE /tarefas/{id}`.\n- **Regras:** título obrigatório (até 100 caracteres), prazo não pode estar no passado, tarefa concluída não volta a "aberta".\n\n**Arquitetura**\n1. **Domínio:** entidade e regras (métodos como `Concluir()` que validam).\n2. **Aplicação:** serviço com casos de uso e DTOs (records).\n3. **Infraestrutura:** EF Core (SQLite para começar), migrations.\n4. **Api:** controllers/minimal API, validação, `ProblemDetails`, Swagger.\n\n**Qualidade**\n- Testes **unitários** (domínio e serviço) e de **integração** (`WebApplicationFactory`).\n- **Logs** estruturados; tratamento global de erros.\n- Paginação e filtros eficientes (`AsNoTracking`, `Select`).\n- **Segredos** fora do repositório; `.gitignore`.\n\n**Passo a passo**\n1. Modelo e testes do domínio.\n2. Persistência.\n3. Endpoints e validação.\n4. Testes de integração.\n5. README com instruções, exemplos de requisição e decisões de arquitetura.\n\n**Extras:** autenticação JWT, Docker, CI no GitHub Actions.',
+    casos:
+      '**Caso 1 — regra no domínio.**\n`tarefa.Concluir()` lança erro se já estiver concluída; o serviço só chama o método.\n\n**Caso 2 — teste de integração.**\n`POST /tarefas` com título vazio devolve 400 com detalhes; com dados válidos, 201 e o `Location` da nova tarefa.\n\n**Caso 3 — README forte.**\nPassos `dotnet run`, exemplo `curl` e diagrama simples das camadas facilitam a avaliação do projeto.',
+  },
 });

@@ -180,4 +180,12 @@ export const cs07 = montar({
     ],
     profissional: 'Grid reduz muito código de layout e substitui hacks antigos.',
   },
+  extra: {
+    contexto:
+      'Grid resolve o que o Flexbox não faz bem: layouts em **duas dimensões** (colunas e linhas), como a estrutura de uma página inteira ou galerias de cartões que se reorganizam sozinhas.',
+    fundamentos:
+      '**Contêiner:** `display: grid;`\n- **Colunas e linhas:** `grid-template-columns: 200px 1fr 1fr;`, `grid-template-rows: auto 1fr auto;`.\n- **`fr`:** fração do espaço livre. `repeat(3, 1fr)` = três iguais.\n- **`gap`** entre células.\n\n**Posicionar itens**\n- Por linhas: `grid-column: 1 / 3;` (ocupa colunas 1 e 2), `grid-column: span 2;`.\n- **Áreas nomeadas:** `grid-template-areas: "topo topo" "menu conteudo" "rodape rodape";` e `grid-area: menu;`. Muito legível para layouts de página.\n\n**Responsivo sem media queries**\n`grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));` cria **quantas colunas couberem**, com mínimo de 220 px.\n- `auto-fit` encolhe colunas vazias; `auto-fill` as mantém.\n\n**Alinhamento:** `justify-items`, `align-items`, `place-items`, `justify-content`, `align-content`.\n\n**Grid implícito:** itens extras criam linhas novas (`grid-auto-rows: minmax(100px, auto)`).\n\n**Subgrid:** o filho herda as trilhas do pai, alinhando conteúdo interno de cartões.\n\n**Escolha:** Grid para o **esqueleto** e galerias; Flexbox para alinhar itens **dentro** de componentes. Eles se combinam.',
+    casos:
+      '**Caso 1 — layout clássico.**\nCabeçalho, barra lateral, conteúdo e rodapé com `grid-template-areas`. No celular, uma única coluna.\n\n**Caso 2 — galeria responsiva.**\n`repeat(auto-fit, minmax(220px, 1fr))` mostra 4 colunas no desktop, 2 no tablet e 1 no celular sem uma única media query.\n\n**Caso 3 — item ocupando 2 colunas.**\n`.destaque { grid-column: span 2; }`.',
+  },
 });

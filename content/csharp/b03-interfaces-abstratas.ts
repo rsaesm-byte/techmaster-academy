@@ -167,4 +167,12 @@ export const cz08 = montar({
     ],
     profissional: 'Sistemas profissionais dependem de abstrações, não de classes concretas.',
   },
+  extra: {
+    contexto:
+      'Interfaces e classes abstratas definem **contratos**. Elas tornam o código flexível e testável e são a base da injeção de dependências usada em ASP.NET.',
+    fundamentos:
+      '**Interface:** contrato de membros (métodos, propriedades) sem implementação (por padrão).\n`public interface IPagavel { decimal CalcularPagamento(); }`\n`public class Boleto : IPagavel { public decimal CalcularPagamento() => ...; }`\n- Uma classe **pode implementar várias** interfaces (herda só uma classe).\n- Convenção: nomes começam com **`I`**.\n- **Implementação padrão** de interface (C# 8+) existe, mas use com cautela.\n- Permite polimorfismo entre tipos **sem parentesco**: `List<IPagavel>`.\n\n**Classe abstrata:** `public abstract class Forma { public abstract double Area(); public void Descrever() {...} }`\n- Pode ter **estado** e **código compartilhado**; não instancia.\n\n**Quando usar**\n- **Interface:** capacidade/papel ("é comparável", "é descartável", "é um repositório").\n- **Abstrata:** base comum com código e estado.\n\n**Interfaces úteis do .NET:** `IEnumerable<T>`, `IComparable<T>`, `IDisposable` (limpeza com `using`), `IEquatable<T>`.\n\n**Programe para a interface:** o consumidor depende de `IRepositorio`, e a implementação (SQL, memória, simulada) pode ser trocada, inclusive em testes.',
+    casos:
+      '**Caso 1 — meios de pagamento.**\n`Pix`, `Boleto`, `Cartao` implementam `IPagavel`; o carrinho só conhece a interface.\n\n**Caso 2 — teste com falso.**\nUm `RepositorioEmMemoria` implementa `IRepositorio` para testes, sem banco.\n\n**Caso 3 — recurso descartável.**\n`using var arquivo = new StreamReader(...)` chama `Dispose` (de `IDisposable`) ao sair do escopo.',
+  },
 });

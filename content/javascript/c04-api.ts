@@ -191,4 +191,12 @@ export const j14 = montar({
     ],
     profissional: 'Integrar APIs é uma das tarefas mais comuns de quem desenvolve software.',
   },
+  extra: {
+    contexto:
+      'Quase todo app moderno conversa com uma **API**: previsão do tempo, CEP, dados de uma empresa. Consumir uma API ensina rede, assincronia, tratamento de erros e estados de carregamento, tudo em uma só tarefa.',
+    fundamentos:
+      '**API HTTP/JSON:** você faz um pedido (`GET`, `POST`...) a uma URL e recebe dados, normalmente JSON.\n\n**fetch**\n`const r = await fetch(url);` → `if (!r.ok) throw new Error(`HTTP ${r.status}`);` → `const dados = await r.json();`\n- **POST:** `fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj) })`.\n- Parâmetros: `new URLSearchParams({ q: "texto" })` ou `encodeURIComponent`.\n\n**Os quatro estados da tela**\n1. **Carregando** (spinner/mensagem).\n2. **Sucesso** (dados).\n3. **Vazio** ("nenhum resultado").\n4. **Erro** (mensagem e botão "tentar de novo").\nEsquecer algum é a causa de telas em branco.\n\n**CORS:** o navegador só deixa ler respostas de **outra origem** se o servidor permitir. Erro de CORS aparece no console; a correção é **no servidor**.\n\n**Boas práticas**\n- **Debounce** em buscas digitadas (esperar o usuário parar).\n- **Cancelar** requisições antigas (`AbortController`) para não mostrar resposta velha.\n- **Nunca coloque chaves secretas** no código do front-end.\n- Respeite limites e termos de uso da API.\n\n**Testar:** abra a URL no navegador ou use a aba *Rede*.',
+    casos:
+      '**Caso 1 — buscar CEP.**\nChame a API com o CEP digitado; mostre "buscando...", depois o endereço, ou "CEP não encontrado".\n\n**Caso 2 — resposta velha.**\nO usuário digita rápido e uma resposta antiga chega depois. `AbortController` cancela a anterior.\n\n**Caso 3 — erro de rede.**\nSem internet, `fetch` rejeita. O app mostra "sem conexão" e permite tentar de novo.',
+  },
 });

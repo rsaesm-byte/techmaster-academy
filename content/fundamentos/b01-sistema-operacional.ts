@@ -197,4 +197,12 @@ export const f06 = montar({
     profissional:
       'Num chamado de lentidão, abrir o Gerenciador de Tarefas e ver qual processo consome CPU ou memória é o primeiro passo do diagnóstico.',
   },
+  extra: {
+    contexto:
+      'O sistema operacional (SO) é o "gerente" do computador: reparte CPU, memória e dispositivos entre programas que disputam recursos. Sem ele, cada programa teria que conhecer cada peça do hardware. É também o que explica por que vários programas rodam "ao mesmo tempo" em uma CPU com poucos núcleos.',
+    fundamentos:
+      '**O que o SO faz**\n1. **Gerencia processos:** decide quem usa a CPU e por quanto tempo.\n2. **Gerencia memória:** dá a cada programa seu espaço e impede que um invada outro.\n3. **Gerencia arquivos:** organiza o disco.\n4. **Gerencia dispositivos:** teclado, rede, impressora (via **drivers**).\n5. **Segurança e usuários:** quem pode fazer o quê.\n\n**Processo x programa:** programa é o arquivo no disco; **processo** é o programa em execução, com seu estado, memória e identificador (**PID**).\n\n**Escalonador (scheduler):** reveza a CPU entre processos em fatias de tempo muito curtas (milissegundos), criando a ilusão de simultaneidade. Estados: **pronto**, **executando**, **esperando** (por disco, rede etc.).\n\n**Kernel:** o núcleo do SO, com acesso total ao hardware. Programas comuns rodam em **modo usuário** e pedem serviços ao kernel por **chamadas de sistema**.\n\n**Em prática:** o Gerenciador de Tarefas e o comando `top`/`ps` mostram os processos. Um processo "travado" pode ser finalizado sem derrubar o resto, porque cada um é isolado.',
+    casos:
+      '**Caso 1 — programa travado.**\nO navegador não responde. Pelo Gerenciador de Tarefas, você finaliza só aquele processo; os demais seguem.\n\n**Caso 2 — 4 programas, 1 CPU.**\nO escalonador dá fatias de 10 ms a cada um, em rodízio. Para o usuário, parece paralelo.\n\n**Caso 3 — por que um programa não lê a memória de outro.**\nO SO isola os espaços de memória; tentar acessar o do vizinho gera erro de proteção e o processo é encerrado.',
+  },
 });

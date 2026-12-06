@@ -200,4 +200,12 @@ export const cs09 = montar({
     ],
     profissional: 'Design systems profissionais são construídos sobre variáveis e tokens.',
   },
+  extra: {
+    contexto:
+      'Alterar uma cor de marca em 80 lugares é pedir erro. Variáveis CSS (custom properties) centralizam valores e permitem **temas** (claro/escuro) com poucas linhas, mudando em tempo de execução.',
+    fundamentos:
+      '**Declarar e usar**\n`:root { --cor-primaria: #1a73e8; --espaco: 1rem; }`\n`.botao { background: var(--cor-primaria); padding: var(--espaco); }`\n- Valor reserva: `var(--cor, #333)`.\n- Herdam como outras propriedades e podem ser **redefinidas em qualquer escopo**: `.card.perigo { --cor-primaria: #c0392b; }`.\n- Funcionam com `calc()`: `calc(var(--espaco) * 2)`.\n- **Diferente de variáveis de pré-processadores:** existem em tempo de execução e podem ser alteradas pelo JavaScript: `el.style.setProperty("--cor", "red")`.\n\n**Tokens de design:** nomeie pelo **papel**, não pelo valor (`--cor-texto`, `--superficie`, não `--cinza-escuro`).\n\n**Tema escuro**\n- Defina o conjunto no `:root` e sobrescreva em `[data-tema="escuro"]` ou em `@media (prefers-color-scheme: dark)`.\n- `color-scheme: light dark;` ajusta controles nativos.\n- Permita **escolha manual** e guarde em `localStorage`; evite "piscar" aplicando o tema antes de renderizar.\n\n**Cuidados**\n- Recalcule **contraste** nos dois temas.\n- Imagens e sombras também precisam de ajustes.\n- Evite variáveis demais.',
+    casos:
+      '**Caso 1 — troca de marca.**\nMudar `--cor-primaria` em um único lugar atualiza botões, links e destaques em todo o site.\n\n**Caso 2 — modo escuro.**\n`:root[data-tema="escuro"] { --fundo: #121212; --texto: #eee; }` e o resto do CSS usa `var(--fundo)`.\n\n**Caso 3 — variação local.**\nUm alerta redefine `--cor-primaria` dentro de `.alerta`; só seus filhos mudam.',
+  },
 });

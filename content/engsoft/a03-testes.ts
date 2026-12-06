@@ -170,4 +170,12 @@ export const es03 = montar({
     ],
     profissional: 'Equipes maduras só aceitam código novo se os testes passarem.',
   },
+  extra: {
+    contexto:
+      'Testes automatizados são a **rede de segurança** do código: permitem mudar com confiança, porque avisam imediatamente quando algo quebra.',
+    fundamentos:
+      '**Tipos (pirâmide de testes)**\n- **Unitários (base, muitos):** testam funções/classes isoladas; rápidos.\n- **Integração (meio):** várias partes juntas (código + banco, serviços).\n- **Ponta a ponta/E2E (topo, poucos):** simulam o usuário no sistema completo; lentos e frágeis.\n\n**Estrutura de um teste: Arrange-Act-Assert**\n1. **Arrange:** preparar os dados.\n2. **Act:** executar a ação.\n3. **Assert:** verificar o resultado.\n\n**Boas práticas**\n- Um **comportamento** por teste; nomes descritivos.\n- **Independentes** e repetíveis (sem depender da ordem).\n- Cubra **casos de borda** e erros (vazio, zero, negativo, nulo).\n- **Mocks/stubs** para isolar dependências externas.\n- Rode **a cada commit** (CI).\n\n**TDD (Test-Driven Development):** ciclo **vermelho** (escreve teste que falha) → **verde** (implementa o mínimo) → **refatora**.\n\n**Cobertura:** % de código executado nos testes; é um **indicador**, não garantia de qualidade.\n\n**Regressão:** todo bug corrigido ganha um teste.',
+    casos:
+      '**Caso 1 — função de desconto.**\nTestar 0%, 10%, 100%, valor negativo e nulo.\n\n**Caso 2 — bug em produção.**\nEscreva um teste que reproduz, corrija, mantenha o teste.\n\n**Caso 3 — teste frágil.**\nDepende da hora atual; injete uma data fixa.',
+  },
 });

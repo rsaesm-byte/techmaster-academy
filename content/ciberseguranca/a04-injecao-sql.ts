@@ -186,4 +186,12 @@ export const c04 = montar({
     profissional:
       'Revisões de código e testes de segurança procuram, antes de tudo, consultas montadas por concatenação.',
   },
+  extra: {
+    contexto:
+      'A injeção de SQL é uma das falhas mais antigas e ainda comuns: o atacante coloca comandos SQL em um campo e o sistema **os executa**. Entender como acontece é a melhor forma de evitar em seu código.',
+    fundamentos:
+      '**O problema:** montar a consulta **concatenando** texto do usuário.\n`"SELECT * FROM usuarios WHERE nome=\'" + entrada + "\'"`\n- Se a entrada for `\' OR \'1\'=\'1`, a condição vira sempre verdadeira e o filtro some.\n- Consequências: **vazar**, **alterar** ou **apagar** dados; burlar login; em casos graves, controlar o servidor.\n\n**Por que ocorre:** o banco não distingue **dado** de **comando** quando tudo vira um único texto.\n\n**Defesa principal: consultas parametrizadas (prepared statements)**\n- O SQL e os valores vão **separados**: `SELECT * FROM usuarios WHERE nome = ?` com o valor passado como parâmetro.\n- O valor é sempre tratado como **dado**.\n- ORMs fazem isso por padrão (cuidado com consultas "cruas").\n\n**Defesas complementares**\n1. **Validar** e limitar entradas (tipo, tamanho, lista permitida).\n2. **Menor privilégio** na conta do banco (sem DROP, sem acesso a tudo).\n3. **Não mostrar** erros detalhados ao usuário.\n4. **WAF** como camada extra (não substitui o código seguro).\n5. Revisão de código e testes de segurança.\n\n**Escapar manualmente** é frágil; prefira parâmetros.',
+    casos:
+      "**Caso 1 — login burlado.**\nCom concatenação, `admin' --` comenta a checagem da senha.\n\n**Caso 2 — correção.**\nTrocar a concatenação por `WHERE email = ? AND senha_hash = ?`.\n\n**Caso 3 — conta do app com poderes demais.**\nSe for injetado, o estrago é maior. Use uma conta limitada.",
+  },
 });

@@ -181,4 +181,12 @@ export const ux05 = montar({
     profissional:
       'Equipes de produto testam com usuários todas as semanas para reduzir riscos antes de investir.',
   },
+  extra: {
+    contexto:
+      'Antes de gastar semanas programando, **teste a ideia com um protótipo**. Falhar no papel custa quase nada; descobrir o problema depois de pronto custa caro.',
+    fundamentos:
+      '**Fidelidade de protótipos**\n- **Baixa:** esboços em papel, wireframes. Rápidos, focam estrutura e fluxo.\n- **Alta:** telas com visual real e interação (Figma). Parecem o produto final.\n- Comece **baixo** e aumente a fidelidade conforme aprende.\n\n**Ferramentas:** papel, Figma, Penpot, Balsamiq.\n\n**Teste de usabilidade**\n1. **Defina objetivos** e **tarefas realistas** ("encontre e compre um tênis tamanho 40").\n2. **Recrute 5 pessoas** do público-alvo (acham a maioria dos problemas; repita a cada rodada).\n3. **Observe** enquanto fazem as tarefas; peça para **pensar em voz alta**.\n4. **Não ajude nem justifique** o design; observe onde travam.\n5. **Registre** problemas e **priorize por gravidade**.\n6. **Corrija** e teste de novo.\n\n**Tipos:** presencial, remoto, não moderado, **A/B**.\n\n**Roteiro:** introdução, perguntas, tarefas, perguntas finais. Avise que **testa o produto, não a pessoa**.\n\n**Métricas:** conclusão da tarefa, tempo, erros, **SUS** (satisfação).\n\n**Erros comuns:** testar com colegas, induzir respostas, ignorar problemas "pequenos" que se repetem.',
+    casos:
+      '**Caso 1 — checkout confuso.**\n3 de 5 pessoas não achavam o cupom. Mude e teste de novo.\n\n**Caso 2 — protótipo de papel.**\nDescobre um fluxo ruim em 1 dia, antes de qualquer código.\n\n**Caso 3 — justificando o design.**\nSe você explica durante o teste, perde a chance de ver a dificuldade real.',
+  },
 });

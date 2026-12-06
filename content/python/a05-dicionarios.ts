@@ -179,4 +179,12 @@ export const p05 = montar({
     profissional:
       'Em Python, dicionários e compreensões aparecem em quase todo código de dados e de integração com APIs.',
   },
+  extra: {
+    contexto:
+      'Listas acessam por posição; **dicionários acessam por nome** (chave). Perfeitos para representar "coisas" com atributos (um cliente, um produto) e para ler dados de JSON e APIs. Compreensões tornam o código mais curto e expressivo.',
+    fundamentos:
+      '**Dicionário:** pares **chave: valor** entre chaves.\n`cliente = {"nome": "Ana", "idade": 30}`\n- Ler: `cliente["nome"]` (erro se a chave não existe) ou `cliente.get("email", "sem e-mail")` (valor padrão).\n- Alterar/adicionar: `cliente["idade"] = 31`; remover: `del cliente["idade"]`.\n- Percorrer: `for chave, valor in cliente.items():`.\n- Verificar: `"nome" in cliente`.\n\n**Contagem clássica**\n`contagem = {}` e, para cada palavra, `contagem[p] = contagem.get(p, 0) + 1`.\n\n**Compreensão de lista:** cria listas de forma compacta.\n- `[x * 2 for x in numeros]`\n- Com filtro: `[x for x in numeros if x > 0]`\n\n**Compreensão de dicionário:** `{nome: len(nome) for nome in nomes}`.\n\n**Quando usar:** compreensões são ótimas para transformações **simples**; se ficar difícil de ler, use um `for` normal.\n\n**Chaves:** precisam ser imutáveis (texto, número, tupla), nunca listas.',
+    casos:
+      '**Caso 1 — contar palavras.**\nPara ["a","b","a"], o dicionário final é `{"a": 2, "b": 1}`.\n\n**Caso 2 — filtrar com compreensão.**\n`[n for n in [3,-1,4,-5] if n > 0]` devolve `[3, 4]`.\n\n**Caso 3 — chave inexistente.**\n`cliente["email"]` quebra com `KeyError`; `cliente.get("email")` devolve `None` sem quebrar.',
+  },
 });

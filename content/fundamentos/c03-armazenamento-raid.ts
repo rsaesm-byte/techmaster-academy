@@ -200,4 +200,12 @@ export const f13 = montar({
     profissional:
       'Em TI, o primeiro chamado depois de uma perda de dados é sempre "tem backup?". Conhecer RAID e a regra 3-2-1 evita a falsa sensação de segurança.',
   },
+  extra: {
+    contexto:
+      'Escolher entre HD e SSD, entender RAID e saber o que backup protege são decisões que toda pessoa de TI toma. Armazenamento errado vira lentidão ou perda de dados. E há um mito perigoso: "tenho RAID, então tenho backup".',
+    fundamentos:
+      '**HD x SSD**\n- **HD:** discos giratórios mecânicos. Barato por GB, **lento** em acessos aleatórios, sensível a quedas.\n- **SSD:** memória flash, **sem partes móveis**. Muito mais rápido, silencioso; mais caro por GB. **NVMe** (via PCIe) é ainda mais veloz.\n\n**RAID: combinar discos**\n- **RAID 0:** divide os dados (rápido, **sem proteção**; se um falha, tudo se perde).\n- **RAID 1:** espelho (cópia idêntica). Tolera 1 falha; usa metade do espaço.\n- **RAID 5:** divide com **paridade**. Tolera **1** falha; espaço útil = (N−1) discos.\n- RAID 6 e 10: mais proteção.\n\n**RAID não é backup**\nRAID protege contra **falha de disco**. Não protege contra: apagar sem querer, vírus/ransomware, bug, incêndio, roubo. Tudo que é apagado ou corrompido é **replicado** no RAID.\n\n**Backup:** cópia **separada** (idealmente fora do local) que permite voltar no tempo. Regra **3-2-1**: 3 cópias, 2 mídias, 1 fora do local. E **teste a restauração**.\n\n**Cálculo rápido:** 4 discos de 2 TB em RAID 5 → (4−1)×2 = **6 TB** úteis.',
+    casos:
+      '**Caso 1 — qual RAID?**\nBanco crítico: RAID 10 (desempenho e proteção). Arquivos gerais: RAID 5 ou 6. Disco temporário de renderização: RAID 0 (aceitando risco).\n\n**Caso 2 — arquivo apagado.**\nEm RAID 1, a cópia espelhada apaga junto. Só um backup recupera.\n\n**Caso 3 — espaço útil.**\n5 discos de 4 TB em RAID 5: 4×4 = 16 TB úteis; 4 TB vão para a paridade.',
+  },
 });

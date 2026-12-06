@@ -168,4 +168,12 @@ export const cz05 = montar({
     ],
     profissional: 'Código organizado em métodos é a base de projetos de qualquer tamanho.',
   },
+  extra: {
+    contexto:
+      'Métodos organizam o programa em partes pequenas, nomeadas e reutilizáveis. Entender parâmetros (inclusive `ref`/`out`) e retorno evita bugs e deixa o código legível.',
+    fundamentos:
+      '**Declaração:** `static double Media(double a, double b) { return (a + b) / 2; }`\n- **Assinatura:** modificadores, tipo de retorno (`void` se nada), nome, parâmetros.\n- **Expression-bodied:** `static int Dobro(int n) => n * 2;`.\n- **Sobrecarga:** mesmo nome, parâmetros diferentes.\n\n**Parâmetros**\n- **Valor (padrão):** o método recebe uma **cópia**.\n- **`ref`:** passa por referência (o original pode mudar); **`out`:** o método **devolve** valor por parâmetro (usado em `TryParse`); **`in`:** referência somente leitura.\n- **Opcionais:** `void Enviar(string msg, bool urgente = false)`; **nomeados:** `Enviar("oi", urgente: true)`.\n- **`params`:** quantidade variável: `static int Soma(params int[] n)`.\n\n**Retornar vários valores:** **tuplas** `(int min, int max) MinMax(int[] a)` e desestruturar: `var (menor, maior) = MinMax(v);`.\n\n**Referência e valor:** objetos de classe são passados como **referência** (por valor da referência): alterar suas propriedades dentro do método afeta o original; reatribuir o parâmetro, não.\n\n**Funções locais** dentro de métodos e **recursão** (caso base + passo recursivo).\n\n**Boas práticas:** um método, uma responsabilidade; nomes com verbo (`CalcularFrete`); poucos parâmetros; sem efeitos colaterais desnecessários.',
+    casos:
+      '**Caso 1 — TryParse.**\n`bool ok = int.TryParse(texto, out int n);` devolve `ok` e preenche `n`.\n\n**Caso 2 — tupla.**\n`(double soma, double media) Resumo(List<double> v)` devolve dois resultados sem criar classe.\n\n**Caso 3 — nomeados.**\n`CriarUsuario(nome: "Ana", admin: true)` fica mais claro que `CriarUsuario("Ana", true)`.',
+  },
 });

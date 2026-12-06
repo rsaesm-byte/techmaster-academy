@@ -185,4 +185,12 @@ export const p08 = montar({
     profissional:
       'Automação de planilhas, logs e relatórios começa abrindo, lendo e gravando arquivos.',
   },
+  extra: {
+    contexto:
+      'Programas úteis lêem e gravam arquivos: relatórios, logs, planilhas, configurações. Saber abrir, ler, escrever e fechar com segurança é essencial em automação e análise de dados.',
+    fundamentos:
+      '**Abrir com `with`**\n`with open("dados.txt", "r", encoding="utf-8") as f:` + linhas recuadas. O `with` **fecha o arquivo sozinho**, mesmo se houver erro.\n\n**Modos:** `"r"` leitura, `"w"` escrita (**apaga o conteúdo anterior**), `"a"` acrescentar, `"x"` criar (erra se existir).\n\n**Ler**\n- `f.read()` tudo em uma string.\n- `f.readlines()` lista de linhas.\n- `for linha in f:` linha a linha (**ideal para arquivos grandes**).\n- `linha.strip()` remove o `\\n` do final.\n\n**Escrever:** `f.write("texto\\n")` (você precisa colocar a quebra de linha).\n\n**Encoding:** informe `encoding="utf-8"` para acentos funcionarem em qualquer sistema.\n\n**Caminhos:** use `pathlib.Path` para montar caminhos de forma portátil (`Path("pasta") / "arq.txt"`).\n\n**CSV e JSON:** módulos `csv` e `json` fazem a leitura estruturada.\n\n**Cuidados:** arquivo inexistente gera `FileNotFoundError`; modo `"w"` apaga o anterior sem aviso.',
+    casos:
+      '**Caso 1 — contar linhas.**\n`with open("log.txt", encoding="utf-8") as f: n = sum(1 for _ in f)`.\n\n**Caso 2 — gerar relatório.**\nAbra com `"w"` e escreva `f.write(f"{nome};{total}\\n")` em um laço.\n\n**Caso 3 — sobrescreveu sem querer.**\nAbrir com `"w"` apaga o conteúdo. Para adicionar ao final use `"a"`.',
+  },
 });

@@ -195,4 +195,12 @@ export const r10 = montar({
     profissional:
       'Montar e documentar a rede de uma empresa pequena é um ótimo projeto de portfólio e de suporte.',
   },
+  extra: {
+    contexto:
+      'O projeto de rede de escritório reúne tudo: endereçamento, sub-redes, serviços e segurança. Planejar **antes de montar** evita retrabalho.',
+    fundamentos:
+      '**Levantamento:** quantas pessoas e dispositivos, setores, serviços (servidor, impressoras, câmeras), Wi-Fi, internet, crescimento previsto (+30%).\n\n**Passos do projeto**\n1. **Plano de endereçamento:** bloco privado (ex.: `10.10.0.0/16` ou `192.168.0.0/16`) dividido por **setor/VLAN** (Administrativo, TI, Servidores, Convidados, Impressoras/IoT).\n2. **Dimensionar sub-redes** com folga (hosts + crescimento).\n3. **Topologia:** roteador/firewall → switch de núcleo → switches de acesso → APs.\n4. **Serviços:** DHCP (com reservas), DNS, gateway, NAT.\n5. **Segurança:** firewall com regras mínimas, **VLANs** separadas, **Wi-Fi WPA3/Enterprise** + convidados isolada, VPN para acesso remoto, atualização e backup de configurações.\n6. **Documentação:** diagrama, tabela de IPs, senhas em cofre, procedimentos.\n7. **Monitoramento** e plano de contingência (link redundante, nobreak).\n\n**Erros comuns:** rede única "plana", IPs fixos sem registro, Wi-Fi convidado na rede interna, sem documentação.\n\n**Entregável:** diagrama + tabela de sub-redes + regras de firewall + plano de testes.',
+    casos:
+      '**Caso 1 — 60 pessoas.**\nAdministrativo `/26`, TI `/27`, Servidores `/28`, Convidados `/26`, com folga.\n\n**Caso 2 — visitante.**\nRede de convidados só com acesso à internet.\n\n**Caso 3 — impressora.**\nReserva DHCP no setor de impressoras; acesso permitido só dos setores que a usam.',
+  },
 });

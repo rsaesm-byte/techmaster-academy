@@ -166,4 +166,12 @@ export const cx16 = montar({
     disciplinas: ['Lógica de Programação: validação.', 'Java: exceções.', 'C#: try e catch.'],
     profissional: 'Tratar falhas bem separa software amador de profissional.',
   },
+  extra: {
+    contexto:
+      'Erros acontecem: arquivo ausente, entrada inválida, falta de memória. Exceções separam o **caminho feliz** do tratamento de erro, mas exigem disciplina para não deixar recursos vazando.',
+    fundamentos:
+      '**Sintaxe:** `try { ... } catch (const std::invalid_argument& e) { std::cerr << e.what(); } catch (...) { ... }` e `throw std::runtime_error("mensagem");`.\n- Capture **por referência `const`**; lance **por valor**.\n- Hierarquia: `std::exception` → `logic_error`, `runtime_error`, `out_of_range`, `bad_alloc`, etc.; derive de `std::exception` para as suas.\n\n**Desenrolar da pilha (stack unwinding):** ao lançar, o programa sai das funções chamando **destrutores** dos objetos locais. Por isso **RAII é a base da segurança contra exceções**.\n\n**Garantias:** básica (sem vazamento, estado válido), forte (tudo ou nada), sem lançamento (`noexcept`).\n- **Destrutores nunca devem lançar.**\n- `noexcept` em movimentos e funções simples.\n\n**Quando usar exceções x códigos de retorno**\n- Exceções: falhas **excepcionais** que quem chamou dificilmente trata ali.\n- Alternativas: `std::optional<T>` (valor ou nada), `std::expected<T,E>` (C++23), códigos de erro em caminhos críticos de desempenho.\n- Não use exceções para controle de fluxo normal.\n\n**`assert` x exceção:** `assert` (e `static_assert`) para erros de **programação**; exceção para erros de **execução** previsíveis.\n\n**Boa prática:** valide cedo, lance mensagens claras, capture só onde puder agir, não engula exceções.',
+    casos:
+      '**Caso 1 — ler arquivo.**\nSe `ifstream` falha ao abrir, lance `std::runtime_error("não foi possível abrir dados.txt")`; o `main` captura e mostra a mensagem.\n\n**Caso 2 — vazamento.**\nCom `new` manual entre o `throw` e o `delete`, o `delete` nunca roda. Com `unique_ptr`, não há vazamento.\n\n**Caso 3 — `catch` genérico.**\n`catch (...) {}` vazio esconde bugs. Registre ou relance.',
+  },
 });

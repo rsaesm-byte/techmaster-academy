@@ -173,4 +173,12 @@ export const cz18 = montar({
     ],
     profissional: 'ORMs aceleram o desenvolvimento, mas exigem conhecer o SQL gerado.',
   },
+  extra: {
+    contexto:
+      'Quase todo sistema guarda dados em banco. O Entity Framework Core (EF Core) conecta classes C# a tabelas, e você consulta com LINQ em vez de escrever SQL à mão. Entender como ele funciona evita problemas de desempenho comuns.',
+    fundamentos:
+      '**ORM:** mapeia **classes ↔ tabelas**, propriedades ↔ colunas.\n\n**Peças**\n- **Entidade:** `public class Tarefa { public int Id { get; set; } public string Titulo { get; set; } = ""; }`\n- **`DbContext`:** sessão com o banco; `DbSet<Tarefa> Tarefas`.\n- **Configuração:** conexão, provedor (SQL Server, PostgreSQL, SQLite) e **Fluent API** para chaves, tamanhos e relações.\n\n**Consultas e alterações**\n- `await db.Tarefas.Where(t => !t.Concluida).ToListAsync();`\n- Inserir: `db.Add(t); await db.SaveChangesAsync();`; atualizar e remover seguem o rastreamento (**change tracker**).\n- **`AsNoTracking()`** para leituras puras (mais rápido).\n\n**Migrations:** versionam o esquema. `dotnet ef migrations add Inicial` e `dotnet ef database update`.\n\n**Relacionamentos:** 1:N, N:N; **carregamento**: `Include(x => x.Itens)` (explícito); lazy loading pode causar surpresas.\n\n**Problemas clássicos**\n1. **N+1:** uma consulta por item em laço. Resolva com `Include` ou projeção.\n2. **Trazer dados demais:** use **`Select`** com só o necessário e **paginação** (`Skip/Take`).\n3. **Concorrência:** token de concorrência (`RowVersion`).\n4. **Dados sensíveis** e **injeção de SQL**: use consultas parametrizadas (o EF já faz); cuidado com `FromSqlRaw`.\n\n**Transações:** `SaveChanges` já é transacional.',
+    casos:
+      '**Caso 1 — N+1.**\nListar pedidos e acessar `pedido.Cliente.Nome` em laço faz 1 + N consultas. `Include(p => p.Cliente)` resolve em uma.\n\n**Caso 2 — migração.**\nAdicionar propriedade `Prioridade`: `migrations add AddPrioridade`, revisar o script, `database update`.\n\n**Caso 3 — leitura leve.**\nPara relatórios, `AsNoTracking().Select(...)` reduz memória e tempo.',
+  },
 });

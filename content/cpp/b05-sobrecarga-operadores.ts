@@ -189,4 +189,12 @@ export const cx10 = montar({
     ],
     profissional: 'Bibliotecas de matemática e gráficos dependem de operadores sobrecarregados.',
   },
+  extra: {
+    contexto:
+      'Fazer `a + b` funcionar com seus próprios tipos (vetores, frações, dinheiro) torna o código mais natural. A sobrecarga de operadores e a **semântica de valor** são o que faz objetos C++ se comportarem como tipos nativos.',
+    fundamentos:
+      '**Sobrecarga de operadores:** definir o significado de `+`, `==`, `<<`, `[]` etc. para sua classe.\n- Como membro: `Dinheiro operator+(const Dinheiro& o) const`.\n- Como função livre: `std::ostream& operator<<(std::ostream& os, const Dinheiro& d)` (para `std::cout << d`).\n- **`operator==`** e, em C++20, **`operator<=>`** (comparação three-way) com `= default` gera todas as comparações.\n\n**Princípios**\n1. **Mantenha o sentido óbvio** (não faça `+` subtrair).\n2. Operadores de atribuição composta (`+=`) como membros e `+` implementado a partir deles.\n3. Mantenha **consistência** entre `==` e `!=`, `<` etc.\n\n**Semântica de valor:** objetos se copiam, comparam e atribuem como `int`.\n- **Cópia:** construtor/atribuição de cópia.\n- **Igualdade por conteúdo**, não por endereço.\n- Prefira tipos pequenos e imutáveis quando possível.\n\n**Conversões:** operadores de conversão e construtores não-`explicit` criam conversões implícitas; use `explicit` para evitar surpresas.\n\n**Operadores que **não** se deve sobrecarregar sem muito critério:** `&&`, `||`, `,` (perdem curto-circuito/ordem).\n\n**Funções amigas (`friend`):** acesso a privados; use com parcimônia.\n\n**Exemplo clássico:** `Fracao`, `Vetor2D`, `Dinheiro`, `Matriz`.',
+    casos:
+      '**Caso 1 — imprimir.**\nCom `operator<<`, `std::cout << preco << "\\n";` mostra "R$ 10,50".\n\n**Caso 2 — comparação automática (C++20).**\n`auto operator<=>(const Versao&) const = default;` permite `<`, `>`, `==` e ordenar vetores de `Versao`.\n\n**Caso 3 — surpresa de conversão.**\nUm construtor `Dinheiro(double)` sem `explicit` faz `Dinheiro d = 5.5;` e `soma(5.5)` compilarem; marque como `explicit`.',
+  },
 });

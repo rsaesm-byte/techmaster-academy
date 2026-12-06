@@ -173,4 +173,12 @@ export const cx05 = montar({
     ],
     profissional: 'Escolher bem a passagem de parâmetros é essencial em C++.',
   },
+  extra: {
+    contexto:
+      'Funções organizam o código; referências e `const` evitam cópias caras e protegem dados. Entender **como os argumentos são passados** é uma das habilidades centrais do C++.',
+    fundamentos:
+      '**Função:** `double media(double a, double b) { return (a + b) / 2; }`\n- **Declaração** (protótipo) no cabeçalho, **definição** no `.cpp`.\n- **Sobrecarga:** mesmo nome, parâmetros diferentes; **argumentos padrão:** `void f(int a, int b = 10)`.\n- `inline`, `constexpr` (avaliada em tempo de compilação), `[[nodiscard]]` (avisa se ignorar o retorno).\n\n**Passagem de parâmetros**\n- **Por valor:** `void f(int x)`: cópia; alterar não afeta o original.\n- **Por referência:** `void f(int& x)`: altera o original.\n- **Por referência `const`:** `void f(const std::string& s)`: **sem cópia e sem alteração**. É o padrão para objetos grandes.\n- **Ponteiro:** aceita `nullptr`.\n\n**Referência:** um **apelido** para outra variável; deve ser inicializada e não pode ser reatribuída. `int& r = x;`.\n\n**`const`**\n- `const int x = 5;` constante; `const` em métodos (`double area() const`) promete não alterar o objeto.\n- **Const-correctness:** use `const` por padrão.\n\n**Retorno:** por valor (o compilador otimiza); **nunca devolva referência ou ponteiro para variável local** (ela deixa de existir).\n\n**Recursão:** caso base e passo recursivo; cuidado com estouro de pilha.',
+    casos:
+      '**Caso 1 — evitar cópia.**\n`void imprimir(const std::vector<int>& v)` não copia o vetor inteiro.\n\n**Caso 2 — trocar valores.**\n`void trocar(int& a, int& b)` altera as variáveis originais.\n\n**Caso 3 — referência pendente.**\n`int& f() { int x = 5; return x; }` devolve algo que não existe mais: comportamento indefinido.',
+  },
 });
