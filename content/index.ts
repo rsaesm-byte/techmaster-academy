@@ -266,6 +266,27 @@ import { rc17 } from './redescorp/d02-ferramentas-captura';
 import { rc18 } from './redescorp/d03-monitoramento-snmp';
 import { rc19 } from './redescorp/d04-redundancia-operadora';
 import { rc20 } from './redescorp/d05-projeto-final-runbook';
+import { servcorp } from './servcorp/disciplina';
+import { sv01 } from './servcorp/a01-windows-server-funcoes';
+import { sv02 } from './servcorp/a02-ad-replicacao-fsmo';
+import { sv03 } from './servcorp/a03-gpo-avancado';
+import { sv04 } from './servcorp/a04-arquivos-ntfs-dfs';
+import { sv05 } from './servcorp/a05-powershell-admin';
+import { sv06 } from './servcorp/b01-virtualizacao';
+import { sv07 } from './servcorp/b02-vdi-fslogix';
+import { sv08 } from './servcorp/b03-storage-raid';
+import { sv09 } from './servcorp/b04-backup-rto-rpo';
+import { sv10 } from './servcorp/b05-linux-suporte';
+import { sv11 } from './servcorp/c01-pki-adcs';
+import { sv12 } from './servcorp/c02-sso-mfa-entra';
+import { sv13 } from './servcorp/c03-hardening-patch';
+import { sv14 } from './servcorp/c04-edr-siem-eventos';
+import { sv15 } from './servcorp/c05-privilegio-pam-auditoria';
+import { sv16 } from './servcorp/d01-monitoramento-servidores';
+import { sv17 } from './servcorp/d02-incidentes-problemas-rca';
+import { sv18 } from './servcorp/d03-mudancas-cmdb';
+import { sv19 } from './servcorp/d04-resposta-incidentes-seguranca';
+import { sv20 } from './servcorp/d05-projeto-final-continuidade';
 import { javascript } from './javascript/disciplina';
 import { j01 } from './javascript/a01-variaveis';
 import { j02 } from './javascript/a02-condicionais';
@@ -305,6 +326,7 @@ export const disciplinas = [
   cpp,
   suporte,
   redescorp,
+  servcorp,
   sql,
   redes,
   ciberseguranca,
@@ -482,6 +504,26 @@ export const aulas = [
   rc18,
   rc19,
   rc20,
+  sv01,
+  sv02,
+  sv03,
+  sv04,
+  sv05,
+  sv06,
+  sv07,
+  sv08,
+  sv09,
+  sv10,
+  sv11,
+  sv12,
+  sv13,
+  sv14,
+  sv15,
+  sv16,
+  sv17,
+  sv18,
+  sv19,
+  sv20,
   s01,
   s02,
   s03,

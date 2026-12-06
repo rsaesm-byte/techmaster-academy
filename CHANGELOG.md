@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Curso de Servidores e Segurança Corporativa
+
+- Nova disciplina `Servidores e Segurança Corporativa` (escola Infraestrutura e Servidores), 20 aulas: Windows Server, AD avançado, GPO, arquivos, PowerShell, virtualização, VDI, storage, backup, Linux, PKI, SSO/MFA, hardening, SIEM/EDR, PAM, monitoramento, RCA, mudanças/CMDB, resposta a incidentes e plano de continuidade.
+
 ## Curso de Redes Corporativas e Cabeamento
 
 - Nova disciplina `Redes Corporativas e Cabeamento` (escola Arquitetura de Redes), 20 aulas: camada física, switching, IP/VLAN/roteamento/DHCP/DNS, Wi-Fi, 802.1X, firewall, VPN, segmentação, diagnóstico por camadas, monitoramento, redundância e runbook final.
