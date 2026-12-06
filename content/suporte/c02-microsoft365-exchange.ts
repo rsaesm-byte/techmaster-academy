@@ -177,4 +177,12 @@ export const sd12 = montar({
     ],
     profissional: 'M365 concentra boa parte dos chamados de produtividade.',
   },
+  extra: {
+    contexto:
+      'O Microsoft 365 virou a "central" de trabalho: e-mail, Teams, OneDrive, SharePoint e Office. Por trás dele, cada usuário tem uma **licença** (E1, E3...) que decide o que ele pode usar. Quando algo deixa de funcionar de repente, a licença é uma das primeiras coisas a conferir.\n\nExchange Online é o serviço de e-mail em nuvem do pacote; entender onde ele termina e onde começa o seu computador evita procurar problema no lugar errado.',
+    fundamentos:
+      '**E1 vs E3 (na prática)**\n\n- **E1:** aplicativos **web e móveis** do Office, e-mail, Teams, OneDrive/SharePoint. Não inclui o Office instalado na máquina.\n- **E3:** tudo do E1 + **aplicativos desktop** (Word, Excel, Outlook instalados), mais recursos de segurança e conformidade.\n\n**Exchange Online**\n- A caixa do usuário fica na nuvem; o Outlook (desktop, web ou celular) é só uma "janela".\n- **Perfil do Outlook:** configuração local. Se corromper, o e-mail está intacto na nuvem; basta recriar o perfil.\n- **Autodiscover:** serviço que configura o Outlook sozinho a partir do endereço de e-mail. Se falha, o Outlook pede servidor manual.\n- **Cota/Caixa cheia:** limites de tamanho podem bloquear envio e recebimento.\n\n**Onde testar:** abrir o e-mail no **Outlook na Web** (outlook.office.com). Se funciona lá e não no desktop, o problema é local (perfil, versão, cache). Se não funciona nos dois, é conta/licença/serviço.\n\n**Licença:** o administrador atribui no centro de administração; mudanças podem levar até algumas horas para propagar.',
+    casos:
+      '**Caso 1 — Outlook desktop não abre, web funciona.**\nO e-mail está saudável na nuvem. Você cria novo perfil do Outlook (Painel de Controle > Email > Perfis) e testa. Sem reinstalar nada.\n\n**Caso 2 — "Não tenho o Word instalado".**\nUsuário com licença **E1** quer o Word no PC. E1 só dá acesso à versão web. Se há necessidade, é requisição de mudança de licença (E3), com aprovação.\n\n**Caso 3 — e-mails não chegam.**\nPrimeiro teste no Outlook na Web e confira a pasta de lixo eletrônico e a cota. Se o remetente é externo, o rastreamento de mensagem no admin mostra se foi bloqueado ou entregue.',
+  },
 });

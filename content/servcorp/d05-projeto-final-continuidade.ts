@@ -199,4 +199,12 @@ export const sv20 = montar({
     ],
     profissional: 'Este é o resultado prático de todo o programa de infraestrutura.',
   },
+  extra: {
+    contexto:
+      'A "queda do ERP" é o cenário em que tudo que você aprendeu se encontra: sistemas, rede, identidade, backup, comunicação e decisão sob pressão. Um **plano de continuidade** descreve como a empresa segue operando e volta ao normal, e é o que diferencia uma crise controlada de um caos.',
+    fundamentos:
+      '**Componentes do plano**\n\n1. **Análise de impacto no negócio (BIA):** o que o ERP faz, quais processos param, quanto custa cada hora parada.\n2. **RTO e RPO** do ERP e de seus dependentes (banco, aplicação, rede, autenticação, impressão fiscal).\n3. **Mapa de dependências** (CMDB): servidores, links, certificados, contas de serviço.\n4. **Estratégia de recuperação:** failover para réplica, restauração de backup, site alternativo.\n5. **Procedimentos passo a passo** (runbooks), com responsáveis e contatos.\n6. **Comunicação:** quem avisa quem, modelos de mensagem, periodicidade das atualizações.\n7. **Contorno manual:** como a operação continua sem o sistema (planilhas, formulários) e como os dados são reentrados depois.\n8. **Testes:** simulações periódicas e revisão.\n\n**Etapas na crise**\n- **Declarar o incidente** e nomear o comandante.\n- **Avaliar** escopo e causa provável (mudança recente? infraestrutura? segurança?).\n- **Conter e recuperar** conforme a prioridade de RTO.\n- **Validar** com os usuários-chave antes de declarar normalizado.\n- **Pós-crise:** causa raiz e melhorias.\n\n**Ordem típica de recuperação:** infraestrutura base (rede, DNS, AD) > banco de dados > aplicação > acesso dos usuários > integrações.',
+    casos:
+      '**Caso 1 — ordem de recuperação.**\nRestaurar a aplicação do ERP antes do banco não funciona. O plano define: rede > DNS/AD > banco > aplicação > validação por usuários-chave, cada etapa com teste.\n\n**Caso 2 — comunicação em crise.**\nA cada 30 minutos, mensagem curta: "Situação, impacto, o que estamos fazendo, próxima atualização às 10h30". Reduz ligações e ansiedade.\n\n**Caso 3 — contorno manual.**\nEnquanto o ERP volta, o faturamento usa planilha controlada. Depois, os dados são lançados com conferência para evitar duplicidade.',
+  },
 });

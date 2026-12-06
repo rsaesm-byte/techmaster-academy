@@ -166,6 +166,8 @@ export interface Spec {
     codigo: { linguagem: Linguagem; fonte: string };
     comentarios: { linha: number; texto: string }[];
   };
+  /** Aprofundamento opcional: contexto, funcionamento por dentro e casos resolvidos. */
+  extra?: { contexto: string; fundamentos: string; casos: string };
   guiado: [Q, Q];
   indep: [Q, Q];
   desafio: Q;
@@ -213,6 +215,7 @@ export function montar(s: Spec): AulaEntrada {
         nivel: 'simples',
         titulo: s.simples.titulo,
         texto: s.simples.texto,
+        ...(s.extra ? { maisInfo: s.extra.contexto } : {}),
         porModo: {
           essencial: s.simples.essencial,
           guiado: s.simples.guiado,
@@ -227,7 +230,13 @@ export function montar(s: Spec): AulaEntrada {
         instrucoes: s.demo.instrucoes,
         simulacao: s.demo.simulacao,
       },
-      { id: 'exp-tecnica', tipo: 'explicacao', nivel: 'tecnica', ...s.tecnica },
+      {
+        id: 'exp-tecnica',
+        tipo: 'explicacao',
+        nivel: 'tecnica',
+        ...s.tecnica,
+        ...(s.extra ? { maisInfo: s.extra.fundamentos } : {}),
+      },
       {
         id: 'diagrama',
         tipo: 'diagrama',
@@ -235,7 +244,12 @@ export function montar(s: Spec): AulaEntrada {
         nos: s.diagrama.nos,
         descricao: s.diagrama.descricao,
       },
-      { id: 'exemplo', tipo: 'exemplo', ...s.exemplo },
+      {
+        id: 'exemplo',
+        tipo: 'exemplo',
+        ...s.exemplo,
+        ...(s.extra ? { maisInfo: s.extra.casos } : {}),
+      },
       {
         id: 'ex-guiado',
         tipo: 'exercicio',

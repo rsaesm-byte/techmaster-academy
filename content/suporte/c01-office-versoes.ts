@@ -179,4 +179,12 @@ export const sd11 = montar({
     ],
     profissional: 'Padronizar a versão do Office reduz muitos chamados.',
   },
+  extra: {
+    contexto:
+      'O Office é o programa mais usado da empresa, e não existe uma versão só: há máquinas com 2013, 2016, 2019, 2021, 2024 e o Microsoft 365. Cada uma ativa, atualiza e se comporta de um jeito, e misturar versões gera conflitos clássicos ("produto não ativado", "Excel abre em branco", "add-in sumiu").\n\nReconhecer a versão logo no começo do atendimento evita metade das tentativas e erros.',
+    fundamentos:
+      '**Dois mundos de licença**\n\n- **Office perpétuo (2013, 2016, 2019, 2021, 2024):** compra única, instalado localmente, ativado por chave/KMS corporativo. Recebe só atualizações de segurança até o fim do suporte.\n- **Microsoft 365 (assinatura):** o aplicativo "Apps for enterprise" ativa com a conta do usuário e atualiza continuamente. Se a licença do usuário sai, o app entra em modo somente leitura.\n\n**Como descobrir a versão:** Arquivo > Conta > *Sobre o Excel*. Mostra a versão, o canal e se é 32 ou 64 bits.\n\n**Conflitos frequentes**\n1. **Versões misturadas** no mesmo PC (ex.: 2016 + 365). O ideal é uma só instalação.\n2. **32 vs 64 bits:** add-ins e macros de 32 bits não rodam em 64 bits (e o contrário).\n3. **Ativação:** em ambiente corporativo, o Office perpétuo ativa por **KMS**, que exige alcançar o servidor (rede ou VPN) a cada ~180 dias.\n4. **Modo protegido e bloqueio de macros:** arquivos da internet abrem bloqueados por segurança.\n\n**Ferramenta de reparo:** Configurações > Aplicativos > Office > Modificar > *Reparo Online* (corrige arquivos corrompidos mantendo seus dados).',
+    casos:
+      '**Caso 1 — "Produto não ativado" em Office 2016.**\nO notebook ficou meses fora da rede e não renovou a ativação KMS. Conecte à rede/VPN e execute a ativação (ou reabra o aplicativo). Reinstalar não seria necessário.\n\n**Caso 2 — Excel abre e a macro não roda.**\nA planilha usa um add-in 32 bits e o PC tem Office 64 bits. Solução padrão: usar versão compatível da planilha/add-in, não instalar outro Office por cima.\n\n**Caso 3 — Word do Microsoft 365 em modo "somente leitura".**\nA licença do usuário foi removida no cadastro (mudança de grupo). Reatribuir a licença no admin resolve; o usuário precisa sair e entrar na conta do Office.',
+  },
 });

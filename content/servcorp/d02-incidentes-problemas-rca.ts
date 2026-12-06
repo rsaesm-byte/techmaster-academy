@@ -171,4 +171,12 @@ export const sv17 = montar({
     disciplinas: ['Operações: ITIL.', 'Qualidade: melhoria contínua.', 'Segurança: pós-incidente.'],
     profissional: 'RCA transforma falhas em melhorias.',
   },
+  extra: {
+    contexto:
+      'A diferença entre **incidente** e **problema** é a diferença entre "apagar incêndio" e "evitar que o incêndio volte". A análise de causa raiz (RCA) transforma a falha de hoje em melhoria permanente e é uma habilidade muito valorizada em TI.',
+    fundamentos:
+      '**Relembrando**\n- **Incidente:** restaurar o serviço o mais rápido possível (contorno aceito).\n- **Problema:** descobrir e eliminar a **causa raiz** para não repetir.\n\n**Técnicas de RCA**\n- **5 Porquês:** perguntar "por quê?" repetidamente até a causa de processo/sistema.\n  Ex.: o servidor caiu > disco cheio > logs sem rotação > rotação nunca foi configurada > não estava no checklist de instalação.\n- **Diagrama de Ishikawa (espinha de peixe):** agrupa causas em pessoas, processo, tecnologia, ambiente, fornecedor.\n- **Linha do tempo:** o que mudou antes da falha? (mudanças, patches, picos).\n- **Análise de mudanças:** a maioria dos incidentes vem de **mudanças recentes**.\n\n**Princípios**\n- **Sem culpa (blameless):** busca falhas de **processo**, não de pessoas.\n- **Evidência acima de opinião:** logs, métricas, horários.\n- **Causa raiz ≠ gatilho:** o gatilho é o que disparou; a raiz é o que permitiu.\n\n**Registro de problema:** descrição, incidentes ligados, causa, **solução definitiva** ou **erro conhecido** com contorno, dono e prazo.\n\n**Pós-incidente (post-mortem):** resumo, linha do tempo, impacto, causa, ações com responsável e data.',
+    casos:
+      '**Caso 1 — VPN cai toda segunda.**\nIncidentes se repetem. A RCA descobre que o certificado do concentrador é renovado por um script que roda no domingo e reinicia o serviço. A solução definitiva: ajustar a janela e o procedimento.\n\n**Caso 2 — 5 Porquês no disco cheio.**\nChega-se a "rotação de logs não configurada". A ação definitiva não é limpar o disco de novo, e sim **padronizar a configuração** em todos os servidores.\n\n**Caso 3 — erro conhecido.**\nQuando a correção definitiva depende do fornecedor, registra-se o **erro conhecido** com o contorno para o suporte aplicar com rapidez.',
+  },
 });

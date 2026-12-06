@@ -171,4 +171,12 @@ export const rc03 = montar({
     disciplinas: ['Redes: camada 2.', 'Servidores: conectividade.', 'Segurança: port security.'],
     profissional: 'Entender o switch resolve boa parte dos problemas de andar.',
   },
+  extra: {
+    contexto:
+      'O switch é o "cruzamento inteligente" da rede local: ele decide para qual porta enviar cada pacote. Quando você entende MAC, STP e agregação de links, entende por que a rede inteira pode "enlouquecer" com um cabo ligado errado e por que alguns links duplos são mais rápidos e outros não.',
+    fundamentos:
+      '**Como o switch decide**\n\n- Aprende o **endereço MAC** de cada dispositivo na **tabela MAC**: "este MAC está na porta 12".\n- Se conhece o destino, envia só para aquela porta; se não, envia a todas (flooding), uma vez.\n\n**Loop e STP (Spanning Tree Protocol)**\nSe dois switches forem ligados por dois cabos sem proteção, o tráfego **circula para sempre** (tempestade de broadcast) e a rede cai. O STP elege um **switch raiz** e **bloqueia** portas redundantes, reabrindo-as se um link falhar. Variantes: **RSTP** (convergência em segundos) e **MSTP**.\n\n**Boas práticas**\n- **PortFast/Edge** em portas de usuário (sobe rápido) + **BPDU Guard** (desliga a porta se alguém conectar um switch).\n- Defina a **raiz** conscientemente (switch do núcleo), não deixe o STP escolher pelo MAC mais baixo.\n\n**Agregação de links (LACP / EtherChannel / LAG):** reúne vários cabos em um link lógico. Dá **capacidade somada** e **redundância**, mas cada fluxo individual usa um único cabo (balanceamento por hash).\n\n**Sintomas de loop:** LEDs piscando freneticamente, CPU do switch alta, rede lenta para todos, tabela MAC mudando de porta o tempo todo.',
+    casos:
+      '**Caso 1 — rede inteira cai após alguém "ligar uma tomada".**\nUm usuário conectou dois pontos de rede do mesmo switch com um cabo, criando loop. Sem BPDU Guard, a rede inteira sofre. Desconectar o cabo recupera; depois habilita-se a proteção.\n\n**Caso 2 — dois links de 1 Gbps, mas o download não passa de 1 Gbps.**\nMesmo com LACP, uma única transferência usa um único cabo (hash). Dois ou mais fluxos (vários usuários) usam os dois.\n\n**Caso 3 — notebook demora 30 s para ter rede.**\nA porta de usuário sem PortFast passa pelos estados do STP antes de encaminhar. Habilitar PortFast nas portas de borda resolve.',
+  },
 });

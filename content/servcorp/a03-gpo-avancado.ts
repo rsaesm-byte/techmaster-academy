@@ -165,4 +165,12 @@ export const sv03 = montar({
     disciplinas: ['Servidores: GPO.', 'Segurança: hardening.', 'Governança: mudanças.'],
     profissional: 'Dominar GPO reduz incidentes em massa.',
   },
+  extra: {
+    contexto:
+      'Políticas de Grupo avançadas explicam as situações em que "a GPO está aplicada, mas não funciona" ou "duas políticas brigam". Dominar precedência, filtros e diagnóstico evita mexer à toa e dá segurança para propor mudanças.',
+    fundamentos:
+      '**Precedência e herança**\n\n- **LSDOU:** Local > Site > Domínio > OU (a última, mais perto do objeto, vence).\n- **Enforced (imposta):** uma GPO marcada assim não pode ser sobrescrita por GPO de nível inferior.\n- **Bloquear herança:** uma OU recusa GPOs de níveis acima (exceto as impostas).\n- **Ordem de vínculo:** entre GPOs no mesmo nível, a de **menor número** tem **maior** prioridade.\n\n**Configurações de computador x de usuário**\nAs de computador aplicam no boot; as de usuário, no logon. Com **Loopback**, as configurações de usuário seguem o **computador** (úteis em salas/quiosques/terminal server).\n\n**Filtros**\n- **Filtro de segurança:** GPO só vale para o grupo com permissão *Aplicar política de grupo*.\n- **Filtro WMI:** por modelo, versão do Windows etc.\n- **Segmentação por preferência (item-level targeting).**\n\n**Diagnóstico**\n- `gpresult /r` ou `/h` no cliente (aplicadas e **negadas**, com motivo).\n- **Group Policy Modeling/Results (GPMC):** simula ou mostra o resultado.\n- **Replicação:** a GPO tem parte no AD e parte no **SYSVOL**; se não replicaram, a política falha.\n- Eventos de **GroupPolicy** no Visualizador.\n\n**Boas práticas:** nomear com padrão, **documentar** a finalidade, testar em OU piloto, não editar a *Default Domain Policy* sem necessidade.',
+    casos:
+      '**Caso 1 — GPO "aplicada", mas sem efeito.**\n`gpresult` mostra a GPO em *Negadas: filtro de segurança*. O grupo do usuário não tem permissão de aplicar. Ajustado o filtro, funciona.\n\n**Caso 2 — duas GPOs com papel de parede diferente.**\nA de OU vence a do domínio. Se a do domínio é *Enforced*, ela passa a vencer. Entender a ordem evita adivinhar.\n\n**Caso 3 — política só aplica ao reiniciar.**\nUma configuração de computador (instalação de software) exige reinício; `gpupdate /force` sozinho não basta.',
+  },
 });

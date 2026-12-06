@@ -161,4 +161,12 @@ export const sv12 = montar({
     disciplinas: ['Segurança: identidade.', 'Servidores: AD híbrido.', 'Nuvem: Microsoft 365.'],
     profissional: 'Identidade é o novo perímetro.',
   },
+  extra: {
+    contexto:
+      'Hoje o usuário acessa muita coisa com **uma conta só** (SSO) e confirma a identidade com um segundo fator (MFA). Isso reduz senhas e golpes, mas gera chamados novos: troca de celular, "pediu MFA demais", app que não loga. Entender o Entra ID (antigo Azure AD) mostra de onde vêm esses comportamentos.',
+    fundamentos:
+      '**Conceitos**\n\n- **Entra ID (Azure AD):** serviço de identidade na nuvem da Microsoft. Pode ser **sincronizado** com o AD local (Entra Connect).\n- **SSO (Single Sign-On):** autenticar uma vez e acessar vários aplicativos, por protocolos como **SAML**, **OAuth2/OIDC**.\n- **MFA:** combina algo que você **sabe** (senha), **tem** (celular, token) e **é** (biometria). Aprovação por app, código, chave FIDO2.\n- **Acesso Condicional:** regras do tipo "se o usuário está fora da rede da empresa **ou** o dispositivo não é gerenciado, exija MFA/bloqueie".\n- **Dispositivos:** *Entra joined*, *hybrid joined* ou *registrado*; a conformidade do dispositivo pode ser requisito.\n\n**Sincronização:** mudanças feitas no AD local chegam à nuvem em ciclos (cerca de 30 min); alterações recentes podem demorar.\n\n**Problemas comuns**\n1. **MFA em dispositivo novo/perdido:** exige reset do método após validar identidade.\n2. **Bloqueio por Acesso Condicional:** a mensagem do erro indica a política.\n3. **Senha alterada local x nuvem:** atraso na sincronização.\n4. **Token/cache antigo no app:** sair e entrar de novo.\n5. **Licença ausente:** sem direito ao serviço.\n\n**Onde investigar:** *Logs de entrada (sign-in logs)* mostram quem, quando, qual aplicativo e **qual regra** bloqueou ou exigiu MFA.',
+    casos:
+      '**Caso 1 — celular trocado.**\nA usuária perdeu o aparelho com o autenticador. Após validar a identidade, o administrador **redefine os métodos de MFA** e ela registra o novo celular.\n\n**Caso 2 — "bloqueado pelo seu administrador".**\nAcesso por país não permitido. O log de entrada mostra a política de Acesso Condicional; em viagem, abre-se exceção formal temporária.\n\n**Caso 3 — senha nova, mas app antigo falha.**\nUm aplicativo antigo guardava a senha anterior. Sair e autenticar novamente atualiza o token.',
+  },
 });

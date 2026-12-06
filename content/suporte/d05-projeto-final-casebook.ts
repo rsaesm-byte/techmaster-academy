@@ -176,4 +176,12 @@ export const sd20 = montar({
     ],
     profissional: 'O método e os indicadores transformam o atendimento em melhoria contínua.',
   },
+  extra: {
+    contexto:
+      'Este é o momento de juntar tudo: ciclo do chamado, triagem, diagnóstico, comunicação, ferramentas, AD, sistemas e segurança. Um **casebook** é seu álbum de casos resolvidos: cada cenário com sintoma, método, solução e aprendizado. Ele vira seu portfólio, sua cola de consulta e a base para treinar colegas.',
+    fundamentos:
+      '**Como montar um bom caso**\n\n1. **Título pelo sintoma:** o que o usuário diz ("Outlook não abre").\n2. **Contexto:** versão, ambiente, quantas pessoas afetadas.\n3. **Hipóteses testadas** em ordem, com o resultado de cada teste.\n4. **Causa** e **solução**, com comandos e telas relevantes.\n5. **Prevenção:** o que evitaria o problema.\n6. **Quando escalar:** a partir de que ponto sai do seu nível e para quem.\n\n**Indicadores que mostram evolução**\n- **FCR (resolução no primeiro contato):** % de chamados resolvidos de primeira.\n- **TMA:** tempo médio de atendimento.\n- **Reabertura:** % de chamados que voltaram. Reabrir muito indica encerramento sem confirmação ou causa não tratada.\n- **Satisfação (CSAT):** nota dada pelo usuário.\n\nUse os números **para melhorar**, não para se comparar: um TMA baixo com muita reabertura é um falso bom resultado.',
+    casos:
+      '**Caso 1 — um caso completo em 6 linhas.**\nSintoma: "Não consigo imprimir". Contexto: 1 usuária, impressora do andar. Testes: impressora ok, fila com erro, driver correto. Causa: documento corrompido travando a fila. Solução: limpar a fila e reiniciar o spooler. Prevenção: orientar a cancelar jobs com erro.\n\n**Caso 2 — lendo indicadores.**\nSua equipe tem FCR de 45% e reabertura de 20%. Muitas reaberturas vêm de chamados encerrados sem confirmação. Ação: exigir confirmação, melhorar a base de conhecimento dos 3 sintomas mais reabertos.\n\n**Caso 3 — usando o casebook para treinar.**\nUm colega novo recebe o caso "Citrix travada". Ele segue as camadas do seu registro e resolve sozinho em 10 minutos, sem precisar interromper você.',
+  },
 });

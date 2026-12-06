@@ -168,4 +168,12 @@ export const sv18 = montar({
     disciplinas: ['Operações: ITIL.', 'Servidores: manutenção.', 'Governança: controle.'],
     profissional: 'Mudanças organizadas evitam muitos incidentes.',
   },
+  extra: {
+    contexto:
+      'Mudanças mal feitas derrubam serviços. A **gestão de mudanças** garante que alterações sejam planejadas, aprovadas, testadas e reversíveis; o **CMDB** mostra o que depende de quê, para saber o impacto antes de mexer.',
+    fundamentos:
+      '**Tipos de mudança (ITIL)**\n- **Padrão:** pré-aprovada, baixo risco e repetível (ex.: criar usuário).\n- **Normal:** passa por avaliação e aprovação (CAB: comitê de mudanças).\n- **Emergencial:** urgente, para restaurar serviço ou corrigir vulnerabilidade crítica; aprovação rápida e revisão depois.\n\n**Conteúdo de um bom pedido de mudança**\n1. **O quê e por quê** (justificativa).\n2. **Impacto e risco** (quem e o que afeta).\n3. **Plano de implantação** passo a passo.\n4. **Plano de testes/validação.**\n5. **Plano de retorno (rollback)** com critério para acionar.\n6. **Janela** e comunicação aos afetados.\n7. **Responsáveis** e aprovadores.\n\n**CMDB (banco de dados de gestão de configuração)**\nRegistra **itens de configuração (CIs)**: servidores, aplicações, redes, contratos, e as **relações** entre eles ("o ERP depende do banco X, do servidor Y e do firewall Z").\n\n**Valor:** análise de impacto ("se eu reiniciar o servidor Y, o que para?") e diagnóstico mais rápido. Só vale se estiver **atualizado**: dados velhos enganam.\n\n**Relação com incidentes:** ao investigar uma falha, a primeira pergunta é "o que mudou?".',
+    casos:
+      '**Caso 1 — atualização sem rollback.**\nUm patch no servidor de banco deixa o ERP lento e não há plano de retorno. Horas perdidas. Com um snapshot e critério de rollback, voltaria em minutos.\n\n**Caso 2 — impacto não previsto.**\nReiniciar um servidor "pouco importante" derruba o sistema de ponto, porque ele dependia dele. O CMDB atualizado teria mostrado a dependência.\n\n**Caso 3 — mudança emergencial.**\nVulnerabilidade crítica exploradas exige patch imediato. Aprova-se pelo fluxo emergencial, executa-se e registra-se tudo; a revisão acontece depois.',
+  },
 });

@@ -159,4 +159,12 @@ export const sv02 = montar({
     disciplinas: ['Servidores: AD.', 'Redes: DNS.', 'Segurança: identidade.'],
     profissional: 'AD saudável sustenta todo o atendimento.',
   },
+  extra: {
+    contexto:
+      'O AD não vive em um servidor só: vários **controladores de domínio** mantêm cópias que se sincronizam. Quando a replicação falha, aparecem sintomas confusos: senha que "funciona em um lugar e não em outro", política que não chega, usuário novo que "ainda não existe" na unidade. Saber verificar a saúde do AD é uma habilidade de ouro.',
+    fundamentos:
+      '**Replicação**\n\nCada controlador de domínio (DC) tem uma cópia do banco do AD. Mudanças são replicadas aos outros em **multi-master** (qualquer DC aceita mudanças). **Sites** do AD representam locais físicos e controlam o tráfego de replicação entre eles.\n\n**Funções FSMO (5 papéis únicos)**\n- **Schema Master** e **Domain Naming Master** (por floresta): alterar o esquema e criar domínios.\n- **PDC Emulator** (por domínio): fonte de tempo, bloqueios de conta e senhas recentes. É o mais crítico no dia a dia.\n- **RID Master:** distribui blocos de identificadores para criar objetos.\n- **Infrastructure Master:** referências entre domínios.\n\n**Comandos de saúde**\n- `repadmin /replsummary`: resumo de replicação e falhas.\n- `repadmin /showrepl`: detalhe por parceiro.\n- `dcdiag /v`: testes gerais do DC (DNS, conectividade, serviços).\n- `nltest /dsgetdc:dominio`: qual DC o cliente está usando.\n\n**Causas comuns de falha:** **DNS** incorreto (a maior), relógio fora de sincronia (>5 min), firewall bloqueando portas, DC desligado por mais tempo do que o permitido (tombstone).\n\n**Regra:** corrija **DNS e hora** antes de qualquer outra coisa.',
+    casos:
+      '**Caso 1 — usuário novo não existe na filial.**\n`repadmin /replsummary` mostra erro de replicação entre matriz e filial há 3 dias. Causa: DNS do DC da filial apontando para si mesmo sem os registros SRV. Corrigido o DNS, a replicação retoma.\n\n**Caso 2 — senha trocada não vale em um local.**\nA mudança ainda não replicou para o DC local. Enquanto isso o **PDC Emulator** é consultado em caso de erro, e a diferença some quando a replicação completa.\n\n**Caso 3 — autenticação falha de forma estranha.**\nO relógio de um DC estava 9 minutos adiantado; o Kerberos recusa tickets. Sincronizar com o PDC resolve.',
+  },
 });

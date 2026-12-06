@@ -176,4 +176,12 @@ export const sd19 = montar({
     ],
     profissional: 'O service desk é a primeira linha de defesa da empresa.',
   },
+  extra: {
+    contexto:
+      'Boa parte dos incidentes de segurança começa no atendimento: um e-mail de phishing, uma ligação pedindo "só uma senha", um pedido de acesso que não deveria ser feito. O técnico de suporte é parte da defesa. Além disso, a LGPD obriga a proteger dados pessoais que você vê todos os dias (e-mails, arquivos, telas).',
+    fundamentos:
+      '**Phishing e engenharia social**\n\n- **Sinais de phishing:** urgência ("sua conta será bloqueada"), remetente parecido mas diferente, link que não leva ao domínio oficial, anexos inesperados, erros de português estranhos.\n- **O que fazer:** não clique, **reporte** pelo canal da empresa, apague conforme o procedimento. Se clicou ou digitou senha, trate como incidente: troque a senha e acione a segurança **imediatamente**.\n- **Engenharia social:** o golpista usa o seu desejo de ajudar. Defesa: **validar identidade** antes de qualquer reset, mesmo com pressão.\n\n**Princípios do atendimento seguro**\n1. **Mínimo necessário:** acesse e peça só o que o chamado exige.\n2. **Nunca peça nem registre senhas** no chamado.\n3. **Consentimento** para acesso remoto.\n4. **Registro:** tudo que for feito fica no chamado.\n\n**LGPD no dia a dia:** dado pessoal é qualquer informação que identifica uma pessoa. Se você vê um arquivo com CPF ou saúde durante um atendimento, **não copie, não comente e não envie** fora do necessário. Incidente com dados pessoais deve ser comunicado ao time responsável (encarregado/DPO).',
+    casos:
+      '**Caso 1 — e-mail "da diretoria" pedindo transferência.**\nO remetente tem o nome certo, mas o endereço é de um domínio externo. O usuário perguntou antes de responder. Você orienta a reportar e não responder. A segurança bloqueia o remetente.\n\n**Caso 2 — usuário clicou em um link.**\nEle conta que digitou a senha numa página suspeita. Ação: **trocar a senha agora**, revogar sessões, acionar a segurança e registrar. Quanto mais cedo, menor o dano.\n\n**Caso 3 — reset "urgente" por telefone.**\nO contato diz estar viajando e sem acesso ao e-mail. O procedimento exige validação por outro meio (gestor/ramal oficial). Não se abre exceção por pressa.',
+  },
 });

@@ -168,4 +168,12 @@ export const sv10 = montar({
     disciplinas: ['Servidores: Linux.', 'Redes: ss e ip.', 'Segurança: sudo.'],
     profissional: 'Conhecer o básico de Linux amplia a autonomia no suporte.',
   },
+  extra: {
+    contexto:
+      'Muitos servidores, firewalls e equipamentos usam Linux. Mesmo sem ser administrador Linux, você precisa **navegar, ler logs, ver serviços e testar rede**. Aprender o essencial abre portas na carreira e evita ficar dependente de terceiros.',
+    fundamentos:
+      '**Terminal em 5 grupos de comandos**\n\n1. **Navegação:** `pwd` (onde estou), `ls -l` (listar), `cd pasta`, `cat arquivo`, `less arquivo` (ler em páginas).\n2. **Arquivos:** `cp`, `mv`, `rm` (**sem lixeira!**), `mkdir`, `nano` ou `vim` para editar.\n3. **Buscas e logs:** `grep "erro" arquivo`, `tail -f /var/log/syslog` (acompanhar), `find / -name arquivo`.\n4. **Processos e serviços:** `ps aux`, `top`, `systemctl status nome`, `systemctl restart nome`, `journalctl -u nome -n 50`.\n5. **Rede e sistema:** `ip a`, `ss -tulpn` (portas em escuta), `ping`, `df -h` (disco), `free -h` (memória), `uptime`.\n\n**Permissões:** `ls -l` mostra `-rwxr-xr--`: dono, grupo e outros (r=ler, w=escrever, x=executar). `chmod 640 arquivo` e `chown usuario:grupo arquivo` ajustam.\n\n**Privilégios:** `sudo comando` executa como administrador; use com cuidado e **nunca** rode comandos desconhecidos.\n\n**Boas práticas**\n- Antes de `rm -r` ou `chmod -R`, confira o caminho com `pwd` e `ls`.\n- Edite com **backup** (`cp arquivo arquivo.bak`).\n- Leia o **log** do serviço antes de mudar configuração.',
+    casos:
+      '**Caso 1 — serviço web parado.**\n`systemctl status nginx` mostra "failed". `journalctl -u nginx -n 30` aponta erro de sintaxe no arquivo de configuração. Corrige-se, executa-se `nginx -t` e `systemctl restart nginx`.\n\n**Caso 2 — disco cheio.**\n`df -h` mostra `/var` a 100%. `du -sh /var/log/*` revela um log gigante. Roda-se a rotação ou compacta-se com aprovação.\n\n**Caso 3 — porta não responde.**\n`ss -tulpn | grep 443` mostra que ninguém escuta na 443: o serviço não subiu. Não era firewall.',
+  },
 });

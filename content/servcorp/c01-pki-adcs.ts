@@ -165,4 +165,12 @@ export const sv11 = montar({
     disciplinas: ['Segurança: PKI.', 'Servidores: ADCS.', 'Redes: TLS.'],
     profissional: 'Gerenciar certificados evita paradas surpresa.',
   },
+  extra: {
+    contexto:
+      'Quando um certificado interno expira, sistemas inteiros param: Wi-Fi, VPN, sites internos, assinatura. A PKI (infraestrutura de chaves públicas) é quem emite e gerencia esses certificados, e o ADCS é a CA do Windows. Saber como funciona permite diagnosticar o "certificado inválido" em vez de apenas reinstalar.',
+    fundamentos:
+      '**Peças da PKI**\n\n- **CA raiz:** a âncora de confiança; normalmente fica **offline** e protegida.\n- **CA emissora (subordinada):** online, emite certificados aos usuários/máquinas.\n- **Modelos de certificado (templates):** definem finalidade, validade, quem pode pedir e se há autoinscrição (autoenrollment via GPO).\n- **CRL / OCSP:** informam quais certificados foram **revogados**. Se o cliente não alcança a CRL, a validação pode falhar.\n- **Cadeia de confiança:** certificado final > emissora > raiz. Todos precisam estar presentes e confiáveis.\n\n**Ciclo de vida**\n1. **Solicitação:** a máquina/usuário gera um par de chaves e pede o certificado.\n2. **Emissão** pela CA conforme o modelo.\n3. **Uso** (autenticação, TLS, assinatura).\n4. **Renovação** antes de vencer (autoenrollment automatiza).\n5. **Revogação** em caso de comprometimento ou saída.\n\n**Ferramentas**\n- `certutil -dump arquivo.cer`: detalhes do certificado.\n- `certutil -verify -urlfetch arquivo.cer`: testa a cadeia e a revogação.\n- `certlm.msc` / `certmgr.msc`: lojas de certificados.\n- `gpupdate /force` dispara a autoinscrição.\n\n**Causas de falha comuns:** modelo sem permissão de inscrição, CRL inacessível ou expirada, certificado emitido com **nome (SAN)** incorreto, CA intermediária ausente no cliente.',
+    casos:
+      '**Caso 1 — Wi-Fi corporativo parou para todos.**\nO certificado do servidor RADIUS expirou. Renova-se pelo modelo adequado e reinicia-se o serviço; os clientes voltam. Lição: monitorar datas de vencimento.\n\n**Caso 2 — certificado válido, mas "revogação não verificada".**\nA estação não alcança a URL da CRL (firewall/DNS). Liberar o acesso ou publicar a CRL internamente resolve.\n\n**Caso 3 — site interno com erro de nome.**\nO certificado foi emitido só para `app.empresa.com`, mas o acesso é por `app` (nome curto). Reemite-se com os nomes corretos no SAN.',
+  },
 });

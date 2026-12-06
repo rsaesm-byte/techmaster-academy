@@ -172,4 +172,12 @@ export const sd13 = montar({
     ],
     profissional: 'Saber o caminho do e-mail resolve muitos chamados.',
   },
+  extra: {
+    contexto:
+      'E-mail parece simples, mas na prática passa por vários protocolos e servidores. Quando um e-mail "não chegou" ou "não sai", saber o caminho da mensagem separa o problema do usuário do problema do servidor ou do destinatário.\n\nTambém ajuda a entender o motivo de contas antigas (POP/IMAP) terem comportamento diferente das contas do Exchange.',
+    fundamentos:
+      '**Quem faz o quê**\n\n- **SMTP:** envia a mensagem (do seu computador ao servidor e entre servidores). Portas típicas: 587 (com TLS) e 25 (entre servidores).\n- **POP3:** baixa as mensagens do servidor para um único computador, normalmente **removendo-as do servidor**. Porta 995 com TLS.\n- **IMAP:** mantém as mensagens no servidor e sincroniza vários dispositivos. Porta 993 com TLS.\n- **Exchange (MAPI/HTTPS):** sincroniza e-mail, calendário e contatos, com autenticação moderna.\n\n**Caminho de um e-mail:** você envia > servidor de saída (SMTP) > busca o destino pelo **registro MX** do DNS > servidor do destinatário entrega na caixa.\n\n**Mensagem de erro importante:** o **NDR** (relatório de não entrega) traz um código. 5.1.1 = destinatário não existe; 5.2.2 = caixa cheia; 5.7.1 = recusado por política/spam.\n\n**Autenticação do domínio (SPF, DKIM, DMARC):** provam que o servidor que enviou tem permissão. Falhas levam a e-mails caindo no spam.\n\n**Dica:** POP em celular + computador: quem baixa primeiro "leva" a mensagem. Prefira IMAP ou Exchange.',
+    casos:
+      '**Caso 1 — e-mail volta com erro 5.1.1.**\nO NDR indica "destinatário não encontrado". Normalmente é endereço digitado errado. Confira e peça ao usuário para corrigir; não é problema de servidor.\n\n**Caso 2 — e-mails sumiram da caixa.**\nA conta está como POP em outro computador que baixou e apagou as mensagens do servidor. Para o futuro, migrar para IMAP/Exchange e configurar "manter cópia no servidor".\n\n**Caso 3 — e-mails de um cliente caem no spam.**\nVocê pede o cabeçalho da mensagem e vê SPF falhando no domínio do cliente. O contato deve ser com o responsável de TI do cliente para ajustar o SPF; do seu lado nada precisa mudar.',
+  },
 });

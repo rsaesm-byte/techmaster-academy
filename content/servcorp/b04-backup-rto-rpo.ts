@@ -161,4 +161,12 @@ export const sv09 = montar({
     disciplinas: ['Servidores: continuidade.', 'Segurança: ransomware.', 'Governança: LGPD.'],
     profissional: 'Backup testado é o seguro de qualquer empresa.',
   },
+  extra: {
+    contexto:
+      'Backup é o seguro da empresa. Ninguém lembra dele até o dia em que um servidor falha, alguém apaga uma pasta ou ocorre ransomware. Entender **3-2-1, RPO e RTO** permite explicar o que é possível recuperar e em quanto tempo, e decidir o que priorizar numa emergência.',
+    fundamentos:
+      '**A regra 3-2-1**\n- **3** cópias dos dados (original + 2 backups).\n- **2** tipos de mídia diferentes (disco, fita, nuvem).\n- **1** cópia **fora do local** (e, melhor, **imutável/offline** contra ransomware). Algumas empresas adotam 3-2-1-1-0 (uma cópia imutável e zero erros em testes).\n\n**Métricas**\n- **RPO (Recovery Point Objective):** quanto de dado você aceita perder, medido em tempo. Backup diário ⇒ RPO de até 24 h.\n- **RTO (Recovery Time Objective):** quanto tempo pode levar para voltar. Restaurar 2 TB pode levar horas.\n- Sistemas **críticos** têm RPO/RTO menores e custam mais.\n\n**Tipos de backup**\n- **Completo:** tudo. **Incremental:** só o que mudou desde o último backup (qualquer tipo). **Diferencial:** o que mudou desde o último completo.\n- **Snapshots/replicação** ajudam, mas **não substituem** backup independente.\n\n**Restauração**\n- **Teste periodicamente:** backup que nunca foi restaurado é só uma esperança.\n- **Retenção:** quanto tempo guardar (política e legislação).\n- **Criptografia e controle de acesso** nos backups.\n\n**No chamado de "arquivo apagado":** primeiro versões anteriores do share; depois o backup, informando caminho, data aproximada e nome.',
+    casos:
+      '**Caso 1 — arquivo apagado há 10 dias.**\nVersões anteriores só guardam 7 dias. Você abre requisição de restauração do backup, com o caminho completo e a data. RPO diário garante que há uma cópia daquele dia.\n\n**Caso 2 — ransomware.**\nAs cópias online foram criptografadas, mas o backup **imutável fora do local** está íntegro. A empresa restaura os sistemas críticos por ordem de RTO.\n\n**Caso 3 — definindo RPO/RTO.**\nO ERP financeiro pode perder no máximo 15 min de dados (RPO 15 min) e voltar em 2 h (RTO). Isso exige replicação contínua, não backup diário.',
+  },
 });

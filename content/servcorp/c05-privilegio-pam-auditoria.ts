@@ -160,4 +160,12 @@ export const sv15 = montar({
     disciplinas: ['Segurança: acesso.', 'Servidores: administração.', 'Governança: auditoria.'],
     profissional: 'Controlar privilégios é a base da segurança.',
   },
+  extra: {
+    contexto:
+      'Contas com poder demais são o caminho favorito dos atacantes. Se uma conta administrativa é roubada, toda a empresa fica exposta. Privilégio mínimo, PAM e auditoria reduzem esse risco e provam, depois, **quem fez o quê**.',
+    fundamentos:
+      '**Privilégio mínimo**\nCada pessoa e serviço recebe **só o acesso necessário e só pelo tempo necessário**.\n\n- **Contas separadas:** conta normal para o dia a dia e conta **administrativa** apenas para tarefas administrativas (ex.: `joao` e `adm-joao`).\n- **Administrador local:** removido dos usuários; uso pontual via processo aprovado.\n- **Contas de serviço:** senhas longas e gerenciadas (gMSA), sem logon interativo.\n\n**PAM (Privileged Access Management)**\n- **Cofre de senhas:** credenciais privilegiadas guardadas e **rotacionadas**.\n- **Acesso just-in-time:** privilégio concedido por tempo limitado, após solicitação e aprovação.\n- **Gravação de sessão:** vídeo/log do que foi feito em servidores críticos.\n- **Aprovação e justificativa** com número de chamado.\n\n**Auditoria**\n- Habilitar e centralizar logs de **logon, alteração de grupos, acesso a arquivos sensíveis**.\n- **Revisão periódica de acessos (recertificação):** gestores confirmam quem deve manter cada acesso.\n- **Desligamento:** desativar contas rapidamente.\n\n**Contas de grupos sensíveis:** Domain Admins, Enterprise Admins, Schema Admins devem ter **poucos** membros, monitorados.',
+    casos:
+      '**Caso 1 — técnico usa a conta de domínio admin no PC comum.**\nSe um malware roubar o token, dá controle do domínio. Corrige-se com contas separadas e logon administrativo só em estações seguras.\n\n**Caso 2 — acesso temporário a um servidor.**\nFornecedor precisa de acesso por 2 horas. Pelo PAM, abre-se o acesso com aprovação, grava-se a sessão e o privilégio expira sozinho.\n\n**Caso 3 — auditoria de grupo sensível.**\nUm relatório mostra 14 membros em Domain Admins; 9 já mudaram de função. Remover o excesso reduz o risco imediatamente.',
+  },
 });

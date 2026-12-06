@@ -170,4 +170,12 @@ export const rc06 = montar({
     disciplinas: ['Redes: endereçamento.', 'Matemática: potências.', 'Servidores: sub-redes.'],
     profissional: 'Ler IP e máscara é o alicerce do diagnóstico de rede.',
   },
+  extra: {
+    contexto:
+      'Todo dispositivo de rede precisa de um endereço IP, e saber lê-lo diz muito: se está na rede certa, se o gateway faz sentido, se a máscara cabe e se dois equipamentos conflitam. Quem entende IPv4 e CIDR consegue olhar `192.168.10.45/24` e saber na hora quem é vizinho e quem está fora.',
+    fundamentos:
+      '**IPv4 em 4 ideias**\n\n1. **Endereço:** 4 números de 0 a 255 (32 bits), ex.: `10.20.30.40`.\n2. **Máscara de sub-rede:** divide o endereço em **parte de rede** e **parte de host**. `255.255.255.0` equivale a **/24**: os 24 primeiros bits são a rede.\n3. **CIDR (/n):** forma curta de escrever a máscara. /24 = 254 hosts úteis; /25 = 126; /26 = 62; /27 = 30; /28 = 14; /30 = 2.\n4. **Gateway:** o "portão de saída" da rede, normalmente o primeiro ou último endereço útil.\n\n**Cálculo rápido de hosts:** 2^(32−n) − 2. Em /26: 2^6 − 2 = 62.\n\n**Faixas privadas (RFC 1918):** `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`. Não roteiam na internet; usam NAT para sair.\n\n**Endereços especiais:** primeiro (rede) e último (broadcast) de cada sub-rede não são usados por hosts. **169.254.x.x** = autoatribuído quando o DHCP falhou. **127.0.0.1** = o próprio computador.\n\n**Mesma rede?** Dois hosts só conversam diretamente se o **bloco de rede for igual** (ex.: 192.168.10.45/24 e 192.168.10.200/24 sim; 192.168.11.5/24 não, precisa de gateway).',
+    casos:
+      '**Caso 1 — máscara errada.**\nServidor 192.168.10.5/24 e PC 192.168.10.130/25. Para o PC, a rede vai de .128 a .255; o servidor (.5) está **fora**, então o PC tenta usar gateway e falha. Máscara corrigida para /24 resolve.\n\n**Caso 2 — quantos IPs para 50 computadores?**\n/26 dá 62 hosts úteis, suficiente. /27 (30) não. Escolhe-se /26 com folga para crescimento.\n\n**Caso 3 — conflito de IP.**\nWindows avisa "endereço IP duplicado". Alguém configurou IP fixo dentro do escopo do DHCP. Descobre-se o MAC do outro dispositivo (`arp -a`) e corrige-se, reservando o IP no DHCP.',
+  },
 });

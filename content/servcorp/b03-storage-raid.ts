@@ -165,4 +165,12 @@ export const sv08 = montar({
     disciplinas: ['Servidores: storage.', 'Backup: proteção.', 'Virtualização: datastores.'],
     profissional: 'Armazenamento mal dimensionado derruba aplicações.',
   },
+  extra: {
+    contexto:
+      'Todo dado do servidor mora em algum lugar: discos locais, NAS, SAN. A forma como os discos são organizados (**RAID**) decide **quantos discos podem falhar** sem perder dados e **quão rápido** o sistema responde. Quando se ouve "disco com defeito" ou "lentidão no armazenamento", esses conceitos explicam o risco e a prioridade.',
+    fundamentos:
+      '**Tipos de armazenamento**\n\n- **DAS:** discos ligados direto ao servidor.\n- **NAS:** armazenamento em rede por **arquivos** (SMB/NFS); ideal para compartilhamentos.\n- **SAN:** rede dedicada que entrega **blocos** (iSCSI/Fibre Channel); usada por virtualização e bancos de dados.\n\n**RAID (resumo)**\n- **RAID 0:** divide dados entre discos. Rápido, **sem proteção** (um disco falha, perde tudo).\n- **RAID 1:** espelho. Um disco pode falhar. Metade da capacidade.\n- **RAID 5:** divisão com paridade. Tolera **1** falha; boa capacidade; escrita mais lenta; reconstrução longa em discos grandes.\n- **RAID 6:** tolera **2** falhas.\n- **RAID 10:** espelho + divisão. Rápido e seguro; metade da capacidade.\n\n**RAID não é backup:** protege contra falha de disco, **não** contra exclusão, ransomware ou incêndio.\n\n**Desempenho**\n- **IOPS** (operações por segundo), **latência** (ms) e **throughput** (MB/s).\n- **SSD/NVMe** têm latência muito menor que HDD.\n- Latência alta de armazenamento deixa **todas as VMs** lentas.\n\n**Falhas:** **disco degradado** (um membro falhou, RAID funcionando sem proteção). Troque rápido; durante a reconstrução o desempenho cai e o risco aumenta.',
+    casos:
+      '**Caso 1 — alerta de disco falho em RAID 5.**\nO array está **degradado**. Priorize: confirme backup recente, troque o disco (hot-swap) e monitore a reconstrução. Uma segunda falha antes de terminar perde tudo.\n\n**Caso 2 — todas as VMs lentas ao mesmo tempo.**\nA latência do datastore subiu para 80 ms. Há backup rodando e saturando o storage. Reagendar para o período noturno resolve.\n\n**Caso 3 — "temos RAID, então não precisamos de backup".**\nUm ransomware criptografa os arquivos; o RAID replica a criptografia. Só o backup isolado recupera os dados.',
+  },
 });

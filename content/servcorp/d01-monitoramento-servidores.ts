@@ -167,4 +167,12 @@ export const sv16 = montar({
     disciplinas: ['Operações: monitoramento.', 'Servidores: capacidade.', 'Governança: SLA.'],
     profissional: 'Monitorar bem é cuidar da disponibilidade.',
   },
+  extra: {
+    contexto:
+      'Um servidor quase nunca cai do nada: antes, o disco enche, a memória acaba, a CPU fica no limite. Monitorar é ver esses sinais cedo. A **capacidade** responde à pergunta: "vamos precisar de mais recurso em 3 meses?".',
+    fundamentos:
+      '**O que medir em um servidor**\n\n- **CPU:** uso médio e picos; fila de processos.\n- **Memória:** uso, paginação (swap). Muita paginação = falta de RAM.\n- **Disco:** **espaço livre**, **latência**, IOPS; fila de disco.\n- **Rede:** utilização, erros, descartes.\n- **Serviços e processos críticos:** estão rodando? respondem?\n- **Aplicação:** tempo de resposta, erros, filas, sessões.\n- **Hardware:** temperatura, fontes, discos (SMART/RAID), bateria do nobreak.\n\n**Alertas bons** têm **limiar**, **duração** e **ação**: "disco C: livre < 15% por 30 min: limpar logs ou ampliar".\n\n**Capacidade (capacity planning)**\n1. Coletar **histórico** (semanas/meses).\n2. Achar **tendência** (cresce 5 GB por semana) e **sazonalidade** (fechamento do mês).\n3. Estimar quando atinge o limite e **planejar** a ampliação **antes**.\n4. Considerar **folga** (headroom) de 20–30%.\n\n**Contadores do Windows (Performance Monitor):** `% Processor Time`, `Available MBytes`, `Avg. Disk sec/Read`, `Disk Queue Length`. **Latência de disco acima de 20 ms** costuma indicar gargalo.\n\n**Linha de base:** saber o que é "normal" para cada servidor.',
+    casos:
+      '**Caso 1 — disco do servidor de arquivos enchendo.**\nHistórico mostra +8 GB por semana e 120 GB livres: ~15 semanas. Abre-se requisição para ampliação em 2 meses, em vez de esperar parar.\n\n**Caso 2 — lentidão todo fim de mês.**\nCPU do servidor do ERP vai a 95% nos dias de fechamento. Sazonalidade previsível: alocar mais vCPU nesse período ou otimizar processos.\n\n**Caso 3 — alerta que ninguém age.**\n"CPU > 80%" dispara por 10 segundos todo dia. Ajusta-se para "> 90% por 15 min" e o alerta passa a significar algo.',
+  },
 });

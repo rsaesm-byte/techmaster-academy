@@ -167,4 +167,12 @@ export const sd17 = montar({
     ],
     profissional: 'Medir evita trocar peças sem necessidade.',
   },
+  extra: {
+    contexto:
+      'Computador lento, travando ou reiniciando é o "sintoma universal". As causas são variadas: falta de memória, disco cheio ou com defeito, superaquecimento, programa travando, vírus, driver ruim, atualização pendente. Saber medir antes de agir evita trocar peça sem necessidade e economiza tempo do usuário.',
+    fundamentos:
+      '**Meça antes de mexer**\n\n- **Gerenciador de Tarefas > Desempenho:** CPU, Memória, Disco e Rede em tempo real.\n  - **Disco 100%** com disco mecânico (HDD) costuma ser a causa clássica de lentidão. SSD é muito mais rápido.\n  - **Memória acima de 90%:** muitos programas abertos ou RAM insuficiente (8 GB é o mínimo razoável hoje).\n  - **CPU alta constante:** procure o processo responsável.\n- **Inicialização:** programas demais abrindo com o Windows.\n- **Espaço em disco:** menos de 10% livre degrada o desempenho.\n- **Temperatura:** ventoinha barulhenta e computador quente indicam poeira ou pasta térmica seca.\n- **Saúde do disco:** `wmic diskdrive get status` ou o relatório de fabricantes; barulho de clique é sinal de falha.\n\n**Falhas e reinícios:** use o **Visualizador de Eventos** (Kernel-Power, BugCheck) para diferenciar problema de energia, driver e hardware.\n\n**Escalada de ações (barato e reversível primeiro):** reiniciar > fechar/desabilitar inicialização > limpar espaço > atualizar drivers/Windows > verificar malware > hardware (RAM/SSD) > reinstalar.',
+    casos:
+      '**Caso 1 — notebook "arrasta" todo dia às 9h.**\nGerenciador: disco a 100% por 5 minutos após ligar; o HDD do equipamento é antigo. Solução definitiva: trocar por SSD (requisição). Contorno: reduzir programas na inicialização.\n\n**Caso 2 — Excel congela com arquivos grandes.**\nMemória a 95% com 8 GB. Fecha-se aplicativos pesados; se persistir, abre-se requisição para ampliar RAM para 16 GB.\n\n**Caso 3 — reinicia sozinho.**\nEventos mostram "Kernel-Power 41" sem tela azul, com PC muito quente. Limpeza física e verificação do ventilador; se continuar, troca do equipamento.',
+  },
 });

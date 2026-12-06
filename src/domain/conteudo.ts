@@ -362,6 +362,8 @@ export const EtapaSchema = z.discriminatedUnion('tipo', [
     nivel: z.enum(['simples', 'tecnica']),
     titulo: TextoSchema,
     texto: TextoSchema,
+    /** Explicação extra, escondida atrás do botão "Ainda não entendi". */
+    maisInfo: TextoSchema.optional(),
     /** Versões alternativas do texto para cada modo de apresentação. */
     porModo: z
       .object({ essencial: TextoSchema, guiado: TextoSchema, tecnico: TextoSchema })
@@ -395,6 +397,8 @@ export const EtapaSchema = z.discriminatedUnion('tipo', [
     ...etapaBase,
     tipo: z.literal('exemplo'),
     titulo: TextoSchema,
+    /** Explicação extra, escondida atrás do botão "Ainda não entendi". */
+    maisInfo: TextoSchema.optional(),
     codigo: CodigoSchema,
     comentarios: z
       .array(z.object({ linha: z.number().int().positive(), texto: TextoSchema }))

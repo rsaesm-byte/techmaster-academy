@@ -169,4 +169,12 @@ export const rc07 = montar({
     disciplinas: ['Redes: segmentação.', 'Segurança: isolamento.', 'Servidores: sub-redes.'],
     profissional: 'VLANs explicam muitos problemas de IP e acesso.',
   },
+  extra: {
+    contexto:
+      'VLANs permitem separar redes lógicas dentro dos mesmos switches: usuários, impressoras, servidores, visitantes, telefones. Isso melhora segurança e desempenho. Muitos chamados "não pega rede na mesa nova" são porta em VLAN errada ou trunk mal configurado.',
+    fundamentos:
+      '**VLAN (Virtual LAN)**\n\nCada VLAN é uma rede de broadcast separada, identificada por um número (1–4094). Dispositivos em VLANs diferentes **não conversam** sem passar por um roteador (ou switch L3).\n\n- **Porta de acesso (access):** pertence a **uma** VLAN; conecta computadores e impressoras. O tráfego sai **sem etiqueta**.\n- **Porta tronco (trunk):** carrega **várias VLANs** entre switches/roteadores/APs, com **etiqueta 802.1Q** que indica a VLAN de cada quadro.\n- **VLAN nativa:** a VLAN dos quadros sem etiqueta num trunk; deve ser igual nos dois lados e diferente da VLAN 1.\n- **VLAN de voz:** telefone IP usa uma VLAN separada na mesma porta do computador.\n\n**Comunicação entre VLANs:** pelo **roteamento inter-VLAN** (gateway de cada VLAN no switch L3 ou no firewall), onde também se aplicam regras de segurança.\n\n**Erros comuns**\n1. Porta de acesso na VLAN errada: o dispositivo pega IP da rede errada ou nenhum.\n2. VLAN não **permitida** no trunk: nada passa.\n3. VLAN nativa diferente entre lados: quadros vão para a VLAN errada.\n4. VLAN não criada no switch de destino.\n\n**Dica de diagnóstico:** o IP recebido indica a VLAN: se uma mesa corporativa pegou 10.99.x.x (visitantes), a porta está na VLAN errada.',
+    casos:
+      '**Caso 1 — notebook pega IP da rede de visitantes.**\nA porta da mesa está na VLAN de visitantes por engano. Ajustada para a VLAN de usuários, o notebook renova o IP e acessa os sistemas.\n\n**Caso 2 — novo andar sem rede.**\nA VLAN de usuários não foi liberada no trunk entre o switch do andar e o núcleo. Adicionando a VLAN no `allowed vlan` do trunk, as portas funcionam.\n\n**Caso 3 — impressora não é vista pelos usuários.**\nImpressoras ficam em VLAN própria; as regras do roteamento inter-VLAN não permitem a porta 9100 dos usuários. Regra ajustada pela equipe de segurança/rede.',
+  },
 });

@@ -189,4 +189,12 @@ export const rc13 = montar({
     ],
     profissional: 'Entender bloqueios economiza idas e vindas com a segurança.',
   },
+  extra: {
+    contexto:
+      'Firewall, proxy e NAT são o "portão" entre sua rede e o resto: controlam o que sai, o que entra e como os endereços aparecem lá fora. Muitos chamados do tipo "um site/sistema não abre" são bloqueios intencionais ou regras faltando, e saber ler isso evita perder tempo mexendo no computador.',
+    fundamentos:
+      '**Firewall**\n\nAvalia cada conexão contra **regras** (origem, destino, porta, protocolo, ação). Regras são lidas **em ordem**; a primeira que casa vale. No final há geralmente um **"negar tudo"** implícito.\n\n- **Stateful:** lembra conexões, então a resposta de uma conexão permitida volta automaticamente.\n- **NGFW (próxima geração):** reconhece aplicações, usuários e ameaças, não só portas.\n\n**Proxy**\nIntermediário que busca o conteúdo pelo usuário: aplica **filtro por categoria**, autenticação e registro. Pode ser configurado no navegador (PAC/WPAD) ou transparente.\n\n**NAT (Network Address Translation)**\n- **SNAT/PAT:** muitos IPs privados saem com **um IP público** (a porta distingue cada conexão).\n- **DNAT (port forward):** publica um serviço interno (ex.: porta 443 externa para servidor interno).\n\n**Portas úteis:** 80 HTTP, 443 HTTPS, 53 DNS, 25/587 SMTP, 3389 RDP, 22 SSH, 445 SMB.\n\n**Diagnóstico**\n- `Test-NetConnection destino -Port 443`: a porta responde?\n- Se o ping falha mas a porta abre, ICMP está bloqueado (normal).\n- Logs do firewall mostram **negado** com a regra responsável.\n\n**Importante:** liberar regra de firewall é decisão de segurança: exige justificativa e aprovação.',
+    casos:
+      '**Caso 1 — sistema novo de fornecedor não abre.**\n`Test-NetConnection` na porta 8443 falha. O log do firewall mostra "deny" para essa porta. Abre-se requisição de regra com justificativa e aprovação.\n\n**Caso 2 — site bloqueado por categoria.**\nO proxy exibe "bloqueado: redes sociais". É política corporativa; se há necessidade de negócio, o gestor solicita exceção.\n\n**Caso 3 — acesso externo ao servidor falha.**\nA regra de DNAT apontava para o IP antigo do servidor. Ajustada para o novo IP, o serviço volta.',
+  },
 });

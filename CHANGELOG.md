@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Botão "Ainda não entendi" nas aulas
+
+- Cada etapa de explicação e de exemplo ganhou um botão que abre uma explicação extra: contexto (por que importa e onde aparece), como funciona por dentro, passo a passo, e casos práticos resolvidos.
+- Primeiro lote: os 3 cursos de infraestrutura (Service Desk, Redes Corporativas, Servidores e Segurança), 60 aulas.
+
 ## Explicações nas perguntas e exercícios
 
 - Cada questão agora diz "O que fazer" e traz um passo a passo recolhível ("Não sei por onde começar") por tipo de exercício.

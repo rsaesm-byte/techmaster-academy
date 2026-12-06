@@ -168,4 +168,12 @@ export const rc05 = montar({
     disciplinas: ['Redes: infraestrutura.', 'Operações: NOC.', 'Facilities: energia e clima.'],
     profissional: 'Um roteiro físico padronizado reduz o tempo de reparo.',
   },
+  extra: {
+    contexto:
+      'Este método é o "roteiro de bolso" de qualquer problema de rede: começar pela camada física antes de olhar IP, DNS ou firewall. Ele economiza horas, porque a maioria das causas é simples e está embaixo.',
+    fundamentos:
+      '**Roteiro da camada física em 6 passos**\n\n1. **Luzes:** a placa de rede e a porta do switch têm link? Qual cor/velocidade?\n2. **Cabo e tomada:** troque o patch cord por um bom; teste outra tomada com o mesmo equipamento.\n3. **Equipamento do usuário:** teste um notebook diferente no mesmo ponto. Se funciona, o problema é o equipamento original.\n4. **Porta do switch:** estado, velocidade, erros e VLAN.\n5. **Caminho (uplink):** se vários usuários do mesmo switch falham, olhe o link de subida (fibra/SFP, cabo para o núcleo).\n6. **Ambiente:** energia, calor, interferência, obras recentes (cabo pisado, dobrado, rompido).\n\n**Princípio da substituição:** troque **uma peça por vez** por uma comprovadamente boa; quando o problema some, achou a causa.\n\n**Escala por abrangência:** 1 usuário = ponto/cabo/equipamento; vários no mesmo switch = switch ou uplink; um andar inteiro = rack/energia/uplink; vários prédios = backbone/operadora.',
+    casos:
+      '**Caso 1 — 20 usuários do 3º andar sem rede.**\nTodos conectam no mesmo switch; o switch está apagado: disjuntor do rack desarmou. Religado, a rede volta. Sem o roteiro, você investigaria DHCP em vão.\n\n**Caso 2 — só uma mesa com rede lenta.**\nO cabo do patch cord foi pisado e está achatado. Trocado, a velocidade normaliza.\n\n**Caso 3 — uplink com perda de sinal.**\nOs usuários do switch têm lentidão e quedas; a porta do uplink mostra erros e o SFP está quente. Troca do SFP e limpeza da fibra eliminam o problema.',
+  },
 });

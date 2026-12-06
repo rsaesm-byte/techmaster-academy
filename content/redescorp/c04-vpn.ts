@@ -176,4 +176,12 @@ export const rc14 = montar({
     ],
     profissional: 'Muitos problemas de trabalho remoto são de DNS, rota ou credencial.',
   },
+  extra: {
+    contexto:
+      'VPN é o túnel seguro que leva o notebook do usuário para dentro da rede da empresa de qualquer lugar. Com home office e viagens, é uma das fontes mais constantes de chamados: "não conecta", "conecta e não acessa nada", "cai toda hora". Conhecer como funciona separa problema do usuário do problema do servidor.',
+    fundamentos:
+      '**Como a VPN funciona**\n\nO cliente autentica (usuário/senha, certificado, MFA) e cria um **túnel criptografado** até o concentrador da empresa. Dentro dele recebe um IP interno e passa a alcançar os recursos.\n\n**Tipos**\n- **Acesso remoto (client-to-site):** usuário individual.\n- **Site-to-site:** liga redes inteiras (matriz–filial), sem cliente.\n- **Protocolos:** IPsec/IKEv2, SSL/TLS (porta 443, atravessa a maioria das redes), WireGuard.\n\n**Túnel dividido (split tunnel) x completo:** em **split**, só o tráfego da empresa vai pelo túnel; em **completo**, tudo passa pela empresa (mais seguro, mais lento).\n\n**Problemas comuns**\n1. **Não autentica:** senha, MFA, certificado, conta bloqueada.\n2. **Conecta e não acessa:** rota/DNS (nomes internos não resolvem), regra de acesso por grupo.\n3. **Cai:** rede doméstica instável, MTU, sessão expirada por inatividade.\n4. **Bloqueada pela rede local:** hotel/aeroporto bloqueando portas; tente outra rede (4G).\n5. **Cliente desatualizado ou conflitando** com outro VPN.\n\n**Teste rápido:** ping ao IP interno (rota) e `nslookup` de nome interno (DNS).',
+    casos:
+      '**Caso 1 — conecta na VPN e o ERP não abre por nome.**\nPing ao IP do servidor funciona; `nslookup` falha: DNS. O túnel não atribuiu o DNS corporativo. Corrige-se na configuração da VPN.\n\n**Caso 2 — não conecta em rede de hotel.**\nO hotel bloqueia a porta usada pelo IPsec. Usar a VPN por SSL/443 ou o 4G do celular contorna.\n\n**Caso 3 — cai toda hora em casa.**\nWi-Fi caseiro fraco. Teste com cabo; se estabilizar, o problema é o Wi-Fi do usuário, não o servidor VPN.',
+  },
 });

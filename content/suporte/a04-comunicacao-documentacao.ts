@@ -185,4 +185,12 @@ export const sd04 = montar({
     ],
     profissional: 'Boa documentação transforma o seu conhecimento em ativo da equipe.',
   },
+  extra: {
+    contexto:
+      'O atendimento técnico tem três produtos: a solução, a **conversa** com o usuário e o **registro**. A maioria dos problemas de relacionamento (usuário irritado, chamado reaberto, colega sem contexto) vem de falha de comunicação, não técnica.\n\nO registro bem feito também protege você: prova o que foi pedido, o que foi feito e quando, e vira conhecimento que o próximo atendente reutiliza sem refazer o raciocínio.',
+    fundamentos:
+      '**Falando com o usuário**\n\n- **Confirme que entendeu:** "Então o problema é o Outlook que fecha ao abrir anexos, certo?".\n- **Evite jargão:** "a conexão com o servidor falhou" em vez de "timeout de socket".\n- **Diga o próximo passo e o prazo:** "Vou reiniciar o serviço; leva 2 minutos. Pode ficar na linha?".\n- **Nunca peça a senha do usuário.** Se precisar acessar, use o acesso remoto autorizado.\n\n**Registro útil (modelo)**\n\n- **Sintoma:** o que o usuário relatou, com a mensagem exata.\n- **Diagnóstico:** o que foi testado e o resultado.\n- **Causa:** o que estava errado (ou "não identificada").\n- **Solução:** o passo a passo aplicado.\n- **Confirmação:** quem confirmou e quando.\n\n**Base de conhecimento:** artigo curto, com título pelo sintoma ("Outlook não abre: erro 0x800..."), passos numerados e resultado esperado. Quem pesquisa digita o sintoma, não o nome técnico da causa.',
+    casos:
+      '**Caso 1 — registro ruim vs. bom.**\nRuim: "Problema no Outlook. Resolvido." Bom: "Outlook fecha ao abrir. Perfil corrompido. Criado novo perfil, e-mails sincronizados do Exchange. Usuária confirmou às 10h20." O segundo permite repetir a solução e entender se é recorrente.\n\n**Caso 2 — usuário irritado.**\n"Já é o terceiro dia e ninguém resolve!" Em vez de se defender: reconheça ("entendo o transtorno"), mostre o histórico ("vi que foi aberto na segunda e escalado ontem"), dê o prazo realista e o contorno. Isso reduz a tensão sem prometer o que não controla.\n\n**Caso 3 — passagem de turno.**\nVocê sai e o colega assume. Seu chamado diz: "Aguardando retorno do usuário desde 14h; já testado: reinício e novo perfil; próximo passo: coletar log em %temp%". Ele continua de onde você parou, sem perguntar de novo.',
+  },
 });

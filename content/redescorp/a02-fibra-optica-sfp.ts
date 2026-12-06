@@ -170,4 +170,12 @@ export const rc02 = montar({
     disciplinas: ['Redes: meios físicos.', 'Datacenter: conectividade.', 'Eletrônica: potência.'],
     profissional: 'Saber ler a potência óptica e o orçamento PoE evita trocas às cegas.',
   },
+  extra: {
+    contexto:
+      'Quando a distância ou a velocidade ultrapassa o que o cobre aguenta, entra a fibra óptica: ligação entre prédios, andares, racks e data center. Junto vêm os SFPs (módulos) e o PoE (energia pelo cabo de rede), usados em câmeras, telefones IP e pontos Wi-Fi. Saber o básico evita comprar o módulo errado ou "queimar" uma porta.',
+    fundamentos:
+      '**Fibra óptica**\n\nA luz viaja pelo núcleo de vidro. Não sofre interferência elétrica e atinge quilômetros.\n\n- **Multimodo (OM3/OM4):** núcleo largo, distâncias curtas (até algumas centenas de metros), dentro de prédios. Normalmente cor **água/turquesa**.\n- **Monomodo (OS2):** núcleo fino, longas distâncias (km). Geralmente **amarela**.\n\n**Conectores:** LC (mais comum em SFP), SC, ST. Fibra **suja** é causa clássica de perda: limpe antes de conectar e nunca olhe para a ponta de uma fibra ativa.\n\n**SFP / SFP+ / QSFP:** módulo removível que se encaixa no switch e define o tipo de ligação (cobre, fibra multimodo, monomodo). SFP = 1 Gbps, SFP+ = 10 Gbps. **O módulo e a fibra devem combinar** (SR com multimodo, LR com monomodo) e **os dois lados** precisam do mesmo tipo.\n\n**PoE (802.3af/at/bt):** alimenta o dispositivo pelo cabo de rede. af = 15,4 W, at (PoE+) = 30 W, bt (PoE++) = 60–90 W. O switch tem **orçamento de potência** total (ex.: 370 W para o equipamento todo).\n\n**Atenção:** conectar equipamento sem PoE em porta PoE normalmente é seguro (negociação), mas padrões antigos "passivos" podem danificar.',
+    casos:
+      '**Caso 1 — link de fibra não sobe.**\nSFP de monomodo em um lado e multimodo no outro. Mesmo padrão nas duas pontas resolve.\n\n**Caso 2 — câmeras reiniciam.**\nO switch tem 24 portas PoE e orçamento de 185 W; 12 câmeras de 15 W (180 W) são ok, mas ao adicionar mais duas, o limite estoura. A solução é um switch com orçamento maior ou injetores PoE.\n\n**Caso 3 — perda de sinal intermitente.**\nO conector LC estava sujo de poeira. Limpeza com ferramenta apropriada restabelece o sinal; trocar fibra seria desnecessário.',
+  },
 });

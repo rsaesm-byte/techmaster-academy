@@ -161,4 +161,12 @@ export const rc10 = montar({
     disciplinas: ['Redes: serviços.', 'Servidores: AD e DNS.', 'Segurança: DoH e filtragem.'],
     profissional: 'DNS é a causa de grande parte dos "não abre o sistema".',
   },
+  extra: {
+    contexto:
+      'DNS traduz nomes (intranet.empresa.com) em IPs. Quando o DNS falha, "tudo parece cair" mesmo com a rede funcionando. É responsável por uma enorme parte de chamados de "o site não abre", e também por muito comportamento diferente entre rede interna e internet.',
+    fundamentos:
+      '**O que é e como funciona**\n\nQuando você digita um nome, o computador pergunta ao **servidor DNS configurado**. Se este não souber, ele consulta outros (recursão) e **guarda a resposta em cache** pelo tempo de vida (**TTL**).\n\n**Registros principais**\n- **A / AAAA:** nome para IPv4/IPv6.\n- **CNAME:** apelido para outro nome.\n- **MX:** servidores de e-mail do domínio.\n- **TXT:** textos (SPF, verificações).\n- **PTR:** IP para nome (reverso).\n- **SRV:** localiza serviços (o AD usa muito).\n\n**DNS e Active Directory:** o login no domínio **depende do DNS** (registros SRV dos controladores). Se o computador usa DNS público em vez do corporativo, não acha o domínio.\n\n**Split-DNS (split-horizon):** o mesmo nome responde com **IP interno** dentro da empresa e **IP público** fora. Por isso um site interno funciona na rede e falha por fora, e vice-versa.\n\n**Cache:** Windows (`ipconfig /displaydns`, `ipconfig /flushdns`) e navegador. Mudou o IP de um servidor e o usuário ainda vai ao antigo? Espere o TTL ou limpe o cache.\n\n**Teste:** `nslookup nome [servidor-dns]` mostra quem respondeu e o IP.',
+    casos:
+      '**Caso 1 — "o ERP não abre", mas o ping por IP funciona.**\n`nslookup erp.empresa.com` falha: o PC usa DNS 8.8.8.8 configurado manualmente. Voltando ao DNS automático/corporativo, resolve.\n\n**Caso 2 — servidor migrou, usuário ainda vai ao antigo.**\nCache DNS local mantém o IP antigo. `ipconfig /flushdns` atualiza. A equipe também reduz o TTL antes de futuras migrações.\n\n**Caso 3 — site interno falha na VPN.**\nCom a VPN, o computador usa o DNS público do provedor em vez do interno. Ajusta-se o split-DNS/servidor DNS da VPN para resolver nomes internos.',
+  },
 });

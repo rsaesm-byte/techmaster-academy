@@ -172,4 +172,12 @@ export const sd09 = montar({
     ],
     profissional: 'Padronizar o preparo reduz chamados futuros.',
   },
+  extra: {
+    contexto:
+      'Em empresa grande, notebook novo ou formatado não é "instalar o Windows". Ele precisa sair com a **imagem padrão**, o nome certo, entrar no domínio, receber políticas, antivírus, criptografia e programas. Cada fabricante (Dell, Asus, HP, Lenovo) tem seu jeito de entrar na BIOS e seus pequenos truques.\n\nQuem domina isso faz em 40 minutos o que um iniciante faz em um dia, e sem deixar buracos de segurança.',
+    fundamentos:
+      '**Fluxo de preparação de um notebook**\n\n1. **Backup** dos dados do usuário (se for formatação).\n2. **BIOS/UEFI:** entre pelo atalho do fabricante e confira modo de boot (UEFI), **Secure Boot** e **TPM** habilitados (necessários para BitLocker e Windows 11).\n3. **Boot pela imagem corporativa** (rede/PXE ou pendrive) e aplicação do padrão da empresa.\n4. **Nome do computador** conforme o padrão (ex.: unidade + patrimônio).\n5. **Domínio:** ingresso com conta autorizada; objeto cai na OU correta.\n6. **Políticas e programas:** `gpupdate /force`, agente de gerenciamento, antivírus, Office, criptografia.\n7. **Entrega:** teste de login do usuário, impressoras, VPN e anotação do patrimônio.\n\n**Atalhos de BIOS comuns:** Dell F2 (boot único F12); HP Esc ou F10 (boot F9); Lenovo F1/F2 (boot F12); Asus F2 ou Del (boot Esc). Confirme sempre no manual do modelo.\n\n**Se o computador já está no domínio e será reformatado,** apague o objeto antigo ou reutilize o mesmo nome para evitar duplicidade e problemas de relação de confiança.',
+    casos:
+      '**Caso 1 — "relação de confiança com o domínio falhou".**\nNotebook formatado com o mesmo nome do antigo recusa o login. A senha de máquina no AD não confere com a nova instalação. Solução: remover/redefinir o objeto da máquina e reingressar no domínio.\n\n**Caso 2 — Windows 11 não instala.**\nO instalador reclama de requisitos. Na BIOS, TPM 2.0 estava desabilitado. Habilitado e com Secure Boot ativo, a instalação prossegue.\n\n**Caso 3 — boot não vê o pendrive.**\nEm modo UEFI, o pendrive precisa estar em formato compatível (GPT/FAT32). Você usa o menu de boot único do fabricante e escolhe a entrada "UEFI: nome do pendrive".',
+  },
 });

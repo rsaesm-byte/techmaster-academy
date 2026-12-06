@@ -179,4 +179,12 @@ export const sd07 = montar({
     ],
     profissional: 'Boa parte dos chamados de acesso se resolve com esta árvore.',
   },
+  extra: {
+    contexto:
+      '"Não consigo logar" é um dos chamados mais frequentes e mais urgentes: o usuário fica totalmente parado. A causa costuma ser simples (senha expirada, conta bloqueada, relógio errado, MFA no celular novo), mas só se resolve rápido se você sabe **qual** é.\n\nE tem o lado da segurança: reset de senha é o alvo favorito de golpistas. Aprender o fluxo correto protege o usuário e você.',
+    fundamentos:
+      '**Por que uma conta não loga (do mais comum ao menos)**\n\n1. **Senha errada ou expirada.** A política exige troca periódica; o Windows avisa antes, mas nem sempre o usuário vê.\n2. **Conta bloqueada.** Após N tentativas erradas, o AD bloqueia por um tempo. Costuma ser uma senha antiga salva em celular, e-mail ou unidade mapeada tentando logar sozinha.\n3. **Conta desabilitada ou expirada.** Desligamento, licença ou prazo vencido.\n4. **Horário ou estação de trabalho restritos** na conta.\n5. **Relógio do computador fora de hora** (diferença maior que 5 min quebra a autenticação Kerberos).\n6. **MFA:** código errado, celular trocado, aplicativo sem sincronia.\n\n**Fluxo seguro de reset de senha:** 1) **confirme a identidade** por canal definido pela empresa (matrícula, pergunta, retorno ao gestor); 2) redefina com senha temporária e marque "trocar no próximo logon"; 3) nunca fale a senha em canal inseguro; 4) registre o chamado.\n\n**Dica:** se a conta bloqueia de novo minutos depois, **algum dispositivo guarda a senha antiga**. Procure no celular (e-mail), Wi-Fi e credenciais salvas (`cmdkey /list`).',
+    casos:
+      '**Caso 1 — bloqueio recorrente.**\nCarlos desbloqueia a conta e em 10 minutos ela bloqueia de novo. Você descobre que o e-mail no celular dele ainda usa a senha antiga. Atualizando a senha no celular, o problema some. Desbloquear de novo sem investigar só repetiria o ciclo.\n\n**Caso 2 — "esqueci a senha" suspeito.**\nAlguém liga dizendo ser a diretora e pedindo senha nova com urgência. O fluxo exige validar identidade por outro canal. Você **não** redefine, retorna a ligação ao ramal oficial. Era tentativa de golpe (engenharia social).\n\n**Caso 3 — MFA com celular novo.**\nUsuária trocou de aparelho e o app de autenticação não tem os códigos. Você abre a requisição para **reiniciar o método de MFA** (após validar a identidade) e orienta o novo registro. Não é problema de senha.',
+  },
 });

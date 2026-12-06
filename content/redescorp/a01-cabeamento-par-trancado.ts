@@ -171,4 +171,12 @@ export const rc01 = montar({
     ],
     profissional: 'A maioria das falhas de rede começa na camada física.',
   },
+  extra: {
+    contexto:
+      'Mais da metade dos problemas de rede "misteriosos" é cabo ruim, conector mal crimpado ou uma tomada com defeito. Entender cabeamento significa distinguir rápido um problema físico de um de configuração, e saber o que pedir ao time de infraestrutura quando uma tomada do andar falha.',
+    fundamentos:
+      '**O cabo de par trançado**\n\nQuatro pares de fios de cobre trançados entre si: o trançado reduz **interferência** e ruído. Quanto mais forte a categoria, mais rápido e mais protegido o cabo.\n\n**Categorias (resumo prático)**\n- **Cat5e:** até 1 Gbps (100 m). Mínimo aceitável hoje.\n- **Cat6:** 1 Gbps (e 10 Gbps em até ~55 m). Padrão em escritórios.\n- **Cat6A:** 10 Gbps em 100 m, com blindagem melhor.\n- **Cat7/8:** data centers e distâncias curtas.\n\n**Limite de distância:** **100 metros** de canal (90 m de cabo fixo + 10 m de patch cords). Além disso, o sinal degrada.\n\n**Padrões de crimpagem:** T568A e T568B (ordem das cores). O importante: **as duas pontas do mesmo cabo seguem o mesmo padrão** (cabo direto). Cabo crossover (A em uma ponta, B na outra) é raro hoje, pois as portas se ajustam sozinhas (Auto-MDIX).\n\n**Ordem T568B:** laranja-branco, laranja, verde-branco, azul, azul-branco, verde, marrom-branco, marrom.\n\n**Testes:** o **testador de cabos** verifica continuidade e pares; o **certificador** mede se o cabo cumpre a categoria (atenuação, diafonia).\n\n**Sinais de problema físico:** link que cai e volta, velocidade negociada em 100 Mbps em vez de 1 Gbps, muitos erros (CRC) na porta.',
+    casos:
+      '**Caso 1 — porta negocia só 100 Mbps.**\nNo switch, a porta mostra 100 Mbps/full. No cabo, 2 dos 4 pares estão mal crimpados: 1 Gbps precisa dos 4 pares. Recrimpar o conector devolve 1 Gbps.\n\n**Caso 2 — link cai todo dia ao meio-dia.**\nCabo passa junto a um motor de ar-condicionado, que gera interferência quando liga. Solução: afastar ou usar cabo blindado/Cat6A; o problema é físico, não de configuração.\n\n**Caso 3 — usuário em mesa nova sem rede.**\nTestador mostra o par 5-6 aberto na tomada. Conector da tomada (keystone) mal "punchado". A infraestrutura refaz a terminação em 10 minutos.',
+  },
 });

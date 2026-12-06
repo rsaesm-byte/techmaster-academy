@@ -174,4 +174,12 @@ export const sd15 = montar({
     ],
     profissional: 'Esse método vale para ERP, SRP, GCA e qualquer sistema novo.',
   },
+  extra: {
+    contexto:
+      'ERP, SRP e GCA são os sistemas que fazem a empresa funcionar (compras, estoque, financeiro, processos). Cada um tem equipe própria, e o suporte que atende o usuário raramente é quem resolve o erro de dentro do sistema. A habilidade principal é **separar** o problema de acesso (seu) do problema da aplicação (da equipe dona do sistema) e escalar com evidências.\n\nEsse método vale para qualquer sistema que você encontrar, não só esses três.',
+    fundamentos:
+      '**Camadas de um acesso a sistema**\n\n1. **Dispositivo:** o computador liga, tem rede e hora certa?\n2. **Rede/VPN:** alcança o endereço do sistema? (`Test-NetConnection servidor -Port 443`)\n3. **Cliente/Navegador:** versão compatível, cache, certificados, plugin ou Citrix.\n4. **Identidade:** conta ativa, senha, MFA, grupos corretos.\n5. **Permissão no sistema:** perfil/papel dentro da aplicação (dono do sistema controla).\n6. **Aplicação/Servidor:** erro interno, janela de manutenção, lentidão do banco.\n\n**Regra:** resolva de baixo para cima até onde o seu poder alcança. Se 1 a 4 estão corretos, o problema está em 5 ou 6: **escale à equipe do sistema**.\n\n**O que levar ao escalonamento:** nome do sistema e do módulo, usuário, horário, mensagem de erro exata (com print), o que já foi testado e se outros usuários são afetados.\n\n**Acesso remoto ao usuário (ex.: Trauma Zer0 / Splashtop):** use somente com **consentimento** do usuário e registro no chamado, nunca peça senha. Ao acessar, evite abrir dados pessoais ou de outros setores.',
+    casos:
+      '**Caso 1 — "ERP não abre".**\nTesta a rede: o servidor responde na porta correta. Testa a identidade: conta ativa e sem bloqueio. Outro usuário da mesma unidade abre normalmente. Conclusão: provável perfil do usuário no sistema. Você escala à equipe do ERP com os testes.\n\n**Caso 2 — erro "sem permissão" no SRP.**\nLogin funciona, mas o módulo some. É perfil de acesso dentro do sistema. Abre-se requisição ao dono do sistema com a aprovação do gestor; você não tem como (nem deve) ajustar isso.\n\n**Caso 3 — sistema lento só às 17h.**\nO padrão de horário e o fato de vários usuários terem o problema apontam para o servidor/banco em fechamento. Você registra horários e telas e escala ao time de sistemas, sem tentar "otimizar" os computadores.',
+  },
 });

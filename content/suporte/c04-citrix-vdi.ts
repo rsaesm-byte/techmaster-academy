@@ -179,4 +179,12 @@ export const sd14 = montar({
     ],
     profissional: 'Citrix e VDI dependem de rede, identidade e servidor funcionando juntos.',
   },
+  extra: {
+    contexto:
+      'Citrix e VDI entregam um Windows ou um aplicativo "de dentro do servidor" ao usuário, que o acessa por qualquer computador. Muitos sistemas críticos da empresa são acessados assim. O problema do usuário pode estar no computador dele, na rede, no cliente Citrix ou no servidor — e cada um tem uma solução diferente.',
+    fundamentos:
+      '**Como funciona**\n\n- Na VDI/Citrix, o aplicativo **roda no servidor**. O computador do usuário só recebe **imagem, som e envia teclado e mouse** por um protocolo (HDX/ICA).\n- **Componentes:** o *Workspace app* (cliente no PC), o *StoreFront/Gateway* (porta de entrada), os *Delivery Controllers* (decidem onde abrir a sessão) e os *VDAs* (as máquinas/servidores que executam as sessões).\n- **Sessão:** pode estar **ativa**, **desconectada** (aberta no servidor, sem tela) ou **travada**.\n\n**Problemas e causas típicas**\n1. **Não abre o aplicativo:** cliente desatualizado, credencial errada, VDA indisponível.\n2. **Lentidão:** latência de rede (Wi-Fi ruim, VPN), servidor com pouca memória/CPU.\n3. **Impressão ou USB não aparece:** redirecionamento por política.\n4. **Sessão presa:** o administrador pode **fazer logoff** ou **redefinir** a sessão.\n\n**Teste rápido:** se o computador abre sites normalmente mas a sessão Citrix trava, a rede geral está ok; se a Citrix só trava para um usuário, é sessão/perfil dele; se trava para todos, é servidor.',
+    casos:
+      '**Caso 1 — usuário não consegue abrir o aplicativo.**\nVocê confirma que o Workspace app está atualizado e que o login funciona no portal. A sessão antiga está **desconectada** e travada. O administrador encerra essa sessão e o usuário reabre o aplicativo normalmente.\n\n**Caso 2 — Citrix lenta só em casa.**\nRede doméstica com Wi-Fi instável e VPN. Peça para testar via cabo e fechar downloads pesados; compare com o escritório antes de acionar o servidor.\n\n**Caso 3 — impressora local não aparece na sessão.**\nO redirecionamento de impressoras depende da política da sessão e do driver no servidor. Você abre o chamado para o time responsável, com nome da impressora e modelo, em vez de reinstalar driver no PC.',
+  },
 });

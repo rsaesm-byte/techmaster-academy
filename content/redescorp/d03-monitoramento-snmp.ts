@@ -165,4 +165,12 @@ export const rc18 = montar({
     disciplinas: ['Operações: NOC.', 'Redes: métricas.', 'Servidores: monitoramento.'],
     profissional: 'Monitorar é prevenir.',
   },
+  extra: {
+    contexto:
+      'Em vez de esperar o usuário reclamar, o monitoramento mostra o problema antes: link saturado, switch fora do ar, disco enchendo. Como alguém do suporte, você receberá e interpretará **alertas**. Saber a diferença entre alerta útil e ruído é o que separa uma equipe proativa de uma que vive apagando incêndio.',
+    fundamentos:
+      '**O que é monitorado e como**\n\n- **SNMP:** protocolo que consulta equipamentos (switches, roteadores, nobreaks) sobre estado, tráfego, erros, temperatura. **Use v3** (autenticado e criptografado); v1/v2c enviam texto simples.\n- **Syslog:** equipamentos enviam mensagens de eventos a um servidor central.\n- **Flow (NetFlow/sFlow):** mostra **quem** consome banda (origem, destino, aplicação).\n- **Ping/portas:** disponibilidade do equipamento ou serviço.\n- **Monitor sintético:** testa a experiência (ex.: abrir o ERP a cada 5 minutos).\n\n**Métricas essenciais:** disponibilidade, **latência**, **perda**, **utilização** de link, erros de interface, CPU/memória/temperatura.\n\n**Alertas bons**\n- **Acionáveis:** dizem o que fazer e a quem.\n- **Com limiar e duração:** "utilização > 90% por 10 min", não "pico de 1 segundo".\n- **Com severidade** (informação, aviso, crítico) e **dono**.\n- **Sem repetição:** agrupam alertas e suprimem os dependentes (se o switch caiu, não avise de 40 PCs).\n\n**Linha de base (baseline):** o normal da rede. Sem ele, não se sabe se 70% de uso é problema ou rotina.',
+    casos:
+      '**Caso 1 — alerta de link saturado.**\nUtilização do link da filial em 95% às 10h. O Flow mostra backup noturno rodando fora do horário e consumindo a banda. A janela é ajustada.\n\n**Caso 2 — "tempestade" de alertas.**\nUm switch de núcleo cai e geram-se 80 alertas de dispositivos. Com dependência configurada, só o do switch é exibido, e a causa fica clara.\n\n**Caso 3 — perda detectada antes da reclamação.**\nMonitor sintético mostra tempo de resposta do ERP aumentando há 20 minutos; a equipe age antes de chegarem chamados.',
+  },
 });

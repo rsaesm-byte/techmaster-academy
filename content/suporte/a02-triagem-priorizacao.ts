@@ -181,4 +181,12 @@ export const sd02 = montar({
     ],
     profissional: 'Triagem correta reduz retrabalho e protege o SLA.',
   },
+  extra: {
+    contexto:
+      'Em um service desk grande, o que mais atrasa o atendimento não é a dificuldade técnica, e sim o chamado **parar na fila errada**. Cada vez que ele é reencaminhado, o SLA continua correndo e o usuário continua parado.\n\nTriagem é a habilidade de, em poucos minutos, entender o que o usuário realmente precisa, medir a gravidade e mandar para quem resolve. Quem domina isso vira referência na equipe.',
+    fundamentos:
+      '**Triagem em 4 perguntas**\n\n1. **O que parou?** Serviço, sistema ou equipamento? (Ex.: "e-mail", "ERP", "notebook".)\n2. **Quem é afetado?** Só um usuário, um setor, uma unidade ou todos? Isso define o impacto.\n3. **Desde quando e o que mudou?** Atualização, troca de senha, mudança de rede, férias do usuário.\n4. **Existe contorno?** Se há alternativa temporária, a urgência cai, mas o chamado continua válido.\n\n**Matriz de prioridade (exemplo):**\n\n- **Muitos usuários:** urgência alta = P1; média = P2; baixa = P3.\n- **Um setor:** urgência alta = P2; média ou baixa = P3.\n- **Um usuário:** urgência alta = P3; média ou baixa = P4.\n\n**Direcionamento:** a categoria escolhida liga o chamado à fila certa. "Impressora" vai para a fila de periféricos; "acesso ao ERP" vai para a equipe de sistemas; "VPN" para redes. Um chamado **mal direcionado** é cobrado de duas equipes: a que recebeu errado e a que deveria ter recebido.',
+    casos:
+      '**Caso 1 — "A internet caiu".**\nFrase vaga. Você pergunta: só no seu computador ou em todos do andar? Wi-Fi ou cabo? Os sites internos abrem? Resposta: "só o meu notebook, no Wi-Fi". Impacto: 1 usuário, prioridade P4, fila de suporte local. Se a resposta fosse "todo o andar", seria P1/P2 na fila de redes.\n\n**Caso 2 — "ERP lento".**\nVocê descobre que só acontece às 17h, no fechamento do mês, para o Financeiro inteiro. Impacto: um setor, urgência alta no fim do mês. Em vez de tratar como lentidão do PC, você manda para a equipe de sistemas/banco de dados, com horário, usuários e telas afetadas.\n\n**Caso 3 — chamado mal direcionado.**\nUm pedido de "instalar o Visio" caiu na fila de redes porque o usuário escolheu a categoria errada. Você o reclassifica como Requisição > Software e o envia à fila certa, anotando no chamado o motivo, para a equipe de redes não perder tempo.',
+  },
 });

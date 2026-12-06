@@ -159,4 +159,12 @@ export const rc09 = montar({
     disciplinas: ['Redes: serviços.', 'Servidores: DHCP.', 'Segurança: snooping.'],
     profissional: 'DHCP bem planejado evita muitos chamados.',
   },
+  extra: {
+    contexto:
+      'DHCP entrega IP, máscara, gateway e DNS automaticamente. Quando ele falha, o usuário fica sem rede mesmo com cabo perfeito. Quase todo chamado de "IP 169.254" ou "conflito de IP" passa por aqui, e entender escopo, reserva e concessão evita muita dor de cabeça.',
+    fundamentos:
+      '**Como o DHCP funciona (D-O-R-A)**\n\n1. **Discover:** o cliente grita (broadcast) "preciso de um IP".\n2. **Offer:** o servidor oferece um endereço do **escopo**.\n3. **Request:** o cliente pede aquele endereço.\n4. **Acknowledge:** o servidor confirma e dá a **concessão (lease)** por um tempo.\n\n**Conceitos**\n- **Escopo:** faixa de IPs distribuídos (ex.: 10.20.30.50–10.20.30.250), com máscara, gateway e DNS.\n- **Concessão (lease):** tempo de uso; o cliente renova na metade.\n- **Reserva:** IP fixo atrelado ao MAC (impressoras, servidores).\n- **Exclusões:** endereços que o DHCP não deve distribuir.\n- **DHCP Relay (IP Helper):** encaminha pedidos entre VLANs/sub-redes, já que broadcast não atravessa roteadores.\n\n**Problemas típicos**\n1. **Escopo esgotado:** acabaram os IPs (muitos dispositivos ou leases longas).\n2. **Servidor DHCP indisponível ou sem relay** para aquela VLAN.\n3. **Dois DHCPs na rede ("rogue DHCP")**, como um roteador doméstico ligado por engano: usuários pegam IP errado.\n4. **IP fixo dentro do escopo:** gera conflito.\n\n**Ferramentas:** `ipconfig /release` + `/renew`, `ipconfig /all` (mostra o servidor DHCP que respondeu).',
+    casos:
+      '**Caso 1 — vários usuários com 169.254.x.x.**\nTodos da mesma VLAN. O escopo está 100% usado. Você reduz o tempo de concessão, libera concessões antigas e amplia a faixa.\n\n**Caso 2 — usuário com gateway estranho (192.168.0.1).**\n`ipconfig /all` mostra DHCP server = 192.168.0.1: alguém ligou um roteador doméstico na tomada. Localiza-se a porta, desliga-se o aparelho e ativa-se **DHCP Snooping**.\n\n**Caso 3 — impressora muda de IP.**\nEla pegava IP dinâmico e os usuários perderam a conexão. Cria-se uma **reserva** pelo MAC e o endereço fica estável.',
+  },
 });

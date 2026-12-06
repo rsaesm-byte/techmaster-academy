@@ -165,4 +165,12 @@ export const rc16 = montar({
     disciplinas: ['Redes: modelos.', 'Diagnóstico: método.', 'Segurança: análise de falhas.'],
     profissional: 'O modelo OSI organiza o raciocínio do diagnóstico.',
   },
+  extra: {
+    contexto:
+      'Quando a rede falha, o difícil não é saber comandos, é saber **por onde começar**. O modelo OSI divide a comunicação em 7 camadas. Usá-lo como roteiro (de baixo para cima ou de cima para baixo) transforma um problema vago em uma sequência de testes.',
+    fundamentos:
+      '**As camadas e o que testar em cada uma**\n\n1. **Física:** cabo, luz do link, energia, fibra. Teste: link up? troca de cabo.\n2. **Enlace (Ethernet/Wi-Fi/VLAN):** MAC, switch, VLAN, 802.1X. Teste: porta, VLAN, tabela MAC.\n3. **Rede (IP):** endereço, máscara, gateway, rota. Teste: `ipconfig`, `ping` ao gateway, `tracert`.\n4. **Transporte (TCP/UDP):** portas e conexões. Teste: `Test-NetConnection -Port`, `netstat`.\n5. **Sessão/6. Apresentação:** sessões, criptografia (TLS), certificados. Teste: certificado válido, hora correta.\n7. **Aplicação:** o serviço em si (HTTP, SMTP, DNS, ERP). Teste: nslookup, abrir a aplicação, logs.\n\n**Dois jeitos de percorrer**\n- **De baixo para cima:** começa pelo cabo; ótimo quando "nada funciona".\n- **De cima para baixo:** começa pela aplicação; bom quando só um sistema falha.\n- **Dividir ao meio:** testa a camada 3 (ping) para saber se o problema está abaixo ou acima.\n\n**Regra de ouro:** o **primeiro teste que falha** indica a camada; corrija e retorne a testar as de cima.\n\n**Sintoma → camada provável:** sem link = 1; IP 169.254 = 2/3 (DHCP); ping IP ok e nome falha = 7 (DNS); ping ok e porta fechada = 4 (firewall/serviço); certificado inválido = 5/6.',
+    casos:
+      '**Caso 1 — "o sistema não abre".**\nPing ao servidor: responde (camadas 1–3 ok). `Test-NetConnection -Port 443`: falha (camada 4). Firewall ou serviço parado. Você leva isso ao time responsável, com o teste que falhou.\n\n**Caso 2 — "internet lenta".**\nPing ao gateway: 2 ms; para 8.8.8.8: 300 ms. O problema está **depois** do gateway, no link de saída. Não é cabo nem Wi-Fi do usuário.\n\n**Caso 3 — "site mostra aviso de segurança".**\nCamada 5/6: certificado expirado ou hora do computador errada. Corrigir hora/certificado, não a rede.',
+  },
 });

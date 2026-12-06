@@ -180,4 +180,12 @@ export const sd18 = montar({
     disciplinas: ['Redes: modelo OSI.', 'Segurança: proxy e VPN.', 'Servidores: DHCP e DNS.'],
     profissional: 'O diagnóstico por camadas é universal.',
   },
+  extra: {
+    contexto:
+      'Quando o usuário diz "sem internet", pode ser Wi-Fi, cabo, DHCP, DNS, proxy, VPN, o site ou até o navegador. Testar em camadas, de baixo para cima, descobre onde está o problema em 2 minutos e permite escalar para a equipe certa com evidências.',
+    fundamentos:
+      '**Camadas e o teste de cada uma**\n\n1. **Física/Link:** ícone de rede, cabo, Wi-Fi conectado? (`ipconfig` mostra se há adaptador conectado.)\n2. **IP:** recebeu endereço? `ipconfig /all`. Endereço **169.254.x.x** significa que **não recebeu DHCP**.\n3. **Gateway:** `ping` no gateway padrão. Se responde, a rede local está ok.\n4. **Internet por IP:** `ping 8.8.8.8` (ou o IP permitido pela empresa). Se responde, a saída existe.\n5. **DNS:** `nslookup nome-do-site`. Se o IP funciona e o nome não, é DNS.\n6. **Aplicação/Proxy:** o navegador usa proxy corporativo? Outros sites abrem?\n7. **VPN:** testar com e sem VPN, se permitido.\n\n**Regra:** o **primeiro teste que falha** mostra a camada com problema. Teste a seguinte só depois que a anterior passa.\n\n**Comandos úteis:** `ipconfig /release` e `/renew` (renovar IP), `ipconfig /flushdns` (limpar cache DNS), `tracert destino` (por onde passa), `Test-NetConnection servidor -Port 443` (porta aberta?).',
+    casos:
+      '**Caso 1 — IP 169.254.x.x.**\nSem DHCP. Teste outro cabo/porta; se continua, a porta pode estar em VLAN errada ou o servidor DHCP está sem endereços. Escale à rede com a evidência (porta, tomada, horário).\n\n**Caso 2 — pinga IP, mas site não abre.**\n`ping 8.8.8.8` responde e `nslookup` falha: DNS. Verifique o DNS configurado (deve ser o corporativo) e use `ipconfig /flushdns`.\n\n**Caso 3 — um site específico não abre.**\nOutros sites funcionam. Pode ser o site fora do ar, bloqueio de categoria no proxy/firewall ou certificado. Teste em outro computador/rede; se for bloqueio, a decisão é da equipe de segurança, não sua.',
+  },
 });

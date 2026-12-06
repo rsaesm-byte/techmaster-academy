@@ -171,4 +171,12 @@ export const sv01 = montar({
     disciplinas: ['Servidores: Windows Server.', 'Segurança: hardening.', 'Automação: PowerShell.'],
     profissional: 'Entender funções é o primeiro passo para operar servidores.',
   },
+  extra: {
+    contexto:
+      'Quase todo serviço de uma empresa roda em servidores: autenticação, arquivos, impressão, DNS, DHCP, aplicações. O Windows Server é o sistema mais comum nessas funções. Entender o que cada **função** faz explica por que um servidor parado derruba tantas coisas ao mesmo tempo.',
+    fundamentos:
+      '**Funções (roles) e recursos (features)**\n\nUm servidor é "especializado" ao instalar funções:\n- **AD DS:** controlador de domínio (contas, grupos, políticas).\n- **DNS e DHCP:** nomes e endereços.\n- **Servidor de arquivos:** compartilhamentos e permissões.\n- **Servidor de impressão.**\n- **IIS:** servidor web.\n- **Hyper-V:** virtualização.\n- **ADCS:** certificados.\n\n**Ferramentas de administração**\n- **Gerenciador do Servidor (Server Manager):** instala funções, vê alertas e serviços.\n- **MMC e snap-ins:** consoles específicos (dsa.msc, dnsmgmt.msc, gpmc.msc).\n- **PowerShell e Windows Admin Center:** administração em escala e remota.\n- **Server Core:** instalação **sem interface gráfica**, menor superfície de ataque e menos atualizações.\n\n**Boas práticas**\n1. **Uma função principal por servidor** quando possível (isolar falhas).\n2. **Nunca administre logado como administrador em estações comuns;** use contas administrativas separadas e acesso remoto controlado.\n3. **Atualizações** em janela de manutenção, com backup/snapshot prévio.\n4. **Registro de eventos** (Visualizador de Eventos) como primeira fonte de diagnóstico.\n\n**Serviços e dependências:** um serviço pode depender de outros; se um falha ao iniciar, olhe a aba *Dependências* e o log do sistema.',
+    casos:
+      '**Caso 1 — usuários sem login em uma unidade.**\nO controlador de domínio da unidade está desligado. No Server Manager do site, o serviço NTDS e o DNS não iniciaram após falta de energia. Reiniciar os serviços e checar o disco resolve; o evento do sistema mostrava o motivo.\n\n**Caso 2 — servidor lento depois da atualização.**\nReinicio pendente após patch; serviço de atualização consumindo CPU. Aguarda-se a conclusão e reinicia-se na janela.\n\n**Caso 3 — administração remota segura.**\nEm vez de conectar por RDP em todos, você usa `Enter-PSSession srv01` com sua conta administrativa e registra o que foi feito no chamado.',
+  },
 });

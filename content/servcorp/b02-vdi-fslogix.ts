@@ -160,4 +160,12 @@ export const sv07 = montar({
     disciplinas: ['Servidores: VDI.', 'Redes: latência.', 'Armazenamento: IOPS.'],
     profissional: 'A infraestrutura do VDI explica o comportamento percebido pelo usuário.',
   },
+  extra: {
+    contexto:
+      'Quando o usuário abre um desktop virtual (VDI) ou aplicativo publicado (Citrix), o **perfil** dele precisa "seguir" para qualquer servidor. Perfis mal gerenciados causam logon demorado, configurações perdidas e arquivos sumidos. O FSLogix resolve isso e é muito usado em ambientes Citrix e Azure.',
+    fundamentos:
+      '**O problema dos perfis**\n\nO perfil do usuário (configurações, Outlook, cache, desktop) fica em `C:\\Users\\usuario`. Em ambientes com muitos servidores, é preciso que ele **acompanhe** o usuário. Perfis móveis antigos copiavam tudo no logon e no logoff, lento.\n\n**FSLogix**\n- Armazena o perfil em um **arquivo VHD(X)** num compartilhamento de rede.\n- No logon, o VHD é **montado** (não copiado) e o Windows vê o perfil como local: logon rápido.\n- Contém **Profile Container** (perfil) e **Office Container** (dados do Outlook/Teams).\n\n**Pontos de atenção**\n1. **Contêiner bloqueado:** se a sessão anterior não fechou direito, o VHD pode estar "em uso" e o usuário cai em perfil temporário.\n2. **Tamanho do VHD:** cresce com cache; defina limite e limpeza.\n3. **Armazenamento:** desempenho (latência) do servidor de arquivos afeta o logon.\n4. **Perfil temporário:** aviso "você foi conectado com um perfil temporário"; mudanças se perdem no logoff.\n\n**Citrix:** cada sessão roda em um VDA; **sessões desconectadas** consomem recursos, e políticas de tempo limite as encerram.\n\n**Diagnóstico:** logs do FSLogix (`C:\\ProgramData\\FSLogix\\Logs`), eventos de aplicativo, e verificar se o VHD está montado por outra sessão.',
+    casos:
+      '**Caso 1 — usuário com "perfil temporário" no Citrix.**\nO VHD do perfil estava montado em uma sessão antiga travada. O administrador encerra a sessão, libera o VHD e o usuário entra normalmente com os dados.\n\n**Caso 2 — logon demora 3 minutos.**\nO VHD do perfil tem 30 GB por cache do Teams. Aplicar exclusões/limpeza e limite de tamanho reduz para segundos.\n\n**Caso 3 — configurações do Outlook somem.**\nSem Office Container, o cache do Outlook era refeito a cada sessão. Habilitar o contêiner do Office mantém o cache.',
+  },
 });

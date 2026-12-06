@@ -174,4 +174,12 @@ export const rc08 = montar({
     disciplinas: ['Redes: roteamento.', 'Operações: NOC e operadoras.', 'Segurança: VPN.'],
     profissional: 'Entender rotas ajuda a achar onde o caminho quebra.',
   },
+  extra: {
+    contexto:
+      'Roteamento é o que leva seus dados de uma rede para outra: da mesa para o servidor, da filial para a matriz, da empresa para a internet. A WAN conecta unidades distantes. Quando uma filial "perde o ERP", entender rotas e links ajuda a dizer se é problema local, do link ou do destino.',
+    fundamentos:
+      '**Roteamento em poucas ideias**\n\n- Um **roteador** (ou switch L3 ou firewall) mantém uma **tabela de rotas**: "para a rede X, envie por Y".\n- **Gateway padrão (0.0.0.0/0):** destino de tudo que não tem rota específica.\n- **Rotas estáticas:** configuradas à mão. **Dinâmicas** (OSPF, BGP): aprendidas automaticamente e se adaptam a falhas.\n- **Métrica/preferência:** entre várias rotas, escolhe-se a melhor.\n\n**WAN (rede de longa distância)**\n- **MPLS/Link dedicado:** contratado da operadora, previsível, caro.\n- **Internet + VPN:** mais barato, depende da qualidade da internet.\n- **SD-WAN:** gerencia vários links (MPLS, internet, 4G) de forma central e escolhe o melhor caminho por aplicação (ex.: voz por um link, backup por outro).\n\n**Diagnóstico**\n- `tracert destino`: mostra cada salto. O ponto onde para/demora indica onde olhar.\n- `ping` com tempo alto ou perda aponta para o link.\n- Latência, jitter e perda importam para voz e ERP.\n\n**Pergunta-chave:** o problema é de **todas as filiais** (matriz/destino), **de uma filial** (link) ou de **um usuário** (local)?',
+    casos:
+      '**Caso 1 — filial sem acesso ao ERP, mas com internet.**\n`tracert` para o servidor do ERP para no primeiro salto além da filial: o link WAN dedicado caiu. O SD-WAN deveria usar o backup; você aciona a rede e a operadora com o circuito e o horário.\n\n**Caso 2 — ERP lento só na filial B.**\nPing à matriz mostra 150 ms e 5% de perda, enquanto a filial A tem 20 ms. O link da B está degradado; abre-se chamado na operadora com os números.\n\n**Caso 3 — rota errada após mudança.**\nNova rede criada na matriz não está anunciada para filiais; elas não a alcançam. Corrige-se a rota (estática ou via OSPF).',
+  },
 });

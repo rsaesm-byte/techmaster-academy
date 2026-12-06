@@ -174,4 +174,12 @@ export const sd05 = montar({
     ],
     profissional: 'Esses comandos resolvem a maior parte dos diagnósticos do dia a dia.',
   },
+  extra: {
+    contexto:
+      'Muitos problemas de Windows se resolvem em 2 minutos se você souber onde olhar: gerenciador de tarefas, visualizador de eventos, serviços, configurações de rede. Sem essas ferramentas, o técnico depende de "reiniciar e torcer".\n\nElas também dão evidências para escalar: um print do evento de erro vale mais que "o PC está estranho".',
+    fundamentos:
+      '**As ferramentas e o que cada uma revela**\n\n- **Gerenciador de Tarefas (Ctrl+Shift+Esc):** quem consome CPU, memória, disco e rede agora. Aba *Inicializar* mostra o que abre com o Windows.\n- **Visualizador de Eventos (eventvwr):** registro do que aconteceu, com data e causa. Em *Logs do Windows > Sistema/Aplicativo*, procure por **Erro** e **Crítico** no horário do problema.\n- **Serviços (services.msc):** se um serviço essencial (ex.: Spooler de impressão) está parado, reinicie e veja o resultado.\n- **Gerenciador de Dispositivos (devmgmt.msc):** driver com triângulo amarelo indica problema.\n- **Prompt/PowerShell:** `ipconfig /all` (rede), `ping` (alcance), `sfc /scannow` (reparar arquivos do sistema), `gpupdate /force` (política de grupo), `whoami` (quem está logado).\n- **Monitor de Confiabilidade (perfmon /rel):** linha do tempo de falhas.\n\n**Ordem prática:** sintoma > horário exato > evento do sistema > serviço envolvido > driver > rede.',
+    casos:
+      '**Caso 1 — PC lento de manhã.**\nGerenciador de Tarefas: disco a 100%. Quem consome? Um processo de atualização/antivírus rodando varredura. Aguardar ou agendar fora do horário; não é defeito do equipamento.\n\n**Caso 2 — impressora não imprime.**\n`services.msc`: Spooler de Impressão parado. Você inicia o serviço, limpa a fila e a impressão volta. Sem olhar o serviço, você poderia reinstalar o driver à toa.\n\n**Caso 3 — tela azul ocasional.**\nVisualizador de Eventos, no horário da falha: erro crítico "Kernel-Power" após queda de energia, ou driver de vídeo. Você anota o código do erro e o horário para escalar ao N2 com evidência, em vez de apenas relatar "deu tela azul".',
+  },
 });

@@ -188,4 +188,12 @@ export const sv05 = montar({
     ],
     profissional: 'PowerShell transforma tarefas repetitivas em relatórios e automações.',
   },
+  extra: {
+    contexto:
+      'PowerShell transforma tarefas repetitivas em segundos: criar 50 contas, achar contas bloqueadas, reiniciar serviço em 20 servidores, extrair relatórios. Para quem quer crescer na TI, é a ferramenta que separa "resolver chamados" de "automatizar o problema".',
+    fundamentos:
+      "**Ideias-chave do PowerShell**\n\n- **Cmdlets** no formato **Verbo-Substantivo:** `Get-Service`, `Restart-Service`, `Get-ADUser`.\n- **Objetos, não texto:** cada comando devolve objetos com propriedades; o **pipeline (`|`)** passa objetos ao próximo comando.\n- **Descoberta:** `Get-Help cmdlet -Examples`, `Get-Command *service*`, `Get-Member`.\n\n**Padrões de uso**\n`Get-Service | Where-Object Status -eq 'Stopped' | Select-Object Name, Status`\n`Get-ADUser -Filter 'Enabled -eq $false' | Select-Object Name, SamAccountName`\n- **Filtrar cedo:** use `-Filter` do próprio cmdlet em vez de buscar tudo e filtrar depois.\n- **`-WhatIf` e `-Confirm`:** simulam ou pedem confirmação antes de uma ação destrutiva.\n- **`Export-Csv`:** gera relatórios.\n- **Remoto:** `Invoke-Command -ComputerName srv01,srv02 { ... }`.\n\n**Segurança**\n- **Execution Policy** controla scripts, mas **não é barreira de segurança**.\n- Nunca grave senhas em scripts; use cofres/credenciais seguras.\n- **Registre (log)** o que o script faz e teste em ambiente controlado.\n\n**Boas práticas:** nomes claros, comentários, tratamento de erro (`try/catch`), um script faz **uma coisa** bem.",
+    casos:
+      "**Caso 1 — achar contas bloqueadas.**\n`Search-ADAccount -LockedOut | Select Name,LastLogonDate` lista bloqueadas em segundos; antes eram 10 minutos clicando.\n\n**Caso 2 — reiniciar serviço em vários servidores.**\n`Invoke-Command -ComputerName srv01,srv02,srv03 { Restart-Service Spooler }` com `-WhatIf` antes para conferir o alvo.\n\n**Caso 3 — relatório de espaço em disco.**\n`Get-PSDrive -PSProvider FileSystem | Select Name, @{n='LivreGB';e={[math]::Round($_.Free/1GB,1)}}` e exporta para CSV para o chefe.",
+  },
 });

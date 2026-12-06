@@ -172,4 +172,12 @@ export const rc20 = montar({
     ],
     profissional: 'O runbook é o resultado prático de todo o curso.',
   },
+  extra: {
+    contexto:
+      'O runbook é o "manual de emergência" da rede: o que fazer, em que ordem e quem acionar quando algo falha. Em um incidente, o estresse faz esquecer passos básicos; um bom runbook torna a resposta calma, rápida e repetível, até para quem acabou de chegar à equipe.',
+    fundamentos:
+      '**Estrutura de um runbook de incidente de rede**\n\n1. **Gatilho:** como identificar (alerta, sintoma, quantidade de usuários).\n2. **Impacto e severidade:** quem e o que para, prioridade e SLA.\n3. **Triagem rápida (5 min):** quantos afetados? um local ou vários? mudou algo recentemente?\n4. **Diagnóstico por camadas:** física > enlace > IP > transporte > aplicação, com **comandos e resultados esperados**.\n5. **Contenção/contorno:** reiniciar, trocar para link de backup, isolar a porta/loop.\n6. **Escalonamento:** quando e para quem (rede N3, operadora, segurança), com contatos e horários.\n7. **Comunicação:** mensagens padrão para usuários e gestores em cada fase.\n8. **Resolução e validação:** testes que confirmam o serviço voltou.\n9. **Pós-incidente:** linha do tempo, causa raiz, ações para evitar recorrência.\n\n**Boas práticas**\n- Frases curtas, passos numerados, comandos copiáveis.\n- **Um dono** por incidente (comandante) e outro para comunicação.\n- Registrar horários de cada ação.\n- Revisar o runbook após cada uso.',
+    casos:
+      '**Caso 1 — "queda de link da filial" (resumo do runbook).**\nGatilho: monitor perde a filial. Triagem: só ela? sim. Camadas: roteador da filial acessível? não. Operadora: abre chamado. Contorno: ativar 4G. Comunicação: avisar o gestor da filial. Validação: ERP abre. Pós: causa e prazo da operadora.\n\n**Caso 2 — loop na rede.**\nSintomas: tudo lento, CPU alta no switch. Runbook manda identificar a porta com maior tráfego de broadcast, desabilitá-la e investigar o cabo ligado errado.\n\n**Caso 3 — melhoria contínua.**\nNo pós-incidente descobre-se que o contato da operadora estava desatualizado; o runbook é corrigido para a próxima vez.',
+  },
 });

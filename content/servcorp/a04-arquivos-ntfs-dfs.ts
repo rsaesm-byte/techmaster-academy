@@ -170,4 +170,12 @@ export const sv04 = montar({
     disciplinas: ['Servidores: arquivos.', 'Segurança: permissões.', 'Backup: restauração.'],
     profissional: 'Permissões de arquivos geram muitos chamados.',
   },
+  extra: {
+    contexto:
+      'Arquivos compartilhados são o coração do dia a dia: planilhas, documentos, pastas de setor. Os chamados mais comuns são "não tenho acesso", "apagaram minha pasta" e "está lento". Entender como **permissão de compartilhamento** e **NTFS** se combinam e o que é o **DFS** resolve a maioria deles.',
+    fundamentos:
+      '**Duas camadas de permissão**\n\n1. **Compartilhamento (share):** controla o acesso **pela rede** à pasta.\n2. **NTFS (segurança):** controla acesso ao arquivo/pasta **no disco**.\n\n**Vale a mais restritiva das duas.** Boa prática: share liberado a *Usuários autenticados* (ou *Todos*, com NTFS controlando) e controle detalhado por **NTFS**.\n\n**Níveis NTFS:** Leitura, Leitura e execução, Modificar, Controle total. Permissões são **herdadas** das pastas acima; "Negar" **vence** "Permitir".\n\n**Modelo de grupos (AGDLP):** Contas > Grupos globais (por função) > Grupos locais de domínio (por recurso) > Permissões. Facilita desligar/trocar pessoas: mexe-se no grupo.\n\n**DFS (Distributed File System)**\n- **DFS Namespaces:** caminho único e amigável (`\\\\empresa\\setores`) que aponta para vários servidores.\n- **DFS Replication:** mantém cópias entre sites.\n\n**Outros recursos úteis**\n- **Cópias de sombra / Versões anteriores:** recuperar arquivo apagado ou alterado.\n- **Cotas e filtros de arquivo (FSRM).**\n- **Auditoria:** quem acessou/apagou.\n\n**Para ver a permissão efetiva:** aba *Segurança > Avançado > Acesso Efetivo*.',
+    casos:
+      '**Caso 1 — "apaguei sem querer".**\nEm Propriedades da pasta, *Versões anteriores* mostra o estado de ontem; restaura-se o arquivo sem acionar o backup completo.\n\n**Caso 2 — acesso negado apesar de estar no grupo.**\nO usuário foi adicionado ao grupo, mas a sessão atual ainda não o recebeu. Logoff/logon atualiza o token. Se mesmo assim falha, há um "Negar" herdado.\n\n**Caso 3 — pasta lenta em filial.**\nO DFS direciona para o servidor da matriz. Configurar réplica local e o site no AD faz o cliente usar o servidor mais próximo.',
+  },
 });

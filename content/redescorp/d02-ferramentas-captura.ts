@@ -173,4 +173,12 @@ export const rc17 = montar({
     ],
     profissional: 'A captura confirma o que as suspeitas indicam.',
   },
+  extra: {
+    contexto:
+      'Os comandos certos mostram em segundos o que o usuário não consegue explicar. `Test-NetConnection`, `netstat`, `tracert`, `nslookup` e a captura de pacotes são o seu "estetoscópio" da rede.',
+    fundamentos:
+      '**Ferramentas e o que respondem**\n\n- **`ping destino`:** o destino responde? Quanto demora? (ICMP pode estar bloqueado.)\n- **`tracert destino`:** por quais roteadores passa e onde para ou demora.\n- **`nslookup nome [dns]`:** o DNS resolve? Qual IP?\n- **`Test-NetConnection host -Port N`** (PowerShell): a **porta** responde? Mostra se TCP conectou.\n- **`netstat -ano`:** conexões ativas, portas ouvindo e o PID do processo. `tasklist /fi "pid eq 1234"` identifica o programa.\n- **`arp -a`:** associação IP–MAC na rede local (ajuda em conflitos).\n- **`ipconfig /all`:** IP, gateway, DNS, servidor DHCP.\n\n**Captura de pacotes (Wireshark)**\nMostra o que realmente trafega. Use com **filtros**: `ip.addr == 10.0.0.5`, `dns`, `tcp.port == 443`. Procure:\n- **SYN sem SYN-ACK:** destino não responde/firewall.\n- **TCP Reset (RST):** o servidor recusou.\n- **Retransmissões:** perda no caminho.\n- **DNS sem resposta:** DNS ruim.\n\n**Cuidado e ética:** pacotes podem conter dados pessoais. Capture só o necessário, com **autorização**, e armazene com segurança.',
+    casos:
+      '**Caso 1 — porta fechada.**\n`Test-NetConnection srv -Port 1433` retorna `TcpTestSucceeded: False`. O serviço de banco não está ouvindo ou há firewall. No servidor, `netstat -ano` confirma que a porta não está em escuta: o serviço está parado.\n\n**Caso 2 — lentidão por perda.**\nNo Wireshark, muitas retransmissões TCP entre PC e servidor. Troca-se o cabo/porta e as retransmissões somem.\n\n**Caso 3 — qual programa usa a porta?**\n`netstat -ano | findstr :8080` mostra PID 4321; `tasklist` revela que é um software de desenvolvimento ocupando a porta que a aplicação precisa.',
+  },
 });

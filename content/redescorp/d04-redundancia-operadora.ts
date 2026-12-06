@@ -176,4 +176,12 @@ export const rc19 = montar({
     disciplinas: ['Operações: continuidade.', 'Redes: links redundantes.', 'Governança: planos.'],
     profissional: 'Continuidade se constrói antes da falha.',
   },
+  extra: {
+    contexto:
+      'Rede cai: fibra rompida, equipamento queima, operadora com falha. Empresas que não podem parar planejam **redundância**: caminhos, equipamentos e links duplicados. Entender isso explica por que às vezes "caiu e voltou sozinho" e o que você escala quando a falha não se recupera.',
+    fundamentos:
+      '**Níveis de redundância**\n\n- **Link:** dois cabos/fibras entre equipamentos (LACP) ou duas operadoras.\n- **Equipamento:** dois switches/roteadores/firewalls (alta disponibilidade, HA).\n- **Caminho:** rotas alternativas (STP/RSTP, OSPF, BGP).\n- **Energia:** nobreak, gerador e duas fontes por equipamento.\n- **Site:** segundo data center/filial de contingência.\n\n**Protocolos de primeiro salto:** **HSRP/VRRP** deixam dois roteadores compartilhar um gateway virtual; se o principal cai, o outro assume.\n\n**Operadoras**\n- **SLA contratual:** disponibilidade (ex.: 99,5% por mês), prazo de reparo.\n- **Dois links de operadoras diferentes**, por rotas físicas distintas: mais proteção que dois links da mesma operadora no mesmo cabo.\n- **Ao abrir chamado:** circuito/ID, endereço, horário, evidências (ping, traceroute, luzes) e impacto. Peça o **protocolo**.\n\n**Conceitos:** **failover** (troca automática) e **failback** (volta ao principal), RTO e RPO em recuperação.\n\n**Teste:** redundância só vale se **testada**: simulações programadas de falha.',
+    casos:
+      '**Caso 1 — filial segue funcionando.**\nO link principal cai, o backup 4G assume automaticamente (SD-WAN). Os usuários notam só lentidão. A equipe abre chamado na operadora enquanto isso.\n\n**Caso 2 — redundância que não funcionou.**\nDois links "diferentes" passavam pelo mesmo duto e foram cortados juntos. Lição: verificar a **diversidade de rota**.\n\n**Caso 3 — abrir chamado na operadora.**\n"Circuito XYZ-123, filial Sorocaba, sem sinal desde 09:12; roteador com luz LOS vermelha; traceroute para no gateway da operadora; 40 usuários afetados." Esse pacote de informações acelera o atendimento.',
+  },
 });

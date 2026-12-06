@@ -161,4 +161,12 @@ export const sv13 = montar({
     disciplinas: ['Segurança: hardening.', 'Servidores: patches.', 'Operações: conformidade.'],
     profissional: 'Patches e baselines evitam a maioria dos ataques comuns.',
   },
+  extra: {
+    contexto:
+      'Muitos ataques exploram falhas **já corrigidas**, mas que a empresa não aplicou. Hardening (endurecer) e patches reduzem a superfície de ataque. Isso também explica por que a TI insiste em reiniciar e atualizar: é prevenção, não incômodo.',
+    fundamentos:
+      '**Hardening: fazer o sistema expor o mínimo**\n\n- Remover/desabilitar **serviços, portas e contas** desnecessários.\n- Senhas fortes e **LAPS** (senha de administrador local única e rotativa por máquina).\n- **Privilégio mínimo:** usuários sem direitos de administrador.\n- **Criptografia de disco** (BitLocker) e **firewall** ativo.\n- **Linhas de base (baselines):** CIS Benchmarks, Microsoft Security Baselines, aplicadas via GPO.\n- **Desabilitar protocolos antigos** (SMBv1, NTLMv1, TLS 1.0).\n\n**Gestão de patches**\n1. **Inventário:** saber o que existe e a versão.\n2. **Avaliação:** classificar a vulnerabilidade (**CVSS**) e a exposição.\n3. **Teste:** em grupo piloto antes de todos.\n4. **Implantação:** WSUS/SCCM/Intune, em janelas combinadas.\n5. **Verificação:** confirmar aplicação e tratar falhas.\n6. **Exceções documentadas** quando não for possível aplicar.\n\n**Prioridade:** vulnerabilidades **exploradas ativamente** e em sistemas expostos à internet primeiro.\n\n**Ciclo:** o "Patch Tuesday" da Microsoft (segunda terça do mês) é o marco mensal.\n\n**Para o suporte:** "atualização travada" geralmente exige reiniciar, liberar espaço, reparar o Windows Update; não desative as atualizações.',
+    casos:
+      '**Caso 1 — vulnerabilidade crítica divulgada.**\nInventário mostra 12 servidores afetados, 3 expostos à internet. Esses três recebem o patch em janela emergencial; os demais, no ciclo normal.\n\n**Caso 2 — patch causa falha em um aplicativo.**\nO grupo piloto detectou o problema antes de todos. A atualização é adiada para essas máquinas e o fornecedor é acionado, com exceção documentada.\n\n**Caso 3 — senha de administrador local igual em todos os PCs.**\nSe uma é roubada, o atacante alcança todos. Com LAPS, cada máquina tem senha própria que muda automaticamente.',
+  },
 });

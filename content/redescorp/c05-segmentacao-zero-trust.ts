@@ -170,4 +170,12 @@ export const rc15 = montar({
     disciplinas: ['Segurança: arquitetura.', 'Redes: zonas.', 'Governança: mudanças.'],
     profissional: 'A segmentação explica muitos bloqueios legítimos.',
   },
+  extra: {
+    contexto:
+      'Uma rede "plana", onde todo mundo alcança tudo, é frágil: um computador infectado pode alcançar o servidor financeiro. Segmentação divide a rede em zonas com regras entre elas, e **Zero Trust** leva a ideia além: ninguém é confiável só por estar "dentro". Isso muda como você entende bloqueios e pedidos de acesso.',
+    fundamentos:
+      '**Segmentação**\n\nSepara a rede em zonas (usuários, servidores, impressoras, visitantes, produção/OT, câmeras). O tráfego entre zonas passa por um **firewall**, onde se liberam **só os fluxos necessários**.\n\n**DMZ (zona desmilitarizada):** zona intermediária para servidores acessíveis de fora (site, e-mail). Se um deles é comprometido, o atacante não chega direto à rede interna.\n\n**Princípio do menor privilégio na rede:** negar por padrão e liberar por necessidade (origem, destino, porta, motivo).\n\n**Zero Trust ("nunca confie, sempre verifique")**\n- Toda solicitação é verificada: **identidade + dispositivo + contexto** (local, horário, risco).\n- Acesso por **aplicação**, não por rede inteira.\n- **Microssegmentação:** regras por carga/aplicação, mesmo dentro da mesma zona.\n- Monitoramento contínuo.\n\n**Impacto para o suporte**\n- "Não acesso X" frequentemente é uma regra **que não existe** (nunca foi liberada), não uma falha.\n- Pedidos de acesso devem trazer **origem, destino, porta, justificativa e aprovador**.\n- Visitantes ficam isolados e só alcançam a internet.',
+    casos:
+      '**Caso 1 — impressora de visitante.**\nUm fornecedor precisa imprimir. Em vez de colocá-lo na rede corporativa, usa-se uma impressora em zona de visitantes ou a impressão por portal; a segmentação é mantida.\n\n**Caso 2 — servidor de aplicação comprometido.**\nComo ele ficava em DMZ com regras restritas, o atacante não alcançou o banco de dados. O dano ficou contido.\n\n**Caso 3 — pedido de acesso bem feito.**\n"Liberar do notebook de Ana (10.20.5.33) para o servidor de relatórios (10.30.2.10), porta 443, para a análise mensal, aprovado por Carlos." Com isso a regra é criada com prazo e dono.',
+  },
 });

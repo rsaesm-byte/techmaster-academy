@@ -164,4 +164,12 @@ export const sv14 = montar({
     disciplinas: ['Segurança: detecção.', 'Servidores: logs.', 'Governança: LGPD.'],
     profissional: 'O suporte é fonte de sinais para a segurança.',
   },
+  extra: {
+    contexto:
+      'Antivírus clássico procurava "assinaturas". Hoje há **EDR** (que observa o comportamento nos equipamentos) e **SIEM** (que reúne e correlaciona logs de tudo). Como alguém do suporte, você verá alertas, abrirá casos e ajudará a decidir se uma atividade é normal ou suspeita.',
+    fundamentos:
+      '**EDR (Endpoint Detection and Response)**\n\nAgente nos computadores/servidores que registra processos, conexões e arquivos e detecta **comportamento suspeito** (ex.: Word abrindo PowerShell). Permite **isolar** o equipamento da rede, matar processos e coletar evidências.\n\n**SIEM (Security Information and Event Management)**\n\nCentraliza logs (AD, firewall, VPN, e-mail, EDR) e os **correlaciona** com regras, gerando alertas. Exemplo: 50 falhas de login seguidas de um sucesso, de um país incomum.\n\n**Eventos úteis do Windows**\n- **4624:** logon bem-sucedido. **4625:** falha de logon. **4740:** conta bloqueada.\n- **4720:** conta criada. **4728/4732:** adicionado a grupo. **1102:** log de auditoria apagado (suspeito).\n- **Tipo de logon:** 2 (local), 3 (rede), 10 (remoto/RDP).\n\n**Triagem de alerta**\n1. **O que disparou** e em qual ativo/usuário?\n2. **É esperado?** (manutenção, atividade conhecida)\n3. **Contexto:** horário, local, histórico.\n4. **Gravidade e escopo:** um equipamento ou vários?\n5. **Ação:** ignorar com justificativa, monitorar, isolar ou escalar para segurança.\n\n**Falso positivo/negativo:** o primeiro é alarme sem ameaça; o segundo é ameaça sem alarme, o mais perigoso. Registre decisões para melhorar as regras.',
+    casos:
+      '**Caso 1 — muitas falhas 4625 seguidas de 4624.**\nPadrão de força bruta bem-sucedida em uma conta. Ação: bloquear/resetar a conta, revogar sessões, abrir incidente e verificar atividade pós-login.\n\n**Caso 2 — alerta de EDR: Word executando PowerShell.**\nProvável macro maliciosa. O equipamento é **isolado** da rede, coleta-se evidência e o usuário é contatado. Só depois se decide limpar ou reinstalar.\n\n**Caso 3 — alerta que é rotina.**\nAtualização de software pelo time de TI dispara regra. Documenta-se e cria-se exceção específica, sem desativar a regra inteira.',
+  },
 });

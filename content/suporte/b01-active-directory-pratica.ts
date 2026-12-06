@@ -172,4 +172,12 @@ export const sd06 = montar({
     ],
     profissional: 'O AD é a base de quase todo atendimento corporativo.',
   },
+  extra: {
+    contexto:
+      'O Active Directory (AD) é o "cadastro central" da empresa: quase tudo que o usuário faz (logar no PC, abrir pasta de rede, usar impressora, acessar sistemas) passa por ele. Por isso, boa parte dos chamados de "não consigo acessar" termina em uma consulta ou ajuste no AD.\n\nPara o suporte, saber navegar no AD significa resolver sozinho coisas como conta bloqueada, usuário no grupo errado ou máquina na OU errada, sem esperar o N3.',
+    fundamentos:
+      '**Peças do AD que você mexe no dia a dia**\n\n- **Domínio:** a "empresa lógica" onde usuários e computadores são cadastrados (ex.: corp.empresa.com).\n- **Objetos:** usuários, computadores, grupos e impressoras.\n- **OU (Unidade Organizacional):** pasta que organiza objetos (por unidade, setor, tipo). É nela que se **aplicam políticas (GPO)** e se delega permissões.\n- **Grupos:** dão acesso a recursos. Em vez de liberar uma pasta para 40 pessoas, libera-se para um grupo e adicionam-se as pessoas ao grupo.\n- **Atributos:** nome, e-mail, gestor, telefone, último logon.\n\n**Ferramentas:** *Usuários e Computadores do Active Directory* (dsa.msc) e, em PowerShell, `Get-ADUser` e `Get-ADComputer` (com o módulo RSAT).\n\n**Regra de ouro:** conceda acesso por **grupo**, nunca individualmente. Facilita auditoria e desligamento.\n\n**Mover um computador de OU muda as políticas que ele recebe.** Por isso, máquinas em OU de bloqueio ou realocação ficam sem as políticas da unidade até voltarem para a OU de origem.',
+    casos:
+      '**Caso 1 — usuário sem acesso à pasta.**\nVocê confere os grupos do usuário no AD: ele não está em `GRP_Juridico_Leitura`. Após aprovação do gestor, você o adiciona ao grupo. Pede para ele **fazer logoff e logon** (o token de acesso só atualiza assim). Acesso liberado sem mexer na pasta.\n\n**Caso 2 — computador sem as políticas da unidade.**\nNotebook novo não mapeia o drive de rede. No AD, ele está na OU padrão "Computers". Você move para a OU da unidade; após `gpupdate /force` e reinício, as políticas chegam.\n\n**Caso 3 — achar a conta em segundos.**\n`Get-ADUser -Identity ana.silva -Properties LockedOut,LastLogonDate` mostra se está bloqueada e quando entrou pela última vez, sem abrir 5 telas.',
+  },
 });

@@ -171,4 +171,12 @@ export const sd16 = montar({
     ],
     profissional: 'Impressão gera muitos chamados e tem diagnóstico previsível.',
   },
+  extra: {
+    contexto:
+      'Impressora e periféricos (monitor, headset, scanner, docking station) geram uma parte enorme dos chamados, e quase sempre parecem "mistério" para o usuário. O truque é dividir: o problema está no **equipamento**, no **cabo/conexão**, no **driver/sistema** ou na **rede/fila de impressão**?',
+    fundamentos:
+      '**Impressão: caminho do documento**\n\nAplicativo > **driver** no computador > **fila de impressão** (spooler) > rede > servidor de impressão ou impressora. Cada elo pode falhar.\n\n**Diagnóstico por camadas**\n1. **A impressora liga e está "pronta"?** Papel, toner, mensagem no visor.\n2. **Aparece offline no computador?** Verifique rede/IP, ou se a fila está pausada.\n3. **Fila travada:** pare o serviço *Spooler*, apague os arquivos de `C:\\Windows\\System32\\spool\\PRINTERS` e inicie de novo.\n4. **Driver:** use o driver homologado pela empresa para aquele modelo; versões erradas imprimem caracteres estranhos ou nada.\n5. **Servidor de impressão:** se todos os usuários da mesma impressora falham, o problema é central.\n\n**Periféricos**\n- **Monitor sem imagem:** teste outro cabo/porta; confira a fonte de entrada do monitor.\n- **Docking/USB:** atualize driver/firmware e teste direto no notebook.\n- **Headset sem áudio:** dispositivo padrão de entrada/saída no Windows e no aplicativo (Teams).',
+    casos:
+      '**Caso 1 — "mandei imprimir e nada sai".**\nA impressora está pronta e outras pessoas imprimem. A fila do usuário tem um documento "Erro" travando as demais. Você cancela os trabalhos, reinicia o spooler e envia uma página de teste.\n\n**Caso 2 — impressão com símbolos estranhos.**\nDriver genérico instalado. Remove-se e instala-se o driver correto do modelo (padrão da unidade). Imprime normal.\n\n**Caso 3 — monitor externo preto na docking.**\nNo notebook o monitor funciona direto no cabo HDMI. O problema é a docking (firmware/driver). Atualize ou troque; registre modelo da docking e versão para o patrimônio.',
+  },
 });

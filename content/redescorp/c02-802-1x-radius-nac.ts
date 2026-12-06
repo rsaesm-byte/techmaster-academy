@@ -175,4 +175,12 @@ export const rc12 = montar({
     ],
     profissional: 'Muitas falhas de acesso à rede são de autenticação, não de cabo.',
   },
+  extra: {
+    contexto:
+      'Ligar um cabo ou entrar no Wi-Fi não deveria dar acesso a qualquer um. O 802.1X exige **autenticação antes** de conectar à rede, e o NAC decide o que cada dispositivo pode acessar. É a base de redes seguras modernas e causa de chamados de "conecta mas sem acesso" ou "pede senha sempre".',
+    fundamentos:
+      '**Os três papéis do 802.1X**\n\n1. **Suplicante:** o dispositivo (ou usuário) pedindo acesso.\n2. **Autenticador:** o switch ou ponto de acesso, que "segura a porta" até a validação.\n3. **Servidor de autenticação (RADIUS):** verifica a identidade (no AD, por exemplo) e responde **aceita/recusa** e, se aceita, **qual VLAN/política** aplicar.\n\n**Métodos (EAP)**\n- **PEAP (usuário e senha):** o servidor tem certificado; o cliente digita credenciais.\n- **EAP-TLS:** **certificado** no dispositivo e no servidor; o mais seguro e sem senha.\n\n**NAC (Network Access Control):** avalia o dispositivo (conforme política: antivírus ativo, atualizações, certificado, tipo) e decide: acesso total, VLAN restrita (quarentena) ou bloqueio.\n\n**Falhas comuns**\n1. **Certificado de máquina ausente/expirado:** autenticação por EAP-TLS falha.\n2. **Conta bloqueada ou senha expirada:** PEAP falha.\n3. **Relógio errado:** certificados parecem inválidos.\n4. **Dispositivo sem suplicante configurado** (impressoras e IoT usam exceção por MAC).\n\n**Onde olhar:** logs do RADIUS/NAC mostram **o motivo** da recusa (usuário, regra, código).',
+    casos:
+      '**Caso 1 — notebook formatado não conecta no Wi-Fi corporativo.**\nO certificado de máquina foi apagado na formatação. No log do RADIUS: "certificado não apresentado". Reinstalando o certificado, conecta.\n\n**Caso 2 — conectou, mas sem acesso a sistemas.**\nO NAC colocou o dispositivo na VLAN de quarentena: antivírus desatualizado. Atualizar o antivírus e reavaliar libera a VLAN correta.\n\n**Caso 3 — impressora não autentica.**\nEla não tem suplicante. Cadastra-se o MAC como exceção (MAB), numa VLAN própria de impressoras.',
+  },
 });

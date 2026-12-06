@@ -172,4 +172,12 @@ export const rc04 = montar({
     ],
     profissional: 'Ler a porta evita trocar cabos e equipamentos sem necessidade.',
   },
+  extra: {
+    contexto:
+      'Ao receber "sem rede" em uma mesa, a primeira pergunta é: é cabo, porta ou configuração? Saber ler o estado da porta do switch (link, velocidade, duplex, erros, VLAN, PoE) transforma "acho que é o cabo" em "porta Gi1/0/12 com erros CRC crescendo".',
+    fundamentos:
+      '**O que olhar em uma porta**\n\n- **Status:** `up/up` (ok), `down` (sem link: cabo/dispositivo desligado), `err-disabled` (switch desligou por proteção), `administratively down` (desligada por configuração).\n- **Velocidade/duplex:** esperado 1000/full. **Half-duplex** ou 10/100 inesperado sinaliza cabo ruim ou negociação errada.\n- **Contadores de erro:** **CRC/FCS** e *runts* (cabo/conexão), *collisions* (duplex incompatível), *drops* (congestionamento).\n- **VLAN da porta:** se o dispositivo está na VLAN certa.\n- **MAC aprendido:** o switch viu o dispositivo? (`show mac address-table interface ...`).\n- **PoE:** potência fornecida e se o dispositivo foi detectado.\n\n**LEDs da tomada/placa:** verde fixo = link; piscando = tráfego; apagado = sem link.\n\n**Comandos típicos (Cisco):** `show interfaces status`, `show interfaces Gi1/0/12`, `show mac address-table`. Em outros fabricantes os nomes mudam, mas a ideia é a mesma.\n\n**Regra:** sem link = física. Com link e sem IP = DHCP/VLAN. Com IP e sem acesso = roteamento/DNS/firewall.',
+    casos:
+      '**Caso 1 — usuário sem rede; link down.**\nTroca o patch cord: continua down. Testa a tomada com um notebook: funciona. O defeito está no computador do usuário (placa de rede desabilitada). Você isolou em 3 testes.\n\n**Caso 2 — porta err-disabled.**\nEla foi desligada por BPDU Guard após alguém ligar um switch pequeno. Remove-se o equipamento, reativa-se a porta (shutdown/no shutdown) e registra-se o ocorrido.\n\n**Caso 3 — conexão lenta e CRC crescendo.**\nPorta mostra 1000/full, mas milhares de erros CRC. Troca-se o cabo; os erros param. Era cabo degradado.',
+  },
 });

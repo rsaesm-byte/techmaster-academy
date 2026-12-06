@@ -171,4 +171,12 @@ export const sd10 = montar({
     disciplinas: ['Segurança: PKI e TLS.', 'Redes: HTTPS e proxies.', 'Servidores: ADCS.'],
     profissional: 'Muitos erros de acesso são, na verdade, erros de certificado.',
   },
+  extra: {
+    contexto:
+      'Certificado digital é o "documento de identidade" de máquinas, sites e pessoas. Sem ele válido, o usuário vê o aviso "sua conexão não é particular", o Wi-Fi corporativo não conecta, o acesso a sistemas falha ou uma assinatura digital é recusada.\n\nMuitos desses chamados parecem de rede ou do sistema, mas a causa é um certificado expirado, não confiável ou instalado no lugar errado.',
+    fundamentos:
+      '**Como um certificado funciona (versão prática)**\n\n- Um certificado liga uma **identidade** (site, usuário, computador) a uma **chave pública**, assinada por uma **Autoridade Certificadora (CA)**.\n- O computador só confia se a CA estiver na lista de **raízes confiáveis** e se o certificado estiver **dentro da validade** e com o **nome correto** (o endereço acessado deve constar nele).\n\n**Onde olhar no Windows:**\n- `certmgr.msc` (usuário) e `certlm.msc` (computador).\n- *Pessoal* guarda certificados próprios; *Autoridades de Certificação Raiz Confiáveis* guarda as CAs em que o PC confia.\n\n**Erros comuns:**\n1. **Expirado:** renovar.\n2. **Cadeia incompleta:** falta instalar a CA intermediária/raiz.\n3. **Nome diferente:** acessar por IP ou apelido que não está no certificado.\n4. **Relógio errado:** o PC acha que o certificado ainda não valeu ou já venceu.\n5. **Chave privada ausente:** o certificado foi importado sem a chave (arquivo .cer em vez de .pfx).\n\n**Segurança:** o arquivo `.pfx` contém a chave privada e tem senha; nunca o envie por canal aberto.',
+    casos:
+      '**Caso 1 — Wi-Fi corporativo não conecta.**\nO notebook perdeu o certificado de máquina (formatação). Você solicita um novo via processo da empresa ou aciona o agente de acesso remoto para instalar o certificado, depois reconecta.\n\n**Caso 2 — site interno com aviso de segurança.**\nA CA interna não está nas raízes confiáveis daquele computador (máquina fora do domínio). Instalar a raiz resolve; **não** oriente o usuário a "continuar mesmo assim" sem saber a origem.\n\n**Caso 3 — assinatura digital recusada.**\nO certificado do usuário expirou ontem. Abre-se requisição de renovação. Orientar a trocar a data do PC seria gambiarra e quebra segurança.',
+  },
 });

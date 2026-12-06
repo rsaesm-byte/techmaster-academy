@@ -166,4 +166,12 @@ export const sv06 = montar({
     disciplinas: ['Servidores: virtualização.', 'Cloud: conceitos.', 'Operações: capacidade.'],
     profissional: 'Quase todo servidor corporativo é uma VM hoje.',
   },
+  extra: {
+    contexto:
+      'Quase todos os servidores hoje são **máquinas virtuais (VMs)**: vários "computadores" dentro de uma máquina física. Isso economiza espaço, energia e facilita backup e recuperação. Quando um chamado é "o servidor está lento" ou "caiu", muitas vezes a causa está nos **recursos compartilhados** da virtualização.',
+    fundamentos:
+      '**Conceitos**\n\n- **Hypervisor:** software que divide o hardware entre VMs. **VMware ESXi** e **Microsoft Hyper-V** são os mais comuns.\n- **Host:** o servidor físico. **Guest:** a VM.\n- **Gerenciamento:** vCenter (VMware) e Hyper-V Manager/SCVMM.\n- **Cluster:** vários hosts juntos; se um falha, as VMs reiniciam em outro (**HA**), e podem ser movidas sem parar (**vMotion/Live Migration**).\n- **Snapshot:** "foto" do estado da VM para voltar atrás. **Não é backup**; mantê-lo por muito tempo degrada o desempenho e enche o disco.\n- **VMware Tools / Integration Services:** drivers e integrações do guest.\n\n**Recursos e superalocação**\n- **vCPU, memória, disco, rede** são "alugados" da máquina física. A empresa pode **superalocar** CPU (mais vCPUs que núcleos) porque nem todas as VMs usam tudo ao mesmo tempo.\n- **Contenção:** se muitas VMs disputam, aparece **CPU Ready** (VM esperando CPU) e **ballooning/swap** de memória.\n\n**Sintomas**\n- VM lenta sem processo pesado dentro dela: olhe CPU Ready, memória do host, latência do datastore.\n- "Disco cheio" no host: snapshots esquecidos.\n\n**Boa prática:** dimensione pelo uso real, não "para garantir"; mais vCPU nem sempre é mais rápido.',
+    casos:
+      '**Caso 1 — VM lenta, mas ela mesma está ociosa.**\nO host está com CPU Ready alto: outra VM consome tudo. Mover uma VM para outro host do cluster ou reservar recursos resolve.\n\n**Caso 2 — datastore cheio e VMs travando.**\nSnapshots antigos cresceram. Consolidar/apagar os snapshots (após validar) libera espaço.\n\n**Caso 3 — servidor "caiu" sem aviso.**\nO host falhou; o cluster HA reiniciou as VMs em outro host em poucos minutos. Você explica ao usuário que é uma reinicialização automática, não perda de dados.',
+  },
 });

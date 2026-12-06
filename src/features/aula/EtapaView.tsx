@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Aula, Etapa, Modo } from '@/domain/conteudo';
 import { DiagnosticoResultado } from '@/features/aula/DiagnosticoResultado';
 import type { Tentativa } from '@/domain/progresso';
@@ -58,6 +59,29 @@ function IntroEtapa({ intro, objetivo }: { intro: Intro; objetivo: string }) {
       {linha('O que está sendo treinado:', objetivo)}
       {linha('Por que isso ajuda:', intro.porque)}
       {linha('Como se sair bem:', intro.dica)}
+    </div>
+  );
+}
+
+/** Botão "Ainda não entendi": mostra, só para quem pedir, a explicação extra da etapa. */
+function MaisInfo({ texto, rotulo }: { texto: string | undefined; rotulo: string }) {
+  const [aberto, setAberto] = useState(false);
+  if (!texto) return null;
+  return (
+    <div className="flex flex-col gap-3">
+      <button
+        type="button"
+        aria-expanded={aberto}
+        onClick={() => setAberto((a) => !a)}
+        className="min-h-11 self-start rounded-lg border border-primary px-4 font-semibold text-primary hover:bg-primary-soft"
+      >
+        {aberto ? 'Esconder explicação extra' : rotulo}
+      </button>
+      {aberto && (
+        <div className="rounded-2xl border border-border bg-primary-soft p-5">
+          <TextoRico texto={texto} />
+        </div>
+      )}
     </div>
   );
 }
@@ -123,7 +147,19 @@ export function EtapaView({
         </>
       );
     case 'explicacao':
-      return <TextoRico texto={etapa.porModo?.[modo] ?? etapa.texto} className="text-[17px]" />;
+      return (
+        <div className="flex flex-col gap-4">
+          <TextoRico texto={etapa.porModo?.[modo] ?? etapa.texto} className="text-[17px]" />
+          <MaisInfo
+            texto={etapa.maisInfo}
+            rotulo={
+              etapa.nivel === 'simples'
+                ? 'Ainda não entendi: explicar melhor, com contexto'
+                : 'Quero mais detalhes: como funciona por dentro'
+            }
+          />
+        </div>
+      );
     case 'analogia':
       return (
         <aside
@@ -153,6 +189,7 @@ export function EtapaView({
               </li>
             ))}
           </ul>
+          <MaisInfo texto={etapa.maisInfo} rotulo="Ver mais exemplos práticos, passo a passo" />
         </div>
       );
     case 'exercicio':

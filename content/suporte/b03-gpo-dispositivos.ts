@@ -167,4 +167,12 @@ export const sd08 = montar({
     ],
     profissional: 'Entender GPO evita horas de tentativa e erro.',
   },
+  extra: {
+    contexto:
+      'GPO (Política de Grupo) é o jeito de configurar milhares de computadores de uma vez: papel de parede, drives de rede, impressoras, bloqueio de USB, tamanho de senha. Quando algo "só acontece nesse computador" ou "só nessa unidade", a GPO é uma das primeiras suspeitas.\n\nEntender GPO também evita um erro clássico: mexer manualmente em uma configuração que a política **vai sobrescrever** no próximo login.',
+    fundamentos:
+      '**Como a GPO chega até o computador**\n\n- A GPO é criada no servidor e **vinculada a uma OU**. Todos os usuários/computadores daquela OU a recebem.\n- Existem dois lados: **Computador** (aplicada no boot) e **Usuário** (aplicada no logon).\n- **Ordem de aplicação (LSDOU):** Local, Site, Domínio, OU. A mais próxima do objeto vence em caso de conflito.\n- **Atualização:** a cada ~90 minutos automaticamente; na hora com `gpupdate /force`. Algumas exigem reinício ou novo logon.\n- **Filtros:** segurança (quem recebe) e WMI (por modelo/versão).\n\n**Diagnóstico:**\n- `gpresult /r` mostra quais GPOs foram aplicadas ao usuário e ao computador.\n- `gpresult /h relatorio.html` gera relatório detalhado.\n- Se uma GPO não aparece, verifique: o objeto está na OU certa? Há bloqueio de herança? O computador alcança o controlador de domínio?\n\n**Atenção:** configuração manual feita na máquina é **desfeita pela GPO**. Se o usuário "perde" o papel de parede toda hora, é política.',
+    casos:
+      '**Caso 1 — drive de rede não mapeou.**\n`gpresult /r` mostra que a GPO "Mapeamentos" não foi aplicada. O computador estava em OU de realocação (que não recebe a política). Você pede ao responsável a movimentação para a OU de origem; após `gpupdate /force` e reinício, o drive aparece.\n\n**Caso 2 — pendrive bloqueado só em alguns PCs.**\nHá GPO de bloqueio de USB nas máquinas administrativas, não nas da produção. Não é defeito: é política. Você explica ao usuário e, se houver necessidade de negócio, abre requisição de exceção.\n\n**Caso 3 — política não chega por falta de rede.**\nNotebook em casa sem VPN não alcança o controlador de domínio e não atualiza políticas. Conecte à VPN e rode `gpupdate /force`.',
+  },
 });

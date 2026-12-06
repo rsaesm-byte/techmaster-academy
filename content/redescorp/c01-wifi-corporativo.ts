@@ -172,4 +172,12 @@ export const rc11 = montar({
     disciplinas: ['Redes: sem fio.', 'Segurança: 802.1X.', 'Hardware: adaptadores.'],
     profissional: 'Wi-Fi corporativo exige planejamento e diagnóstico por etapas.',
   },
+  extra: {
+    contexto:
+      'Wi-Fi é a forma de conexão mais usada pelos usuários, e a que mais gera reclamação ("cai", "está lento", "não conecta na sala X"). Diferente do cabo, o Wi-Fi sofre com paredes, distância, outros aparelhos e muita gente no mesmo ponto. Entender bandas, canais e roaming permite separar problema de cobertura, de capacidade e de configuração.',
+    fundamentos:
+      '**Bandas e padrões**\n\n- **2,4 GHz:** alcança mais longe e atravessa paredes, mas é mais lenta e **congestionada** (micro-ondas, Bluetooth, vizinhos). Só 3 canais sem sobreposição: **1, 6 e 11**.\n- **5 GHz:** mais rápida, menos congestionada, alcance menor. Muitos canais.\n- **6 GHz (Wi-Fi 6E/7):** ainda mais espaço livre, alcance curto.\n- **Padrões:** Wi-Fi 5 (802.11ac), Wi-Fi 6 (802.11ax), Wi-Fi 7 (802.11be): mais velocidade e melhor com muitos clientes.\n\n**Conceitos**\n- **SSID:** nome da rede. **BSSID:** identificação do ponto de acesso específico.\n- **Sinal (RSSI):** acima de −67 dBm costuma ser bom para trabalho; abaixo de −75 dBm, instável.\n- **Roaming:** o cliente troca de ponto ao andar. Quem decide é **o dispositivo**; por isso alguns "grudam" em um ponto distante. Padrões 802.11k/v/r ajudam.\n- **Controlador/gerenciamento central:** ajusta canais e potência automaticamente e monitora clientes.\n\n**Problemas típicos**\n1. **Cobertura:** sinal fraco em áreas sem ponto próximo.\n2. **Capacidade:** muitos clientes no mesmo ponto (auditório, refeitório).\n3. **Interferência:** canais sobrepostos, equipamentos externos.\n4. **Cliente antigo:** adaptador só 2,4 GHz ou driver desatualizado.',
+    casos:
+      '**Caso 1 — Wi-Fi cai só na sala de reunião.**\nO ponto mais próximo está no corredor, com sinal de −78 dBm na sala. Falta cobertura: a rede avalia adicionar um ponto ou reposicionar.\n\n**Caso 2 — lento no auditório lotado.**\n200 pessoas em 2 pontos. Problema de capacidade, não de sinal. Soluções: mais pontos, 5/6 GHz, limitar taxa por cliente.\n\n**Caso 3 — notebook "gruda" no ponto distante.**\nO sinal está fraco, mas o cliente não troca de ponto. Atualizar o driver Wi-Fi e desligar/ligar o Wi-Fi força a reconexão ao melhor ponto; a longo prazo, habilitar 802.11k/v/r.',
+  },
 });

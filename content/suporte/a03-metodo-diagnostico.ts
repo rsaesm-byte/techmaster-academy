@@ -177,4 +177,12 @@ export const sd03 = montar({
     ],
     profissional: 'O mesmo método funciona para PC, rede, servidor e aplicação.',
   },
+  extra: {
+    contexto:
+      'Quando alguém diz "não funciona", a vontade é sair tentando coisas: reiniciar, reinstalar, trocar o cabo. Isso às vezes dá certo, mas não ensina nada e não se repete. Quem trabalha com método acha a causa mais rápido, evita piorar o problema e consegue explicar o que fez.\n\nO método de diagnóstico é a diferença entre "tentei de tudo" e "isolei a causa em três testes".',
+    fundamentos:
+      '**O método em 6 passos**\n\n1. **Definir o sintoma** com precisão: o que acontece, quando, mensagem exata do erro.\n2. **Reproduzir:** consegue fazer o erro acontecer de novo? Se sim, dá para testar correções. Se não, colete logs e horários.\n3. **Perguntar o que mudou:** atualização, instalação, senha, rede, local de trabalho. A maioria dos problemas começa em uma mudança.\n4. **Levantar hipóteses, da mais provável à menos provável**, e testar **uma de cada vez**. Mudar duas coisas juntas impede saber qual resolveu.\n5. **Dividir para conquistar:** isole a causa em camadas (usuário > máquina > rede > servidor). Se outro computador na mesma tomada funciona, o problema está no equipamento, não na rede.\n6. **Confirmar e documentar:** a solução funcionou? O que a causa era? Registre para a base de conhecimento.\n\n**Regra de ouro:** comece pelo **barato e reversível** (reiniciar o aplicativo, testar outro usuário) antes do **caro e arriscado** (reinstalar, formatar).',
+    casos:
+      '**Caso 1 — "Não consigo abrir o ERP".**\nSintoma: tela de erro de conexão. Mudou algo? "Troquei de mesa ontem." Hipótese 1: rede da nova mesa. Teste: o computador acessa a internet? Sim. Hipótese 2: o ERP exige VPN/rede específica da unidade. Teste: o ponto de rede novo está na VLAN certa? Não estava. Causa: porta do switch em VLAN errada. Você escala à rede com a evidência: "porta X, VLAN de visitantes, deveria ser a corporativa".\n\n**Caso 2 — Excel fecha sozinho.**\nReproduz o erro abrindo um arquivo específico. Teste 1: abrir outro arquivo (funciona). Teste 2: abrir o arquivo em outra máquina (também fecha). Conclusão: o problema está no arquivo, não no Excel. Você poupou uma reinstalação.\n\n**Caso 3 — armadilha de mudar duas coisas.**\nVocê reiniciou o PC **e** limpou o cache do navegador ao mesmo tempo; o site voltou. Sem saber qual resolveu, a base de conhecimento ficará vaga. Faça um por vez.',
+  },
 });

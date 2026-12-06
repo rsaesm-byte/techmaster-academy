@@ -176,4 +176,12 @@ export const sv19 = montar({
     ],
     profissional: 'Preparo e calma salvam o dia.',
   },
+  extra: {
+    contexto:
+      'Quando uma conta é roubada, um malware aparece ou dados vazam, **minutos importam**. Um roteiro de resposta evita o pânico, protege evidências e reduz o dano. Mesmo que a investigação seja da equipe de segurança, o suporte é muitas vezes **o primeiro a perceber** e precisa agir certo.',
+    fundamentos:
+      '**Fases da resposta (modelo NIST)**\n\n1. **Preparação:** processos, contatos, ferramentas, treinamento.\n2. **Detecção e análise:** confirmar se é incidente, classificar gravidade e escopo.\n3. **Contenção:** impedir que se espalhe (isolar equipamento, bloquear conta, desabilitar acesso).\n4. **Erradicação:** remover a causa (malware, vulnerabilidade, conta comprometida).\n5. **Recuperação:** restaurar serviços com segurança e monitorar.\n6. **Lições aprendidas:** o que melhorar.\n\n**O que o suporte faz no início**\n- **Não desligue** o equipamento sem orientação (pode apagar evidências na memória); **isole da rede** (tire o cabo/desligue o Wi-Fi) se instruído.\n- **Preserve:** anote horário, tela, mensagens, o que foi clicado.\n- **Comunique rapidamente** a segurança pelo canal oficial.\n- **Não apague** e-mails, arquivos ou logs suspeitos.\n- **Registre tudo** em linha do tempo.\n\n**Cadeia de custódia:** evidências com data, local e quem manuseou.\n\n**Comunicação:** poucas pessoas, informações precisas, sem especular em canais abertos. Incidentes com **dados pessoais** podem exigir notificação à autoridade e aos titulares (LGPD).',
+    casos:
+      '**Caso 1 — usuário abriu anexo suspeito.**\nVocê isola o notebook da rede, orienta a não desligar, anota o horário e aciona a segurança. A equipe analisa com o EDR e decide a erradicação.\n\n**Caso 2 — conta administrativa comprometida.**\nA prioridade é **conter**: desabilitar a conta, revogar sessões, trocar credenciais relacionadas e revisar o que foi acessado nesse período.\n\n**Caso 3 — pós-incidente.**\nA linha do tempo mostra que o alerta de EDR ficou 4 horas sem resposta. A melhoria é definir escala e prazo de resposta por gravidade.',
+  },
 });
