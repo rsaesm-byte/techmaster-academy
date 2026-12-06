@@ -245,6 +245,27 @@ import { sd17 } from './suporte/d02-desempenho-falhas';
 import { sd18 } from './suporte/d03-conectividade-camadas';
 import { sd19 } from './suporte/d04-seguranca-atendimento';
 import { sd20 } from './suporte/d05-projeto-final-casebook';
+import { redescorp } from './redescorp/disciplina';
+import { rc01 } from './redescorp/a01-cabeamento-par-trancado';
+import { rc02 } from './redescorp/a02-fibra-optica-sfp';
+import { rc03 } from './redescorp/a03-switches-vlans-stp';
+import { rc04 } from './redescorp/a04-diagnostico-fisico-switch';
+import { rc05 } from './redescorp/a05-resumo-camada-fisica';
+import { rc06 } from './redescorp/b01-ipv4-cidr';
+import { rc07 } from './redescorp/b02-vlan-trunk';
+import { rc08 } from './redescorp/b03-roteamento-wan';
+import { rc09 } from './redescorp/b04-dhcp';
+import { rc10 } from './redescorp/b05-dns';
+import { rc11 } from './redescorp/c01-wifi-corporativo';
+import { rc12 } from './redescorp/c02-802-1x-radius-nac';
+import { rc13 } from './redescorp/c03-firewall-proxy-nat';
+import { rc14 } from './redescorp/c04-vpn';
+import { rc15 } from './redescorp/c05-segmentacao-zero-trust';
+import { rc16 } from './redescorp/d01-osi-diagnostico';
+import { rc17 } from './redescorp/d02-ferramentas-captura';
+import { rc18 } from './redescorp/d03-monitoramento-snmp';
+import { rc19 } from './redescorp/d04-redundancia-operadora';
+import { rc20 } from './redescorp/d05-projeto-final-runbook';
 import { javascript } from './javascript/disciplina';
 import { j01 } from './javascript/a01-variaveis';
 import { j02 } from './javascript/a02-condicionais';
@@ -283,6 +304,7 @@ export const disciplinas = [
   csharp,
   cpp,
   suporte,
+  redescorp,
   sql,
   redes,
   ciberseguranca,
@@ -440,6 +462,26 @@ export const aulas = [
   sd18,
   sd19,
   sd20,
+  rc01,
+  rc02,
+  rc03,
+  rc04,
+  rc05,
+  rc06,
+  rc07,
+  rc08,
+  rc09,
+  rc10,
+  rc11,
+  rc12,
+  rc13,
+  rc14,
+  rc15,
+  rc16,
+  rc17,
+  rc18,
+  rc19,
+  rc20,
   s01,
   s02,
   s03,

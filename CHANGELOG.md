@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Curso de Redes Corporativas e Cabeamento
+
+- Nova disciplina `Redes Corporativas e Cabeamento` (escola Arquitetura de Redes), 20 aulas: camada física, switching, IP/VLAN/roteamento/DHCP/DNS, Wi-Fi, 802.1X, firewall, VPN, segmentação, diagnóstico por camadas, monitoramento, redundância e runbook final.
+
 ## Curso de Service Desk Corporativo
 
 - Nova disciplina `Service Desk Corporativo` (escola Infraestrutura e Servidores), 20 aulas em 4 módulos: triagem e diagnóstico, AD/contas/GPO/notebooks/certificados, Office 365, e-mail, Citrix/VDI e acesso remoto, e impressão, desempenho, conectividade, segurança e casebook.
