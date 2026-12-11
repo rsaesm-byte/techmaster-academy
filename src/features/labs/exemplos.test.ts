@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+import { executarEstruturas } from './estruturas/estruturasModelo';
+import { executarLoop } from './eventloop/loopModelo';
+import { EXEMPLOS } from './exemplos';
+import { executarHttp, SERVIDOR_INICIAL } from './http/httpModelo';
+import { executar } from './motor/javaModelo';
+import { LAB_ARRAYS } from './motor/labArrays';
+import { LAB_CONDICIONAIS } from './motor/labCondicionais';
+import { LAB_EXCECOES } from './motor/labExcecoes';
+import { LAB_GC } from './motor/labGC';
+import { LAB_HERANCA } from './motor/labHeranca';
+import { LAB_INTERFACES } from './motor/labInterfaces';
+import { LAB_METODOS, LAB_RECURSAO } from './motor/labMetodos';
+import { LAB_OBJETOS } from './motor/labObjetos';
+import { LAB_REPETICOES } from './motor/labRepeticoes';
+import { LAB_VARIAVEIS } from './motor/labVariaveis';
+
+const LABS = {
+  variaveis: LAB_VARIAVEIS,
+  condicionais: LAB_CONDICIONAIS,
+  repeticoes: LAB_REPETICOES,
+  objetos: LAB_OBJETOS,
+  arrays: LAB_ARRAYS,
+  metodos: LAB_METODOS,
+  recursao: LAB_RECURSAO,
+  excecoes: LAB_EXCECOES,
+  heranca: LAB_HERANCA,
+  interfaces: LAB_INTERFACES,
+  gc: LAB_GC,
+} as const;
+
+describe('exemplos dos laboratórios', () => {
+  for (const [id, lista] of Object.entries(EXEMPLOS)) {
+    describe(id, () => {
+      it('tem exemplos com nomes únicos', () => {
+        expect(lista.length).toBeGreaterThanOrEqual(2);
+        expect(new Set(lista.map((e) => e.nome)).size).toBe(lista.length);
+      });
+      for (const ex of lista) {
+        it(`"${ex.nome}" executa sem erro`, () => {
+          let r: { ok: boolean; erro?: { mensagem: string } };
+          if (id === 'eventloop') r = executarLoop(ex.codigo);
+          else if (id === 'http') r = executarHttp(ex.codigo, SERVIDOR_INICIAL);
+          else if (id === 'estruturas') r = executarEstruturas(ex.codigo);
+          else {
+            const lab = LABS[id as keyof typeof LABS];
+            r = (lab.motor ?? executar)(ex.codigo);
+          }
+          expect(r.ok, r.erro?.mensagem).toBe(true);
+        });
+      }
+    });
+  }
+  it('o primeiro exemplo é o código inicial de cada laboratório de Java', () => {
+    for (const [id, lab] of Object.entries(LABS)) {
+      expect(EXEMPLOS[id]![0]!.codigo, id).toBe(lab.codigoInicial);
+    }
+  });
+});

@@ -1,6 +1,7 @@
 import { useMemo, useReducer, useState } from 'react';
 import { navReducer } from '../motor/estado';
 import { passosLoop } from '../passos/derivar';
+import { FaixaExemplos } from '../passos/FaixaExemplos';
 import { PainelPassos } from '../passos/PainelPassos';
 import {
   CODIGO_INICIAL_LOOP,
@@ -50,7 +51,10 @@ function Caixa({
           <li className="text-muted">{vazio}</li>
         ) : (
           itens.map((t, i) => (
-            <li key={`${i}-${t}`} className="rounded border border-border bg-bg px-2 py-1">
+            <li
+              key={`${i}-${t}`}
+              className="tm-lab-entra rounded border border-border bg-bg px-2 py-1"
+            >
               {t}
             </li>
           ))
@@ -171,6 +175,8 @@ export function LabEventLoop() {
         aoReiniciar={() => despachar({ tipo: 'reiniciar' })}
         aoExecutarTudo={tudo}
       />
+
+      <FaixaExemplos labId="eventloop" codigoAtual={codigo} aoEscolher={editar} />
 
       <label className="flex flex-col gap-1 font-semibold" htmlFor="loop-codigo">
         Código (edite e execute)

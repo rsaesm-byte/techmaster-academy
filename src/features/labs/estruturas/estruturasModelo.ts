@@ -12,6 +12,8 @@ export interface EstruturaEstado {
   tipo: TipoEstrutura;
   /** Do fundo/fim da fila (índice 0) até o topo/trás. */
   itens: number[];
+  /** Identidade estável de cada item (para animar entrada e saída). */
+  uids: number[];
   /** Operação aplicada neste passo, para realçar. */
   marca: 'entrou' | 'saiu' | 'olhou' | null;
   /** Valor que entrou, saiu ou foi consultado neste passo. */
@@ -51,6 +53,7 @@ export function executarEstruturas(fonte: string): ResultadoEstr {
   const linhas = fonte.split('\n');
   const est = new Map<string, EstruturaEstado>();
   const saida: string[] = [];
+  let proximoUid = 1;
   const snaps: SnapEstr[] = [];
   let passo = 0;
 
@@ -58,7 +61,7 @@ export function executarEstruturas(fonte: string): ResultadoEstr {
     snaps.push({
       passo,
       linha,
-      estruturas: [...est.values()].map((e) => ({ ...e, itens: [...e.itens] })),
+      estruturas: [...est.values()].map((e) => ({ ...e, itens: [...e.itens], uids: [...e.uids] })),
       saida: [...saida],
       explicacao,
     });
@@ -114,6 +117,7 @@ export function executarEstruturas(fonte: string): ResultadoEstr {
         );
       const n = Number(arg);
       e.itens.push(n);
+      e.uids.push(proximoUid++);
       e.marca = 'entrou';
       e.valor = n;
       return {
@@ -136,6 +140,7 @@ export function executarEstruturas(fonte: string): ResultadoEstr {
           `EmptyStackException: ${nome} está vazia, não há o que desempilhar. Confira com isEmpty() antes.`,
         );
       const n = e.itens.pop() as number;
+      e.uids.pop();
       e.marca = 'saiu';
       e.valor = n;
       return {
@@ -147,6 +152,7 @@ export function executarEstruturas(fonte: string): ResultadoEstr {
       if (e.itens.length === 0)
         return { v: null, texto: `poll() em fila vazia não dá erro: devolve null.` };
       const n = e.itens.shift() as number;
+      e.uids.shift();
       e.marca = 'saiu';
       e.valor = n;
       return {
@@ -215,6 +221,7 @@ export function executarEstruturas(fonte: string): ResultadoEstr {
           nome,
           tipo: t === 'Stack' ? 'pilha' : 'fila',
           itens: [],
+          uids: [],
           marca: null,
           valor: null,
         });

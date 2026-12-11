@@ -1,6 +1,7 @@
 import { useMemo, useReducer, useState } from 'react';
 import { navReducer } from '../motor/estado';
 import { passosEstruturas } from '../passos/derivar';
+import { FaixaExemplos } from '../passos/FaixaExemplos';
 import { PainelPassos } from '../passos/PainelPassos';
 import {
   executarEstruturas,
@@ -34,6 +35,7 @@ const COR_MARCA = {
 function Estrutura({ e }: { e: EstruturaEstado }) {
   const pilha = e.tipo === 'pilha';
   const itens = pilha ? [...e.itens].reverse() : e.itens;
+  const uids = pilha ? [...e.uids].reverse() : e.uids;
   return (
     <section
       aria-label={`${pilha ? 'Pilha' : 'Fila'} ${e.nome}`}
@@ -65,8 +67,8 @@ function Estrutura({ e }: { e: EstruturaEstado }) {
                 : false;
           return (
             <li
-              key={`${i}-${n}`}
-              className={`min-w-14 rounded border-2 px-3 py-1 text-center ${destaque ? COR_MARCA[e.marca as 'entrou' | 'olhou'] : 'border-border bg-bg'}`}
+              key={uids[i]}
+              className={`${destaque && e.marca === 'entrou' ? 'tm-lab-entra ' : ''}min-w-14 rounded border-2 px-3 py-1 text-center ${destaque ? COR_MARCA[e.marca as 'entrou' | 'olhou'] : 'border-border bg-bg'}`}
             >
               {n}
               {pilha && i === 0 && <span className="ml-1 text-xs text-muted">topo</span>}
@@ -173,6 +175,8 @@ export function LabEstruturas() {
         aoReiniciar={() => despachar({ tipo: 'reiniciar' })}
         aoExecutarTudo={tudo}
       />
+
+      <FaixaExemplos labId="estruturas" codigoAtual={codigo} aoEscolher={editar} />
 
       <label className="flex flex-col gap-1 font-semibold" htmlFor="est-codigo">
         Código (edite e execute)

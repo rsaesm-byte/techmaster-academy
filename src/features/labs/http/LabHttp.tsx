@@ -1,6 +1,7 @@
 import { useMemo, useReducer, useState } from 'react';
 import { navReducer } from '../motor/estado';
 import { passosHttp } from '../passos/derivar';
+import { FaixaExemplos } from '../passos/FaixaExemplos';
 import { PainelPassos } from '../passos/PainelPassos';
 import {
   executarHttp,
@@ -25,23 +26,6 @@ interface Rodada {
   resultado: ResultadoHttp;
   antes: Produto[];
 }
-
-const EXEMPLOS: { nome: string; texto: string }[] = [
-  {
-    nome: 'GET lista',
-    texto: 'GET /produtos HTTP/1.1\nHost: api.loja.test\nAccept: application/json',
-  },
-  {
-    nome: 'POST criar',
-    texto:
-      'POST /produtos HTTP/1.1\nHost: api.loja.test\nContent-Type: application/json\n\n{"nome": "Lápis", "preco": 2}',
-  },
-  {
-    nome: 'DELETE (com token)',
-    texto: `DELETE /produtos/1 HTTP/1.1\nHost: api.loja.test\nAuthorization: Bearer ${TOKEN_ADMIN}`,
-  },
-  { nome: 'Sem Host', texto: 'GET /produtos HTTP/1.1' },
-];
 
 const FASES: { id: Fase; nome: string }[] = [
   { id: 'cliente', nome: 'Cliente monta' },
@@ -150,18 +134,46 @@ export function LabHttp() {
         })}
       </ol>
 
-      <div className="flex flex-wrap gap-2" aria-label="Exemplos">
-        {EXEMPLOS.map((e) => (
-          <button
-            key={e.nome}
-            type="button"
-            onClick={() => editar(e.texto)}
-            className="min-h-11 rounded-lg border border-border bg-surface px-3 text-sm"
+      <div
+        aria-hidden="true"
+        data-testid="http-trilha"
+        className="relative mx-auto h-24 w-full max-w-xl rounded-xl border border-border bg-surface"
+      >
+        {[
+          ['Cliente', '4%'],
+          ['Rede', '50%'],
+          ['Servidor', '96%'],
+        ].map(([nome, x]) => (
+          <span
+            key={nome}
+            style={{ left: x }}
+            className="absolute top-3 -translate-x-1/2 rounded-lg border border-border bg-bg px-2 py-1 text-xs font-bold"
           >
-            {e.nome}
-          </button>
+            {nome}
+          </span>
         ))}
+        <span className="absolute top-[3.1rem] right-[4%] left-[4%] border-t-2 border-dashed border-border" />
+        {atual && atual.fase !== 'inicio' && (
+          <span
+            data-fase={atual.fase}
+            style={{
+              left:
+                atual.fase === 'cliente'
+                  ? '4%'
+                  : atual.fase === 'rede'
+                    ? '50%'
+                    : atual.fase === 'servidor'
+                      ? '96%'
+                      : '4%',
+            }}
+            className={`tm-lab-pacote absolute top-9 -translate-x-1/2 rounded-md px-2 py-1 text-xs font-bold text-white ${atual.fase === 'resposta' ? 'bg-success' : 'bg-primary'}`}
+          >
+            {atual.fase === 'resposta' ? `← ${atual.resposta?.status ?? ''}` : '✉ →'}
+          </span>
+        )}
       </div>
+
+      <FaixaExemplos labId="http" codigoAtual={texto} aoEscolher={editar} />
 
       <div className="grid gap-3 md:grid-cols-2">
         <div className="flex flex-col gap-1">

@@ -419,3 +419,55 @@ html.reduzir-movimento .tm-hero::before,
 html.reduzir-movimento [role='progressbar'] > div::after {
   animation: none;
 }
+
+/* ---- Laboratórios: entrada de itens, pulso do painel ativo e pacote em trânsito ---- */
+@keyframes tm-lab-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tm-lab-sai {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.95);
+  }
+}
+@keyframes tm-lab-pulso {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--tm-primary) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+.tm-lab-entra {
+  animation: tm-lab-entra 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.tm-lab-sai {
+  animation: tm-lab-sai 1.4s ease-in both;
+}
+.tm-lab-pulso {
+  animation: tm-lab-pulso 0.9s ease-out;
+}
+.tm-lab-pacote {
+  transition:
+    left 0.9s cubic-bezier(0.45, 0, 0.2, 1),
+    transform 0.4s ease;
+}
+html.reduzir-movimento .tm-lab-entra,
+html.reduzir-movimento .tm-lab-sai,
+html.reduzir-movimento .tm-lab-pulso {
+  animation: none;
+}
+html.reduzir-movimento .tm-lab-pacote {
+  transition: none;
+}

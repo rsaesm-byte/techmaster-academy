@@ -1,0 +1,269 @@
+export interface Exemplo {
+  nome: string;
+  descricao: string;
+  codigo: string;
+}
+
+const CLASSE_P = 'class Pessoa {\n    String nome;\n    int idade;\n}\n';
+const ANIMAL =
+  'class Animal {\n    String nome;\n    void falar() {\n        System.out.println("...");\n    }\n}\n';
+
+/** Exemplos por laboratório (a faixa de "lições" de cada um). O primeiro é o código inicial. */
+export const EXEMPLOS: Record<string, Exemplo[]> = {
+  variaveis: [
+    {
+      nome: 'Idade do próximo ano',
+      descricao: 'Uma variável calculada a partir de outra.',
+      codigo: 'int idade = 25;\nint proximaIdade = idade + 1;\nSystem.out.println(proximaIdade);',
+    },
+    {
+      nome: 'Trocar dois valores',
+      descricao: 'Por que precisamos de uma variável auxiliar.',
+      codigo:
+        'int a = 1;\nint b = 2;\nint t = a;\na = b;\nb = t;\nSystem.out.println(a);\nSystem.out.println(b);',
+    },
+    {
+      nome: 'Operadores',
+      descricao: 'Soma, multiplicação, divisão inteira e resto.',
+      codigo:
+        'int x = 10;\nx += 5;\nx = x * 2;\nSystem.out.println(x);\nSystem.out.println(x / 7);\nSystem.out.println(x % 7);',
+    },
+  ],
+  condicionais: [
+    {
+      nome: 'Aprovado ou reprovado',
+      descricao: 'Um if com else.',
+      codigo:
+        'int nota = 70;\nif (nota >= 60) {\n    System.out.println("Aprovado");\n} else {\n    System.out.println("Reprovado");\n}',
+    },
+    {
+      nome: 'Faixas de nota',
+      descricao: 'Vários ramos: else if.',
+      codigo:
+        'int nota = 75;\nif (nota >= 90) {\n    System.out.println("A");\n} else if (nota >= 70) {\n    System.out.println("B");\n} else {\n    System.out.println("C");\n}',
+    },
+    {
+      nome: 'Par ou ímpar',
+      descricao: 'O resto da divisão decide.',
+      codigo:
+        'int n = 7;\nif (n % 2 == 0) {\n    System.out.println("par");\n} else {\n    System.out.println("ímpar");\n}',
+    },
+  ],
+  repeticoes: [
+    {
+      nome: 'Contar até 3',
+      descricao: 'O laço for clássico.',
+      codigo: 'for (int i = 0; i < 4; i++) {\n    System.out.println(i);\n}',
+    },
+    {
+      nome: 'Soma acumulada',
+      descricao: 'Uma variável que cresce a cada volta.',
+      codigo:
+        'int soma = 0;\nfor (int i = 1; i <= 5; i++) {\n    soma += i;\n}\nSystem.out.println(soma);',
+    },
+    {
+      nome: 'While: dobrar até passar de 20',
+      descricao: 'Repete enquanto a condição for verdadeira.',
+      codigo: 'int n = 1;\nwhile (n < 20) {\n    n = n * 2;\n}\nSystem.out.println(n);',
+    },
+  ],
+  objetos: [
+    {
+      nome: 'Duas setas, um objeto',
+      descricao: 'b = a: as duas variáveis apontam para o mesmo objeto.',
+      codigo: `${CLASSE_P}Pessoa a = new Pessoa();\na.nome = "Ana";\na.idade = 20;\nPessoa b = a;\nb.idade = 21;\nSystem.out.println(a.idade);`,
+    },
+    {
+      nome: 'Dois objetos independentes',
+      descricao: 'Cada new cria um objeto novo.',
+      codigo: `${CLASSE_P}Pessoa a = new Pessoa();\nPessoa b = new Pessoa();\na.idade = 20;\nb.idade = 30;\nSystem.out.println(a.idade);\nSystem.out.println(b.idade);`,
+    },
+    {
+      nome: 'Comparar com ==',
+      descricao: '== compara a seta, não o conteúdo.',
+      codigo: `${CLASSE_P}Pessoa a = new Pessoa();\nPessoa b = new Pessoa();\nPessoa c = a;\nSystem.out.println(a == b);\nSystem.out.println(a == c);`,
+    },
+  ],
+  arrays: [
+    {
+      nome: 'Soma das notas',
+      descricao: 'Percorrer o array com for.',
+      codigo:
+        'int[] notas = {7, 4, 9};\nint soma = 0;\nfor (int i = 0; i < notas.length; i++) {\n    soma += notas[i];\n}\nSystem.out.println(soma);',
+    },
+    {
+      nome: 'Maior valor',
+      descricao: 'Guardar o maior encontrado até agora.',
+      codigo:
+        'int[] v = {3, 8, 5};\nint maior = v[0];\nfor (int i = 1; i < v.length; i++) {\n    if (v[i] > maior) {\n        maior = v[i];\n    }\n}\nSystem.out.println(maior);',
+    },
+    {
+      nome: 'Dobrar cada posição',
+      descricao: 'Escrever no array dentro do laço.',
+      codigo:
+        'int[] v = {1, 2, 3};\nfor (int i = 0; i < v.length; i++) {\n    v[i] = v[i] * 2;\n}\nSystem.out.println(v[2]);',
+    },
+  ],
+  metodos: [
+    {
+      nome: 'Dobro',
+      descricao: 'Um método com parâmetro e retorno.',
+      codigo:
+        'static int dobro(int n) {\n    int r = n * 2;\n    return r;\n}\nint a = 5;\nint b = dobro(a);\nSystem.out.println(b);',
+    },
+    {
+      nome: 'Um método chama outro',
+      descricao: 'A pilha de chamadas cresce.',
+      codigo:
+        'static int dobro(int n) {\n    return n * 2;\n}\nstatic int quadruplo(int n) {\n    return dobro(dobro(n));\n}\nSystem.out.println(quadruplo(3));',
+    },
+  ],
+  recursao: [
+    {
+      nome: 'Fatorial',
+      descricao: 'O método chama a si mesmo.',
+      codigo:
+        'static int fatorial(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return n * fatorial(n - 1);\n}\nSystem.out.println(fatorial(4));',
+    },
+    {
+      nome: 'Soma de 1 a n',
+      descricao: 'Caso base e passo recursivo.',
+      codigo:
+        'static int soma(int n) {\n    if (n <= 0) {\n        return 0;\n    }\n    return n + soma(n - 1);\n}\nSystem.out.println(soma(4));',
+    },
+  ],
+  excecoes: [
+    {
+      nome: 'Divisão por zero',
+      descricao: 'try, catch e finally.',
+      codigo:
+        'static int dividir(int a, int b) {\n    return a / b;\n}\ntry {\n    int r = dividir(10, 0);\n    System.out.println(r);\n} catch (ArithmeticException e) {\n    System.out.println("Erro: " + e.getMessage());\n} finally {\n    System.out.println("fim");\n}',
+    },
+    {
+      nome: 'Lançar a própria exceção',
+      descricao: 'throw new ... com mensagem.',
+      codigo:
+        'static int idade(int n) {\n    if (n < 0) {\n        throw new IllegalArgumentException("idade negativa");\n    }\n    return n;\n}\ntry {\n    System.out.println(idade(-1));\n} catch (IllegalArgumentException e) {\n    System.out.println(e.getMessage());\n}',
+    },
+  ],
+  heranca: [
+    {
+      nome: 'Cachorro é um Animal',
+      descricao: 'Variável Animal, objeto Cachorro.',
+      codigo: `${ANIMAL}class Cachorro extends Animal {\n    void falar() {\n        System.out.println("Au au");\n    }\n}\nAnimal a = new Cachorro();\na.nome = "Rex";\na.falar();`,
+    },
+    {
+      nome: 'Herdando sem sobrescrever',
+      descricao: 'O método do pai é usado como está.',
+      codigo: `${ANIMAL}class Peixe extends Animal {\n}\nAnimal a = new Peixe();\na.falar();`,
+    },
+    {
+      nome: 'super.falar()',
+      descricao: 'O filho reaproveita o método do pai.',
+      codigo: `${ANIMAL}class Gato extends Animal {\n    void falar() {\n        super.falar();\n        System.out.println("Miau");\n    }\n}\nAnimal a = new Gato();\na.falar();`,
+    },
+  ],
+  interfaces: [
+    {
+      nome: 'Cachorro cumpre o contrato',
+      descricao: 'Uma interface e uma classe que a implementa.',
+      codigo:
+        'interface Falante {\n    void falar();\n}\nclass Cachorro implements Falante {\n    void falar() {\n        System.out.println("Au au");\n    }\n}\nFalante f = new Cachorro();\nf.falar();',
+    },
+    {
+      nome: 'Uma variável, várias classes',
+      descricao: 'A mesma variável aceita qualquer implementação.',
+      codigo:
+        'interface Falante {\n    void falar();\n}\nclass Cachorro implements Falante {\n    void falar() {\n        System.out.println("Au au");\n    }\n}\nclass Pato implements Falante {\n    void falar() {\n        System.out.println("Quack");\n    }\n}\nFalante f = new Cachorro();\nf.falar();\nf = new Pato();\nf.falar();',
+    },
+  ],
+  gc: [
+    {
+      nome: 'Troca de seta',
+      descricao: 'a = b deixa o primeiro objeto sem referência.',
+      codigo:
+        'class Pessoa {\n    String nome;\n}\nPessoa a = new Pessoa();\nPessoa b = new Pessoa();\na = b;\nSystem.gc();',
+    },
+    {
+      nome: 'Apelido mantém vivo',
+      descricao: 'Enquanto houver uma seta, o objeto é alcançável.',
+      codigo:
+        'class Pessoa {\n    String nome;\n}\nPessoa a = new Pessoa();\nPessoa b = a;\na = null;\nSystem.gc();',
+    },
+    {
+      nome: 'Tudo null',
+      descricao: 'Sem nenhuma referência, o objeto fica elegível.',
+      codigo:
+        'class Pessoa {\n    String nome;\n}\nPessoa a = new Pessoa();\nPessoa b = a;\na = null;\nb = null;\nSystem.gc();',
+    },
+  ],
+  eventloop: [
+    {
+      nome: 'Timer contra promessa',
+      descricao: 'Microtarefas vencem tarefas.',
+      codigo:
+        'console.log("A");\nsetTimeout(() => console.log("B"), 0);\nPromise.resolve().then(() => console.log("C"));\nconsole.log("D");',
+    },
+    {
+      nome: 'Timers com tempos diferentes',
+      descricao: 'Quem vence primeiro sai primeiro.',
+      codigo:
+        'setTimeout(() => console.log("lento"), 100);\nsetTimeout(() => console.log("rapido"), 10);\nconsole.log("agora");',
+    },
+    {
+      nome: 'Promessas encadeadas',
+      descricao: 'Cada .then espera o anterior terminar.',
+      codigo:
+        'Promise.resolve().then(() => console.log("1")).then(() => console.log("3"));\nqueueMicrotask(() => console.log("2"));\nconsole.log("0");',
+    },
+    {
+      nome: 'Promessa dentro de timer',
+      descricao: 'Microtarefas rodam antes da próxima tarefa.',
+      codigo:
+        'setTimeout(() => { console.log("t1"); Promise.resolve().then(() => console.log("m")); }, 0);\nsetTimeout(() => console.log("t2"), 0);',
+    },
+  ],
+  http: [
+    {
+      nome: 'GET lista',
+      descricao: 'Pedir todos os produtos.',
+      codigo: 'GET /produtos HTTP/1.1\nHost: api.loja.test\nAccept: application/json',
+    },
+    {
+      nome: 'POST criar',
+      descricao: 'Enviar um JSON e criar um recurso.',
+      codigo:
+        'POST /produtos HTTP/1.1\nHost: api.loja.test\nContent-Type: application/json\n\n{"nome": "Lápis", "preco": 2}',
+    },
+    {
+      nome: 'DELETE (com token)',
+      descricao: 'Apagar exige o cabeçalho Authorization.',
+      codigo: 'DELETE /produtos/1 HTTP/1.1\nHost: api.loja.test\nAuthorization: Bearer segredo123',
+    },
+    {
+      nome: 'Sem Host',
+      descricao: 'O servidor recusa: 400.',
+      codigo: 'GET /produtos HTTP/1.1',
+    },
+  ],
+  estruturas: [
+    {
+      nome: 'LIFO contra FIFO',
+      descricao: 'A pilha e a fila recebem os mesmos itens.',
+      codigo:
+        'Stack<Integer> pilha = new Stack<>();\nQueue<Integer> fila = new LinkedList<>();\npilha.push(1);\npilha.push(2);\npilha.push(3);\nfila.add(1);\nfila.add(2);\nfila.add(3);\nSystem.out.println(pilha.pop());\nSystem.out.println(fila.poll());',
+    },
+    {
+      nome: 'Fila de atendimento',
+      descricao: 'Quem chega primeiro é atendido primeiro.',
+      codigo:
+        'Queue<Integer> fila = new LinkedList<>();\nfila.add(101);\nfila.add(102);\nfila.add(103);\nSystem.out.println(fila.poll());\nSystem.out.println(fila.peek());\nSystem.out.println(fila.size());',
+    },
+    {
+      nome: 'Desfazer com pilha',
+      descricao: 'O último passo é o primeiro a ser desfeito.',
+      codigo:
+        'Stack<Integer> desfazer = new Stack<>();\ndesfazer.push(10);\ndesfazer.push(20);\nSystem.out.println(desfazer.pop());\nSystem.out.println(desfazer.isEmpty());',
+    },
+  ],
+};

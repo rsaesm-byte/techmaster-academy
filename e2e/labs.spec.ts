@@ -218,7 +218,8 @@ test('laboratório de HTTP: status e desafio do POST', async ({ page }) => {
   await abrir(page, '/lab/http');
   await page.getByRole('button', { name: 'Executar tudo' }).click();
   await expect(page.getByLabel('Resposta')).toContainText('404 Not Found');
-  await page.getByRole('button', { name: 'POST criar' }).click();
+  await page.getByRole('button', { name: /POST criar/ }).click();
+  await expect(page.getByLabel('Exemplos')).toContainText('vistos');
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
   await expect(page.getByLabel('Produtos no servidor')).toContainText('Lápis');
@@ -261,4 +262,18 @@ test('painel de passos: trilha, o que mudou e reprodução automática', async (
     timeout: 20000,
   });
   await expect(page.getByLabel('Console')).toContainText('3');
+});
+
+test('exemplos selecionáveis e pacote animado no HTTP', async ({ page }) => {
+  await abrir(page, '/lab/http');
+  await page.getByRole('button', { name: /DELETE/ }).click();
+  await expect(page.getByRole('textbox', { name: /Requisição/ })).toHaveValue(/DELETE/);
+  await page.getByRole('button', { name: 'Próximo passo', exact: false }).click();
+  await expect(page.getByTestId('http-trilha').locator('[data-fase]')).toBeVisible();
+});
+
+test('exemplos selecionáveis no laboratório de variáveis', async ({ page }) => {
+  await abrir(page, '/lab/memoria');
+  await page.getByRole('button', { name: /Trocar dois valores/ }).click();
+  await expect(page.getByRole('textbox', { name: /Código/ })).toHaveValue(/int t = a;/);
 });

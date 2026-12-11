@@ -1,6 +1,7 @@
 import { lazy, Suspense, useMemo, useReducer, useState } from 'react';
 import { usePrefereMenosMovimento } from '@/ui/usePrefereMenosMovimento';
 import { passosJava } from '../passos/derivar';
+import { FaixaExemplos } from '../passos/FaixaExemplos';
 import { PainelPassos } from '../passos/PainelPassos';
 import { TelaCheia } from '../passos/TelaCheia';
 import { Cena2D } from './Cena2D';
@@ -249,6 +250,8 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
         aoReiniciar={() => despachar({ tipo: 'reiniciar' })}
         aoExecutarTudo={tudo}
       />
+
+      <FaixaExemplos labId={lab.id} codigoAtual={codigo} aoEscolher={editar} />
 
       <label className="flex flex-col gap-1 font-semibold" htmlFor="lab-codigo">
         Código (edite e execute)

@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Exemplos e animações nos laboratórios
+
+- Faixa de **exemplos selecionáveis** (2 a 4 por laboratório, com marca de "já visto") em todos os laboratórios de Java, event loop, HTTP e pilhas/filas; todos os exemplos são testados automaticamente.
+- Animações: pacote que viaja Cliente → Rede → Servidor e volta com a resposta (HTTP); itens que entram em pilhas, filas e nas filas do event loop. Desligadas com "reduzir movimento".
+
 ## Painel de passos nos laboratórios
 
 - Novo painel compartilhado, no estilo das lições animadas de referência (Well-Kept Secrets, Electronics 101): trilha numerada e clicável, cartão do passo (etiqueta, título, narração e "o que mudou" em relação ao passo anterior), botões Voltar e Próximo com o nome do próximo passo, reproduzir/pausar com três velocidades, executar tudo e reiniciar.
