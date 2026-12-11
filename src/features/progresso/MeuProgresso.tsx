@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { catalogo } from '@/content';
 import { conquistas, estatisticas } from '@/engines/pedagogia/analise';
+import { calcularXp } from '@/engines/pedagogia/xp';
 import { NOMES_DESAFIO } from '@/features/labs/desafios';
 import { labsConcluidos } from '@/features/labs/useDesafioLab';
 import { useRepositorioOpcional } from '@/persistence/RepositorioProvider';
@@ -32,6 +33,9 @@ export default function MeuProgresso() {
   if (!dados) return <p role="status">Carregando seu progresso…</p>;
   const stats = estatisticas(catalogo, dados.progressos, dados.tentativas);
   const lista = conquistas(catalogo, dados.progressos, dados.tentativas, dados.cartoes);
+  const nivelXp = calcularXp(dados.progressos.values(), dados.tentativas, dados.cartoes, labs.size);
+  const faixa = nivelXp.proximoNivel - nivelXp.inicioNivel;
+  const pct = Math.round(((nivelXp.xp - nivelXp.inicioNivel) / faixa) * 100);
   const revisoes = dados.cartoes.reduce((n, c) => n + c.historico.length, 0);
   const META = 80;
   const W = 640;
@@ -49,6 +53,33 @@ export default function MeuProgresso() {
           navegador.
         </p>
       </div>
+
+      <section aria-labelledby="nivel" className="flex flex-col gap-3">
+        <h2 id="nivel" className="m-0 text-xl font-semibold">
+          Nível {nivelXp.nivel} · {nivelXp.xp} XP
+        </h2>
+        <div
+          role="progressbar"
+          aria-label="Progresso até o próximo nível"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={pct}
+          aria-valuetext={`${nivelXp.proximoNivel - nivelXp.xp} XP para o nível ${nivelXp.nivel + 1}`}
+          className="h-3 w-full overflow-hidden rounded-full bg-surface-2"
+        >
+          <div className="h-full bg-accent" style={{ width: `${pct}%` }} />
+        </div>
+        <p className="m-0 text-sm text-muted">
+          Faltam {nivelXp.proximoNivel - nivelXp.xp} XP para o nível {nivelXp.nivel + 1}.
+        </p>
+        <ul className="m-0 flex list-none flex-wrap gap-2 p-0 text-sm">
+          {nivelXp.partes.map((x) => (
+            <li key={x.rotulo} className="rounded-full border border-border bg-surface px-3 py-1">
+              {x.rotulo}: {x.quantidade} (+{x.xp})
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="desafios-labs" className="flex flex-col gap-3">
         <h2 id="desafios-labs" className="m-0 text-xl font-semibold">

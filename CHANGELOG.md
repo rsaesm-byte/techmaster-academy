@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## XP e nível em "Meu progresso"
+
+- Novo bloco **Nível · XP** com barra até o próximo nível e o detalhe de onde vêm os pontos: questão acertada (10), desafio de laboratório (100), aula concluída (40) ou dominada (80) e revisão feita (5). É calculado a partir do progresso que já existe, então nada novo é gravado e continua no backup e na sincronização.
+
 ## Linha atual destacada no editor
 
 - Nos laboratórios de código (Java, event loop, estruturas, Git e C++), a linha do passo atual agora é destacada **dentro do próprio editor**, que rola junto com o texto. A lista lateral com ◀ continua existindo.

@@ -309,6 +309,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(
     page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/21/ }),
   ).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
 
 test('laboratório de injeção de SQL: ataque, defesa e desafio', async ({ page }) => {
