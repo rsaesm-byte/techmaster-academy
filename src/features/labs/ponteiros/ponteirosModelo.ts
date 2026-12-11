@@ -11,6 +11,8 @@ export interface Casa {
   endereco: number;
   /** Só para blocos do heap: ainda não foi liberado com delete? (nas outras casas é sempre true) */
   vivo: boolean;
+  /** Ponteiro inteligente (std::unique_ptr)? */
+  unico: boolean;
   /** Valor de um int. */
   valor: number | null;
   /** Para ponteiros: nome do alvo, 'nullptr' ou '?' (não inicializado). */
@@ -64,6 +66,8 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
   let proximo = BASE;
   let proximoHeap = BASE_HEAP;
   let blocos = 0;
+  /** Pilha de escopos ({ }): o primeiro é o programa todo. */
+  const escopos: string[][] = [[]];
   let passo = 0;
 
   const foto = (
@@ -121,6 +125,11 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
         'segfault',
         `Comportamento indefinido: ${p.nome} nunca foi inicializado e aponta para lixo. Inicialize com &variável ou nullptr.`,
       );
+    if (!mem.has(p.alvo))
+      throw new Falha(
+        'segfault',
+        `Ponteiro pendurado: ${p.nome} aponta para "${p.alvo}", que já saiu do escopo e foi destruída.`,
+      );
     const b = mem.get(p.alvo);
     if (b?.tipo === 'heap') {
       if (!b.vivo)
@@ -134,12 +143,21 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
   };
   const aloca = (nome: string, tipo: Casa['tipo']): Casa => {
     if (mem.has(nome)) throw new Falha('semantico', `A variável "${nome}" já foi declarada.`);
-    if (mem.size >= MAX_VARS)
+    if ([...mem.values()].filter((x) => x.tipo !== 'heap').length >= MAX_VARS)
       throw new Falha('limite', `Limite de ${MAX_VARS} variáveis nesta simulação.`);
     const tam = tipo === 'int' ? 4 : 8;
     if (proximo % tam !== 0) proximo += tam - (proximo % tam);
-    const c: Casa = { nome, tipo, endereco: proximo, vivo: true, valor: null, alvo: null };
+    const c: Casa = {
+      nome,
+      tipo,
+      endereco: proximo,
+      vivo: true,
+      unico: false,
+      valor: null,
+      alvo: null,
+    };
     proximo += tam;
+    escopos[escopos.length - 1]?.push(nome);
     mem.set(nome, c);
     return c;
   };
@@ -183,27 +201,66 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
     const b = operando(m[3] as string);
     return { v: m[2] === '+' ? a.v + b.v : a.v - b.v, texto: `${a.v} ${m[2]} ${b.v}` };
   };
+  const criaBloco = (texto: string): string => {
+    if (blocos >= MAX_HEAP)
+      throw new Falha('limite', `Limite de ${MAX_HEAP} alocações nesta simulação.`);
+    const v = expr(texto);
+    const b: Casa = {
+      nome: `#${++blocos}`,
+      tipo: 'heap',
+      endereco: proximoHeap,
+      vivo: true,
+      unico: false,
+      valor: v.v,
+      alvo: null,
+    };
+    proximoHeap += 16;
+    mem.set(b.nome, b);
+    return b.nome;
+  };
+  /** Libera o bloco apontado (se existir e estiver vivo). Devolve o bloco liberado. */
+  const liberar = (alvo: string | null): Casa | null => {
+    const b = alvo ? mem.get(alvo) : undefined;
+    if (b?.tipo === 'heap' && b.vivo) {
+      b.vivo = false;
+      return b;
+    }
+    return null;
+  };
+  /** Lado direito de um unique_ptr: make_unique ou std::move(outro). */
+  const origemUnica = (t: string): string => {
+    t = t.trim();
+    let m: RegExpExecArray | null;
+    if ((m = /^std::make_unique<int>\s*\((.*)\)$/.exec(t)))
+      return criaBloco(m[1] === '' ? '0' : (m[1] as string));
+    if ((m = new RegExp(`^std::move\\s*\\(\\s*(${ID})\\s*\\)$`).exec(t))) {
+      const o = ponteiro(m[1] as string);
+      if (!o.unico)
+        throw new Falha(
+          'semantico',
+          `std::move só se aplica a unique_ptr aqui; ${o.nome} é um ponteiro comum.`,
+        );
+      const alvo = o.alvo ?? 'nullptr';
+      o.alvo = 'nullptr';
+      return alvo === '?' ? 'nullptr' : alvo;
+    }
+    if (new RegExp(`^${ID}$`).test(t) && mem.get(t)?.unico)
+      throw new Falha(
+        'semantico',
+        `Um unique_ptr não pode ser copiado (só existe um dono). Use std::move(${t}) para transferir.`,
+      );
+    throw new Falha(
+      'sintaxe',
+      'Um unique_ptr recebe std::make_unique<int>(valor) ou std::move(outro).',
+    );
+  };
   /** Lado direito de um ponteiro: &x, nullptr ou outro ponteiro. */
   const endereco = (t: string): string => {
     t = t.trim();
     if (t === 'nullptr') return 'nullptr';
     let m: RegExpExecArray | null;
-    if ((m = /^new\s+int\s*\((.*)\)$/.exec(t))) {
-      if (blocos >= MAX_HEAP)
-        throw new Falha('limite', `Limite de ${MAX_HEAP} alocações nesta simulação.`);
-      const v = expr(m[1] === '' ? '0' : (m[1] as string));
-      const b: Casa = {
-        nome: `#${++blocos}`,
-        tipo: 'heap',
-        endereco: proximoHeap,
-        vivo: true,
-        valor: v.v,
-        alvo: null,
-      };
-      proximoHeap += 16;
-      mem.set(b.nome, b);
-      return b.nome;
-    }
+    if ((m = /^new\s+int\s*\((.*)\)$/.exec(t)))
+      return criaBloco(m[1] === '' ? '0' : (m[1] as string));
     if ((m = new RegExp(`^&\\s*(${ID})$`).exec(t))) return inteira(m[1] as string).nome;
     if (new RegExp(`^${ID}$`).test(t)) {
       const q = ponteiro(t);
@@ -229,11 +286,44 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
       l.startsWith('#include') ||
       /^using\s+namespace/.test(l) ||
       /^int\s+main\s*\(\s*\)\s*\{?$/.test(l) ||
-      l === '{' ||
-      l === '}' ||
       l === 'return 0;'
     )
       continue;
+    if (l === '{') {
+      escopos.push([]);
+      passo++;
+      foto(n, 'Começa um bloco { }: as variáveis criadas aqui morrem no }.');
+      continue;
+    }
+    if (l === '}') {
+      if (escopos.length > 1) {
+        passo++;
+        const nomes = (escopos.pop() as string[]).reverse();
+        const partes: string[] = [];
+        for (const nome of nomes) {
+          const c = mem.get(nome);
+          if (!c) continue;
+          if (c.unico) {
+            const b = liberar(c.alvo);
+            partes.push(
+              b
+                ? `${nome} (unique_ptr) libera sozinho o bloco ${hex(b.endereco)}`
+                : `${nome} (unique_ptr vazio) sai sem liberar nada`,
+            );
+          } else if (c.tipo === 'ptr') {
+            const b = c.alvo ? mem.get(c.alvo) : undefined;
+            partes.push(
+              b?.tipo === 'heap' && b.vivo
+                ? `${nome} (ponteiro comum) some, mas NÃO libera o bloco ${hex(b.endereco)}: ninguém mais o alcança`
+                : `${nome} (ponteiro comum) some`,
+            );
+          } else partes.push(`${nome} sai da memória`);
+          mem.delete(nome);
+        }
+        foto(n, `Fim do bloco { }: ${partes.length ? partes.join('; ') : 'nada a destruir'}.`);
+      }
+      continue;
+    }
     try {
       if (!l.endsWith(';'))
         throw new Falha('sintaxe', 'Faltou o ponto e vírgula (;) no fim da linha.');
@@ -241,6 +331,41 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
       passo++;
       let m: RegExpExecArray | null;
 
+      if (
+        (m = new RegExp(`^(?:std::unique_ptr<int>|auto)\\s+(${ID})(?:\\s*=\\s*(.+))?$`).exec(c))
+      ) {
+        if (m[2] === undefined && c.startsWith('auto'))
+          throw new Falha(
+            'sintaxe',
+            'auto precisa de valor inicial (auto p = std::make_unique<int>(5);).',
+          );
+        const p = aloca(m[1] as string, 'ptr');
+        p.unico = true;
+        p.alvo = m[2] === undefined ? 'nullptr' : origemUnica(m[2]);
+        foto(
+          n,
+          p.alvo === 'nullptr'
+            ? `${p.nome} é um unique_ptr vazio (nullptr): o dono único de nada, por enquanto.`
+            : `${p.nome} é um unique_ptr: dono único do bloco ${hex((mem.get(p.alvo) as Casa).endereco)}. Quando ${p.nome} sair do escopo, o bloco é liberado sozinho (RAII).`,
+          p.nome,
+        );
+        continue;
+      }
+      if ((m = new RegExp(`^(${ID})\\.reset\\(\\)$`).exec(c))) {
+        const p = ponteiro(m[1] as string);
+        if (!p.unico)
+          throw new Falha('semantico', `reset() é de unique_ptr; ${p.nome} é um ponteiro comum.`);
+        const b = liberar(p.alvo);
+        p.alvo = 'nullptr';
+        foto(
+          n,
+          b
+            ? `reset() libera o bloco ${hex(b.endereco)} e ${p.nome} vira nullptr.`
+            : `reset() em unique_ptr vazio não faz nada.`,
+          p.nome,
+        );
+        continue;
+      }
       if ((m = new RegExp(`^int\\s*\\*\\s*(${ID})(?:\\s*=\\s*(.+))?$`).exec(c))) {
         const p = aloca(m[1] as string, 'ptr');
         if (m[2] === undefined) {
@@ -275,6 +400,11 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
         throw new Falha('limite', 'Neste laboratório, todo int começa com valor (int x = 0;).');
       if ((m = new RegExp(`^delete\\s+(${ID})$`).exec(c))) {
         const p = ponteiro(m[1] as string);
+        if (p.unico)
+          throw new Falha(
+            'semantico',
+            `${p.nome} é um unique_ptr: não use delete, ele libera sozinho ao sair do escopo ou com reset().`,
+          );
         if (p.alvo === 'nullptr') {
           foto(n, `delete ${p.nome} com ${p.nome} == nullptr é seguro e não faz nada.`, p.nome);
           continue;
@@ -320,7 +450,16 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
       }
       if ((m = new RegExp(`^(${ID})\\s*=\\s*(.+)$`).exec(c))) {
         const dest = obter(m[1] as string);
-        if (dest.tipo === 'ptr') {
+        if (dest.tipo === 'ptr' && dest.unico) {
+          const novo = origemUnica(m[2] as string);
+          const velho = liberar(dest.alvo);
+          dest.alvo = novo;
+          foto(
+            n,
+            `${dest.nome} assume um novo bloco${velho ? ` e libera antes o bloco antigo ${hex(velho.endereco)}` : ''}: o unique_ptr nunca deixa vazar o que possuía.`,
+            dest.nome,
+          );
+        } else if (dest.tipo === 'ptr') {
           dest.alvo = endereco(m[2] as string);
           foto(
             n,
@@ -406,17 +545,19 @@ export function passosPonteiros(snaps: SnapPtr[]): PassoPtr[] {
     const etiqueta =
       i > 0 && s.explicacao.startsWith('Fim do programa')
         ? 'Vazamento'
-        : i === 0
-          ? 'Início'
-          : s.escrita
-            ? s.escrita.via === 'ponteiro'
-              ? 'Via ponteiro'
-              : 'Atribuição'
-            : s.explicacao.startsWith('delete')
-              ? 'Liberar'
-              : s.saida.length > (a?.saida.length ?? 0)
-                ? 'Imprimir'
-                : 'Declarar';
+        : s.explicacao.startsWith('Fim do bloco') || s.explicacao.startsWith('Começa um bloco')
+          ? 'Escopo'
+          : i === 0
+            ? 'Início'
+            : s.escrita
+              ? s.escrita.via === 'ponteiro'
+                ? 'Via ponteiro'
+                : 'Atribuição'
+              : s.explicacao.startsWith('delete')
+                ? 'Liberar'
+                : s.saida.length > (a?.saida.length ?? 0)
+                  ? 'Imprimir'
+                  : 'Declarar';
     return {
       titulo: i === 0 ? 'Memória vazia' : (s.explicacao.split(/[.:]/)[0] ?? '').slice(0, 40),
       etiqueta,
@@ -502,5 +643,45 @@ export function verificarHeap(
     ok: true,
     feedback:
       'Correto: new, uso, delete e nullptr — sem vazamento e sem ponteiro pendurado. Em C++ moderno, ponteiros inteligentes (unique_ptr) fazem esse delete por você.',
+  };
+}
+
+export const CODIGO_INICIAL_RAII =
+  '{\n    std::unique_ptr<int> p = std::make_unique<int>(5);\n    std::cout << *p;\n}';
+export const META_RAII =
+  'Dentro de um bloco { }, crie um unique_ptr com std::make_unique, use o valor (imprima) e deixe o bloco terminar: o bloco do heap precisa ser liberado SEM você escrever delete e sem vazamento.';
+export const DICAS_RAII = [
+  'Conceito: RAII = o recurso (memória) pertence a um objeto local; quando o objeto sai do escopo, o destrutor libera. unique_ptr faz isso com new/delete por você.',
+  'Direção: abra { , declare std::unique_ptr<int> p = std::make_unique<int>(...); imprima *p; feche }.',
+  'Exemplo: { std::unique_ptr<int> p = std::make_unique<int>(7); std::cout << *p; }',
+];
+
+export function verificarRaii(
+  todos: SnapPtr[],
+  vazamentos: string[],
+  fonte: string,
+): { ok: boolean; feedback: string } {
+  if (/\bdelete\b/.test(fonte) || /\bnew\b/.test(fonte))
+    return { ok: false, feedback: 'Sem new nem delete: deixe o unique_ptr cuidar da memória.' };
+  if (!todos.some((s) => s.casas.some((c) => c.tipo === 'heap')))
+    return { ok: false, feedback: 'Aloque um valor com std::make_unique<int>(...).' };
+  if (
+    !todos.some(
+      (s) => s.explicacao.startsWith('Fim do bloco') && s.explicacao.includes('unique_ptr) libera'),
+    )
+  )
+    return {
+      ok: false,
+      feedback:
+        'O unique_ptr precisa sair de um bloco { } para ser destruído e liberar a memória. Coloque o código entre chaves.',
+    };
+  if (!todos.some((s) => s.saida.length > 0))
+    return { ok: false, feedback: 'Use o valor antes de sair do bloco (std::cout << *p;).' };
+  if (vazamentos.length > 0)
+    return { ok: false, feedback: `Ainda há ${vazamentos.length} bloco(s) sem liberar.` };
+  return {
+    ok: true,
+    feedback:
+      'Correto: o unique_ptr liberou o bloco sozinho quando saiu do escopo — sem delete, sem vazamento. Isso é RAII: o ciclo de vida do recurso acompanha o do objeto.',
   };
 }

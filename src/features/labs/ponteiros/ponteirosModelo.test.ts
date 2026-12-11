@@ -5,6 +5,7 @@ import {
   executarPonteiros,
   passosPonteiros,
   verificarHeap,
+  verificarRaii,
   verificarPtr,
   type SnapPtr,
 } from './ponteirosModelo';
@@ -134,5 +135,135 @@ describe('heap (new/delete)', () => {
     );
     const vaz = executarPonteiros('int* p = new int(7);\nstd::cout << *p;');
     expect(vaz.ok && verificarHeap(vaz.snapshots, vaz.vazamentos).feedback).toContain('Vazamento');
+  });
+});
+
+describe('RAII e escopos', () => {
+  const U = (c: string) => `{\n${c}\n}`;
+  it('unique_ptr libera sozinho no fim do bloco', () => {
+    const r = executarPonteiros(
+      U('std::unique_ptr<int> p = std::make_unique<int>(5);\nstd::cout << *p;'),
+    );
+    expect(r.ok && r.vazamentos).toEqual([]);
+    expect(esperadoPtr(r.snapshots)).toBe('5');
+    expect(ultimo(r).casas.some((c) => c.tipo === 'ptr')).toBe(false);
+    expect(ultimo(r).casas.find((c) => c.tipo === 'heap')?.vivo).toBe(false);
+    expect(ultimo(r).explicacao).toContain('libera sozinho');
+  });
+  it('ponteiro comum vaza ao sair do bloco', () => {
+    const r = executarPonteiros(U('int* p = new int(5);'));
+    expect(r.ok && r.vazamentos).toEqual(['#1']);
+  });
+  it('move transfere a posse e deixa a origem vazia', () => {
+    const r = executarPonteiros(
+      U('auto a = std::make_unique<int>(1);\nauto b = std::move(a);\nstd::cout << *b;'),
+    );
+    expect(r.ok && r.vazamentos).toEqual([]);
+    const meio = r.snapshots.find((s) => s.casas.some((c) => c.nome === 'b'));
+    expect(meio?.casas.find((c) => c.nome === 'a')?.alvo).toBe('nullptr');
+    expect(
+      executarPonteiros(
+        U('auto a = std::make_unique<int>(1);\nauto b = std::move(a);\nstd::cout << *a;'),
+      ),
+    ).toMatchObject({ ok: false, erro: { tipo: 'segfault' } });
+  });
+  it('cópia e delete de unique_ptr são recusados; reset libera', () => {
+    expect(executarPonteiros(U('auto a = std::make_unique<int>(1);\nauto b = a;'))).toMatchObject({
+      ok: false,
+      erro: { tipo: 'semantico' },
+    });
+    expect(executarPonteiros(U('auto a = std::make_unique<int>(1);\ndelete a;'))).toMatchObject({
+      ok: false,
+      erro: { tipo: 'semantico' },
+    });
+    const r = executarPonteiros(U('auto a = std::make_unique<int>(1);\na.reset();'));
+    expect(r.ok && r.vazamentos).toEqual([]);
+  });
+  it('reatribuir unique_ptr libera o bloco antigo', () => {
+    const r = executarPonteiros(
+      U('auto a = std::make_unique<int>(1);\na = std::make_unique<int>(2);'),
+    );
+    expect(r.ok && r.vazamentos).toEqual([]);
+  });
+  it('ponteiro para variável de bloco que já acabou é pendurado', () => {
+    expect(
+      executarPonteiros('int* q = nullptr;\n{\nint x = 1;\nq = &x;\n}\nstd::cout << *q;'),
+    ).toMatchObject({ ok: false, erro: { tipo: 'segfault', linha: 6 } });
+  });
+  it('desafio RAII', () => {
+    const f = U('std::unique_ptr<int> p = std::make_unique<int>(7);\nstd::cout << *p;');
+    const r = executarPonteiros(f);
+    expect(r.ok && verificarRaii(r.snapshots, r.vazamentos, f).ok).toBe(true);
+    const f2 = U('int* p = new int(7);\nstd::cout << *p;\ndelete p;');
+    const r2 = executarPonteiros(f2);
+    expect(r2.ok && verificarRaii(r2.snapshots, r2.vazamentos, f2).ok).toBe(false);
+    const f3 = 'std::unique_ptr<int> p = std::make_unique<int>(7);\nstd::cout << *p;';
+    const r3 = executarPonteiros(f3);
+    expect(r3.ok && verificarRaii(r3.snapshots, r3.vazamentos, f3).feedback).toContain('bloco');
+  });
+});
+
+describe('RAII e escopos', () => {
+  const U = (c: string) => `{\n${c}\n}`;
+  it('unique_ptr libera sozinho no fim do bloco', () => {
+    const r = executarPonteiros(
+      U('std::unique_ptr<int> p = std::make_unique<int>(5);\nstd::cout << *p;'),
+    );
+    expect(r.ok && r.vazamentos).toEqual([]);
+    expect(esperadoPtr(r.snapshots)).toBe('5');
+    expect(ultimo(r).casas.some((c) => c.tipo === 'ptr')).toBe(false);
+    expect(ultimo(r).casas.find((c) => c.tipo === 'heap')?.vivo).toBe(false);
+    expect(ultimo(r).explicacao).toContain('libera sozinho');
+  });
+  it('ponteiro comum vaza ao sair do bloco', () => {
+    const r = executarPonteiros(U('int* p = new int(5);'));
+    expect(r.ok && r.vazamentos).toEqual(['#1']);
+  });
+  it('move transfere a posse e deixa a origem vazia', () => {
+    const r = executarPonteiros(
+      U('auto a = std::make_unique<int>(1);\nauto b = std::move(a);\nstd::cout << *b;'),
+    );
+    expect(r.ok && r.vazamentos).toEqual([]);
+    const meio = r.snapshots.find((s) => s.casas.some((c) => c.nome === 'b'));
+    expect(meio?.casas.find((c) => c.nome === 'a')?.alvo).toBe('nullptr');
+    expect(
+      executarPonteiros(
+        U('auto a = std::make_unique<int>(1);\nauto b = std::move(a);\nstd::cout << *a;'),
+      ),
+    ).toMatchObject({ ok: false, erro: { tipo: 'segfault' } });
+  });
+  it('cópia e delete de unique_ptr são recusados; reset libera', () => {
+    expect(executarPonteiros(U('auto a = std::make_unique<int>(1);\nauto b = a;'))).toMatchObject({
+      ok: false,
+      erro: { tipo: 'semantico' },
+    });
+    expect(executarPonteiros(U('auto a = std::make_unique<int>(1);\ndelete a;'))).toMatchObject({
+      ok: false,
+      erro: { tipo: 'semantico' },
+    });
+    const r = executarPonteiros(U('auto a = std::make_unique<int>(1);\na.reset();'));
+    expect(r.ok && r.vazamentos).toEqual([]);
+  });
+  it('reatribuir unique_ptr libera o bloco antigo', () => {
+    const r = executarPonteiros(
+      U('auto a = std::make_unique<int>(1);\na = std::make_unique<int>(2);'),
+    );
+    expect(r.ok && r.vazamentos).toEqual([]);
+  });
+  it('ponteiro para variável de bloco que já acabou é pendurado', () => {
+    expect(
+      executarPonteiros('int* q = nullptr;\n{\nint x = 1;\nq = &x;\n}\nstd::cout << *q;'),
+    ).toMatchObject({ ok: false, erro: { tipo: 'segfault', linha: 6 } });
+  });
+  it('desafio RAII', () => {
+    const f = U('std::unique_ptr<int> p = std::make_unique<int>(7);\nstd::cout << *p;');
+    const r = executarPonteiros(f);
+    expect(r.ok && verificarRaii(r.snapshots, r.vazamentos, f).ok).toBe(true);
+    const f2 = U('int* p = new int(7);\nstd::cout << *p;\ndelete p;');
+    const r2 = executarPonteiros(f2);
+    expect(r2.ok && verificarRaii(r2.snapshots, r2.vazamentos, f2).ok).toBe(false);
+    const f3 = 'std::unique_ptr<int> p = std::make_unique<int>(7);\nstd::cout << *p;';
+    const r3 = executarPonteiros(f3);
+    expect(r3.ok && verificarRaii(r3.snapshots, r3.vazamentos, f3).feedback).toContain('bloco');
   });
 });

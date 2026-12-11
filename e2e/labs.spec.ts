@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/20/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/21/ }),
   ).toBeVisible();
 });
 
@@ -392,6 +392,19 @@ test('laboratório de memória dinâmica: vazamento, erro e desafio', async ({ p
   await page.getByRole('button', { name: 'Executar tudo' }).click();
   await expect(page.getByRole('alert')).toContainText('Uso após liberação');
   await page.getByRole('button', { name: /new e delete certinhos/ }).click();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});
+
+test('laboratório de RAII: unique_ptr libera sozinho e desafio', async ({ page }) => {
+  await abrir(page, '/lab/raii');
+  await page.getByRole('button', { name: /Ponteiro comum vaza/ }).click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByText(/vazamento de memória/).first()).toBeVisible();
+  await page.getByRole('button', { name: /Erro: usar depois do move/ }).click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByRole('alert')).toContainText('nullptr');
+  await page.getByRole('button', { name: /unique_ptr libera sozinho/ }).click();
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CODIGO_INICIAL_HEAP,
   CODIGO_INICIAL_PTR,
+  CODIGO_INICIAL_RAII,
   executarPonteiros,
 } from './ponteiros/ponteirosModelo';
 import { EMAILS } from './phishing/phishingModelo';
@@ -51,9 +52,9 @@ describe('exemplos dos laboratórios', () => {
           let r: { ok: boolean; erro?: { mensagem: string } };
           if (id === 'eventloop') r = executarLoop(ex.codigo);
           else if (id === 'http') r = executarHttp(ex.codigo, SERVIDOR_INICIAL);
-          else if (id === 'ponteiros' || id === 'heapcpp') {
+          else if (id === 'ponteiros' || id === 'heapcpp' || id === 'raii') {
             const res = executarPonteiros(ex.codigo);
-            r = ex.nome.startsWith('Erro:') ? { ok: !res.ok && res.erro.tipo === 'segfault' } : res;
+            r = ex.nome.startsWith('Erro:') ? { ok: !res.ok } : res;
           } else if (id === 'phishing') {
             expect(EMAILS.some((e) => e.id === ex.codigo)).toBe(true);
             r = { ok: true };
@@ -93,4 +94,8 @@ it('o primeiro exemplo de ponteiros é o código inicial', () => {
 
 it('o primeiro exemplo de heap é o código inicial', () => {
   expect(EXEMPLOS.heapcpp![0]!.codigo).toBe(CODIGO_INICIAL_HEAP);
+});
+
+it('o primeiro exemplo de RAII é o código inicial', () => {
+  expect(EXEMPLOS.raii![0]!.codigo).toBe(CODIGO_INICIAL_RAII);
 });

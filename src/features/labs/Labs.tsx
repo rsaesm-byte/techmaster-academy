@@ -25,6 +25,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
+  '/lab/raii': 'raii',
 };
 
 const LABS = [
@@ -134,6 +135,12 @@ const LABS = [
     para: '/lab/heap-cpp',
     nome: 'Memória dinâmica: new e delete (C++)',
     descricao: 'Heap, vazamento, ponteiro pendurado e delete duplo, passo a passo.',
+  },
+  {
+    para: '/lab/raii',
+    nome: 'RAII e unique_ptr (C++)',
+    descricao:
+      'A memória é liberada sozinha ao sair do escopo; compare com o ponteiro comum que vaza.',
   },
   {
     para: '/lab/box-model',

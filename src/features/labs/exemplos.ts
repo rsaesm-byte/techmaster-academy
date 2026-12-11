@@ -295,6 +295,42 @@ export const EXEMPLOS: Record<string, Exemplo[]> = {
       codigo: 'int* p = new int(3);\nint* q = p;\ndelete p;\ndelete q;',
     },
   ],
+  raii: [
+    {
+      nome: 'unique_ptr libera sozinho',
+      descricao: 'O bloco termina e a memória volta, sem delete.',
+      codigo: '{\n    std::unique_ptr<int> p = std::make_unique<int>(5);\n    std::cout << *p;\n}',
+    },
+    {
+      nome: 'Ponteiro comum vaza',
+      descricao: 'O mesmo código com new: o bloco do heap fica órfão.',
+      codigo: '{\n    int* p = new int(5);\n    std::cout << *p;\n}',
+    },
+    {
+      nome: 'Transferir a posse com move',
+      descricao: 'Só um dono por vez: a origem vira nullptr.',
+      codigo:
+        '{\n    std::unique_ptr<int> a = std::make_unique<int>(1);\n    std::unique_ptr<int> b = std::move(a);\n    std::cout << *b;\n}',
+    },
+    {
+      nome: 'reset() libera na hora',
+      descricao: 'Liberar antes do fim do bloco.',
+      codigo:
+        '{\n    std::unique_ptr<int> p = std::make_unique<int>(8);\n    std::cout << *p;\n    p.reset();\n}',
+    },
+    {
+      nome: 'Erro: copiar unique_ptr',
+      descricao: 'Não compila em C++ de verdade: só um dono.',
+      codigo:
+        '{\n    std::unique_ptr<int> a = std::make_unique<int>(1);\n    std::unique_ptr<int> b = a;\n}',
+    },
+    {
+      nome: 'Erro: usar depois do move',
+      descricao: 'A origem do move ficou vazia (nullptr).',
+      codigo:
+        '{\n    std::unique_ptr<int> a = std::make_unique<int>(1);\n    std::unique_ptr<int> b = std::move(a);\n    std::cout << *a;\n}',
+    },
+  ],
   phishing: [
     { nome: 'Conta bloqueada', descricao: 'Um e-mail "do banco" com urgência.', codigo: 'banco' },
     { nome: 'Extrato mensal', descricao: 'Um aviso comum e legítimo.', codigo: 'extrato' },

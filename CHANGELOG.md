@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de RAII e unique_ptr
+
+- Novo laboratório **RAII e unique_ptr** (`#/lab/raii`), no mesmo motor: blocos `{ }` com destruição ao sair do escopo, `std::unique_ptr` / `make_unique` / `std::move` / `reset()`, ponteiro comum que vaza ao sair do bloco, cópia de unique_ptr recusada e ponteiro pendurado para variável da pilha. Cobre as aulas b03 e c04 de C++.
+
 ## Laboratório de memória dinâmica em C++
 
 - Novo laboratório **Memória dinâmica: new e delete** (`#/lab/heap-cpp`), no mesmo motor dos ponteiros: pilha e heap lado a lado, `new int(...)`, `delete`, vazamento no fim do programa, ponteiro pendurado (uso após liberação), liberação dupla, painel de passos, exemplos, previsão e desafio. Cobre a aula b03 (RAII e memória dinâmica).

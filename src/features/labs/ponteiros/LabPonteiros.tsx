@@ -6,10 +6,13 @@ import { useDesafioLab } from '../useDesafioLab';
 import {
   CODIGO_INICIAL_HEAP,
   CODIGO_INICIAL_PTR,
+  CODIGO_INICIAL_RAII,
   DICAS_HEAP,
   DICAS_PTR,
+  DICAS_RAII,
   META_HEAP,
   META_PTR,
+  META_RAII,
   PREVISAO_PTR,
   esperadoPtr,
   executarPonteiros,
@@ -17,6 +20,7 @@ import {
   passosPonteiros,
   verificarHeap,
   verificarPtr,
+  verificarRaii,
   type ResultadoPtr,
   type SnapPtr,
 } from './ponteirosModelo';
@@ -65,7 +69,13 @@ function Memoria({ s }: { s: SnapPtr }) {
       >
         <span className="font-mono text-xs text-muted">{hex(c.endereco)}</span>
         <span className="font-mono font-bold">
-          {c.tipo === 'ptr' ? 'int*' : c.tipo === 'heap' ? 'new int' : 'int'}{' '}
+          {c.unico
+            ? 'unique_ptr<int>'
+            : c.tipo === 'ptr'
+              ? 'int*'
+              : c.tipo === 'heap'
+                ? 'new int'
+                : 'int'}{' '}
           {c.tipo === 'heap' ? '' : c.nome}
         </span>
         {c.tipo === 'ptr' ? (
@@ -111,11 +121,14 @@ function Memoria({ s }: { s: SnapPtr }) {
   );
 }
 
-export function LabPonteiros({ variante = 'basico' }: { variante?: 'basico' | 'heap' }) {
-  const heap = variante === 'heap';
-  const labId = heap ? 'heapcpp' : 'ponteiros';
+export function LabPonteiros({ variante = 'basico' }: { variante?: 'basico' | 'heap' | 'raii' }) {
+  const raii = variante === 'raii';
+  const heap = variante === 'heap' || raii;
+  const labId = raii ? 'raii' : heap ? 'heapcpp' : 'ponteiros';
   const { concluido, marcar } = useDesafioLab(labId);
-  const [codigo, setCodigo] = useState(heap ? CODIGO_INICIAL_HEAP : CODIGO_INICIAL_PTR);
+  const [codigo, setCodigo] = useState(
+    raii ? CODIGO_INICIAL_RAII : heap ? CODIGO_INICIAL_HEAP : CODIGO_INICIAL_PTR,
+  );
   const [previsao, setPrevisao] = useState('');
   const [rodada, setRodada] = useState<ResultadoPtr | null>(null);
   const [nav, despachar] = useReducer(navReducer, { indice: 0, total: 1 });
@@ -160,7 +173,11 @@ export function LabPonteiros({ variante = 'basico' }: { variante?: 'basico' | 'h
       });
       return;
     }
-    const res = heap ? verificarHeap(r.snapshots, r.vazamentos) : verificarPtr(r.snapshots);
+    const res = raii
+      ? verificarRaii(r.snapshots, r.vazamentos, codigo)
+      : heap
+        ? verificarHeap(r.snapshots, r.vazamentos)
+        : verificarPtr(r.snapshots);
     setVeredito(res);
     if (res.ok) marcar();
   }
@@ -170,7 +187,9 @@ export function LabPonteiros({ variante = 'basico' }: { variante?: 'basico' | 'h
 
   return (
     <section
-      aria-label={heap ? 'Memória dinâmica em C++' : 'Ponteiros em C++'}
+      aria-label={
+        raii ? 'RAII e unique_ptr em C++' : heap ? 'Memória dinâmica em C++' : 'Ponteiros em C++'
+      }
       className="flex flex-col gap-4"
     >
       <p className="m-0 rounded-xl border border-border bg-accent-soft px-3 py-2 text-sm font-semibold">
@@ -181,6 +200,12 @@ export function LabPonteiros({ variante = 'basico' }: { variante?: 'basico' | 'h
         {heap && (
           <>
             , <code>new int(5)</code> e <code>delete p;</code>
+          </>
+        )}
+        {raii && (
+          <>
+            ; também blocos <code>{'{ }'}</code>, <code>std::unique_ptr</code>,{' '}
+            <code>std::make_unique</code>, <code>std::move</code> e <code>reset()</code>
           </>
         )}
         . Até 8 variáveis e 6 alocações.
@@ -299,7 +324,7 @@ export function LabPonteiros({ variante = 'basico' }: { variante?: 'basico' | 'h
         <p className="m-0 font-bold">
           Desafio {concluido && <span className="text-success">✓ concluído</span>}
         </p>
-        <p className="m-0">{heap ? META_HEAP : META_PTR}</p>
+        <p className="m-0">{raii ? META_RAII : heap ? META_HEAP : META_PTR}</p>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
@@ -319,7 +344,7 @@ export function LabPonteiros({ variante = 'basico' }: { variante?: 'basico' | 'h
         </div>
         {dicas > 0 && (
           <ol className="m-0 pl-5">
-            {(heap ? DICAS_HEAP : DICAS_PTR).slice(0, dicas).map((d) => (
+            {(raii ? DICAS_RAII : heap ? DICAS_HEAP : DICAS_PTR).slice(0, dicas).map((d) => (
               <li key={d}>{d}</li>
             ))}
           </ol>
