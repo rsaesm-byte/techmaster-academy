@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de senhas, hash e sal
+
+- Novo laboratório **Senhas, hash e sal** (`#/lab/hash-senhas`): SHA-256 com efeito avalanche, banco vazado, ataque de dicionário com e sem sal (o sal não salva senha fraca), exemplos, previsão e desafio. Dados fictícios; avisa que na prática se usam Argon2/bcrypt.
+
 ## Laboratório de injeção de SQL (defesa)
 
 - Novo laboratório **Injeção de SQL: ataque e defesa** (`#/lab/injecao-sql`): consulta concatenada contra parametrizada, com dados fictícios, mini-interpretador de WHERE, painel de passos, exemplos, previsão e desafio (entra como admin só na versão vulnerável; a parametrizada barra a mesma entrada). Cobre a aula de cibersegurança.

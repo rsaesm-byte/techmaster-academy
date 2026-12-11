@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/16/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/17/ }),
   ).toBeVisible();
 });
 
@@ -319,6 +319,17 @@ test('laboratório de injeção de SQL: ataque, defesa e desafio', async ({ page
   await page.getByLabel('Parametrizada (segura)').check();
   await page.getByRole('button', { name: 'Executar tudo' }).click();
   await expect(page.getByText('Acesso negado.')).toBeVisible();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});
+
+test('laboratório de hash: avalanche, sal e desafio', async ({ page }) => {
+  await abrir(page, '/lab/hash-senhas');
+  await expect(page.getByText(/Hashes diferentes em/)).toBeVisible();
+  await page.getByRole('button', { name: /Vazamento sem sal/ }).click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByLabel('Tabela vazada')).toContainText('qwerty');
+  await page.getByRole('button', { name: /Senha forte com sal/ }).click();
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });

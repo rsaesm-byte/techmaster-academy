@@ -21,6 +21,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/pilhas-filas': 'estruturas',
   '/lab/git': 'git',
   '/lab/injecao-sql': 'injecao',
+  '/lab/hash-senhas': 'hash',
 };
 
 const LABS = [
@@ -108,6 +109,12 @@ const LABS = [
     nome: 'Injeção de SQL (defesa)',
     descricao:
       'Veja a consulta concatenada ser enganada e a parametrizada resistir, com dados fictícios.',
+  },
+  {
+    para: '/lab/hash-senhas',
+    nome: 'Senhas, hash e sal',
+    descricao:
+      'Efeito avalanche, banco vazado e ataque de dicionário: o que o sal resolve e o que não resolve.',
   },
   {
     para: '/lab/box-model',

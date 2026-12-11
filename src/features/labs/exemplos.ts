@@ -246,6 +246,28 @@ export const EXEMPLOS: Record<string, Exemplo[]> = {
       codigo: 'GET /produtos HTTP/1.1',
     },
   ],
+  hash: [
+    {
+      nome: 'Vazamento sem sal',
+      descricao: 'Hashes iguais denunciam senhas iguais.',
+      codigo: 'qwerty\nsem',
+    },
+    {
+      nome: 'Com sal',
+      descricao: 'Cada conta ganha um hash próprio, mas senha fraca ainda cai.',
+      codigo: 'qwerty\nsal',
+    },
+    {
+      nome: 'Senha forte com sal',
+      descricao: 'A Dani passa a resistir ao dicionário.',
+      codigo: 'Gato-Azul-Pula-7!\nsal',
+    },
+    {
+      nome: 'Frase longa sem sal',
+      descricao: 'Resiste, mas ana e caio continuam repetidos.',
+      codigo: 'cafe com leite no domingo\nsem',
+    },
+  ],
   injecao: [
     {
       nome: 'Login normal',

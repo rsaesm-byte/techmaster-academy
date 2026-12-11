@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { analisarVazamento } from './hash/hashModelo';
 import { tentarLogin } from './injecao/injecaoModelo';
 import { executarGit } from './git/gitModelo';
 import { CODIGO_INICIAL_GIT } from './git/labGit';
@@ -44,7 +45,11 @@ describe('exemplos dos laboratórios', () => {
           let r: { ok: boolean; erro?: { mensagem: string } };
           if (id === 'eventloop') r = executarLoop(ex.codigo);
           else if (id === 'http') r = executarHttp(ex.codigo, SERVIDOR_INICIAL);
-          else if (id === 'injecao') {
+          else if (id === 'hash') {
+            const [s = '', sal = ''] = ex.codigo.split('\n');
+            analisarVazamento(s, sal === 'sal');
+            r = { ok: true };
+          } else if (id === 'injecao') {
             const [u = '', s = ''] = ex.codigo.split('\n');
             tentarLogin(u, s, 'concatenado');
             r = { ok: true };
