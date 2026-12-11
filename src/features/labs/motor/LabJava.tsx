@@ -58,7 +58,7 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
 
   const snaps: Snapshot[] = useMemo(
     () => rodada?.snapshots ?? [executar('').snapshots[0] as Snapshot],
-    [rodada],
+    [rodada, executar],
   );
   const atual = snaps[Math.min(nav.indice, snaps.length - 1)] as Snapshot;
   const erro = rodada && !rodada.ok ? rodada.erro : null;

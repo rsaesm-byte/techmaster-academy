@@ -23,6 +23,22 @@ const LABS = [
       'Veja referências (setas) e objetos no heap: new, cópia de referência e == entre objetos.',
   },
   {
+    para: '/lab/box-model',
+    nome: 'Box model (CSS)',
+    descricao: 'Conteúdo, padding, borda e margem: mexa nas camadas e calcule a largura total.',
+  },
+  {
+    para: '/lab/flexbox',
+    nome: 'Flexbox (CSS)',
+    descricao:
+      'justify-content, align-items e direção: alinhe e centralize itens numa prévia real.',
+  },
+  {
+    para: '/lab/grid',
+    nome: 'Grid (CSS)',
+    descricao: 'Colunas, linhas e gap: monte grades e veja as linhas nascerem sozinhas.',
+  },
+  {
     para: '/lab/algoritmos',
     nome: 'Visualizador de Algoritmos',
     descricao: 'Execute Portugol linha por linha e veja a memória mudar.',

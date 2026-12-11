@@ -39,15 +39,10 @@ export const cs02 = montar({
       'Quadros reais têm medidas físicas; em CSS as unidades relativas mudam com o contexto.',
   },
   demo: {
-    titulo: 'Content-box x border-box',
+    titulo: 'As camadas da caixa',
     instrucoes:
-      'Compare as duas caixas, ambas com width: 200px e padding de 20px. Troque o box-sizing e veja a largura mudar.',
-    simulacao: {
-      tipo: 'editor',
-      html: '<div class="a">content-box</div>\n<div class="b">border-box</div>',
-      css: 'div { width: 200px; padding: 20px; border: 4px solid #1d4ed8; margin: 10px 0; background: #dbeafe; font: 16px system-ui; }\n.a { box-sizing: content-box; }\n.b { box-sizing: border-box; }',
-      js: '',
-    },
+      'Mexa em width, padding, border e margin e troque o box-sizing: o diagrama e a prévia real mostram a largura mudar. Depois tente o desafio.',
+    simulacao: { tipo: 'lab-css', labId: 'boxmodel' },
   },
   tecnica: {
     titulo: 'Escolhendo unidades',

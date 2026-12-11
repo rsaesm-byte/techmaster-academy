@@ -21,6 +21,7 @@ const MeuProgresso = lazy(() => import('@/features/progresso/MeuProgresso'));
 const Revisao = lazy(() => import('@/features/revisao/Revisao'));
 const Labs = lazy(() => import('@/features/labs/Labs'));
 const LabWeb = lazy(() => import('@/features/labs/web/LabWeb'));
+const LabCssPagina = lazy(() => import('@/features/labs/css/LabCssPagina'));
 const LabMemoria = lazy(() => import('@/features/labs/motor/LabMemoria'));
 const LabAlgoritmos = lazy(() => import('@/features/labs/algoritmos/LabAlgoritmos'));
 const LabRobo = lazy(() =>
@@ -93,6 +94,9 @@ export function App({ repositorio }: { repositorio?: ProgressRepository }) {
               <Route path="revisao" element={preguicoso(<Revisao />)} />
               <Route path="labs" element={preguicoso(<Labs />)} />
               <Route path="lab/memoria" element={preguicoso(<LabMemoria />)} />
+              <Route path="lab/box-model" element={preguicoso(<LabCssPagina labId="boxmodel" />)} />
+              <Route path="lab/flexbox" element={preguicoso(<LabCssPagina labId="flexbox" />)} />
+              <Route path="lab/grid" element={preguicoso(<LabCssPagina labId="grid" />)} />
               <Route path="lab/objetos" element={preguicoso(<LabMemoria labId="objetos" />)} />
               <Route
                 path="lab/condicionais"

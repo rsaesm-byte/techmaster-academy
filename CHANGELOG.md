@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratórios de CSS: box model, Flexbox e Grid
+
+- Três laboratórios com controles, CSS gerado e prévia real na iframe isolada (a mesma do Editor Web, sem acesso à rede nem à página principal).
+- Box model: diagrama das camadas, previsão da largura total, `content-box` x `border-box`.
+- Desafios validados pelo estado dos controles; 3 dicas progressivas.
+- A aula "Caixa e unidades" de Web usa o laboratório de box model.
+
 ## Laboratório 3D: classes e objetos
 
 - Novo laboratório "Classes e objetos" (`/lab/objetos`): classe com campos, `new`, cópia de referência (`b = a`), `==` entre referências e `null` com aviso de NullPointerException.

@@ -272,6 +272,8 @@ export const SimulacaoSchema = z.discriminatedUnion('tipo', [
     tipo: z.literal('lab-java'),
     labId: z.enum(['variaveis', 'condicionais', 'repeticoes', 'objetos']),
   }),
+  /** Laboratório de CSS com controles e prévia isolada. */
+  z.object({ tipo: z.literal('lab-css'), labId: z.enum(['boxmodel', 'flexbox', 'grid']) }),
   z.object({
     tipo: z.literal('ordenacao'),
     algoritmo: z.enum(['bolha', 'selecao', 'insercao', 'linear', 'binaria']).default('bolha'),

@@ -103,3 +103,36 @@ test('laboratório 3D de variáveis: passo a passo, desafio e alternativa 2D', a
   await page.getByRole('button', { name: 'Executar tudo' }).click();
   await expect(page.getByText('proximaIdade').first()).toBeVisible();
 });
+
+test('laboratório de condicionais: desafio do limite 75', async ({ page }) => {
+  await abrir(page, '/lab/condicionais');
+  const editor = page.getByRole('textbox', { name: /Código/ });
+  await editor.fill(
+    'int nota = 70;\nif (nota >= 75) {\n    System.out.println("Aprovado");\n} else {\n    System.out.println("Reprovado");\n}',
+  );
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByLabel('Console')).toContainText('Reprovado');
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});
+
+test('laboratório de objetos: b = a compartilha o objeto', async ({ page }) => {
+  await abrir(page, '/lab/objetos');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByLabel('Console')).toContainText('21');
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/ainda apontam para o mesmo objeto/)).toBeVisible();
+});
+
+test('laboratório de CSS: box model e flexbox', async ({ page }) => {
+  await abrir(page, '/lab/box-model');
+  await expect(page.locator('iframe[title="Prévia do CSS"]')).toBeVisible();
+  await page.getByLabel('width').fill('250');
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+  await abrir(page, '/lab/flexbox');
+  await page.getByLabel('justify-content').selectOption('center');
+  await page.getByLabel('align-items').selectOption('center');
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});
