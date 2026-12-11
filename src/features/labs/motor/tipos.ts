@@ -15,7 +15,15 @@ export interface VariavelEstado {
 
 /** Evento semântico produzido pelo runtime a cada comando executado. */
 export interface Evento {
-  tipo: 'declarar' | 'atribuir' | 'imprimir' | 'condicao' | 'iniciar' | 'incrementar';
+  tipo:
+    | 'declarar'
+    | 'atribuir'
+    | 'imprimir'
+    | 'condicao'
+    | 'iniciar'
+    | 'incrementar'
+    | 'chamar'
+    | 'retornar';
   passo: number;
   linhaFonte: number;
   nome?: string;
@@ -65,6 +73,14 @@ export interface ObjetoEstado {
   criadoAgora: boolean;
 }
 
+export interface QuadroEstado {
+  nome: string;
+  args: string;
+  vars: { nome: string; valor: number }[];
+  retorno: number | null;
+  ativo: boolean;
+}
+
 export interface ArrayEstado {
   nome: string;
   valores: number[];
@@ -90,6 +106,8 @@ export interface Snapshot {
   iteracoes: number;
   /** Só nos labs de objetos. */
   arrays?: ArrayEstado[];
+  /** Pilha de chamadas (base primeiro); só quando o código declara métodos. */
+  pilha?: QuadroEstado[];
   refs?: ReferenciaEstado[];
   heap?: ObjetoEstado[];
 }
@@ -126,7 +144,7 @@ export interface LabDefinicao {
   id: string;
   schemaVersion: 1;
   /** Qual cena representa este laboratório. */
-  cena: 'memoria' | 'condicional' | 'esteira' | 'objetos' | 'array';
+  cena: 'memoria' | 'condicional' | 'esteira' | 'objetos' | 'array' | 'pilha';
   /** Interpretador próprio do laboratório (padrão: o modelo Java de variáveis/fluxo). */
   motor?: (fonte: string) => ResultadoExecucao;
   titulo: string;

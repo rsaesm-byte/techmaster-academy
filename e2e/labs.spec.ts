@@ -152,3 +152,15 @@ test('laboratório de arrays: erro de índice e desafio do maior valor', async (
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });
+
+test('laboratório de recursão: pilha e desafio da soma', async ({ page }) => {
+  await abrir(page, '/lab/recursao');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByLabel('Console')).toContainText('24');
+  const editor = page.getByRole('textbox', { name: /Código/ });
+  await editor.fill(
+    'static int soma(int n) {\n    if (n <= 0) {\n        return 0;\n    }\n    return n + soma(n - 1);\n}\nSystem.out.println(soma(4));',
+  );
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});

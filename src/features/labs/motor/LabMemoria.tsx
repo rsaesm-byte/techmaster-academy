@@ -13,6 +13,15 @@ const LABS = {
     titulo: 'Repetições: o laço for',
     texto: 'Acompanhe cada volta do laço: teste da condição, corpo e passo.',
   },
+  metodos: {
+    titulo: 'Métodos: a pilha de chamadas',
+    texto:
+      'Cada chamada cria um quadro na pilha com as próprias variáveis. Acompanhe a pilha crescer e encolher.',
+  },
+  recursao: {
+    titulo: 'Recursão: um método chamando a si mesmo',
+    texto: 'Veja a pilha crescer a cada chamada recursiva e os return resolvendo tudo na volta.',
+  },
   arrays: {
     titulo: 'Arrays: posições numeradas',
     texto:

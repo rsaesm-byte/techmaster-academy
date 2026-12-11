@@ -33,6 +33,33 @@ export function Cena2D({
           ))}
         </ul>
       )}
+      {cena === 'pilha' && (
+        <div className="flex flex-col gap-2" aria-live="polite">
+          <p className="m-0 text-sm text-muted">
+            Pilha de chamadas (o quadro de cima é o que está executando)
+          </p>
+          <ol className="m-0 flex list-none flex-col-reverse gap-2 p-0">
+            {(snap.pilha ?? []).map((q, i) => (
+              <li
+                key={i}
+                className={`rounded-xl border-2 p-2 font-mono text-sm ${q.ativo ? 'border-accent bg-accent-soft' : 'border-border bg-surface'}`}
+              >
+                <strong>
+                  {q.nome}({q.args})
+                </strong>
+                {q.vars.map((v) => (
+                  <span key={v.nome} className="ml-3">
+                    {v.nome} = {v.valor}
+                  </span>
+                ))}
+                {q.retorno !== null && (
+                  <span className="ml-3 font-bold text-success">return {q.retorno}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
       {cena === 'array' && (
         <div className="flex flex-col gap-3" aria-live="polite">
           {(snap.arrays ?? []).map((a) => (

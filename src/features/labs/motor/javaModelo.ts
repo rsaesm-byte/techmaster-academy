@@ -343,6 +343,8 @@ type Simples =
   | { k: 'decl'; linha: number; nome: string; expr: string }
   | { k: 'atrib'; linha: number; nome: string; op: '=' | '+=' | '-='; expr: string; mais?: 1 | -1 }
   | { k: 'print'; linha: number; expr: string }
+  | { k: 'ret'; linha: number; expr: string | null }
+  | { k: 'chamada'; linha: number; expr: string }
   | { k: 'adecl'; linha: number; nome: string; itens: string[] | null; tam: string | null }
   | {
       k: 'aatrib';
@@ -366,6 +368,14 @@ type No =
       corpo: No[];
     }
   | { k: 'while'; linha: number; cond: string; corpo: No[] };
+
+interface Metodo {
+  nome: string;
+  tipo: 'int' | 'void';
+  params: string[];
+  corpo: No[];
+  linha: number;
+}
 
 const ID = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const RESERVADAS = new Set([
@@ -453,6 +463,14 @@ function parseSimples(instr: string, linha: number): Simples {
     }
     return { k: 'print', linha, expr: print[1] as string };
   }
+  const ret = /^return\b\s*(.*)$/.exec(instr);
+  if (ret)
+    return {
+      k: 'ret',
+      linha,
+      expr: (ret[1] as string).trim() === '' ? null : (ret[1] as string).trim(),
+    };
+  if (/^[A-Za-z_]\w*\s*\(.*\)$/.test(instr)) return { k: 'chamada', linha, expr: instr };
   if (incdec) {
     const mais = incdec[2] === '++' ? 1 : -1;
     return { k: 'atrib', linha, nome: incdec[1] as string, op: '+=', expr: String(mais), mais };
@@ -479,7 +497,7 @@ function tirarParenteses(t: string, linha: number): string {
   return (m[1] as string).trim();
 }
 
-function analisar(linhas: string[]): No[] {
+function analisar(linhas: string[], metodos: Map<string, Metodo>): No[] {
   interface Quadro {
     nos: No[];
     abertura: number;
@@ -512,6 +530,35 @@ function analisar(linhas: string[]): No[] {
         throw new ErroInterno('sintaxe', 'Esta chave } não fecha nenhum bloco aberto.', numero);
       }
       pilha.pop();
+    } else if ((m = /^static\s+(int|void)\s+([A-Za-z_]\w*)\s*\(\s*(.*?)\s*\)\s*\{$/.exec(crua))) {
+      if (pilha.length !== 1) {
+        throw new ErroInterno(
+          'limite',
+          'Os métodos precisam ser declarados fora de qualquer bloco { }.',
+          numero,
+        );
+      }
+      const nome = m[2] as string;
+      if (metodos.has(nome))
+        throw new ErroInterno('semantico', `O método "${nome}" já foi declarado.`, numero);
+      const params =
+        (m[3] as string) === '' ? [] : (m[3] as string).split(',').map((x) => x.trim());
+      const nomes = params.map((x) => {
+        const pm = /^int\s+([A-Za-z_]\w*)$/.exec(x);
+        if (!pm) {
+          throw new ErroInterno('sintaxe', 'Cada parâmetro precisa ser assim: int nome.', numero);
+        }
+        return pm[1] as string;
+      });
+      const met: Metodo = {
+        nome,
+        tipo: m[1] as 'int' | 'void',
+        params: nomes,
+        corpo: [],
+        linha: numero,
+      };
+      metodos.set(nome, met);
+      pilha.push({ nos: met.corpo, abertura: numero });
     } else if ((m = /^if\s*(\(.*\))\s*\{$/.exec(crua))) {
       const no: Extract<No, { k: 'if' }> = {
         k: 'if',
@@ -550,7 +597,7 @@ function analisar(linhas: string[]): No[] {
       topo().nos.push(no);
       pilha.push({ nos: no.corpo, abertura: numero });
     } else if (
-      /^(for|while|if|else|do|switch|class|public|static|void|return)\b/.test(crua) ||
+      /^(for|while|if|else|do|switch|class|public|static|void)\b/.test(crua) ||
       crua.endsWith('{')
     ) {
       throw new ErroInterno(
@@ -607,12 +654,123 @@ export function executar(fonte: string): ResultadoExecucao {
     return falha(LIMITES.linhas + 1, 'limite', `O limite é de ${LIMITES.linhas} linhas.`);
   }
 
-  const mem = new Memoria();
+  let mem = new Memoria();
+  const metodos = new Map<string, Metodo>();
+  interface Quadro {
+    nome: string;
+    args: string;
+    mem: Memoria;
+    retorno: number | null;
+  }
+  const pilha: Quadro[] = [{ nome: 'main', args: '', mem, retorno: null }];
   const saida: string[] = [];
   let iteracoes = 0;
   let decisaoAtual: Decisao | null = null;
   let lacoAtual: Laco | null = null;
   let linhaAtual = 1;
+
+  class Retorno {
+    constructor(readonly valor: number | null) {}
+  }
+
+  const LIMITE_PILHA = 20;
+
+  function chamar(nome: string, valores: number[], linha: number): number | null {
+    const met = metodos.get(nome) as Metodo;
+    if (valores.length !== met.params.length) {
+      throw new ErroInterno(
+        'semantico',
+        `O método ${nome} espera ${met.params.length} argumento(s), mas recebeu ${valores.length}.`,
+        linha,
+      );
+    }
+    if (pilha.length >= LIMITE_PILHA) {
+      throw new ErroInterno(
+        'semantico',
+        `StackOverflowError: a pilha passou de ${LIMITE_PILHA} chamadas. Em recursão, confira se existe um caso base que pare as chamadas.`,
+        linha,
+      );
+    }
+    const anterior = mem;
+    const nova = new Memoria();
+    met.params.forEach((p, i) => nova.declarar(p, valores[i] as number));
+    const args = met.params.map((p, i) => `${p}=${valores[i]}`).join(', ');
+    pilha.push({ nome, args, mem: nova, retorno: null });
+    mem = nova;
+    emitir(
+      linha,
+      { tipo: 'chamar', nome, valor: valores.length ? (valores[0] as number) : 0, leituras: [] },
+      `Chama ${nome}(${valores.join(', ')}): cria um quadro novo no topo da pilha${args ? ` com ${args}` : ''}. As variáveis do quadro de baixo ficam escondidas até este terminar.`,
+    );
+    let ret: number | null = null;
+    try {
+      for (const no of met.corpo) executarNo(no);
+    } catch (e) {
+      if (!(e instanceof Retorno)) throw e;
+      ret = e.valor;
+    }
+    pilha.pop();
+    mem = anterior;
+    if (met.tipo === 'int' && ret === null) {
+      throw new ErroInterno(
+        'semantico',
+        `O método int ${nome} precisa terminar com return valor;`,
+        linha,
+      );
+    }
+    return ret;
+  }
+
+  /** Executa as chamadas de método (de dentro para fora) e devolve a expressão já com os valores. */
+  function resolverChamadas(expr: string, linha: number): string {
+    let texto = expr;
+    for (let guarda = 0; guarda < 50; guarda++) {
+      const m = /\b([A-Za-z_]\w*)\s*\(([^()]*)\)/.exec(texto);
+      if (!m) return texto;
+      const nome = m[1] as string;
+      if (nome === 'println') return texto;
+      if (!metodos.has(nome)) {
+        throw new ErroInterno(
+          'semantico',
+          `O método "${nome}" não foi declarado. Declare com: static int ${nome}(int x) { ... }`,
+          linha,
+        );
+      }
+      const bruto = (m[2] as string).trim();
+      const valores =
+        bruto === ''
+          ? []
+          : bruto.split(',').map((a) => {
+              const r = avaliar(a.trim(), mem);
+              if (typeof r.valor !== 'number') {
+                throw new ErroInterno(
+                  'semantico',
+                  'Os argumentos dos métodos são números inteiros.',
+                  linha,
+                );
+              }
+              return r.valor;
+            });
+      const v = chamar(nome, valores, linha);
+      if (v === null) {
+        if (m[0] === texto.trim()) return '';
+        throw new ErroInterno(
+          'semantico',
+          `O método void ${nome} não devolve valor para usar numa expressão.`,
+          linha,
+        );
+      }
+      texto =
+        texto.slice(0, m.index) +
+        (v < 0 ? `(${v})` : String(v)) +
+        texto.slice(m.index + m[0].length);
+    }
+    throw new ErroInterno('limite', 'Chamadas demais numa mesma linha.', linha);
+  }
+
+  function av(expr: string) {
+    return avaliar(resolverChamadas(expr, linhaAtual), mem);
+  }
 
   function emitir(
     linha: number,
@@ -638,6 +796,19 @@ export function executar(fonte: string): ResultadoExecucao {
       decisao: decisaoAtual,
       laco: lacoAtual,
       iteracoes,
+      ...(metodos.size
+        ? {
+            pilha: pilha.map((q, i) => ({
+              nome: q.nome,
+              args: q.args,
+              vars: (i === pilha.length - 1 ? mem : q.mem)
+                .lista()
+                .map((v) => ({ nome: v.nome, valor: v.valor })),
+              retorno: q.retorno,
+              ativo: i === pilha.length - 1,
+            })),
+          }
+        : {}),
       ...(mem.arrays.size
         ? {
             arrays: [...mem.arrays].map(([nome, valores]) => ({
@@ -660,7 +831,7 @@ export function executar(fonte: string): ResultadoExecucao {
     linha: number,
   ): { ok: boolean; mostrado: string; leituras: string[] } {
     linhaAtual = linha;
-    const r = avaliar(texto, mem);
+    const r = av(texto);
     if (typeof r.valor !== 'boolean') {
       throw new ErroInterno(
         'semantico',
@@ -672,7 +843,7 @@ export function executar(fonte: string): ResultadoExecucao {
   }
 
   function inteiro(expr: string, linha: number): { v: number; leituras: string[]; texto: string } {
-    const r = avaliar(expr, mem);
+    const r = av(expr);
     if (typeof r.valor !== 'number') {
       throw new ErroInterno('semantico', 'Um array int só guarda números inteiros.', linha);
     }
@@ -681,6 +852,37 @@ export function executar(fonte: string): ResultadoExecucao {
 
   function simples(no: Simples) {
     linhaAtual = no.linha;
+    if (no.k === 'chamada') {
+      resolverChamadas(no.expr, no.linha);
+      return;
+    }
+    if (no.k === 'ret') {
+      if (pilha.length === 1) {
+        throw new ErroInterno('semantico', 'return só faz sentido dentro de um método.', no.linha);
+      }
+      const metodo = metodos.get((pilha[pilha.length - 1] as Quadro).nome) as Metodo;
+      if (no.expr === null) {
+        if (metodo.tipo === 'int')
+          throw new ErroInterno('semantico', 'Este método é int: faça return valor;', no.linha);
+        throw new Retorno(null);
+      }
+      if (metodo.tipo === 'void')
+        throw new ErroInterno(
+          'semantico',
+          'Um método void não devolve valor: use só return;',
+          no.linha,
+        );
+      const r = av(no.expr);
+      if (typeof r.valor !== 'number')
+        throw new ErroInterno('semantico', 'O método int só devolve números inteiros.', no.linha);
+      (pilha[pilha.length - 1] as Quadro).retorno = r.valor;
+      emitir(
+        no.linha,
+        { tipo: 'retornar', valor: r.valor, leituras: r.leituras },
+        `return ${r.texto} → devolve ${r.valor} para quem chamou. Logo depois o quadro deste método sai da pilha.`,
+      );
+      throw new Retorno(r.valor);
+    }
     if (no.k === 'adecl') {
       if (mem.tem(no.nome) || mem.arrays.has(no.nome)) {
         throw new ErroInterno('semantico', `O nome "${no.nome}" já foi declarado.`, no.linha);
@@ -749,7 +951,7 @@ export function executar(fonte: string): ResultadoExecucao {
       return;
     }
     if (no.k === 'decl') {
-      const r = avaliar(no.expr, mem);
+      const r = av(no.expr);
       if (typeof r.valor !== 'number') {
         throw new ErroInterno(
           'semantico',
@@ -774,7 +976,7 @@ export function executar(fonte: string): ResultadoExecucao {
         no.nome,
       );
     } else if (no.k === 'print') {
-      const r = avaliar(no.expr, mem);
+      const r = av(no.expr);
       saida.push(String(r.valor));
       emitir(
         no.linha,
@@ -791,7 +993,7 @@ export function executar(fonte: string): ResultadoExecucao {
           no.linha,
         );
       }
-      const r = avaliar(no.expr, mem);
+      const r = av(no.expr);
       if (typeof r.valor !== 'number') {
         throw new ErroInterno(
           'semantico',
@@ -831,7 +1033,9 @@ export function executar(fonte: string): ResultadoExecucao {
       no.k === 'atrib' ||
       no.k === 'print' ||
       no.k === 'adecl' ||
-      no.k === 'aatrib'
+      no.k === 'aatrib' ||
+      no.k === 'ret' ||
+      no.k === 'chamada'
     ) {
       return simples(no);
     }
@@ -915,7 +1119,7 @@ export function executar(fonte: string): ResultadoExecucao {
   }
 
   try {
-    const arvore = analisar(linhas);
+    const arvore = analisar(linhas, metodos);
     for (const no of arvore) executarNo(no);
   } catch (e) {
     if (e instanceof ErroInterno) {

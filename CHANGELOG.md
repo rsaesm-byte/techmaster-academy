@@ -2,6 +2,14 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratórios 3D: métodos e recursão
+
+- O modelo Java didático ganhou métodos `static int/void` com parâmetros, `return`, chamadas dentro de expressões e pilha de chamadas (limite de 20 quadros, com StackOverflowError explicado).
+- Cena 3D da pilha (quadro ativo em destaque, valor devolvido) e equivalente 2D.
+- Labs "Métodos" (desafio `quadrado`) e "Recursão" (fatorial e desafio da soma recursiva), testados com vários valores.
+- A aula de métodos de Java usa o laboratório de recursão.
+- Orçamento do app 300 → 320 KB (motor Java).
+
 ## Laboratório 3D: arrays
 
 - O modelo Java didático ganhou arrays de int: `int[] v = {1, 2, 3};`, `new int[n]`, `v[i]`, `v[i] = x`, `v[i]++`, `+=` e `v.length` (até 12 posições).

@@ -35,13 +35,10 @@ export const jv05 = montar({
     limites: 'Uma receita é lida por pessoas; a JVM executa o método e empilha as chamadas.',
   },
   demo: {
-    titulo: 'Fatorial',
-    instrucoes: 'Compare, em JS, o fatorial recursivo igual ao do Java.',
-    simulacao: {
-      tipo: 'js',
-      codigo:
-        '// Java: static int fatorial(int n) { if (n <= 1) return 1; return n * fatorial(n - 1); }\nconst fatorial = (n) => (n <= 1 ? 1 : n * fatorial(n - 1));\nconsole.log(fatorial(5));',
-    },
+    titulo: 'Fatorial e a pilha de chamadas',
+    instrucoes:
+      'Execute passo a passo: a pilha cresce a cada chamada e os return resolvem na volta. Depois tente o desafio da soma recursiva.',
+    simulacao: { tipo: 'lab-java', labId: 'recursao' },
   },
   tecnica: {
     titulo: 'Boas práticas',

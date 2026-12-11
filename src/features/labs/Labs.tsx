@@ -17,6 +17,16 @@ const LABS = [
     descricao: 'Um robô move uma caixa por volta do laço; ajuste a condição e conte as voltas.',
   },
   {
+    para: '/lab/metodos',
+    nome: 'Métodos e pilha de chamadas (3D)',
+    descricao: 'Veja cada chamada de método criar um quadro na pilha, com parâmetros e return.',
+  },
+  {
+    para: '/lab/recursao',
+    nome: 'Recursão (3D)',
+    descricao: 'Fatorial passo a passo: a pilha cresce até o caso base e depois resolve de volta.',
+  },
+  {
     para: '/lab/arrays',
     nome: 'Arrays (3D)',
     descricao: 'Percorra um array posição por posição e descubra o erro de índice fora do limite.',

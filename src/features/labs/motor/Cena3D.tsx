@@ -244,7 +244,7 @@ export default function Cena3D({
       renderer.setSize(w, h, false);
       canvasGl.style.width = '100%';
       canvasGl.style.height = '100%';
-      const meio = cena === 'memoria' ? 3.4 : 4.6;
+      const meio = cena === 'memoria' ? 3.4 : cena === 'pilha' ? 5.6 : 4.6;
       const asp = w / h;
       camera.left = -meio * asp;
       camera.right = meio * asp;
@@ -270,7 +270,8 @@ export default function Cena3D({
     canvasGl.addEventListener('webglcontextlost', aoPerder);
 
     function sincronizar(s: Snapshot) {
-      const nomes = new Set(s.variaveis.map((v) => v.nome));
+      const vars = cena === 'pilha' ? [] : s.variaveis;
+      const nomes = new Set(vars.map((v) => v.nome));
       for (const [nome, it] of itens) {
         if (!nomes.has(nome)) {
           scene.remove(it.grupo);
@@ -280,8 +281,8 @@ export default function Cena3D({
           itens.delete(nome);
         }
       }
-      const n = s.variaveis.length;
-      s.variaveis.forEach((v, i) => {
+      const n = vars.length;
+      vars.forEach((v, i) => {
         let it = itens.get(v.nome);
         if (!it) {
           const grupo = new Group();
@@ -331,6 +332,7 @@ export default function Cena3D({
 
     // ---- elementos extras por tipo de laboratório (decisão, esteira)
     const extras = new Group();
+    if (cena === 'pilha') extras.position.y = -2.6;
     scene.add(extras);
     const descartaveis: { textura: CanvasTexture; material: SpriteMaterial }[] = [];
     const matCache = new Map<string, MeshStandardMaterial>();
@@ -413,6 +415,35 @@ export default function Cena3D({
           2.6,
           c.z,
         );
+      }
+      if (cena === 'pilha') {
+        const todos = s.pilha ?? [];
+        const MAX = 6;
+        const vis = todos.slice(-MAX);
+        const ocultos = todos.length - vis.length;
+        vis.forEach((q, i) => {
+          const y = 0.15 + i * 1.35;
+          const base = new Mesh(plataformaGeo, mat(q.ativo ? AMBAR : CINZA));
+          base.position.set(0, y, 0);
+          extras.add(base);
+          const linhasTxt = [
+            `${q.nome}(${q.args})`,
+            ...(q.vars.length ? [q.vars.map((v) => `${v.nome}=${v.valor}`).join('  ')] : []),
+            ...(q.retorno !== null ? [`return ${q.retorno}`] : []),
+          ];
+          rotulo(
+            linhasTxt,
+            360,
+            40 + linhasTxt.length * 34,
+            q.ativo ? '#fef3c7' : '#f1f5f9',
+            q.ativo ? '#d97706' : '#64748b',
+            0,
+            y + 0.75,
+            0,
+          );
+        });
+        if (ocultos > 0)
+          rotulo([`… +${ocultos} quadro(s) abaixo`], 330, 60, '#ffffff', '#64748b', 0, -0.6, 0);
       }
       if (cena === 'array') {
         const arr = (s.arrays ?? [])[0];
