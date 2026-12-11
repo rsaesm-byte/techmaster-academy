@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de sub-redes (CIDR)
+
+- Novo laboratório **Sub-redes (CIDR)** (`#/lab/sub-redes`): divida uma rede emprestando bits, veja os 32 bits coloridos (rede, emprestados, equipamentos), a tabela de sub-redes com faixa de equipamentos e broadcast, 5 exemplos (incluindo um erro) e um desafio de 4 sub-redes com 50 equipamentos cada.
+
 ## XP e nível em "Meu progresso"
 
 - Novo bloco **Nível · XP** com barra até o próximo nível e o detalhe de onde vêm os pontos: questão acertada (10), desafio de laboratório (100), aula concluída (40) ou dominada (80) e revisão feita (5). É calculado a partir do progresso que já existe, então nada novo é gravado e continua no backup e na sincronização.

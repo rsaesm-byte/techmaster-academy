@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/21/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/22/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -416,4 +416,21 @@ test('o editor destaca a linha do passo atual', async ({ page }) => {
   await page.getByRole('button', { name: 'Executar tudo' }).click();
   await expect(page.getByTestId('linha-destacada')).toHaveCount(1);
   await expect(page.getByTestId('linha-destacada')).toBeVisible();
+});
+
+test('laboratório de sub-redes: dividir, ver a tabela e vencer o desafio', async ({ page }) => {
+  await abrir(page, '/lab/sub-redes');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByRole('table', { name: 'Sub-redes geradas' })).toContainText(
+    '192.168.10.64/26',
+  );
+  await page.getByRole('button', { name: /Dividir em 8/ }).click();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/menos que os 50/)).toBeVisible();
+  await page.getByRole('button', { name: /Dividir em 4/ }).click();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+  await page.getByRole('button', { name: /Erro: prefixo menor/ }).click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByRole('alert')).toContainText('MAIOR');
 });

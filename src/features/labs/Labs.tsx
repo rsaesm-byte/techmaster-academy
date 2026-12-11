@@ -22,6 +22,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/git': 'git',
   '/lab/injecao-sql': 'injecao',
   '/lab/hash-senhas': 'hash',
+  '/lab/sub-redes': 'subredes',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
@@ -113,6 +114,11 @@ const LABS = [
     nome: 'Injeção de SQL (defesa)',
     descricao:
       'Veja a consulta concatenada ser enganada e a parametrizada resistir, com dados fictícios.',
+  },
+  {
+    para: '/lab/sub-redes',
+    nome: 'Sub-redes (CIDR)',
+    descricao: 'Divida uma rede emprestando bits e veja quantos equipamentos cabem em cada parte.',
   },
   {
     para: '/lab/hash-senhas',

@@ -336,6 +336,33 @@ export const EXEMPLOS: Record<string, Exemplo[]> = {
     { nome: 'Extrato mensal', descricao: 'Um aviso comum e legítimo.', codigo: 'extrato' },
     { nome: 'Folha de pagamento', descricao: 'Um "RH" com anexo.', codigo: 'rh' },
   ],
+  subredes: [
+    {
+      nome: 'Dividir em 4 (/26)',
+      descricao: 'Dois bits emprestados: 4 sub-redes de 62 equipamentos.',
+      codigo: '192.168.10.0/24\n26',
+    },
+    {
+      nome: 'Dividir em 2 (/25)',
+      descricao: 'Um bit emprestado: 2 sub-redes de 126 equipamentos.',
+      codigo: '192.168.10.0/24\n25',
+    },
+    {
+      nome: 'Dividir em 8 (/27)',
+      descricao: 'Três bits emprestados: 8 sub-redes de 30 equipamentos.',
+      codigo: '192.168.10.0/24\n27',
+    },
+    {
+      nome: 'Rede grande: /16 em /20',
+      descricao: 'Uma 10.1.0.0/16 em 16 sub-redes de 4.094 equipamentos.',
+      codigo: '10.1.0.0/16\n20',
+    },
+    {
+      nome: 'Erro: prefixo menor que o original',
+      descricao: 'Dividir exige prefixo MAIOR; /22 numa /24 não faz sentido.',
+      codigo: '192.168.10.0/24\n22',
+    },
+  ],
   hash: [
     {
       nome: 'Vazamento sem sal',

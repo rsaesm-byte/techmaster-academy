@@ -7,6 +7,7 @@ import {
 } from './ponteiros/ponteirosModelo';
 import { EMAILS } from './phishing/phishingModelo';
 import { analisarVazamento } from './hash/hashModelo';
+import { dividir } from './subredes/subredesModelo';
 import { tentarLogin } from './injecao/injecaoModelo';
 import { executarGit } from './git/gitModelo';
 import { CODIGO_INICIAL_GIT } from './git/labGit';
@@ -57,6 +58,10 @@ describe('exemplos dos laboratórios', () => {
             r = ex.nome.startsWith('Erro:') ? { ok: !res.ok } : res;
           } else if (id === 'phishing') {
             expect(EMAILS.some((e) => e.id === ex.codigo)).toBe(true);
+            r = { ok: true };
+          } else if (id === 'subredes') {
+            const [rd = '', p = ''] = ex.codigo.split('\n');
+            expect(dividir(rd, Number(p)).ok).toBe(!ex.nome.startsWith('Erro:'));
             r = { ok: true };
           } else if (id === 'hash') {
             const [s = '', sal = ''] = ex.codigo.split('\n');
