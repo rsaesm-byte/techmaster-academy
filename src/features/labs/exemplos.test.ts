@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CODIGO_INICIAL_PTR, executarPonteiros } from './ponteiros/ponteirosModelo';
 import { EMAILS } from './phishing/phishingModelo';
 import { analisarVazamento } from './hash/hashModelo';
 import { tentarLogin } from './injecao/injecaoModelo';
@@ -46,7 +47,10 @@ describe('exemplos dos laboratórios', () => {
           let r: { ok: boolean; erro?: { mensagem: string } };
           if (id === 'eventloop') r = executarLoop(ex.codigo);
           else if (id === 'http') r = executarHttp(ex.codigo, SERVIDOR_INICIAL);
-          else if (id === 'phishing') {
+          else if (id === 'ponteiros') {
+            const res = executarPonteiros(ex.codigo);
+            r = ex.nome.includes('nullptr') ? { ok: !res.ok && res.erro.tipo === 'segfault' } : res;
+          } else if (id === 'phishing') {
             expect(EMAILS.some((e) => e.id === ex.codigo)).toBe(true);
             r = { ok: true };
           } else if (id === 'hash') {
@@ -77,4 +81,8 @@ describe('exemplos dos laboratórios', () => {
 
 it('o primeiro exemplo de Git é o código inicial', () => {
   expect(EXEMPLOS.git![0]!.codigo).toBe(CODIGO_INICIAL_GIT);
+});
+
+it('o primeiro exemplo de ponteiros é o código inicial', () => {
+  expect(EXEMPLOS.ponteiros![0]!.codigo).toBe(CODIGO_INICIAL_PTR);
 });

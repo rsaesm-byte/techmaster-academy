@@ -27,6 +27,7 @@ const LabHttpPagina = lazy(() => import('@/features/labs/http/LabHttpPagina'));
 const LabInjecaoPagina = lazy(() => import('@/features/labs/injecao/LabInjecaoPagina'));
 const LabHashPagina = lazy(() => import('@/features/labs/hash/LabHashPagina'));
 const LabPhishingPagina = lazy(() => import('@/features/labs/phishing/LabPhishingPagina'));
+const LabPonteirosPagina = lazy(() => import('@/features/labs/ponteiros/LabPonteirosPagina'));
 const LabGitPagina = lazy(() => import('@/features/labs/git/LabGitPagina'));
 const LabEstruturasPagina = lazy(() => import('@/features/labs/estruturas/LabEstruturasPagina'));
 const LabMemoria = lazy(() => import('@/features/labs/motor/LabMemoria'));
@@ -105,6 +106,7 @@ export function App({ repositorio }: { repositorio?: ProgressRepository }) {
               <Route path="lab/injecao-sql" element={preguicoso(<LabInjecaoPagina />)} />
               <Route path="lab/hash-senhas" element={preguicoso(<LabHashPagina />)} />
               <Route path="lab/phishing" element={preguicoso(<LabPhishingPagina />)} />
+              <Route path="lab/ponteiros" element={preguicoso(<LabPonteirosPagina />)} />
               <Route path="lab/git" element={preguicoso(<LabGitPagina />)} />
               <Route path="lab/pilhas-filas" element={preguicoso(<LabEstruturasPagina />)} />
               <Route path="lab/memoria" element={preguicoso(<LabMemoria />)} />

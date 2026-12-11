@@ -23,6 +23,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/injecao-sql': 'injecao',
   '/lab/hash-senhas': 'hash',
   '/lab/phishing': 'phishing',
+  '/lab/ponteiros': 'ponteiros',
 };
 
 const LABS = [
@@ -121,6 +122,12 @@ const LABS = [
     para: '/lab/phishing',
     nome: 'Phishing: caça aos sinais',
     descricao: 'Leia e-mails fictícios, marque o que é suspeito e veja o destino real dos links.',
+  },
+  {
+    para: '/lab/ponteiros',
+    nome: 'Ponteiros em C++',
+    descricao:
+      'Endereços, &, * e nullptr: veja ponteiros guardando o endereço de outras variáveis.',
   },
   {
     para: '/lab/box-model',

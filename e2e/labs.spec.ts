@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/18/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/19/ }),
   ).toBeVisible();
 });
 
@@ -363,6 +363,21 @@ test('laboratório de phishing: marcar sinais, revelar e vencer o desafio', asyn
     true,
   );
   await expect(page.getByText('✓ Análise perfeita')).toBeVisible();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});
+
+test('laboratório de ponteiros: memória, erro de nullptr e desafio', async ({ page }) => {
+  await abrir(page, '/lab/ponteiros');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByLabel('Memória')).toContainText('0x1000');
+  await expect(page.getByLabel('Console')).toContainText('20');
+  await page.getByRole('button', { name: /Erro: nullptr/ }).click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByRole('alert')).toContainText('Falha de segmentação');
+  await page
+    .getByRole('textbox', { name: /Código/ })
+    .fill('int x = 1;\nint* p = &x;\n*p = 42;\nstd::cout << x;');
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });

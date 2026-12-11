@@ -18,4 +18,5 @@ export const NOMES_DESAFIO: Record<string, string> = {
   injecao: 'Injeção de SQL',
   hash: 'Senhas, hash e sal',
   phishing: 'Phishing',
+  ponteiros: 'Ponteiros em C++',
 };

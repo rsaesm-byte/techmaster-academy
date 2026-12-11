@@ -246,6 +246,28 @@ export const EXEMPLOS: Record<string, Exemplo[]> = {
       codigo: 'GET /produtos HTTP/1.1',
     },
   ],
+  ponteiros: [
+    {
+      nome: 'Escrever pelo ponteiro',
+      descricao: '*p muda a variável apontada.',
+      codigo: 'int x = 10;\nint* p = &x;\n*p = 20;\nstd::cout << x;',
+    },
+    {
+      nome: 'Dois ponteiros, um alvo',
+      descricao: 'Aliasing: p e q enxergam a mesma variável.',
+      codigo: 'int a = 5;\nint* p = &a;\nint* q = p;\n*q = 9;\nstd::cout << *p;',
+    },
+    {
+      nome: 'Trocar o alvo',
+      descricao: 'O ponteiro muda de variável; os ints ficam como estão.',
+      codigo: 'int a = 1;\nint b = 2;\nint* p = &a;\nstd::cout << *p;\np = &b;\nstd::cout << *p;',
+    },
+    {
+      nome: 'Erro: nullptr',
+      descricao: 'Desreferenciar nullptr derruba o programa.',
+      codigo: 'int x = 1;\nint* p = nullptr;\nstd::cout << *p;',
+    },
+  ],
   phishing: [
     { nome: 'Conta bloqueada', descricao: 'Um e-mail "do banco" com urgência.', codigo: 'banco' },
     { nome: 'Extrato mensal', descricao: 'Um aviso comum e legítimo.', codigo: 'extrato' },
