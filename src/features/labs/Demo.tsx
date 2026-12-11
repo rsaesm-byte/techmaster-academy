@@ -67,6 +67,7 @@ const SqlSim = lazy(() =>
 const LabCss = lazy(() =>
   import('@/features/labs/css/LabCss').then((m) => ({ default: m.LabCss })),
 );
+const LabEventLoop = lazy(() => import('@/features/labs/eventloop/LabEventLoop'));
 const LabJava = lazy(() => import('@/features/labs/motor/LabJava'));
 const LacoGrafico = lazy(() =>
   import('@/features/labs/laco/LacoGrafico').then((m) => ({ default: m.LacoGrafico })),
@@ -97,6 +98,8 @@ export function Demo({ simulacao }: { simulacao: Simulacao }) {
             return <ExpressaoDemo expressoes={simulacao.expressoes} />;
           case 'lab-css':
             return <LabCss labId={simulacao.labId} />;
+          case 'lab-js':
+            return <LabEventLoop />;
           case 'lab-java':
             return <LabJava labId={simulacao.labId} />;
           case 'laco-grafico':

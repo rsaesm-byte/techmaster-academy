@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório: event loop do JavaScript
+
+- Novo simulador didático (`/lab/event-loop`): pilha de chamadas, Web APIs (timers), fila de microtarefas e fila de tarefas, com relógio virtual e console.
+- Entende `console.log`, `setTimeout(() => ..., ms)`, `queueMicrotask`, `Promise.resolve().then(...)` encadeado e callbacks com chaves ou expressão, inclusive aninhados.
+- Previsão antes de executar, passo a passo com realce da linha e da fila que mudou, e erros explicados (sem variáveis, async/await ou fetch ainda).
+- Desafio validado pelo comportamento: o timer registrado antes da promessa, mesmo assim a promessa aparece primeiro. A aula de assíncrono usa o laboratório.
+
 ## Laboratório 3D: interfaces
 
 - O modelo de objetos ganhou `interface` (métodos sem corpo), `implements` (inclusive várias) e reatribuição `variavel = new Classe();`.

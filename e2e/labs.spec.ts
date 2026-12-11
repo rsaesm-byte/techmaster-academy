@@ -200,3 +200,16 @@ test('laboratório de interfaces: contrato e desafio', async ({ page }) => {
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });
+
+test('laboratório de event loop: ordem e desafio', async ({ page }) => {
+  await abrir(page, '/lab/event-loop');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByLabel('Console')).toContainText('A');
+  await expect(page.getByLabel('Console')).toContainText('B');
+  const editor = page.getByRole('textbox', { name: /Código/ });
+  await editor.fill(
+    'setTimeout(() => console.log("timer"), 0);\nPromise.resolve().then(() => console.log("promessa"));\nconsole.log("fim");',
+  );
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});

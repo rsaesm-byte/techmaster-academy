@@ -42,8 +42,8 @@ export const j10 = montar({
   demo: {
     titulo: 'Veja a ordem de execução',
     instrucoes:
-      'No editor web, execute `<script> console.log("1"); setTimeout(() => console.log("2"), 0); Promise.resolve().then(() => console.log("3")); console.log("4"); </script>` e observe a ordem no console do navegador (F12). Depois tente prever antes de olhar.',
-    simulacao: { tipo: 'web' },
+      'Preveja a ordem de saída, rode passo a passo e veja a pilha, o navegador e as duas filas trabalharem.',
+    simulacao: { tipo: 'lab-js', labId: 'eventloop' },
   },
   tecnica: {
     titulo: 'Ordem e tratamento',

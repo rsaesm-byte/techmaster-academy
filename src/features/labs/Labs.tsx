@@ -55,6 +55,11 @@ const LABS = [
       'Veja referências (setas) e objetos no heap: new, cópia de referência e == entre objetos.',
   },
   {
+    para: '/lab/event-loop',
+    nome: 'Event loop (JavaScript)',
+    descricao: 'Pilha, Web APIs, microtarefas e tarefas: veja por que a promessa vence o timer.',
+  },
+  {
     para: '/lab/box-model',
     nome: 'Box model (CSS)',
     descricao: 'Conteúdo, padding, borda e margem: mexa nas camadas e calcule a largura total.',

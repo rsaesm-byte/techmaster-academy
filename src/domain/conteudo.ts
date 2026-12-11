@@ -284,6 +284,7 @@ export const SimulacaoSchema = z.discriminatedUnion('tipo', [
     ]),
   }),
   /** Laboratório de CSS com controles e prévia isolada. */
+  z.object({ tipo: z.literal('lab-js'), labId: z.enum(['eventloop']) }),
   z.object({ tipo: z.literal('lab-css'), labId: z.enum(['boxmodel', 'flexbox', 'grid']) }),
   z.object({
     tipo: z.literal('ordenacao'),
