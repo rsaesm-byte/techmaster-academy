@@ -234,3 +234,15 @@ test('laboratório de GC: lixo coletado e desafio', async ({ page }) => {
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });
+
+test('laboratório de pilhas e filas: LIFO e desafio', async ({ page }) => {
+  await abrir(page, '/lab/pilhas-filas');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByLabel('Console')).toContainText('3');
+  const editor = page.getByRole('textbox', { name: /Código/ });
+  await editor.fill(
+    'Stack<Integer> p = new Stack<>();\np.push(1);\np.push(2);\np.push(3);\nSystem.out.println(p.pop());\nSystem.out.println(p.pop());\nSystem.out.println(p.pop());',
+  );
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});

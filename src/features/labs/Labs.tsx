@@ -70,6 +70,11 @@ const LABS = [
     descricao: 'Monte uma requisição, veja o servidor decidir e entenda os códigos 2xx e 4xx.',
   },
   {
+    para: '/lab/pilhas-filas',
+    nome: 'Pilhas e filas',
+    descricao: 'LIFO contra FIFO: veja quem sai primeiro e o que acontece com a estrutura vazia.',
+  },
+  {
     para: '/lab/box-model',
     nome: 'Box model (CSS)',
     descricao: 'Conteúdo, padding, borda e margem: mexa nas camadas e calcule a largura total.',

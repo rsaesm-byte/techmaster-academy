@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório: pilhas e filas
+
+- Novo simulador didático (`/lab/pilhas-filas`) de `Stack<Integer>` e `Queue<Integer>`: `push`, `pop`, `add`, `poll`, `peek`, `size`, `isEmpty` e `System.out.println` com essas chamadas.
+- A pilha é desenhada na vertical (topo em cima) e a fila na horizontal (frente à esquerda), realçando o que entrou, saiu ou foi espiado.
+- Erros explicados: `EmptyStackException` ao desempilhar vazia, `poll` e `peek` de fila vazia devolvendo `null`, e confusão entre os métodos de pilha e de fila.
+- Desafio validado pelo comportamento: inverter 1, 2, 3 usando uma pilha (a pilha precisa chegar a ter os três e a saída ser 3, 2, 1).
+
 ## Laboratório 3D: heap e coletor de lixo
 
 - Objetos que nenhuma variável alcança aparecem em cinza como "sem referência (lixo)", em todos os laboratórios de objetos (3D e 2D).
