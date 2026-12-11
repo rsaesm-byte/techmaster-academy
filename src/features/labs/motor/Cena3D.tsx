@@ -481,7 +481,7 @@ export default function Cena3D({
           rotulo([`${arr.nome}.length = ${n}`], 360, 64, '#eff6ff', '#1d4ed8', pa.x, 0.6, pa.z);
         }
       }
-      if (cena === 'objetos') {
+      if (cena === 'objetos' || cena === 'heranca') {
         const heap = s.heap ?? [];
         const refs = s.refs ?? [];
         const posObj = new Map<number, { x: number; z: number }>();
@@ -493,7 +493,7 @@ export default function Cena3D({
           extras.add(base);
           rotulo(
             [
-              `#${o.id} ${o.classe}`,
+              `#${o.id} ${(o.cadeia ?? [o.classe]).join(' ▸ ')}`,
               ...o.campos.map(
                 (c) =>
                   `${c.alteradoAgora ? '▶ ' : ''}${c.nome}: ${c.valor === null ? 'null' : typeof c.valor === 'string' ? `"${c.valor}"` : String(c.valor)}`,
@@ -534,6 +534,24 @@ export default function Cena3D({
             linhasGeo.push({ geo, mt });
           }
         });
+      }
+      if (cena === 'heranca' && s.chamada) {
+        const c = s.chamada;
+        const pb = pos(0, 4.6);
+        rotulo(
+          [
+            `${c.ref}.${c.metodo}()`,
+            `variável: ${c.estatico}  |  objeto real: ${c.real}`,
+            `executa: ${c.definidoEm}.${c.metodo}()`,
+          ],
+          460,
+          130,
+          '#fef3c7',
+          '#d97706',
+          pb.x,
+          0.6,
+          pb.z,
+        );
       }
       if (cena === 'esteira') {
         const slots = 8;

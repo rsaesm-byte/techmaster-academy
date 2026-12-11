@@ -68,11 +68,25 @@ export interface CampoEstado {
   alteradoAgora: boolean;
 }
 
+/** Despacho dinâmico de um método em andamento. */
+export interface ChamadaEstado {
+  ref: string;
+  estatico: string;
+  real: string;
+  metodo: string;
+  /** Classe cujo corpo está executando agora. */
+  definidoEm: string;
+  /** Hierarquia do objeto real, da classe dele até a raiz. */
+  cadeia: string[];
+}
+
 export interface ObjetoEstado {
   id: number;
   classe: string;
   campos: CampoEstado[];
   criadoAgora: boolean;
+  /** Classe real e ancestrais (só nos labs de objetos). */
+  cadeia?: string[];
 }
 
 export interface QuadroEstado {
@@ -113,6 +127,7 @@ export interface Snapshot {
   /** Exceção em andamento (lançada, subindo a pilha ou capturada). */
   excecao?: { tipo: string; mensagem: string; fase: 'lancada' | 'subindo' | 'capturada' };
   refs?: ReferenciaEstado[];
+  chamada?: ChamadaEstado;
   heap?: ObjetoEstado[];
 }
 
@@ -148,7 +163,8 @@ export interface LabDefinicao {
   id: string;
   schemaVersion: 1;
   /** Qual cena representa este laboratório. */
-  cena: 'memoria' | 'condicional' | 'esteira' | 'objetos' | 'array' | 'pilha' | 'excecao';
+  cena:
+    'memoria' | 'condicional' | 'esteira' | 'objetos' | 'array' | 'pilha' | 'excecao' | 'heranca';
   /** Interpretador próprio do laboratório (padrão: o modelo Java de variáveis/fluxo). */
   motor?: (fonte: string) => ResultadoExecucao;
   titulo: string;

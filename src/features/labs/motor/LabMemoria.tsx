@@ -18,6 +18,11 @@ const LABS = {
     texto:
       'Cada chamada cria um quadro na pilha com as próprias variáveis. Acompanhe a pilha crescer e encolher.',
   },
+  heranca: {
+    titulo: 'Herança e polimorfismo',
+    texto:
+      'Veja o tipo da variável e o tipo real do objeto, e o método certo ser escolhido na hora de executar.',
+  },
   excecoes: {
     titulo: 'Exceções: try, catch e finally',
     texto:

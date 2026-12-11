@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório 3D: herança e polimorfismo
+
+- O modelo de objetos ganhou `extends`, herança de campos e métodos, `@Override`, `super.metodo()`, chamadas `obj.metodo()` e `instanceof`.
+- A cena mostra o tipo da variável (o que o compilador enxerga) contra o objeto real e qual método de fato executa (despacho dinâmico), com a cadeia de herança em cada objeto.
+- Erros didáticos: método ou campo que só existe na subclasse não compila pelo tipo da variável; `extends` de classe ainda não declarada; atribuição sem cast para o tipo filho.
+- Desafio: criar `Gato extends Animal` que sobrescreve `falar` e usá-lo por uma variável `Animal`. A aula de herança usa o laboratório.
+
 ## Laboratório 3D: exceções
 
 - O modelo Java didático ganhou `try / catch / finally`, `throw new ...("mensagem")`, `e.getMessage()` e hierarquia de exceções (ArithmeticException, ArrayIndexOutOfBoundsException, IllegalArgumentException, RuntimeException, Exception…).

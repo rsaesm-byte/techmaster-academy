@@ -6,6 +6,7 @@
  */
 import type {
   CampoEstado,
+  ChamadaEstado,
   ErroLab,
   ObjetoEstado,
   ReferenciaEstado,
@@ -21,6 +22,7 @@ class Erro extends Error {
   constructor(
     readonly tipo: ErroLab['tipo'],
     msg: string,
+    readonly linha?: number,
   ) {
     super(msg);
   }
@@ -40,9 +42,15 @@ const RESERVADAS = new Set([
   'System',
 ]);
 
+interface Metodo {
+  linha: number;
+  corpo: { linha: number; texto: string }[];
+}
 interface Classe {
   nome: string;
+  pai: string | null;
   campos: { nome: string; tipo: TipoCampo }[];
+  metodos: Map<string, Metodo>;
 }
 interface Obj {
   id: number;
@@ -64,7 +72,32 @@ type Estado = {
   refs: Map<string, { classe: string; alvo: number | null }>;
   heap: Obj[];
   saida: string[];
+  /** Objeto `this` enquanto um método executa. */
+  ctx: Obj | null;
+  chamada: ChamadaEstado | null;
 };
+
+const cadeia = (st: Estado, nome: string): string[] => {
+  const r: string[] = [];
+  let c: string | null = nome;
+  while (c) {
+    r.push(c);
+    c = st.classes.get(c)?.pai ?? null;
+  }
+  return r;
+};
+const ehSub = (st: Estado, filho: string, pai: string) => cadeia(st, filho).includes(pai);
+const camposTodos = (st: Estado, nome: string) =>
+  cadeia(st, nome)
+    .reverse()
+    .flatMap((c) => st.classes.get(c)?.campos ?? []);
+function procurar(st: Estado, classe: string, m: string): { classe: string; mt: Metodo } | null {
+  for (const c of cadeia(st, classe)) {
+    const mt = st.classes.get(c)?.metodos.get(m);
+    if (mt) return { classe: c, mt };
+  }
+  return null;
+}
 
 /** Lê `a.campo` ou `a` ou literal; devolve valor e o que foi lido. */
 function operando(txt: string, st: Estado, lidas: string[]): Valor | null {
@@ -74,6 +107,13 @@ function operando(txt: string, st: Estado, lidas: string[]): Valor | null {
   if (t === 'true') return true;
   if (t === 'false') return false;
   if (t === 'null') return null;
+  if (st.ctx) {
+    const nome = /^this\.([A-Za-z_]\w*)$/.exec(t)?.[1] ?? t;
+    if (st.ctx.valores.has(nome)) {
+      lidas.push(`this.${nome}`);
+      return st.ctx.valores.get(nome) ?? null;
+    }
+  }
   const m = new RegExp(`^(${ID})\\.(${ID})$`).exec(t);
   if (m) {
     const [, r, c] = m as unknown as [string, string, string];
@@ -90,8 +130,14 @@ function operando(txt: string, st: Estado, lidas: string[]): Valor | null {
       );
     }
     const o = st.heap.find((x) => x.id === ref.alvo) as Obj;
-    if (!o.valores.has(c))
-      throw new Erro('semantico', `A classe ${o.classe} não tem o campo "${c}".`);
+    if (!camposTodos(st, ref.classe).some((f) => f.nome === c)) {
+      throw new Erro(
+        'semantico',
+        o.valores.has(c)
+          ? `O tipo da variável (${ref.classe}) não tem o campo "${c}". O objeto real é um ${o.classe}, mas o compilador só enxerga o que o TIPO DA VARIÁVEL declara.`
+          : `A classe ${ref.classe} não tem o campo "${c}".`,
+      );
+    }
     lidas.push(t);
     return o.valores.get(c) ?? null;
   }
@@ -169,8 +215,9 @@ function foto(
     id: o.id,
     classe: o.classe,
     criadoAgora: o.id === marcas.novo,
+    cadeia: cadeia(st, o.classe),
     campos: [...o.valores].map(([nome, valor]) => {
-      const tipo = (st.classes.get(o.classe)?.campos.find((c) => c.nome === nome)?.tipo ??
+      const tipo = (camposTodos(st, o.classe).find((c) => c.nome === nome)?.tipo ??
         'int') as string;
       return {
         nome,
@@ -192,13 +239,22 @@ function foto(
     iteracoes: 0,
     refs,
     heap,
+    ...(st.chamada ? { chamada: { ...st.chamada } } : {}),
   };
 }
 
 export function executarObjetos(fonte: string): ResultadoExecucao {
   const inicialSnap = (): Snapshot =>
     foto(
-      { classes: new Map(), prims: new Map(), refs: new Map(), heap: [], saida: [] },
+      {
+        classes: new Map(),
+        prims: new Map(),
+        refs: new Map(),
+        heap: [],
+        saida: [],
+        ctx: null,
+        chamada: null,
+      },
       0,
       0,
       'Nada foi executado ainda. Pilha e heap estão vazios.',
@@ -221,20 +277,159 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
       `O código passou de ${LIMITES_OBJ.linhas} linhas.`,
     );
 
-  const st: Estado = { classes: new Map(), prims: new Map(), refs: new Map(), heap: [], saida: [] };
+  const st: Estado = {
+    classes: new Map(),
+    prims: new Map(),
+    refs: new Map(),
+    heap: [],
+    saida: [],
+    ctx: null,
+    chamada: null,
+  };
   let proximoId = 1;
   let passo = 0;
   let emClasse: Classe | null = null;
+  let emMetodo: { nome: string; linha: number; corpo: Metodo['corpo'] } | null = null;
   let linhaClasse = 0;
+
+  function executarCorpo(definidoEm: string, mt: Metodo, o: Obj) {
+    for (const s of mt.corpo) {
+      passo++;
+      const sup = new RegExp(`^super\\.(${ID})\\(\\s*\\)$`).exec(s.texto);
+      if (sup) {
+        const mn = sup[1] as string;
+        const pai = st.classes.get(definidoEm)?.pai ?? null;
+        const ach = pai ? procurar(st, pai, mn) : null;
+        if (!ach) throw new Erro('semantico', `A superclasse não tem o método ${mn}().`, s.linha);
+        const cham = st.chamada as ChamadaEstado;
+        st.chamada = { ...cham, definidoEm: ach.classe };
+        snaps.push(
+          foto(
+            st,
+            passo,
+            s.linha,
+            `super.${mn}() sobe um nível na hierarquia: executa ${ach.classe}.${mn}() no MESMO objeto #${o.id}.`,
+            {
+              tipo: 'chamar',
+              passo,
+              linhaFonte: s.linha,
+              nome: `super.${mn}`,
+              valor: ach.classe,
+              leituras: [],
+            },
+            { obj: o.id },
+          ),
+        );
+        executarCorpo(ach.classe, ach.mt, o);
+        st.chamada = { ...cham, definidoEm };
+        continue;
+      }
+      const ex = (/^System\.out\.println\((.*)\)$/.exec(s.texto) as RegExpExecArray)[1] as string;
+      const lidas: string[] = [];
+      const v = expressao(ex.trim(), st, lidas);
+      st.saida.push(String(v));
+      snaps.push(
+        foto(
+          st,
+          passo,
+          s.linha,
+          `Dentro de ${definidoEm}: mostra ${mostrar(v)} no console.`,
+          { tipo: 'imprimir', passo, linhaFonte: s.linha, valor: v ?? 'null', leituras: lidas },
+          { obj: o.id },
+        ),
+      );
+    }
+  }
+
+  function chamarMetodo(r: string, mnome: string, n: number) {
+    const ref = st.refs.get(r);
+    if (!ref) throw new Erro('semantico', `"${r}" não é uma referência a objeto.`);
+    if (ref.alvo === null)
+      throw new Erro(
+        'semantico',
+        `NullPointerException: "${r}" é null, então não dá para chamar ${r}.${mnome}().`,
+      );
+    const o = st.heap.find((x) => x.id === ref.alvo) as Obj;
+    const doTipo = procurar(st, ref.classe, mnome);
+    const doReal = procurar(st, o.classe, mnome);
+    if (!doTipo) {
+      throw new Erro(
+        'semantico',
+        doReal
+          ? `O tipo da variável (${ref.classe}) não tem o método ${mnome}(). O objeto real é um ${o.classe} e tem, mas o compilador só olha o TIPO DA VARIÁVEL.`
+          : `O método ${mnome}() não existe em ${ref.classe}.`,
+      );
+    }
+    const ach = doReal as { classe: string; mt: Metodo };
+    st.chamada = {
+      ref: r,
+      estatico: ref.classe,
+      real: o.classe,
+      metodo: mnome,
+      definidoEm: ach.classe,
+      cadeia: cadeia(st, o.classe),
+    };
+    const anterior = st.ctx;
+    st.ctx = o;
+    snaps.push(
+      foto(
+        st,
+        passo,
+        n,
+        `${r}.${mnome}(): o compilador só confere que ${ref.classe} tem ${mnome}(). Na execução o Java olha o objeto REAL (#${o.id}, um ${o.classe}) e procura ${mnome}() subindo a hierarquia (${cadeia(st, o.classe).join(' → ')}): achou em ${ach.classe}. Isso é polimorfismo (ligação dinâmica).`,
+        {
+          tipo: 'chamar',
+          passo,
+          linhaFonte: n,
+          nome: `${r}.${mnome}`,
+          valor: ach.classe,
+          leituras: [r],
+        },
+        { obj: o.id },
+      ),
+    );
+    try {
+      executarCorpo(ach.classe, ach.mt, o);
+    } finally {
+      st.ctx = anterior;
+      st.chamada = null;
+    }
+  }
 
   for (let i = 0; i < linhas.length; i++) {
     const n = i + 1;
     const l = (linhas[i] as string).trim();
     if (l === '' || l.startsWith('//')) continue;
     try {
-      if (emClasse) {
+      if (emClasse && emMetodo) {
         if (l === '}') {
-          st.classes.set(emClasse.nome, emClasse);
+          emClasse.metodos.set(emMetodo.nome, { linha: emMetodo.linha, corpo: emMetodo.corpo });
+          emMetodo = null;
+          continue;
+        }
+        if (!l.endsWith(';'))
+          throw new Erro('sintaxe', 'Faltou o ponto e vírgula (;) no fim da linha.');
+        const sup = new RegExp(`^super\\.(${ID})\\(\\s*\\);$`).test(l);
+        if (!sup && !/^System\.out\.println\(.*\);$/.test(l)) {
+          throw new Erro(
+            'limite',
+            'Dentro de um método, este laboratório só entende System.out.println(...); e super.metodo();',
+          );
+        }
+        emMetodo.corpo.push({ linha: n, texto: l.slice(0, -1) });
+        continue;
+      }
+      if (emClasse) {
+        if (l === '@Override') continue;
+        const mm = new RegExp(`^void\\s+(${ID})\\s*\\(\\s*\\)\\s*\\{$`).exec(l);
+        if (mm) {
+          const nome = (mm as unknown as [string, string])[1];
+          if (emClasse.metodos.has(nome))
+            throw new Erro('semantico', `O método "${nome}" já existe nesta classe.`);
+          emMetodo = { nome, linha: n, corpo: [] };
+          continue;
+        }
+        if (l === '}') {
           emClasse = null;
           continue;
         }
@@ -244,22 +439,28 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
             throw new Erro('sintaxe', 'Faltou o ponto e vírgula (;) no fim da linha.');
           throw new Erro(
             'limite',
-            'Dentro da classe, este laboratório só entende campos: int idade; String nome; boolean ativo;',
+            'Dentro da classe, este laboratório só entende campos (int idade;) e métodos (void falar() { ... }).',
           );
         }
         const [, t, nome] = m as unknown as [string, TipoCampo, string];
         if (RESERVADAS.has(nome))
           throw new Erro('sintaxe', `"${nome}" é palavra reservada do Java.`);
-        if (emClasse.campos.some((c) => c.nome === nome))
+        if (camposTodos(st, emClasse.nome).some((c) => c.nome === nome))
           throw new Erro('semantico', `O campo "${nome}" já existe nesta classe.`);
         emClasse.campos.push({ nome, tipo: t });
         continue;
       }
-      const cl = new RegExp(`^class\\s+(${ID})\\s*\\{$`).exec(l);
+      const cl = new RegExp(`^class\\s+(${ID})(?:\\s+extends\\s+(${ID}))?\\s*\\{$`).exec(l);
       if (cl) {
-        const nome = (cl as unknown as [string, string])[1];
+        const [, nome, pai] = cl as unknown as [string, string, string | undefined];
         if (st.classes.has(nome)) throw new Erro('semantico', `A classe ${nome} já foi declarada.`);
-        emClasse = { nome, campos: [] };
+        if (pai && !st.classes.has(pai))
+          throw new Erro(
+            'semantico',
+            `A classe pai ${pai} precisa ser declarada ANTES de ${nome}.`,
+          );
+        emClasse = { nome, pai: pai ?? null, campos: [], metodos: new Map() };
+        st.classes.set(nome, emClasse);
         linhaClasse = n;
         continue;
       }
@@ -275,13 +476,17 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
       let m = new RegExp(`^(${ID})\\s+(${ID})\\s*=\\s*new\\s+(${ID})\\s*\\(\\s*\\)$`).exec(corpo);
       if (m) {
         const [, tipo, nome, cons] = m as unknown as [string, string, string, string];
-        if (tipo !== cons)
-          throw new Erro('semantico', `A variável é do tipo ${tipo}, mas new cria ${cons}.`);
-        const c = st.classes.get(tipo);
-        if (!c)
+        if (!st.classes.has(tipo))
           throw new Erro(
             'semantico',
             `A classe ${tipo} não foi declarada. Escreva class ${tipo} { ... } antes.`,
+          );
+        if (!st.classes.has(cons))
+          throw new Erro('semantico', `A classe ${cons} não foi declarada.`);
+        if (!ehSub(st, cons, tipo))
+          throw new Erro(
+            'semantico',
+            `Incompatible types: ${cons} não é um ${tipo}. Uma variável ${tipo} só aceita objetos de ${tipo} ou de subclasses dele (class ${cons} extends ${tipo}).`,
           );
         if (st.refs.has(nome) || st.prims.has(nome))
           throw new Erro('semantico', `A variável "${nome}" já foi declarada.`);
@@ -289,8 +494,8 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
           throw new Erro('sintaxe', `"${nome}" é palavra reservada do Java.`);
         const obj: Obj = {
           id: proximoId++,
-          classe: tipo,
-          valores: new Map(c.campos.map((f) => [f.nome, padrao(f.tipo)])),
+          classe: cons,
+          valores: new Map(camposTodos(st, cons).map((f) => [f.nome, padrao(f.tipo)])),
         };
         st.heap.push(obj);
         st.refs.set(nome, { classe: tipo, alvo: obj.id });
@@ -299,7 +504,7 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
             st,
             passo,
             n,
-            `new ${tipo}() cria o objeto #${obj.id} no heap com valores padrão (0, false ou null). A variável ${nome} guarda só a referência (a "seta") para #${obj.id}.`,
+            `new ${cons}() cria o objeto #${obj.id} no heap com valores padrão (0, false ou null), incluindo os campos herdados. A variável ${nome} guarda só a referência (a "seta") para #${obj.id}.${tipo !== cons ? ` Atenção: o tipo da VARIÁVEL é ${tipo}, mas o objeto real é um ${cons}; o tipo real fica guardado no heap.` : ''}`,
             { tipo: 'declarar', passo, linhaFonte: n, nome, valor: `#${obj.id}`, leituras: [] },
             { ref: nome, obj: obj.id, novo: obj.id },
           ),
@@ -318,10 +523,12 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
         if (origem !== 'null') {
           const o = st.refs.get(origem);
           if (!o) throw new Erro('semantico', `"${origem}" não é uma referência declarada.`);
-          if (o.classe !== tipo)
+          if (!ehSub(st, o.classe, tipo))
             throw new Erro(
-              'semantico',
-              `Não dá para guardar um ${o.classe} numa variável ${tipo}.`,
+              ehSub(st, tipo, o.classe) ? 'limite' : 'semantico',
+              ehSub(st, tipo, o.classe)
+                ? `Guardar um ${o.classe} numa variável ${tipo} (descer na hierarquia) exige um cast, que este laboratório não tem.`
+                : `Não dá para guardar um ${o.classe} numa variável ${tipo}.`,
             );
           alvo = o.alvo;
         }
@@ -382,8 +589,14 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
             `NullPointerException: "${r}" é null, então não dá para escrever em ${r}.${c}.`,
           );
         const o = st.heap.find((x) => x.id === ref.alvo) as Obj;
-        const campo = st.classes.get(o.classe)?.campos.find((f) => f.nome === c);
-        if (!campo) throw new Erro('semantico', `A classe ${o.classe} não tem o campo "${c}".`);
+        const campo = camposTodos(st, ref.classe).find((f) => f.nome === c);
+        if (!campo)
+          throw new Erro(
+            'semantico',
+            o.valores.has(c)
+              ? `O tipo da variável (${ref.classe}) não tem o campo "${c}". O objeto real é um ${o.classe}, mas o compilador só enxerga o que o TIPO DA VARIÁVEL declara.`
+              : `A classe ${ref.classe} não tem o campo "${c}".`,
+          );
         const v = expressao(ex, st, lidas);
         aceita(campo.tipo, v, `${r}.${c}`);
         o.valores.set(c, v);
@@ -419,7 +632,7 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
           else {
             const o = st.refs.get(e);
             if (!o) throw new Erro('semantico', `"${e}" não é uma referência declarada.`);
-            if (o.classe !== ref.classe)
+            if (!ehSub(st, o.classe, ref.classe))
               throw new Erro(
                 'semantico',
                 `Não dá para guardar um ${o.classe} numa variável ${ref.classe}.`,
@@ -468,13 +681,30 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
         );
         continue;
       }
+      // x.metodo();
+      m = new RegExp(`^(${ID})\\.(${ID})\\s*\\(\\s*\\)$`).exec(corpo);
+      if (m) {
+        const [, r, mnome] = m as unknown as [string, string, string];
+        chamarMetodo(r, mnome, n);
+        continue;
+      }
       // println
       m = /^System\.out\.println\((.*)\)$/.exec(corpo);
       if (m) {
         const ex = (m[1] as string).trim();
         const cmp = new RegExp(`^(${ID})\\s*(==|!=)\\s*(${ID})$`).exec(ex);
+        const io = new RegExp(`^(${ID})\\s+instanceof\\s+(${ID})$`).exec(ex);
         let v: Valor | null;
-        if (
+        if (io) {
+          const rf = st.refs.get(io[1] as string);
+          if (!rf) throw new Erro('semantico', `"${io[1]}" não é uma referência a objeto.`);
+          if (!st.classes.has(io[2] as string))
+            throw new Erro('semantico', `A classe ${io[2]} não foi declarada.`);
+          const real =
+            rf.alvo === null ? null : (st.heap.find((x) => x.id === rf.alvo) as Obj).classe;
+          v = real !== null && ehSub(st, real, io[2] as string);
+          lidas.push(io[1] as string);
+        } else if (
           cmp &&
           st.refs.has(cmp[1] as string) &&
           (st.refs.has(cmp[3] as string) || cmp[3] === 'null')
@@ -503,17 +733,19 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
       if (/\(/.test(corpo))
         throw new Erro(
           'limite',
-          'Métodos e construtores com argumentos ainda não existem neste laboratório. Use new Classe(); e atribua os campos.',
+          'Construtores e métodos com argumentos ainda não existem neste laboratório. Use new Classe(); e métodos sem parâmetros.',
         );
       throw new Erro(
         'sintaxe',
         'Não entendi esta linha. Exemplos: Pessoa a = new Pessoa();  a.idade = 20;  Pessoa b = a;',
       );
     } catch (e) {
-      if (e instanceof Erro) return falha(n, e.tipo, e.message);
+      if (e instanceof Erro) return falha(e.linha ?? n, e.tipo, e.message);
       throw e;
     }
   }
+  if (emMetodo)
+    return falha(emMetodo.linha, 'sintaxe', 'A chave { deste método nunca foi fechada com }.');
   if (emClasse)
     return falha(linhaClasse, 'sintaxe', 'A chave { desta classe nunca foi fechada com }.');
   return { ok: true, snapshots: snaps };

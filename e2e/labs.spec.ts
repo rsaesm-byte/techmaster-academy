@@ -176,3 +176,15 @@ test('laboratório de exceções: captura e desafio', async ({ page }) => {
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });
+
+test('laboratório de herança: polimorfismo e desafio', async ({ page }) => {
+  await abrir(page, '/lab/heranca');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByLabel('Console')).toContainText('Au au');
+  const editor = page.getByRole('textbox', { name: /Código/ });
+  await editor.fill(
+    'class Animal {\n    String nome;\n    void falar() {\n        System.out.println("...");\n    }\n}\nclass Gato extends Animal {\n    void falar() {\n        System.out.println("Miau");\n    }\n}\nAnimal g = new Gato();\ng.falar();',
+  );
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});

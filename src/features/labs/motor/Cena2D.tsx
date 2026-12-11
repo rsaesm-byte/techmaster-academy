@@ -96,7 +96,16 @@ export function Cena2D({
           ))}
         </div>
       )}
-      {cena === 'objetos' && (
+      {cena === 'heranca' && snap.chamada && (
+        <p
+          role="status"
+          className="m-0 rounded-xl border-2 border-accent bg-accent-soft p-3 font-mono text-sm"
+        >
+          {snap.chamada.ref}.{snap.chamada.metodo}(): variável {snap.chamada.estatico}, objeto real{' '}
+          {snap.chamada.real} → executa {snap.chamada.definidoEm}.{snap.chamada.metodo}()
+        </p>
+      )}
+      {(cena === 'objetos' || cena === 'heranca') && (
         <div className="grid gap-3 sm:grid-cols-2" aria-live="polite">
           <section aria-label="Pilha (referências)" className="flex flex-col gap-2">
             <h3 className="m-0 text-sm font-semibold text-muted">Pilha: variáveis e referências</h3>
@@ -131,7 +140,7 @@ export function Cena2D({
                   className={`rounded-xl border-2 p-2 font-mono text-sm ${o.criadoAgora ? 'border-accent bg-accent-soft' : 'border-border bg-surface'}`}
                 >
                   <strong>
-                    #{o.id} {o.classe}
+                    #{o.id} {(o.cadeia ?? [o.classe]).join(' ▸ ')}
                   </strong>
                   <ul className="m-0 list-none p-0">
                     {o.campos.map((c) => (

@@ -47,7 +47,7 @@ describe('modelo de objetos', () => {
     [`${CLASSE}Pessoa a = new Pessoa()`, 5, 'sintaxe'],
     ['Pessoa a = new Pessoa();', 1, 'semantico'],
     ['class A {\n int x;', 1, 'sintaxe'],
-    [`${CLASSE}Pessoa a = new Pessoa();\na.falar();`, 6, 'limite'],
+    [`${CLASSE}Pessoa a = new Pessoa();\na.falar();`, 6, 'semantico'],
   ])('erro %#', (src, linha, tipo) => {
     const r = executarObjetos(src);
     expect(r.ok).toBe(false);

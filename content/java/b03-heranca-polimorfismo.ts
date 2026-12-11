@@ -35,12 +35,9 @@ export const jv08 = montar({
   },
   demo: {
     titulo: 'Falando com polimorfismo',
-    instrucoes: 'Cada objeto responde do seu jeito à mesma chamada. Veja em JS.',
-    simulacao: {
-      tipo: 'js',
-      codigo:
-        '// Java: Animal a = new Cachorro(); a.falar();\nclass Animal { falar() { return "..."; } }\nclass Cachorro extends Animal { falar() { return "Au!"; } }\nfor (const a of [new Animal(), new Cachorro()]) console.log(a.falar());',
-    },
+    instrucoes:
+      'Cada objeto responde do seu jeito à mesma chamada. Rode no laboratório 3D e veja qual método executa.',
+    simulacao: { tipo: 'lab-java', labId: 'heranca' },
   },
   tecnica: {
     titulo: 'Escolha',
