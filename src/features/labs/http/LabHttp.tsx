@@ -99,7 +99,11 @@ export function LabHttp() {
     despachar({ tipo: 'carregar', total: 1 });
   }
   function verificar() {
-    const r = rodada ?? preparar();
+    let r = rodada;
+    if (!r) {
+      r = preparar();
+      despachar({ tipo: 'fim' });
+    }
     if (!r.resultado.ok) {
       setVeredito({
         ok: false,
