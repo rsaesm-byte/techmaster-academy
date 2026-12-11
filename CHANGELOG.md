@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de phishing
+
+- Novo laboratório **Phishing: caça aos sinais** (`#/lab/phishing`): três e-mails fictícios (golpe do banco, aviso legítimo e golpe de RH com anexo), trechos marcáveis, barra de status que mostra o destino real do link, previsão (golpe ou legítimo), revelação com explicação de cada trecho e desafio. Nada é acessado de verdade.
+
 ## Laboratório de senhas, hash e sal
 
 - Novo laboratório **Senhas, hash e sal** (`#/lab/hash-senhas`): SHA-256 com efeito avalanche, banco vazado, ataque de dicionário com e sem sal (o sal não salva senha fraca), exemplos, previsão e desafio. Dados fictícios; avisa que na prática se usam Argon2/bcrypt.

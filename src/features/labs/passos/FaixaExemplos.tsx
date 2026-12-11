@@ -7,12 +7,12 @@ export function FaixaExemplos({
   labId,
   codigoAtual,
   aoEscolher,
-  passos = 0,
+  passos,
 }: {
   labId: string;
   codigoAtual: string;
   aoEscolher: (codigo: string) => void;
-  passos?: number;
+  passos?: number | undefined;
 }) {
   const lista = EXEMPLOS[labId] ?? [];
   const [vistos, setVistos] = useState<Set<string>>(

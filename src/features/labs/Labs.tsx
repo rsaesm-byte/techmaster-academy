@@ -22,6 +22,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/git': 'git',
   '/lab/injecao-sql': 'injecao',
   '/lab/hash-senhas': 'hash',
+  '/lab/phishing': 'phishing',
 };
 
 const LABS = [
@@ -115,6 +116,11 @@ const LABS = [
     nome: 'Senhas, hash e sal',
     descricao:
       'Efeito avalanche, banco vazado e ataque de dicionário: o que o sal resolve e o que não resolve.',
+  },
+  {
+    para: '/lab/phishing',
+    nome: 'Phishing: caça aos sinais',
+    descricao: 'Leia e-mails fictícios, marque o que é suspeito e veja o destino real dos links.',
   },
   {
     para: '/lab/box-model',

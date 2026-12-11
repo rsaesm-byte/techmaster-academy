@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { EMAILS } from './phishing/phishingModelo';
 import { analisarVazamento } from './hash/hashModelo';
 import { tentarLogin } from './injecao/injecaoModelo';
 import { executarGit } from './git/gitModelo';
@@ -45,7 +46,10 @@ describe('exemplos dos laboratórios', () => {
           let r: { ok: boolean; erro?: { mensagem: string } };
           if (id === 'eventloop') r = executarLoop(ex.codigo);
           else if (id === 'http') r = executarHttp(ex.codigo, SERVIDOR_INICIAL);
-          else if (id === 'hash') {
+          else if (id === 'phishing') {
+            expect(EMAILS.some((e) => e.id === ex.codigo)).toBe(true);
+            r = { ok: true };
+          } else if (id === 'hash') {
             const [s = '', sal = ''] = ex.codigo.split('\n');
             analisarVazamento(s, sal === 'sal');
             r = { ok: true };

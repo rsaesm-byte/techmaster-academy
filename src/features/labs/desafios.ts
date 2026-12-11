@@ -17,4 +17,5 @@ export const NOMES_DESAFIO: Record<string, string> = {
   git: 'Git',
   injecao: 'Injeção de SQL',
   hash: 'Senhas, hash e sal',
+  phishing: 'Phishing',
 };

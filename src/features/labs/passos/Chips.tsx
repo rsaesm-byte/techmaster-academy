@@ -1,8 +1,8 @@
 /** Chips de resumo da lição (exemplos disponíveis e passos da execução atual). */
-export function Chips({ exemplos, passos }: { exemplos: number; passos: number }) {
+export function Chips({ exemplos, passos }: { exemplos: number; passos?: number | undefined }) {
   const itens = [
     exemplos > 0 ? `${exemplos} exemplos` : null,
-    passos > 0 ? `${passos} passos` : 'Execute para ver os passos',
+    passos === undefined ? null : passos > 0 ? `${passos} passos` : 'Execute para ver os passos',
     'Simulação didática',
   ].filter(Boolean);
   return (

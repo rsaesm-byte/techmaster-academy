@@ -246,6 +246,11 @@ export const EXEMPLOS: Record<string, Exemplo[]> = {
       codigo: 'GET /produtos HTTP/1.1',
     },
   ],
+  phishing: [
+    { nome: 'Conta bloqueada', descricao: 'Um e-mail "do banco" com urgência.', codigo: 'banco' },
+    { nome: 'Extrato mensal', descricao: 'Um aviso comum e legítimo.', codigo: 'extrato' },
+    { nome: 'Folha de pagamento', descricao: 'Um "RH" com anexo.', codigo: 'rh' },
+  ],
   hash: [
     {
       nome: 'Vazamento sem sal',

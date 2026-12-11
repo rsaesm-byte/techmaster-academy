@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/17/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/18/ }),
   ).toBeVisible();
 });
 
@@ -330,6 +330,39 @@ test('laboratório de hash: avalanche, sal e desafio', async ({ page }) => {
   await page.getByRole('button', { name: 'Executar tudo' }).click();
   await expect(page.getByLabel('Tabela vazada')).toContainText('qwerty');
   await page.getByRole('button', { name: /Senha forte com sal/ }).click();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});
+
+test('laboratório de phishing: marcar sinais, revelar e vencer o desafio', async ({ page }) => {
+  await abrir(page, '/lab/phishing');
+  const analisarEmail = async (nome: RegExp, marcas: string[], golpe: boolean) => {
+    await page.getByRole('button', { name: nome }).first().click();
+    for (const m of marcas)
+      await page.getByRole('button', { name: m, exact: false }).first().click();
+    await page.getByLabel(golpe ? /Golpe/ : /Legítimo/).check();
+    await page.getByRole('button', { name: 'Analisar' }).click();
+  };
+  await analisarEmail(
+    /Conta bloqueada/,
+    [
+      'Suporte <suporte@banc0',
+      'URGENTE',
+      'Prezado cliente',
+      'www.meubanco.com.br/verificar',
+      'informe sua senha',
+    ],
+    true,
+  );
+  await expect(page.getByText('✓ Análise perfeita')).toBeVisible();
+  await analisarEmail(/Extrato mensal/, [], false);
+  await expect(page.getByText('✓ Análise perfeita')).toBeVisible();
+  await analisarEmail(
+    /Folha de pagamento/,
+    ['RH Empresa <rh@empresa-beneficios.net>', 'Anexo: folha_pagamento.pdf.exe', 'Abra hoje'],
+    true,
+  );
+  await expect(page.getByText('✓ Análise perfeita')).toBeVisible();
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });
