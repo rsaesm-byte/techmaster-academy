@@ -23,6 +23,11 @@ const LABS = [
       'extends, override e o método certo escolhido pelo objeto real, não pelo tipo da variável.',
   },
   {
+    para: '/lab/gc',
+    nome: 'Heap e coletor de lixo (3D)',
+    descricao: 'Objetos sem referência viram lixo; veja o GC liberar a memória.',
+  },
+  {
     para: '/lab/interfaces',
     nome: 'Interfaces (3D)',
     descricao:

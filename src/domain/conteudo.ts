@@ -281,6 +281,7 @@ export const SimulacaoSchema = z.discriminatedUnion('tipo', [
       'excecoes',
       'heranca',
       'interfaces',
+      'gc',
     ]),
   }),
   /** Laboratório de CSS com controles e prévia isolada. */

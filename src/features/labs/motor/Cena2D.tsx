@@ -137,11 +137,12 @@ export function Cena2D({
               {(snap.heap ?? []).map((o) => (
                 <li
                   key={o.id}
-                  className={`rounded-xl border-2 p-2 font-mono text-sm ${o.criadoAgora ? 'border-accent bg-accent-soft' : 'border-border bg-surface'}`}
+                  className={`rounded-xl border-2 p-2 font-mono text-sm ${o.inalcancavel ? 'border-dashed border-border bg-surface opacity-60' : o.criadoAgora ? 'border-accent bg-accent-soft' : 'border-border bg-surface'}`}
                 >
                   <strong>
                     #{o.id} {(o.cadeia ?? [o.classe]).join(' ▸ ')}
                   </strong>
+                  {o.inalcancavel && <span> — sem referência (lixo)</span>}
                   <ul className="m-0 list-none p-0">
                     {o.campos.map((c) => (
                       <li key={c.nome} className={c.alteradoAgora ? 'font-bold text-accent' : ''}>

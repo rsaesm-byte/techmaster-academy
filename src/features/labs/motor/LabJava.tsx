@@ -4,6 +4,7 @@ import { Cena2D } from './Cena2D';
 import { navReducer } from './estado';
 import { executar as executarFluxo } from './javaModelo';
 import { LAB_HERANCA } from './labHeranca';
+import { LAB_GC } from './labGC';
 import { LAB_INTERFACES } from './labInterfaces';
 import { LAB_EXCECOES } from './labExcecoes';
 import { LAB_METODOS, LAB_RECURSAO } from './labMetodos';
@@ -27,6 +28,7 @@ const LABS: Record<string, LabDefinicao> = {
   excecoes: LAB_EXCECOES,
   heranca: LAB_HERANCA,
   interfaces: LAB_INTERFACES,
+  gc: LAB_GC,
 };
 
 export function temWebGL(): boolean {

@@ -227,8 +227,10 @@ function foto(
     alvo: r.alvo,
     alteradaAgora: nome === marcas.ref,
   }));
+  const alcancados = new Set([...st.refs.values()].map((r) => r.alvo));
   const heap: ObjetoEstado[] = st.heap.map((o) => ({
     id: o.id,
+    ...(alcancados.has(o.id) ? {} : { inalcancavel: true }),
     classe: o.classe,
     criadoAgora: o.id === marcas.novo,
     cadeia: supertipos(st, o.classe),
@@ -803,6 +805,32 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
             `${nome} passa a valer ${v}. Variáveis primitivas guardam o valor, não setas.`,
             { tipo: 'atribuir', passo, linhaFonte: n, nome, valor: v as number, leituras: lidas },
             { prim: nome },
+          ),
+        );
+        continue;
+      }
+      // System.gc();
+      if (/^System\.gc\(\s*\)$/.test(corpo)) {
+        const alc = new Set([...st.refs.values()].map((r) => r.alvo));
+        const lixo = st.heap.filter((o) => !alc.has(o.id));
+        st.heap = st.heap.filter((o) => alc.has(o.id));
+        snaps.push(
+          foto(
+            st,
+            passo,
+            n,
+            lixo.length === 0
+              ? 'O coletor de lixo (GC) procurou objetos sem nenhuma referência e não achou nenhum: tudo no heap ainda é alcançável.'
+              : `O coletor de lixo (GC) removeu do heap ${lixo.length === 1 ? 'o objeto' : 'os objetos'} ${lixo.map((o) => `#${o.id}`).join(', ')}: nenhuma variável apontava para ${lixo.length === 1 ? 'ele' : 'eles'}, então ninguém poderia usá-${lixo.length === 1 ? 'lo' : 'los'} de novo. Na JVM real o GC roda quando quer; System.gc() é só um pedido.`,
+            {
+              tipo: 'chamar',
+              passo,
+              linhaFonte: n,
+              nome: 'System.gc',
+              valor: lixo.length,
+              leituras: [],
+            },
+            {},
           ),
         );
         continue;

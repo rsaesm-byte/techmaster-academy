@@ -223,3 +223,14 @@ test('laboratório de HTTP: status e desafio do POST', async ({ page }) => {
   await expect(page.getByText(/Correto/)).toBeVisible();
   await expect(page.getByLabel('Produtos no servidor')).toContainText('Lápis');
 });
+
+test('laboratório de GC: lixo coletado e desafio', async ({ page }) => {
+  await abrir(page, '/lab/gc');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  const editor = page.getByRole('textbox', { name: /Código/ });
+  await editor.fill(
+    'class Pessoa {\n    String nome;\n}\nPessoa a = new Pessoa();\nPessoa b = new Pessoa();\nPessoa c = new Pessoa();\na = c;\nb = null;\nSystem.gc();',
+  );
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});

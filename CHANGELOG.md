@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório 3D: heap e coletor de lixo
+
+- Objetos que nenhuma variável alcança aparecem em cinza como "sem referência (lixo)", em todos os laboratórios de objetos (3D e 2D).
+- Novo comando `System.gc();`: remove do heap os objetos sem referência e explica quais saíram e por quê (e que na JVM real o GC decide quando rodar).
+- Desafio validado pelo estado: três objetos criados, coletor executado e exatamente um sobrevivente ainda apontado por uma variável. A aula de JVM e memória usa o laboratório.
+
 ## Laboratório: HTTP
 
 - Novo simulador didático (`/lab/http`): escreva uma requisição (método, caminho, cabeçalhos e corpo), acompanhe cliente → rede → servidor → resposta e veja a resposta completa.

@@ -23,6 +23,11 @@ const LABS = {
     texto:
       'Veja o tipo da variável e o tipo real do objeto, e o método certo ser escolhido na hora de executar.',
   },
+  gc: {
+    titulo: 'Heap e coletor de lixo',
+    texto:
+      'Veja objetos sem nenhuma referência virarem lixo e o coletor (GC) liberar a memória deles.',
+  },
   interfaces: {
     titulo: 'Interfaces: contratos',
     texto:

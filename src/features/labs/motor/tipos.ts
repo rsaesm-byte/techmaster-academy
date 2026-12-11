@@ -87,6 +87,8 @@ export interface ObjetoEstado {
   criadoAgora: boolean;
   /** Classe real e ancestrais (só nos labs de objetos). */
   cadeia?: string[];
+  /** Nenhuma variável aponta para este objeto: candidato à coleta de lixo. */
+  inalcancavel?: boolean;
 }
 
 export interface QuadroEstado {

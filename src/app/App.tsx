@@ -105,6 +105,7 @@ export function App({ repositorio }: { repositorio?: ProgressRepository }) {
                 path="lab/interfaces"
                 element={preguicoso(<LabMemoria labId="interfaces" />)}
               />
+              <Route path="lab/gc" element={preguicoso(<LabMemoria labId="gc" />)} />
               <Route path="lab/heranca" element={preguicoso(<LabMemoria labId="heranca" />)} />
               <Route path="lab/excecoes" element={preguicoso(<LabMemoria labId="excecoes" />)} />
               <Route path="lab/metodos" element={preguicoso(<LabMemoria labId="metodos" />)} />

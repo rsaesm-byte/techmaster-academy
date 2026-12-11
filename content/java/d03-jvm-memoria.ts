@@ -38,14 +38,10 @@ export const jv18 = montar({
     limites: 'O faxineiro humano decide pelo olho; o GC segue as referências.',
   },
   demo: {
-    titulo: 'Cache com limite',
+    titulo: 'Quem sobrevive ao coletor de lixo',
     instrucoes:
-      'Em JS, um cache que descarta o mais antigo ao passar do limite, para não vazar memória.',
-    simulacao: {
-      tipo: 'js',
-      codigo:
-        '// Java: LinkedHashMap com removeEldestEntry\nconst cache = new Map();\nfunction guardar(k, v, max = 2) {\n  cache.set(k, v);\n  if (cache.size > max) cache.delete(cache.keys().next().value);\n}\nguardar("a", 1); guardar("b", 2); guardar("c", 3);\nconsole.log([...cache.keys()]);',
-    },
+      'Veja os objetos no heap e as variáveis apontando para eles. Quando nenhuma variável aponta mais, o objeto vira lixo e System.gc() o remove.',
+    simulacao: { tipo: 'lab-java', labId: 'gc' },
   },
   tecnica: {
     titulo: 'Memória',

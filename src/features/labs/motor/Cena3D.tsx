@@ -488,21 +488,25 @@ export default function Cena3D({
         heap.forEach((o, i) => {
           const p = pos((i - (heap.length - 1) / 2) * 3.4, -2.6);
           posObj.set(o.id, p);
-          const base = new Mesh(plataformaGeo, mat(o.criadoAgora ? AMBAR : VERDE));
+          const base = new Mesh(
+            plataformaGeo,
+            mat(o.inalcancavel ? CINZA : o.criadoAgora ? AMBAR : VERDE),
+          );
           base.position.set(p.x, 0.15, p.z);
           extras.add(base);
           rotulo(
             [
               `#${o.id} ${(o.cadeia ?? [o.classe]).join(' ▸ ')}`,
+              ...(o.inalcancavel ? ['sem referência (lixo)'] : []),
               ...o.campos.map(
                 (c) =>
                   `${c.alteradoAgora ? '▶ ' : ''}${c.nome}: ${c.valor === null ? 'null' : typeof c.valor === 'string' ? `"${c.valor}"` : String(c.valor)}`,
               ),
             ],
             330,
-            90 + o.campos.length * 38,
-            o.criadoAgora ? '#fef3c7' : '#ffffff',
-            '#15803d',
+            90 + (o.campos.length + (o.inalcancavel ? 1 : 0)) * 38,
+            o.inalcancavel ? '#e2e8f0' : o.criadoAgora ? '#fef3c7' : '#ffffff',
+            o.inalcancavel ? '#64748b' : '#15803d',
             p.x,
             1.5 + o.campos.length * 0.2,
             p.z,
