@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Painel de passos nos laboratórios
+
+- Novo painel compartilhado, no estilo das lições animadas de referência (Well-Kept Secrets, Electronics 101): trilha numerada e clicável, cartão do passo (etiqueta, título, narração e "o que mudou" em relação ao passo anterior), botões Voltar e Próximo com o nome do próximo passo, reproduzir/pausar com três velocidades, executar tudo e reiniciar.
+- Aplicado a todos os laboratórios de Java (variáveis a GC), event loop, HTTP e pilhas e filas.
+- Cena dos laboratórios de Java com botão de tela cheia.
+- "O que mudou" é calculado a partir dos estados (variáveis, referências, objetos, filas, console, relógio), não de texto escrito à mão.
+
 ## Laboratório: pilhas e filas
 
 - Novo simulador didático (`/lab/pilhas-filas`) de `Stack<Integer>` e `Queue<Integer>`: `push`, `pop`, `add`, `poll`, `peek`, `size`, `isEmpty` e `System.out.println` com essas chamadas.
@@ -9,11 +16,11 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 - Erros explicados: `EmptyStackException` ao desempilhar vazia, `poll` e `peek` de fila vazia devolvendo `null`, e confusão entre os métodos de pilha e de fila.
 - Desafio validado pelo comportamento: inverter 1, 2, 3 usando uma pilha (a pilha precisa chegar a ter os três e a saída ser 3, 2, 1).
 
-## Laboratório 3D: heap e coletor de lixo
+## Laboratório 3D: heap e elegibilidade para o GC
 
-- Objetos que nenhuma variável alcança aparecem em cinza como "sem referência (lixo)", em todos os laboratórios de objetos (3D e 2D).
-- Novo comando `System.gc();`: remove do heap os objetos sem referência e explica quais saíram e por quê (e que na JVM real o GC decide quando rodar).
-- Desafio validado pelo estado: três objetos criados, coletor executado e exatamente um sobrevivente ainda apontado por uma variável. A aula de JVM e memória usa o laboratório.
+- Objetos que nenhuma variável alcança aparecem em cinza como "sem referência (elegível para o GC)", em todos os laboratórios de objetos (3D e 2D).
+- `System.gc();` é tratado como um pedido: o laboratório mostra quais objetos estão elegíveis, mas não simula uma coleta determinística (a JVM decide se e quando libera), como pede o Prompt Master.
+- Desafio validado pelo estado: três objetos criados, um alcançável e dois elegíveis. A aula de JVM e memória usa o laboratório.
 
 ## Laboratório: HTTP
 

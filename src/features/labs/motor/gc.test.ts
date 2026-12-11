@@ -18,36 +18,31 @@ const v = (src: string) => {
   });
 };
 
-describe('heap e GC', () => {
-  it('objeto sem referência fica marcado e o gc remove', () => {
+describe('heap e elegibilidade para o GC', () => {
+  it('objeto sem referência fica marcado e continua no heap (sem coleta determinística)', () => {
     const s = rodar(LAB_GC.codigoInicial);
-    const antes = s.at(-2)!;
-    expect(antes.heap!.map((o) => !!o.inalcancavel)).toEqual([true, false]);
-    expect(s.at(-1)!.heap).toHaveLength(1);
+    expect(s.at(-1)!.heap!.map((o) => !!o.inalcancavel)).toEqual([true, false]);
+    expect(s.at(-1)!.heap).toHaveLength(2);
     expect(LAB_GC.previsao.esperado(s)).toBe('1');
+    expect(s.at(-1)!.explicacao).toContain('só um pedido');
     expect(s.at(-1)!.explicacao).toContain('#1');
   });
-  it('gc sem lixo não remove nada', () => {
+  it('gc sem elegíveis explica que nenhum objeto está elegível', () => {
     const s = rodar(`${P}Pessoa a = new Pessoa();\nSystem.gc();`);
     expect(s.at(-1)!.heap).toHaveLength(1);
-    expect(s.at(-1)!.explicacao).toContain('não achou');
+    expect(s.at(-1)!.explicacao).toContain('nenhum é elegível');
   });
-  it('null corta a ligação; aliases mantêm o objeto vivo', () => {
-    const s = rodar(`${P}Pessoa a = new Pessoa();\nPessoa b = a;\na = null;\nSystem.gc();`);
-    expect(s.at(-1)!.heap).toHaveLength(1);
-    const s2 = rodar(
-      `${P}Pessoa a = new Pessoa();\nPessoa b = a;\na = null;\nb = null;\nSystem.gc();`,
-    );
-    expect(s2.at(-1)!.heap).toHaveLength(0);
+  it('null corta a ligação; aliases mantêm o objeto alcançável', () => {
+    const s = rodar(`${P}Pessoa a = new Pessoa();\nPessoa b = a;\na = null;`);
+    expect(s.at(-1)!.heap![0]!.inalcancavel).toBeUndefined();
+    const s2 = rodar(`${P}Pessoa a = new Pessoa();\nPessoa b = a;\na = null;\nb = null;`);
+    expect(s2.at(-1)!.heap![0]!.inalcancavel).toBe(true);
   });
   it('desafio', () => {
-    const ok = `${P}Pessoa a = new Pessoa();\nPessoa b = new Pessoa();\nPessoa c = new Pessoa();\na = c;\nb = null;\nSystem.gc();`;
+    const ok = `${P}Pessoa a = new Pessoa();\nPessoa b = new Pessoa();\nPessoa c = new Pessoa();\na = c;\nb = null;`;
     expect(v(ok).ok).toBe(true);
-    expect(v(ok.replace('System.gc();', '')).feedback).toContain('System.gc');
-    expect(
-      v(`${P}Pessoa a = new Pessoa();\nPessoa b = new Pessoa();\nSystem.gc();`).feedback,
-    ).toContain('três');
-    expect(v(ok.replace('b = null;', '')).feedback).toContain('2 objetos');
+    expect(v(`${P}Pessoa a = new Pessoa();\nPessoa b = new Pessoa();`).feedback).toContain('três');
+    expect(v(ok.replace('b = null;', '')).feedback).toContain('2 objeto(s) alcançável');
     expect(v(LAB_GC.codigoInicial).ok).toBe(false);
   });
 });

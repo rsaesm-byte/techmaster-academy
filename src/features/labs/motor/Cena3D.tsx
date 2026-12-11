@@ -497,7 +497,7 @@ export default function Cena3D({
           rotulo(
             [
               `#${o.id} ${(o.cadeia ?? [o.classe]).join(' ▸ ')}`,
-              ...(o.inalcancavel ? ['sem referência (lixo)'] : []),
+              ...(o.inalcancavel ? ['sem referência (elegível p/ GC)'] : []),
               ...o.campos.map(
                 (c) =>
                   `${c.alteradoAgora ? '▶ ' : ''}${c.nome}: ${c.valor === null ? 'null' : typeof c.valor === 'string' ? `"${c.valor}"` : String(c.valor)}`,

@@ -1,5 +1,7 @@
 import { useMemo, useReducer, useState } from 'react';
 import { navReducer } from '../motor/estado';
+import { passosHttp } from '../passos/derivar';
+import { PainelPassos } from '../passos/PainelPassos';
 import {
   executarHttp,
   formatarResposta,
@@ -227,48 +229,16 @@ export function LabHttp() {
         </label>
       )}
 
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={passo}
-          disabled={rodada !== null && (terminou || nav.total <= 1)}
-          className="min-h-11 rounded-lg bg-primary px-4 font-semibold text-on-primary disabled:opacity-50"
-        >
-          Próximo passo
-        </button>
-        <button
-          type="button"
-          onClick={() => despachar({ tipo: 'anterior' })}
-          disabled={nav.indice === 0}
-          className="min-h-11 rounded-lg border border-border bg-surface px-4 disabled:opacity-50"
-        >
-          Voltar um passo
-        </button>
-        <button
-          type="button"
-          onClick={tudo}
-          disabled={rodada !== null && terminou}
-          className="min-h-11 rounded-lg border border-border bg-surface px-4 disabled:opacity-50"
-        >
-          Executar tudo
-        </button>
-        <button
-          type="button"
-          onClick={() => despachar({ tipo: 'reiniciar' })}
-          disabled={nav.indice === 0}
-          className="min-h-11 rounded-lg border border-border bg-surface px-4 disabled:opacity-50"
-        >
-          Reiniciar passos
-        </button>
-      </div>
-
-      <p aria-live="polite" className="m-0 rounded-xl border border-border bg-primary-soft p-3">
-        <strong>
-          Passo {nav.indice}
-          {nav.total > 1 ? ` de ${nav.total - 1}` : ''}:
-        </strong>{' '}
-        {atual?.explicacao ?? 'Escreva a requisição (ou escolha um exemplo) e use "Próximo passo".'}
-      </p>
+      <PainelPassos
+        passos={rodada ? passosHttp(snaps) : []}
+        indice={nav.indice}
+        executado={rodada !== null}
+        aoProximo={passo}
+        aoAnterior={() => despachar({ tipo: 'anterior' })}
+        aoIr={(i) => despachar({ tipo: 'ir', indice: i })}
+        aoReiniciar={() => despachar({ tipo: 'reiniciar' })}
+        aoExecutarTudo={tudo}
+      />
 
       {erro && (
         <p

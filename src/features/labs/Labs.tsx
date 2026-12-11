@@ -24,8 +24,8 @@ const LABS = [
   },
   {
     para: '/lab/gc',
-    nome: 'Heap e coletor de lixo (3D)',
-    descricao: 'Objetos sem referência viram lixo; veja o GC liberar a memória.',
+    nome: 'Heap e elegibilidade para o GC (3D)',
+    descricao: 'Objetos sem referência ficam elegíveis para coleta; a JVM decide quando liberar.',
   },
   {
     para: '/lab/interfaces',

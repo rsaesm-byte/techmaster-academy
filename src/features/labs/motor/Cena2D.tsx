@@ -142,7 +142,7 @@ export function Cena2D({
                   <strong>
                     #{o.id} {(o.cadeia ?? [o.classe]).join(' ▸ ')}
                   </strong>
-                  {o.inalcancavel && <span> — sem referência (lixo)</span>}
+                  {o.inalcancavel && <span> — sem referência (elegível para o GC)</span>}
                   <ul className="m-0 list-none p-0">
                     {o.campos.map((c) => (
                       <li key={c.nome} className={c.alteradoAgora ? 'font-bold text-accent' : ''}>

@@ -38,9 +38,9 @@ export const jv18 = montar({
     limites: 'O faxineiro humano decide pelo olho; o GC segue as referências.',
   },
   demo: {
-    titulo: 'Quem sobrevive ao coletor de lixo',
+    titulo: 'Quem fica elegível para o coletor de lixo',
     instrucoes:
-      'Veja os objetos no heap e as variáveis apontando para eles. Quando nenhuma variável aponta mais, o objeto vira lixo e System.gc() o remove.',
+      'Veja os objetos no heap e as variáveis apontando para eles. Quando nenhuma variável aponta mais, o objeto fica elegível para coleta (em cinza). System.gc() é só um pedido: a JVM decide quando libera.',
     simulacao: { tipo: 'lab-java', labId: 'gc' },
   },
   tecnica: {

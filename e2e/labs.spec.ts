@@ -224,12 +224,12 @@ test('laboratório de HTTP: status e desafio do POST', async ({ page }) => {
   await expect(page.getByLabel('Produtos no servidor')).toContainText('Lápis');
 });
 
-test('laboratório de GC: lixo coletado e desafio', async ({ page }) => {
+test('laboratório de GC: elegibilidade e desafio', async ({ page }) => {
   await abrir(page, '/lab/gc');
   await page.getByRole('button', { name: 'Executar tudo' }).click();
   const editor = page.getByRole('textbox', { name: /Código/ });
   await editor.fill(
-    'class Pessoa {\n    String nome;\n}\nPessoa a = new Pessoa();\nPessoa b = new Pessoa();\nPessoa c = new Pessoa();\na = c;\nb = null;\nSystem.gc();',
+    'class Pessoa {\n    String nome;\n}\nPessoa a = new Pessoa();\nPessoa b = new Pessoa();\nPessoa c = new Pessoa();\na = c;\nb = null;',
   );
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
@@ -245,4 +245,20 @@ test('laboratório de pilhas e filas: LIFO e desafio', async ({ page }) => {
   );
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
+});
+
+test('painel de passos: trilha, o que mudou e reprodução automática', async ({ page }) => {
+  await abrir(page, '/lab/pilhas-filas');
+  await page.getByRole('button', { name: /Próximo passo/ }).click();
+  await expect(page.getByText('PASSO 1/')).toBeVisible();
+  await page.getByRole('button', { name: 'Ir ao passo 3' }).click();
+  await expect(page.getByText('PASSO 3/')).toBeVisible();
+  await expect(page.getByText('O que mudou')).toBeVisible();
+  await page.getByRole('button', { name: 'Reiniciar' }).click();
+  await page.getByLabel('Velocidade').selectOption({ label: 'Rápido' });
+  await page.getByRole('button', { name: /Reproduzir/ }).click();
+  await expect(page.getByRole('button', { name: /Reproduzir de novo/ })).toBeVisible({
+    timeout: 20000,
+  });
+  await expect(page.getByLabel('Console')).toContainText('3');
 });

@@ -24,9 +24,9 @@ const LABS = {
       'Veja o tipo da variável e o tipo real do objeto, e o método certo ser escolhido na hora de executar.',
   },
   gc: {
-    titulo: 'Heap e coletor de lixo',
+    titulo: 'Heap e elegibilidade para o GC',
     texto:
-      'Veja objetos sem nenhuma referência virarem lixo e o coletor (GC) liberar a memória deles.',
+      'Veja quais objetos ficam sem nenhuma referência (elegíveis para o coletor de lixo) e por que a JVM decide quando liberar.',
   },
   interfaces: {
     titulo: 'Interfaces: contratos',

@@ -809,19 +809,18 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
         );
         continue;
       }
-      // System.gc();
+      // System.gc();  (só um pedido: a JVM decide se e quando coleta)
       if (/^System\.gc\(\s*\)$/.test(corpo)) {
         const alc = new Set([...st.refs.values()].map((r) => r.alvo));
         const lixo = st.heap.filter((o) => !alc.has(o.id));
-        st.heap = st.heap.filter((o) => alc.has(o.id));
         snaps.push(
           foto(
             st,
             passo,
             n,
             lixo.length === 0
-              ? 'O coletor de lixo (GC) procurou objetos sem nenhuma referência e não achou nenhum: tudo no heap ainda é alcançável.'
-              : `O coletor de lixo (GC) removeu do heap ${lixo.length === 1 ? 'o objeto' : 'os objetos'} ${lixo.map((o) => `#${o.id}`).join(', ')}: nenhuma variável apontava para ${lixo.length === 1 ? 'ele' : 'eles'}, então ninguém poderia usá-${lixo.length === 1 ? 'lo' : 'los'} de novo. Na JVM real o GC roda quando quer; System.gc() é só um pedido.`,
+              ? 'System.gc() é só um pedido de coleta. Aqui todos os objetos ainda são alcançáveis por alguma variável, então nenhum é elegível.'
+              : `System.gc() é só um pedido de coleta; a JVM decide se e quando libera. O que dá para afirmar: ${lixo.length === 1 ? 'o objeto' : 'os objetos'} ${lixo.map((o) => `#${o.id}`).join(', ')} ${lixo.length === 1 ? 'está' : 'estão'} sem nenhuma referência, ou seja, ${lixo.length === 1 ? 'é elegível' : 'são elegíveis'} para coleta. Ninguém consegue mais usá-${lixo.length === 1 ? 'lo' : 'los'}. Quando a memória for liberada não dá para prever (por isso ${lixo.length === 1 ? 'ele continua' : 'eles continuam'} desenhado${lixo.length === 1 ? '' : 's'} em cinza).`,
             {
               tipo: 'chamar',
               passo,

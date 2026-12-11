@@ -1,5 +1,8 @@
 import { lazy, Suspense, useMemo, useReducer, useState } from 'react';
 import { usePrefereMenosMovimento } from '@/ui/usePrefereMenosMovimento';
+import { passosJava } from '../passos/derivar';
+import { PainelPassos } from '../passos/PainelPassos';
+import { TelaCheia } from '../passos/TelaCheia';
 import { Cena2D } from './Cena2D';
 import { navReducer } from './estado';
 import { executar as executarFluxo } from './javaModelo';
@@ -201,29 +204,31 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
             {aviso3D}
           </p>
         )}
-        {modo2D ? (
-          <Cena2D snap={atual} cena={lab.cena} />
-        ) : (
-          <Suspense
-            fallback={
-              <p role="status" className="m-0 rounded-2xl border border-border p-6 text-muted">
-                Carregando a cena 3D…
-              </p>
-            }
-          >
-            <Cena3D
-              snap={atual}
-              cena={lab.cena}
-              reduzirMovimento={reduzir}
-              resetCamera={resetCamera}
-              zoom={zoom}
-              aoFalhar={(m) => {
-                setModo2D(true);
-                setAviso3D(`${m} Mostrando a visualização 2D.`);
-              }}
-            />
-          </Suspense>
-        )}
+        <TelaCheia rotulo={lab.titulo}>
+          {modo2D ? (
+            <Cena2D snap={atual} cena={lab.cena} />
+          ) : (
+            <Suspense
+              fallback={
+                <p role="status" className="m-0 rounded-2xl border border-border p-6 text-muted">
+                  Carregando a cena 3D…
+                </p>
+              }
+            >
+              <Cena3D
+                snap={atual}
+                cena={lab.cena}
+                reduzirMovimento={reduzir}
+                resetCamera={resetCamera}
+                zoom={zoom}
+                aoFalhar={(m) => {
+                  setModo2D(true);
+                  setAviso3D(`${m} Mostrando a visualização 2D.`);
+                }}
+              />
+            </Suspense>
+          )}
+        </TelaCheia>
         <ul className="sr-only" aria-label="Estado da memória">
           {atual.variaveis.map((v) => (
             <li key={v.nome}>
@@ -233,6 +238,17 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
           ))}
         </ul>
       </div>
+
+      <PainelPassos
+        passos={rodada ? passosJava(snaps) : []}
+        indice={nav.indice}
+        executado={rodada !== null}
+        aoProximo={passo}
+        aoAnterior={() => despachar({ tipo: 'anterior' })}
+        aoIr={(i) => despachar({ tipo: 'ir', indice: i })}
+        aoReiniciar={() => despachar({ tipo: 'reiniciar' })}
+        aoExecutarTudo={tudo}
+      />
 
       <label className="flex flex-col gap-1 font-semibold" htmlFor="lab-codigo">
         Código (edite e execute)
@@ -259,41 +275,6 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
         </label>
       )}
 
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={passo}
-          disabled={rodada !== null && (terminou || nav.total <= 1)}
-          className="min-h-11 rounded-lg bg-primary px-4 font-semibold text-on-primary disabled:opacity-50"
-        >
-          Próximo passo
-        </button>
-        <button
-          type="button"
-          onClick={() => despachar({ tipo: 'anterior' })}
-          disabled={nav.indice === 0}
-          className="min-h-11 rounded-lg border border-border bg-surface px-4 disabled:opacity-50"
-        >
-          Voltar um passo
-        </button>
-        <button
-          type="button"
-          onClick={tudo}
-          disabled={rodada !== null && terminou}
-          className="min-h-11 rounded-lg border border-border bg-surface px-4 disabled:opacity-50"
-        >
-          Executar tudo
-        </button>
-        <button
-          type="button"
-          onClick={() => despachar({ tipo: 'reiniciar' })}
-          disabled={nav.indice === 0}
-          className="min-h-11 rounded-lg border border-border bg-surface px-4 disabled:opacity-50"
-        >
-          Reiniciar
-        </button>
-      </div>
-
       <div className="grid gap-3 sm:grid-cols-2">
         <ol
           aria-label="Linhas do programa"
@@ -315,13 +296,6 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
           })}
         </ol>
         <div className="flex flex-col gap-2">
-          <p aria-live="polite" className="m-0 rounded-xl border border-border bg-primary-soft p-3">
-            <strong>
-              Passo {atual.passo}
-              {nav.total > 1 ? ` de ${nav.total - 1}` : ''}:
-            </strong>{' '}
-            {atual.explicacao}
-          </p>
           <div className="rounded-xl bg-text/90 p-3 font-mono text-sm text-bg" aria-label="Console">
             <div className="text-xs opacity-70">Console</div>
             <div aria-live="polite" className="min-h-6">
