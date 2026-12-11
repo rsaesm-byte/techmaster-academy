@@ -53,6 +53,16 @@ function Estrutura({ e }: { e: EstruturaEstado }) {
       <ul
         className={`m-0 flex list-none gap-1 p-0 font-mono text-sm ${pilha ? 'min-h-24 flex-col items-center justify-end' : 'min-h-12 flex-row items-center'}`}
       >
+        {e.marca === 'saiu' && e.valor !== null && (
+          <li
+            aria-hidden="true"
+            key={`saiu-${e.valor}-${e.itens.length}`}
+            className="tm-lab-sai min-w-14 rounded border-2 border-danger bg-danger-soft px-3 py-1 text-center"
+          >
+            {e.valor}
+            <span className="ml-1 text-xs">saiu</span>
+          </li>
+        )}
         {itens.length === 0 && <li className="text-muted">vazia</li>}
         {itens.map((n, i) => {
           const destaque =
@@ -176,7 +186,12 @@ export function LabEstruturas() {
         aoExecutarTudo={tudo}
       />
 
-      <FaixaExemplos labId="estruturas" codigoAtual={codigo} aoEscolher={editar} />
+      <FaixaExemplos
+        labId="estruturas"
+        codigoAtual={codigo}
+        aoEscolher={editar}
+        passos={rodada ? snaps.length : 0}
+      />
 
       <label className="flex flex-col gap-1 font-semibold" htmlFor="est-codigo">
         Código (edite e execute)

@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { EXEMPLOS } from '../exemplos';
+import { Chips } from './Chips';
 
 /** Faixa de exemplos selecionáveis (como a faixa de lições do Electronics 101). */
 export function FaixaExemplos({
   labId,
   codigoAtual,
   aoEscolher,
+  passos = 0,
 }: {
   labId: string;
   codigoAtual: string;
   aoEscolher: (codigo: string) => void;
+  passos?: number;
 }) {
   const lista = EXEMPLOS[labId] ?? [];
   const [vistos, setVistos] = useState<Set<string>>(
@@ -18,6 +21,7 @@ export function FaixaExemplos({
   if (lista.length < 2) return null;
   return (
     <section aria-label="Exemplos" className="flex flex-col gap-1">
+      <Chips exemplos={lista.length} passos={passos} />
       <p className="m-0 text-xs font-bold tracking-wide text-muted uppercase">
         Exemplos · {Math.min(vistos.size, lista.length)}/{lista.length} vistos
       </p>

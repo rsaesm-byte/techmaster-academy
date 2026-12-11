@@ -251,7 +251,12 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
         aoExecutarTudo={tudo}
       />
 
-      <FaixaExemplos labId={lab.id} codigoAtual={codigo} aoEscolher={editar} />
+      <FaixaExemplos
+        labId={lab.id}
+        codigoAtual={codigo}
+        aoEscolher={editar}
+        passos={rodada ? snaps.length : 0}
+      />
 
       <label className="flex flex-col gap-1 font-semibold" htmlFor="lab-codigo">
         Código (edite e execute)

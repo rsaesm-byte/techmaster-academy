@@ -173,7 +173,12 @@ export function LabHttp() {
         )}
       </div>
 
-      <FaixaExemplos labId="http" codigoAtual={texto} aoEscolher={editar} />
+      <FaixaExemplos
+        labId="http"
+        codigoAtual={texto}
+        aoEscolher={editar}
+        passos={rodada ? snaps.length : 0}
+      />
 
       <div className="grid gap-3 md:grid-cols-2">
         <div className="flex flex-col gap-1">

@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Chips e saída animada
+
+- Chips de resumo (nº de exemplos, passos da execução, "simulação didática") acima dos exemplos.
+- Pilhas e filas: o item que sai aparece e desvanece (desligado com "reduzir movimento").
+
 ## Exemplos e animações nos laboratórios
 
 - Faixa de **exemplos selecionáveis** (2 a 4 por laboratório, com marca de "já visto") em todos os laboratórios de Java, event loop, HTTP e pilhas/filas; todos os exemplos são testados automaticamente.

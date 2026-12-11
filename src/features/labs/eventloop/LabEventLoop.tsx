@@ -176,7 +176,12 @@ export function LabEventLoop() {
         aoExecutarTudo={tudo}
       />
 
-      <FaixaExemplos labId="eventloop" codigoAtual={codigo} aoEscolher={editar} />
+      <FaixaExemplos
+        labId="eventloop"
+        codigoAtual={codigo}
+        aoEscolher={editar}
+        passos={rodada ? snaps.length : 0}
+      />
 
       <label className="flex flex-col gap-1 font-semibold" htmlFor="loop-codigo">
         Código (edite e execute)
