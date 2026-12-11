@@ -1,6 +1,10 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { catalogo } from '@/content';
 import { conquistas, estatisticas } from '@/engines/pedagogia/analise';
+import { NOMES_DESAFIO } from '@/features/labs/desafios';
+import { labsConcluidos } from '@/features/labs/useDesafioLab';
+import { useRepositorioOpcional } from '@/persistence/RepositorioProvider';
 import { useProgressoGeral } from '@/features/trilha/useProgressoGeral';
 
 const STATUS = {
@@ -13,6 +17,18 @@ const STATUS = {
 /** "Meu progresso": domínio por aula (gráfico + tabela), dificuldades e conquistas. */
 export default function MeuProgresso() {
   const dados = useProgressoGeral();
+  const repo = useRepositorioOpcional();
+  const [labs, setLabs] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (!repo) return;
+    let ativo = true;
+    void labsConcluidos(repo, Object.keys(NOMES_DESAFIO)).then((s) => {
+      if (ativo) setLabs(s);
+    });
+    return () => {
+      ativo = false;
+    };
+  }, [repo]);
   if (!dados) return <p role="status">Carregando seu progresso…</p>;
   const stats = estatisticas(catalogo, dados.progressos, dados.tentativas);
   const lista = conquistas(catalogo, dados.progressos, dados.tentativas, dados.cartoes);
@@ -33,6 +49,26 @@ export default function MeuProgresso() {
           navegador.
         </p>
       </div>
+
+      <section aria-labelledby="desafios-labs" className="flex flex-col gap-3">
+        <h2 id="desafios-labs" className="m-0 text-xl font-semibold">
+          Desafios dos laboratórios · {labs.size}/{Object.keys(NOMES_DESAFIO).length}
+        </h2>
+        <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+          {Object.entries(NOMES_DESAFIO).map(([id, nome]) => (
+            <li
+              key={id}
+              className={`rounded-full border px-3 py-1 text-sm ${labs.has(id) ? 'border-success bg-success-soft font-semibold' : 'border-border bg-surface text-muted'}`}
+            >
+              {labs.has(id) ? '✓ ' : ''}
+              {nome}
+            </li>
+          ))}
+        </ul>
+        <Link to="/labs" className="text-sm">
+          Ir para os laboratórios
+        </Link>
+      </section>
 
       <section aria-labelledby="dominio" className="flex flex-col gap-3">
         <h2 id="dominio" className="m-0 text-xl font-semibold">

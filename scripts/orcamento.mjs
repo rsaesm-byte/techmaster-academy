@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 const LIMITES = {
   entrada: 190, // index-*.js: tudo que carrega na primeira tela
   pedaco: 60, // qualquer outro pedaço carregado sob demanda
-  total: 340, // soma do JavaScript do app (sem as aulas nem o Three.js); subiu de 260 em 2026-11 e de 280 , 290 , 300 e 320 em 2026-12 (laboratórios: fluxo, objetos, event loop, HTTP e GC)
+  total: 360, // soma do JavaScript do app (sem as aulas nem o Three.js); subiu de 260 em 2026-11 e de 280 , 290 , 300 e 320 e 340 em 2026-12 (laboratórios: fluxo, objetos, event loop, HTTP e GC)
   cena3d: 200, // o Three.js (cena3d-*), baixado só quando alguém abre um laboratório 3D
   conteudo: 1300, // (subiu de 700 em 2026-12: cursos de Java, C#, C++, Infraestrutura e explicações extras "Ainda não entendi") soma dos pedaços de aulas (carregados só quando a disciplina é aberta)
 };

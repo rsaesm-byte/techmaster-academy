@@ -299,3 +299,14 @@ test('desafio concluído fica salvo e aparece na lista de laboratórios', async 
   await abrir(page, '/labs');
   await expect(page.getByLabel('desafio concluído')).toHaveCount(1);
 });
+
+test('Meu progresso mostra os desafios de laboratório concluídos', async ({ page }) => {
+  await abrir(page, '/lab/git');
+  await page.getByRole('button', { name: /Merge com divergência/ }).click();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+  await abrir(page, '/progresso');
+  await expect(
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/15/ }),
+  ).toBeVisible();
+});

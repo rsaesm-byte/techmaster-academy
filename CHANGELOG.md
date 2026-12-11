@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratórios no "Meu progresso"
+
+- Nova seção com os 15 desafios de laboratório (✓ nos concluídos) e atalho para a lista. Orçamento do JavaScript do app subiu para 360 KB.
+
 ## Desafios dos laboratórios ficam salvos
 
 - Ao vencer o desafio de um laboratório, a conclusão é gravada no progresso (entra no backup e na sincronização) e volta a aparecer ao reabrir. A lista de laboratórios mostra "✓ desafio" nos concluídos.
