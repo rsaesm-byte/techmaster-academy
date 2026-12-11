@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório 3D: arrays
+
+- O modelo Java didático ganhou arrays de int: `int[] v = {1, 2, 3};`, `new int[n]`, `v[i]`, `v[i] = x`, `v[i]++`, `+=` e `v.length` (até 12 posições).
+- Erro explicado: `ArrayIndexOutOfBoundsException` com as posições válidas, preservando os passos anteriores.
+- Cena 3D com barras proporcionais ao valor (leitura em âmbar, escrita em verde) e equivalente 2D.
+- Desafio "maior valor" testado com 7 arrays diferentes; a aula de laços e arrays usa o laboratório.
+
 ## Laboratórios de CSS: box model, Flexbox e Grid
 
 - Três laboratórios com controles, CSS gerado e prévia real na iframe isolada (a mesma do Editor Web, sem acesso à rede nem à página principal).

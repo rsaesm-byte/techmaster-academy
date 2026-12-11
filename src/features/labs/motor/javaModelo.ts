@@ -76,7 +76,7 @@ function tokenizar(src: string): Token[] {
         'semantico',
         'Um único = guarda um valor numa variável. Para comparar, use == (igual) ou >=, <=, !=.',
       );
-    } else if ('+-*/%()<>!'.includes(c)) {
+    } else if ('+-*/%()<>![]'.includes(c)) {
       out.push({ t: 'op', v: c });
       i++;
     } else {
@@ -89,6 +89,11 @@ function tokenizar(src: string): Token[] {
 /** Memória com escopos de bloco: o `i` de um for some quando o laço termina. */
 class Memoria {
   escopos: Map<string, number>[] = [new Map()];
+  arrays = new Map<string, number[]>();
+  /** Posições lidas/escritas no passo atual (para realçar). */
+  lidos: { nome: string; i: number }[] = [];
+  escrito: { nome: string; i: number } | null = null;
+  novoArray: string | null = null;
   tem(n: string) {
     return this.escopos.some((e) => e.has(n));
   }
@@ -160,6 +165,42 @@ function avaliar(fonte: string, mem: Memoria): Avaliado {
     if (t.t === 'str') return { v: t.v, s: `"${t.v}"` };
     if (t.t === 'id') {
       if (t.v === 'true' || t.v === 'false') return { v: t.v === 'true', s: t.v };
+      if (t.v.endsWith('.length') && mem.arrays.has(t.v.slice(0, -7))) {
+        const nome = t.v.slice(0, -7);
+        const tam = (mem.arrays.get(nome) as number[]).length;
+        if (on && !leituras.includes(nome)) leituras.push(nome);
+        return { v: tam, s: String(tam) };
+      }
+      if (mem.arrays.has(t.v)) {
+        const prox = tokens[pos];
+        if (!(prox && prox.t === 'op' && prox.v === '[')) {
+          throw new ErroInterno(
+            'limite',
+            `"${t.v}" é um array: use ${t.v}[posição] para ler um elemento ou ${t.v}.length para o tamanho.`,
+          );
+        }
+        pos++;
+        const idx = ou(on);
+        if (!op(']')) throw new ErroInterno('sintaxe', 'Faltou fechar o colchete ].');
+        pos++;
+        if (typeof idx.v !== 'number') {
+          throw new ErroInterno('semantico', 'A posição do array precisa ser um número inteiro.');
+        }
+        const arr = mem.arrays.get(t.v) as number[];
+        if (on) {
+          if (idx.v < 0 || idx.v >= arr.length) {
+            throw new ErroInterno(
+              'semantico',
+              `ArrayIndexOutOfBoundsException: a posição ${idx.v} não existe em ${t.v} (tamanho ${arr.length}; posições válidas: 0 a ${arr.length - 1}).`,
+            );
+          }
+          mem.lidos.push({ nome: t.v, i: idx.v });
+          const rot = `${t.v}[${idx.v}]`;
+          if (!leituras.includes(rot)) leituras.push(rot);
+        }
+        const v = on ? (arr[idx.v] as number) : 0;
+        return { v, s: `${t.v}[${idx.s}]${on ? `→${v}` : ''}` };
+      }
       if (!mem.tem(t.v)) {
         throw new ErroInterno(
           'semantico',
@@ -301,7 +342,17 @@ function avaliar(fonte: string, mem: Memoria): Avaliado {
 type Simples =
   | { k: 'decl'; linha: number; nome: string; expr: string }
   | { k: 'atrib'; linha: number; nome: string; op: '=' | '+=' | '-='; expr: string; mais?: 1 | -1 }
-  | { k: 'print'; linha: number; expr: string };
+  | { k: 'print'; linha: number; expr: string }
+  | { k: 'adecl'; linha: number; nome: string; itens: string[] | null; tam: string | null }
+  | {
+      k: 'aatrib';
+      linha: number;
+      nome: string;
+      idx: string;
+      op: '=' | '+=' | '-=';
+      expr: string;
+      mais?: 1 | -1;
+    };
 
 type No =
   | Simples
@@ -332,6 +383,59 @@ const RESERVADAS = new Set([
 ]);
 
 function parseSimples(instr: string, linha: number): Simples {
+  const adecl = /^int\s*\[\s*\]\s*([A-Za-z_]\w*)\s*=\s*(.+)$/.exec(instr);
+  if (adecl) {
+    const nome = adecl[1] as string;
+    if (RESERVADAS.has(nome)) {
+      throw new ErroInterno('sintaxe', `"${nome}" não é um nome de variável válido.`, linha);
+    }
+    const dir = (adecl[2] as string).trim();
+    const lista = /^\{(.*)\}$/.exec(dir);
+    if (lista) {
+      const corpo = (lista[1] as string).trim();
+      return {
+        k: 'adecl',
+        linha,
+        nome,
+        itens: corpo === '' ? [] : corpo.split(',').map((x) => x.trim()),
+        tam: null,
+      };
+    }
+    const novo = /^new\s+int\s*\[(.+)\]$/.exec(dir);
+    if (novo) return { k: 'adecl', linha, nome, itens: null, tam: (novo[1] as string).trim() };
+    throw new ErroInterno(
+      'sintaxe',
+      'Crie o array assim: int[] v = {1, 2, 3};  ou  int[] v = new int[3];',
+      linha,
+    );
+  }
+  const aat = /^([A-Za-z_]\w*)\s*\[(.+)\]\s*(\+\+|--|\+=|-=|=)\s*(.*)$/.exec(instr);
+  if (aat) {
+    const o = aat[3] as string;
+    if (o === '++' || o === '--') {
+      const mais = o === '++' ? 1 : -1;
+      return {
+        k: 'aatrib',
+        linha,
+        nome: aat[1] as string,
+        idx: aat[2] as string,
+        op: '+=',
+        expr: String(mais),
+        mais,
+      };
+    }
+    if ((aat[4] as string).trim() === '' || (aat[4] as string).startsWith('=')) {
+      throw new ErroInterno('sintaxe', 'Faltou o valor depois do sinal.', linha);
+    }
+    return {
+      k: 'aatrib',
+      linha,
+      nome: aat[1] as string,
+      idx: aat[2] as string,
+      op: o as '=' | '+=' | '-=',
+      expr: aat[4] as string,
+    };
+  }
   const decl = /^int\s+([^=]+?)\s*=\s*(.+)$/.exec(instr);
   const print = /^System\.out\.println\s*\((.*)\)$/.exec(instr);
   const incdec = /^([A-Za-z_]\w*)\s*(\+\+|--)$/.exec(instr);
@@ -534,7 +638,21 @@ export function executar(fonte: string): ResultadoExecucao {
       decisao: decisaoAtual,
       laco: lacoAtual,
       iteracoes,
+      ...(mem.arrays.size
+        ? {
+            arrays: [...mem.arrays].map(([nome, valores]) => ({
+              nome,
+              valores: [...valores],
+              lidos: mem.lidos.filter((l) => l.nome === nome).map((l) => l.i),
+              escrito: mem.escrito?.nome === nome ? mem.escrito.i : null,
+              novo: mem.novoArray === nome,
+            })),
+          }
+        : {}),
     });
+    mem.lidos = [];
+    mem.escrito = null;
+    mem.novoArray = null;
   }
 
   function condicao(
@@ -553,8 +671,83 @@ export function executar(fonte: string): ResultadoExecucao {
     return { ok: r.valor, mostrado: r.texto, leituras: r.leituras };
   }
 
+  function inteiro(expr: string, linha: number): { v: number; leituras: string[]; texto: string } {
+    const r = avaliar(expr, mem);
+    if (typeof r.valor !== 'number') {
+      throw new ErroInterno('semantico', 'Um array int só guarda números inteiros.', linha);
+    }
+    return { v: r.valor, leituras: r.leituras, texto: r.texto };
+  }
+
   function simples(no: Simples) {
     linhaAtual = no.linha;
+    if (no.k === 'adecl') {
+      if (mem.tem(no.nome) || mem.arrays.has(no.nome)) {
+        throw new ErroInterno('semantico', `O nome "${no.nome}" já foi declarado.`, no.linha);
+      }
+      let valores: number[];
+      if (no.itens) valores = no.itens.map((e) => inteiro(e, no.linha).v);
+      else {
+        const t = inteiro(no.tam as string, no.linha).v;
+        if (t < 0 || t > 12) {
+          throw new ErroInterno(
+            'limite',
+            'Neste laboratório o array tem entre 0 e 12 posições.',
+            no.linha,
+          );
+        }
+        valores = Array.from({ length: t }, () => 0);
+      }
+      if (valores.length > 12) {
+        throw new ErroInterno(
+          'limite',
+          'Neste laboratório o array tem no máximo 12 posições.',
+          no.linha,
+        );
+      }
+      mem.arrays.set(no.nome, valores);
+      mem.novoArray = no.nome;
+      emitir(
+        no.linha,
+        { tipo: 'declarar', nome: no.nome, valor: valores.length, leituras: [] },
+        `Cria o array "${no.nome}" com ${valores.length} posições, numeradas de 0 a ${Math.max(valores.length - 1, 0)}: [${valores.join(', ')}]. O tamanho de um array não muda depois de criado.`,
+      );
+      return;
+    }
+    if (no.k === 'aatrib') {
+      const arr = mem.arrays.get(no.nome);
+      if (!arr) {
+        throw new ErroInterno(
+          'semantico',
+          `"${no.nome}" não é um array declarado. Crie com: int[] ${no.nome} = {1, 2, 3};`,
+          no.linha,
+        );
+      }
+      const ix = inteiro(no.idx, no.linha);
+      if (ix.v < 0 || ix.v >= arr.length) {
+        throw new ErroInterno(
+          'semantico',
+          `ArrayIndexOutOfBoundsException: a posição ${ix.v} não existe em ${no.nome} (tamanho ${arr.length}; posições válidas: 0 a ${arr.length - 1}).`,
+          no.linha,
+        );
+      }
+      const r = inteiro(no.expr, no.linha);
+      const antigo = arr[ix.v] as number;
+      const novo = no.op === '=' ? r.v : no.op === '+=' ? (antigo + r.v) | 0 : (antigo - r.v) | 0;
+      arr[ix.v] = novo;
+      mem.escrito = { nome: no.nome, i: ix.v };
+      emitir(
+        no.linha,
+        {
+          tipo: no.mais ? 'incrementar' : 'atribuir',
+          nome: `${no.nome}[${ix.v}]`,
+          valor: novo,
+          leituras: [...ix.leituras, ...r.leituras],
+        },
+        `Troca ${no.nome}[${ix.v}]: era ${antigo}, agora é ${novo}.`,
+      );
+      return;
+    }
     if (no.k === 'decl') {
       const r = avaliar(no.expr, mem);
       if (typeof r.valor !== 'number') {
@@ -633,7 +826,15 @@ export function executar(fonte: string): ResultadoExecucao {
   }
 
   function executarNo(no: No) {
-    if (no.k === 'decl' || no.k === 'atrib' || no.k === 'print') return simples(no);
+    if (
+      no.k === 'decl' ||
+      no.k === 'atrib' ||
+      no.k === 'print' ||
+      no.k === 'adecl' ||
+      no.k === 'aatrib'
+    ) {
+      return simples(no);
+    }
     if (no.k === 'if') {
       const rotulos = no.ramos.map((r) =>
         r.cond === null ? 'senão' : `${r.linha === no.linha ? 'se' : 'senão se'} (${r.cond})`,

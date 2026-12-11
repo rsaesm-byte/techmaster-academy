@@ -3,6 +3,7 @@ import { usePrefereMenosMovimento } from '@/ui/usePrefereMenosMovimento';
 import { Cena2D } from './Cena2D';
 import { navReducer } from './estado';
 import { executar as executarFluxo } from './javaModelo';
+import { LAB_ARRAYS } from './labArrays';
 import { LAB_OBJETOS } from './labObjetos';
 import { LAB_CONDICIONAIS } from './labCondicionais';
 import { LAB_REPETICOES } from './labRepeticoes';
@@ -16,6 +17,7 @@ const LABS: Record<string, LabDefinicao> = {
   condicionais: LAB_CONDICIONAIS,
   repeticoes: LAB_REPETICOES,
   objetos: LAB_OBJETOS,
+  arrays: LAB_ARRAYS,
 };
 
 export function temWebGL(): boolean {

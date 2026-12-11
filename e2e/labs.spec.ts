@@ -136,3 +136,19 @@ test('laboratório de CSS: box model e flexbox', async ({ page }) => {
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });
+
+test('laboratório de arrays: erro de índice e desafio do maior valor', async ({ page }) => {
+  await abrir(page, '/lab/arrays');
+  const editor = page.getByRole('textbox', { name: /Código/ });
+  await editor.fill(
+    'int[] notas = {7, 4, 9};\nint soma = 0;\nfor (int i = 0; i <= notas.length; i++) {\n    soma += notas[i];\n}\nSystem.out.println(soma);',
+  );
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByText(/ArrayIndexOutOfBoundsException/).first()).toBeVisible();
+  await editor.fill(
+    'int[] notas = {7, 4, 9};\nint maior = notas[0];\nfor (int i = 1; i < notas.length; i++) {\n    if (notas[i] > maior) {\n        maior = notas[i];\n    }\n}\nSystem.out.println(maior);',
+  );
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});

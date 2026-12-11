@@ -13,6 +13,11 @@ const LABS = {
     titulo: 'Repetições: o laço for',
     texto: 'Acompanhe cada volta do laço: teste da condição, corpo e passo.',
   },
+  arrays: {
+    titulo: 'Arrays: posições numeradas',
+    texto:
+      'Veja cada posição do array ser lida e escrita enquanto o laço anda, e o que acontece quando o índice passa do fim.',
+  },
   objetos: {
     titulo: 'Classes e objetos: referências e heap',
     texto:

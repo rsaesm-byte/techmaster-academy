@@ -308,7 +308,15 @@ export default function Cena3D({
         // alinhado ao eixo horizontal da tela (a câmera olha na diagonal)
         const p = pos(
           (i - (n - 1) / 2) * 3.1,
-          cena === 'memoria' ? 0 : cena === 'condicional' ? -3.4 : cena === 'objetos' ? 4.2 : -2.3,
+          cena === 'memoria'
+            ? 0
+            : cena === 'condicional'
+              ? -3.4
+              : cena === 'objetos'
+                ? 4.2
+                : cena === 'array'
+                  ? -3.6
+                  : -2.3,
         );
         it.grupo.position.x = p.x;
         it.grupo.position.z = p.z;
@@ -337,6 +345,7 @@ export default function Cena3D({
     };
     const plataformaGeo = new BoxGeometry(2.4, 0.3, 2.0);
     const caixotePequenoGeo = new BoxGeometry(0.85, 0.85, 0.85);
+    const arrayGeo = new BoxGeometry(1.2, 1, 1.2);
     const roboGeo = new CylinderGeometry(0.35, 0.45, 0.9, 20);
     function limparExtras() {
       extras.clear();
@@ -404,6 +413,24 @@ export default function Cena3D({
           2.6,
           c.z,
         );
+      }
+      if (cena === 'array') {
+        const arr = (s.arrays ?? [])[0];
+        if (arr) {
+          const n = arr.valores.length;
+          arr.valores.forEach((v, i) => {
+            const p = pos((i - (n - 1) / 2) * 1.9, 1.6);
+            const cor = arr.escrito === i ? VERDE : arr.lidos.includes(i) ? AMBAR : AZUL;
+            const alt = 0.35 + Math.min(Math.abs(v), 12) * 0.12;
+            const cx = new Mesh(arrayGeo, mat(cor));
+            cx.scale.y = alt;
+            cx.position.set(p.x, alt / 2, p.z);
+            extras.add(cx);
+            rotulo([`[${i}]`, String(v)], 150, 100, '#ffffff', '#1d4ed8', p.x, alt + 0.8, p.z);
+          });
+          const pa = pos(0, 3.4);
+          rotulo([`${arr.nome}.length = ${n}`], 360, 64, '#eff6ff', '#1d4ed8', pa.x, 0.6, pa.z);
+        }
       }
       if (cena === 'objetos') {
         const heap = s.heap ?? [];
@@ -526,6 +553,7 @@ export default function Cena3D({
       plataformaGeo.dispose();
       caixotePequenoGeo.dispose();
       roboGeo.dispose();
+      arrayGeo.dispose();
       faixaGeos.forEach((g) => g.dispose());
       matCache.forEach((m) => m.dispose());
       cancelAnimationFrame(quadro);

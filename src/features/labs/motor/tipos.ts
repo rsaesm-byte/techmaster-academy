@@ -65,6 +65,16 @@ export interface ObjetoEstado {
   criadoAgora: boolean;
 }
 
+export interface ArrayEstado {
+  nome: string;
+  valores: number[];
+  /** Posições lidas neste passo. */
+  lidos: number[];
+  /** Posição escrita neste passo. */
+  escrito: number | null;
+  novo: boolean;
+}
+
 export interface Snapshot {
   /** 0 = antes de executar qualquer linha. */
   passo: number;
@@ -79,6 +89,7 @@ export interface Snapshot {
   /** Total de voltas de laço executadas até aqui (alimenta a esteira). */
   iteracoes: number;
   /** Só nos labs de objetos. */
+  arrays?: ArrayEstado[];
   refs?: ReferenciaEstado[];
   heap?: ObjetoEstado[];
 }
@@ -115,7 +126,7 @@ export interface LabDefinicao {
   id: string;
   schemaVersion: 1;
   /** Qual cena representa este laboratório. */
-  cena: 'memoria' | 'condicional' | 'esteira' | 'objetos';
+  cena: 'memoria' | 'condicional' | 'esteira' | 'objetos' | 'array';
   /** Interpretador próprio do laboratório (padrão: o modelo Java de variáveis/fluxo). */
   motor?: (fonte: string) => ResultadoExecucao;
   titulo: string;

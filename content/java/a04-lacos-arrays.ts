@@ -34,13 +34,10 @@ export const jv04 = montar({
     limites: 'A prateleira é fixa; para aumentar, é preciso uma estante nova (outro array).',
   },
   demo: {
-    titulo: 'Somando e achando o maior',
-    instrucoes: 'Execute o equivalente em JS e altere o array.',
-    simulacao: {
-      tipo: 'js',
-      codigo:
-        '// Java: int[] v = {3, 9, 2}; for (int x : v) ...\nconst v = [3, 9, 2];\nlet soma = 0, maior = v[0];\nfor (const x of v) { soma += x; if (x > maior) maior = x; }\nconsole.log(soma, maior);',
-    },
+    titulo: 'Percorrendo um array',
+    instrucoes:
+      'Execute passo a passo e veja cada posição ser lida. Depois tente o desafio de achar o maior valor.',
+    simulacao: { tipo: 'lab-java', labId: 'arrays' },
   },
   tecnica: {
     titulo: 'Armadilhas',

@@ -33,6 +33,34 @@ export function Cena2D({
           ))}
         </ul>
       )}
+      {cena === 'array' && (
+        <div className="flex flex-col gap-3" aria-live="polite">
+          {(snap.arrays ?? []).map((a) => (
+            <div key={a.nome}>
+              <p className="m-0 mb-1 font-mono text-sm text-muted">
+                {a.nome}.length = {a.valores.length}
+              </p>
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label={`Array ${a.nome}`}>
+                {a.valores.map((v, i) => (
+                  <li
+                    key={i}
+                    className={`flex min-w-14 flex-col items-center rounded-lg border-2 px-3 py-1 font-mono ${
+                      a.escrito === i
+                        ? 'border-success bg-accent-soft'
+                        : a.lidos.includes(i)
+                          ? 'border-accent bg-primary-soft'
+                          : 'border-border bg-surface'
+                    }`}
+                  >
+                    <span className="text-xs text-muted">[{i}]</span>
+                    <strong className="text-xl">{v}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
       {cena === 'objetos' && (
         <div className="grid gap-3 sm:grid-cols-2" aria-live="polite">
           <section aria-label="Pilha (referências)" className="flex flex-col gap-2">

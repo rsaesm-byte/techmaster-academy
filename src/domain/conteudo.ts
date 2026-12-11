@@ -270,7 +270,7 @@ export const SimulacaoSchema = z.discriminatedUnion('tipo', [
   /** Laboratório do motor didático (cena 3D com alternativa 2D). */
   z.object({
     tipo: z.literal('lab-java'),
-    labId: z.enum(['variaveis', 'condicionais', 'repeticoes', 'objetos']),
+    labId: z.enum(['variaveis', 'condicionais', 'repeticoes', 'objetos', 'arrays']),
   }),
   /** Laboratório de CSS com controles e prévia isolada. */
   z.object({ tipo: z.literal('lab-css'), labId: z.enum(['boxmodel', 'flexbox', 'grid']) }),

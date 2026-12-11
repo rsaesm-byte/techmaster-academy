@@ -17,6 +17,11 @@ const LABS = [
     descricao: 'Um robô move uma caixa por volta do laço; ajuste a condição e conte as voltas.',
   },
   {
+    para: '/lab/arrays',
+    nome: 'Arrays (3D)',
+    descricao: 'Percorra um array posição por posição e descubra o erro de índice fora do limite.',
+  },
+  {
     para: '/lab/objetos',
     nome: 'Classes e objetos (3D)',
     descricao:
