@@ -164,3 +164,15 @@ test('laboratório de recursão: pilha e desafio da soma', async ({ page }) => {
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });
+
+test('laboratório de exceções: captura e desafio', async ({ page }) => {
+  await abrir(page, '/lab/excecoes');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByLabel('Console')).toContainText('/ by zero');
+  const editor = page.getByRole('textbox', { name: /Código/ });
+  await editor.fill(
+    'static int dividir(int a, int b) {\n    return a / b;\n}\ntry {\n    int r = dividir(10, 0);\n    System.out.println(r);\n} catch (ArithmeticException e) {\n    System.out.println(-1);\n}',
+  );
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});

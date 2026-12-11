@@ -18,6 +18,11 @@ const LABS = {
     texto:
       'Cada chamada cria um quadro na pilha com as próprias variáveis. Acompanhe a pilha crescer e encolher.',
   },
+  excecoes: {
+    titulo: 'Exceções: try, catch e finally',
+    texto:
+      'Veja a exceção ser lançada, subir pela pilha e ser capturada. O finally sempre executa.',
+  },
   recursao: {
     titulo: 'Recursão: um método chamando a si mesmo',
     texto: 'Veja a pilha crescer a cada chamada recursiva e os return resolvendo tudo na volta.',

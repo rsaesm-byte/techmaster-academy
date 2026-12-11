@@ -35,13 +35,10 @@ export const jv11 = montar({
     limites: 'No circo a rede é uma só; no Java você escolhe uma por tipo de erro.',
   },
   demo: {
-    titulo: 'Divisão segura',
-    instrucoes: 'Equivale ao tratamento de erro em Java: devolver null quando não dá para dividir.',
-    simulacao: {
-      tipo: 'js',
-      codigo:
-        '// Java: try { return a / b; } catch (ArithmeticException e) { return null; }\nfunction dividir(a, b) { return b === 0 ? null : a / b; }\nconsole.log(dividir(10, 2), dividir(1, 0));',
-    },
+    titulo: 'A exceção subindo pela pilha',
+    instrucoes:
+      'Execute passo a passo: a exceção é lançada, o quadro some da pilha e o catch captura. Depois tente o desafio.',
+    simulacao: { tipo: 'lab-java', labId: 'excecoes' },
   },
   tecnica: {
     titulo: 'Regras de ouro',

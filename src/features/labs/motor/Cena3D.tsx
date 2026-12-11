@@ -244,7 +244,7 @@ export default function Cena3D({
       renderer.setSize(w, h, false);
       canvasGl.style.width = '100%';
       canvasGl.style.height = '100%';
-      const meio = cena === 'memoria' ? 3.4 : cena === 'pilha' ? 5.6 : 4.6;
+      const meio = cena === 'memoria' ? 3.4 : cena === 'pilha' || cena === 'excecao' ? 5.6 : 4.6;
       const asp = w / h;
       camera.left = -meio * asp;
       camera.right = meio * asp;
@@ -270,7 +270,7 @@ export default function Cena3D({
     canvasGl.addEventListener('webglcontextlost', aoPerder);
 
     function sincronizar(s: Snapshot) {
-      const vars = cena === 'pilha' ? [] : s.variaveis;
+      const vars = cena === 'pilha' || cena === 'excecao' ? [] : s.variaveis;
       const nomes = new Set(vars.map((v) => v.nome));
       for (const [nome, it] of itens) {
         if (!nomes.has(nome)) {
@@ -332,7 +332,7 @@ export default function Cena3D({
 
     // ---- elementos extras por tipo de laboratório (decisão, esteira)
     const extras = new Group();
-    if (cena === 'pilha') extras.position.y = -2.6;
+    if (cena === 'pilha' || cena === 'excecao') extras.position.y = -2.6;
     scene.add(extras);
     const descartaveis: { textura: CanvasTexture; material: SpriteMaterial }[] = [];
     const matCache = new Map<string, MeshStandardMaterial>();
@@ -416,7 +416,7 @@ export default function Cena3D({
           c.z,
         );
       }
-      if (cena === 'pilha') {
+      if (cena === 'pilha' || cena === 'excecao') {
         const todos = s.pilha ?? [];
         const MAX = 6;
         const vis = todos.slice(-MAX);
@@ -442,6 +442,24 @@ export default function Cena3D({
             0,
           );
         });
+        if (s.excecao) {
+          const fase =
+            s.excecao.fase === 'capturada'
+              ? 'capturada'
+              : s.excecao.fase === 'subindo'
+                ? 'subindo ↑'
+                : 'lançada!';
+          rotulo(
+            [`⚠ ${s.excecao.tipo}`, s.excecao.mensagem, fase],
+            400,
+            140,
+            s.excecao.fase === 'capturada' ? '#dcfce7' : '#fee2e2',
+            s.excecao.fase === 'capturada' ? '#15803d' : '#b91c1c',
+            0,
+            0.9 + Math.min(vis.length, MAX) * 1.35 + 0.9,
+            0,
+          );
+        }
         if (ocultos > 0)
           rotulo([`… +${ocultos} quadro(s) abaixo`], 330, 60, '#ffffff', '#64748b', 0, -0.6, 0);
       }

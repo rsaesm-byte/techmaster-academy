@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório 3D: exceções
+
+- O modelo Java didático ganhou `try / catch / finally`, `throw new ...("mensagem")`, `e.getMessage()` e hierarquia de exceções (ArithmeticException, ArrayIndexOutOfBoundsException, IllegalArgumentException, RuntimeException, Exception…).
+- A exceção é lançada, sobe pela pilha (cada quadro é descartado sem `return`) e é capturada pelo catch que combina; o finally sempre executa. Sem catch, vira erro explicado.
+- Cena 3D com a pilha e a exceção em destaque (lançada, subindo, capturada) e equivalente 2D.
+- Desafio: tratar a divisão por zero imprimindo -1, sem quebrar o caminho normal. A aula de exceções usa o laboratório.
+
 ## Laboratórios 3D: métodos e recursão
 
 - O modelo Java didático ganhou métodos `static int/void` com parâmetros, `return`, chamadas dentro de expressões e pilha de chamadas (limite de 20 quadros, com StackOverflowError explicado).

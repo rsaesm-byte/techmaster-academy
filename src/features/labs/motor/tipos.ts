@@ -23,7 +23,9 @@ export interface Evento {
     | 'iniciar'
     | 'incrementar'
     | 'chamar'
-    | 'retornar';
+    | 'retornar'
+    | 'lancar'
+    | 'capturar';
   passo: number;
   linhaFonte: number;
   nome?: string;
@@ -108,6 +110,8 @@ export interface Snapshot {
   arrays?: ArrayEstado[];
   /** Pilha de chamadas (base primeiro); só quando o código declara métodos. */
   pilha?: QuadroEstado[];
+  /** Exceção em andamento (lançada, subindo a pilha ou capturada). */
+  excecao?: { tipo: string; mensagem: string; fase: 'lancada' | 'subindo' | 'capturada' };
   refs?: ReferenciaEstado[];
   heap?: ObjetoEstado[];
 }
@@ -144,7 +148,7 @@ export interface LabDefinicao {
   id: string;
   schemaVersion: 1;
   /** Qual cena representa este laboratório. */
-  cena: 'memoria' | 'condicional' | 'esteira' | 'objetos' | 'array' | 'pilha';
+  cena: 'memoria' | 'condicional' | 'esteira' | 'objetos' | 'array' | 'pilha' | 'excecao';
   /** Interpretador próprio do laboratório (padrão: o modelo Java de variáveis/fluxo). */
   motor?: (fonte: string) => ResultadoExecucao;
   titulo: string;

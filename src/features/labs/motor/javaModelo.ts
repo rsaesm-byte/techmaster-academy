@@ -29,9 +29,12 @@ class ErroInterno extends Error {
     readonly tipo: ErroLab['tipo'],
     mensagem: string,
     readonly linha?: number,
+    /** Exceção Java correspondente (pode ser capturada por try/catch). */
+    readonly exc?: { tipo: string; msg: string },
   ) {
     super(mensagem);
   }
+  anunciado = false;
 }
 
 const OPS2 = ['==', '!=', '<=', '>=', '&&', '||'];
@@ -192,6 +195,11 @@ function avaliar(fonte: string, mem: Memoria): Avaliado {
             throw new ErroInterno(
               'semantico',
               `ArrayIndexOutOfBoundsException: a posição ${idx.v} não existe em ${t.v} (tamanho ${arr.length}; posições válidas: 0 a ${arr.length - 1}).`,
+              undefined,
+              {
+                tipo: 'ArrayIndexOutOfBoundsException',
+                msg: `Index ${idx.v} out of bounds for length ${arr.length}`,
+              },
             );
           }
           mem.lidos.push({ nome: t.v, i: idx.v });
@@ -243,7 +251,12 @@ function avaliar(fonte: string, mem: Memoria): Avaliado {
       const x = num(a, o);
       const y = num(b, o);
       if (on && (o === '/' || o === '%') && y === 0) {
-        throw new ErroInterno('semantico', 'Divisão por zero: em Java isso lança uma exceção.');
+        throw new ErroInterno(
+          'semantico',
+          'Divisão por zero: em Java isso lança ArithmeticException.',
+          undefined,
+          { tipo: 'ArithmeticException', msg: '/ by zero' },
+        );
       }
       const v = y === 0 ? 0 : o === '*' ? Math.imul(x, y) : o === '/' ? Math.trunc(x / y) : x % y;
       a = { v, s: `${a.s} ${o} ${b.s}` };
@@ -344,6 +357,7 @@ type Simples =
   | { k: 'atrib'; linha: number; nome: string; op: '=' | '+=' | '-='; expr: string; mais?: 1 | -1 }
   | { k: 'print'; linha: number; expr: string }
   | { k: 'ret'; linha: number; expr: string | null }
+  | { k: 'throw'; linha: number; tipo: string; msg: string }
   | { k: 'chamada'; linha: number; expr: string }
   | { k: 'adecl'; linha: number; nome: string; itens: string[] | null; tam: string | null }
   | {
@@ -367,7 +381,26 @@ type No =
       atualiza: Simples | null;
       corpo: No[];
     }
-  | { k: 'while'; linha: number; cond: string; corpo: No[] };
+  | { k: 'while'; linha: number; cond: string; corpo: No[] }
+  | {
+      k: 'try';
+      linha: number;
+      corpo: No[];
+      catches: { linha: number; tipo: string; nome: string; corpo: No[] }[];
+      fin: { linha: number; corpo: No[] } | null;
+    };
+
+const ANCESTRAIS: Record<string, string[]> = {
+  Exception: [],
+  RuntimeException: ['Exception'],
+  ArithmeticException: ['RuntimeException', 'Exception'],
+  IllegalArgumentException: ['RuntimeException', 'Exception'],
+  IllegalStateException: ['RuntimeException', 'Exception'],
+  IndexOutOfBoundsException: ['RuntimeException', 'Exception'],
+  ArrayIndexOutOfBoundsException: ['IndexOutOfBoundsException', 'RuntimeException', 'Exception'],
+};
+const casaExcecao = (captura: string, lancada: string) =>
+  captura === lancada || (ANCESTRAIS[lancada] ?? []).includes(captura);
 
 interface Metodo {
   nome: string;
@@ -463,6 +496,17 @@ function parseSimples(instr: string, linha: number): Simples {
     }
     return { k: 'print', linha, expr: print[1] as string };
   }
+  const thr = /^throw\s+new\s+([A-Za-z_]\w*)\s*\(\s*(?:"([^"]*)")?\s*\)$/.exec(instr);
+  if (thr) {
+    if (!((thr[1] as string) in ANCESTRAIS)) {
+      throw new ErroInterno(
+        'limite',
+        `A exceção ${thr[1]} não existe neste laboratório. Use uma destas: ${Object.keys(ANCESTRAIS).join(', ')}.`,
+        linha,
+      );
+    }
+    return { k: 'throw', linha, tipo: thr[1] as string, msg: (thr[2] as string | undefined) ?? '' };
+  }
   const ret = /^return\b\s*(.*)$/.exec(instr);
   if (ret)
     return {
@@ -502,6 +546,7 @@ function analisar(linhas: string[], metodos: Map<string, Metodo>): No[] {
     nos: No[];
     abertura: number;
     dono?: Extract<No, { k: 'if' }>;
+    donoTry?: Extract<No, { k: 'try' }>;
   }
   const raiz: Quadro = { nos: [], abertura: 0 };
   const pilha: Quadro[] = [raiz];
@@ -525,11 +570,52 @@ function analisar(linhas: string[], metodos: Map<string, Metodo>): No[] {
       };
       fechado.dono.ramos.push(ramo);
       pilha.push({ nos: ramo.corpo, abertura: numero, dono: fechado.dono });
+    } else if ((m = /^\}\s*catch\s*\(\s*([A-Za-z_]\w*)\s+([A-Za-z_]\w*)\s*\)\s*\{$/.exec(crua))) {
+      const fechado = pilha.pop();
+      const t = fechado?.donoTry;
+      if (!fechado || !t || t.fin) {
+        throw new ErroInterno('sintaxe', 'Este catch não tem um try logo antes dele.', numero);
+      }
+      if (!((m[1] as string) in ANCESTRAIS)) {
+        throw new ErroInterno(
+          'limite',
+          `A exceção ${m[1]} não existe neste laboratório. Use uma destas: ${Object.keys(ANCESTRAIS).join(', ')}.`,
+          numero,
+        );
+      }
+      const c = { linha: numero, tipo: m[1] as string, nome: m[2] as string, corpo: [] as No[] };
+      t.catches.push(c);
+      pilha.push({ nos: c.corpo, abertura: numero, donoTry: t });
+    } else if (/^\}\s*finally\s*\{$/.test(crua)) {
+      const fechado = pilha.pop();
+      const t = fechado?.donoTry;
+      if (!fechado || !t || t.fin) {
+        throw new ErroInterno('sintaxe', 'Este finally não tem um try logo antes dele.', numero);
+      }
+      t.fin = { linha: numero, corpo: [] };
+      pilha.push({ nos: t.fin.corpo, abertura: numero, donoTry: t });
+    } else if (/^try\s*\{$/.test(crua)) {
+      const no: Extract<No, { k: 'try' }> = {
+        k: 'try',
+        linha: numero,
+        corpo: [],
+        catches: [],
+        fin: null,
+      };
+      topo().nos.push(no);
+      pilha.push({ nos: no.corpo, abertura: numero, donoTry: no });
     } else if (crua === '}') {
       if (pilha.length === 1) {
         throw new ErroInterno('sintaxe', 'Esta chave } não fecha nenhum bloco aberto.', numero);
       }
-      pilha.pop();
+      const fechado = pilha.pop();
+      if (fechado?.donoTry && fechado.donoTry.catches.length === 0 && !fechado.donoTry.fin) {
+        throw new ErroInterno(
+          'sintaxe',
+          'Um try precisa de pelo menos um catch ou um finally.',
+          numero,
+        );
+      }
     } else if ((m = /^static\s+(int|void)\s+([A-Za-z_]\w*)\s*\(\s*(.*?)\s*\)\s*\{$/.exec(crua))) {
       if (pilha.length !== 1) {
         throw new ErroInterno(
@@ -597,7 +683,7 @@ function analisar(linhas: string[], metodos: Map<string, Metodo>): No[] {
       topo().nos.push(no);
       pilha.push({ nos: no.corpo, abertura: numero });
     } else if (
-      /^(for|while|if|else|do|switch|class|public|static|void)\b/.test(crua) ||
+      /^(for|while|if|else|do|switch|class|public|static|void|catch|finally)\b/.test(crua) ||
       crua.endsWith('{')
     ) {
       throw new ErroInterno(
@@ -664,6 +750,13 @@ export function executar(fonte: string): ResultadoExecucao {
   }
   const pilha: Quadro[] = [{ nome: 'main', args: '', mem, retorno: null }];
   const saida: string[] = [];
+  const excVars = new Map<string, { tipo: string; msg: string }>();
+  let excAtual: {
+    tipo: string;
+    mensagem: string;
+    fase: 'lancada' | 'capturada' | 'subindo';
+  } | null = null;
+  const usaTry = /\btry\b/.test(fonte);
   let iteracoes = 0;
   let decisaoAtual: Decisao | null = null;
   let lacoAtual: Laco | null = null;
@@ -674,6 +767,17 @@ export function executar(fonte: string): ResultadoExecucao {
   }
 
   const LIMITE_PILHA = 20;
+
+  function anunciar(e: ErroInterno) {
+    if (!e.exc || e.anunciado) return;
+    e.anunciado = true;
+    excAtual = { tipo: e.exc.tipo, mensagem: e.exc.msg, fase: 'lancada' };
+    emitir(
+      e.linha ?? linhaAtual,
+      { tipo: 'lancar', valor: e.exc.tipo, leituras: [] },
+      `Lança ${e.exc.tipo}: ${e.exc.msg}. O resto deste bloco NÃO executa; o Java procura um catch que combine, subindo pela pilha.`,
+    );
+  }
 
   function chamar(nome: string, valores: number[], linha: number): number | null {
     const met = metodos.get(nome) as Metodo;
@@ -706,6 +810,18 @@ export function executar(fonte: string): ResultadoExecucao {
     try {
       for (const no of met.corpo) executarNo(no);
     } catch (e) {
+      if (e instanceof ErroInterno && e.exc) {
+        anunciar(e);
+        pilha.pop();
+        mem = anterior;
+        excAtual = { tipo: e.exc.tipo, mensagem: e.exc.msg, fase: 'subindo' };
+        emitir(
+          linha,
+          { tipo: 'retornar', nome, valor: e.exc.tipo, leituras: [] },
+          `${nome} não tratou a exceção ${e.exc.tipo}: o quadro dele é descartado (sem return) e a exceção sobe para ${(pilha[pilha.length - 1] as Quadro).nome}.`,
+        );
+        throw e;
+      }
       if (!(e instanceof Retorno)) throw e;
       ret = e.valor;
     }
@@ -769,7 +885,11 @@ export function executar(fonte: string): ResultadoExecucao {
   }
 
   function av(expr: string) {
-    return avaliar(resolverChamadas(expr, linhaAtual), mem);
+    const comMsg = expr.replace(/\b([A-Za-z_]\w*)\.getMessage\(\)/g, (m, n: string) => {
+      const x = excVars.get(n);
+      return x ? `"${x.msg.replace(/"/g, "'")}"` : m;
+    });
+    return avaliar(resolverChamadas(comMsg, linhaAtual), mem);
   }
 
   function emitir(
@@ -796,7 +916,8 @@ export function executar(fonte: string): ResultadoExecucao {
       decisao: decisaoAtual,
       laco: lacoAtual,
       iteracoes,
-      ...(metodos.size
+      ...(excAtual ? { excecao: { ...excAtual } } : {}),
+      ...(metodos.size || usaTry
         ? {
             pilha: pilha.map((q, i) => ({
               nome: q.nome,
@@ -852,6 +973,12 @@ export function executar(fonte: string): ResultadoExecucao {
 
   function simples(no: Simples) {
     linhaAtual = no.linha;
+    if (no.k === 'throw') {
+      throw new ErroInterno('semantico', `${no.tipo}${no.msg ? `: ${no.msg}` : ''}`, no.linha, {
+        tipo: no.tipo,
+        msg: no.msg,
+      });
+    }
     if (no.k === 'chamada') {
       resolverChamadas(no.expr, no.linha);
       return;
@@ -931,6 +1058,10 @@ export function executar(fonte: string): ResultadoExecucao {
           'semantico',
           `ArrayIndexOutOfBoundsException: a posição ${ix.v} não existe em ${no.nome} (tamanho ${arr.length}; posições válidas: 0 a ${arr.length - 1}).`,
           no.linha,
+          {
+            tipo: 'ArrayIndexOutOfBoundsException',
+            msg: `Index ${ix.v} out of bounds for length ${arr.length}`,
+          },
         );
       }
       const r = inteiro(no.expr, no.linha);
@@ -1035,9 +1166,63 @@ export function executar(fonte: string): ResultadoExecucao {
       no.k === 'adecl' ||
       no.k === 'aatrib' ||
       no.k === 'ret' ||
-      no.k === 'chamada'
+      no.k === 'chamada' ||
+      no.k === 'throw'
     ) {
       return simples(no);
+    }
+    if (no.k === 'try') {
+      emitir(
+        no.linha,
+        { tipo: 'iniciar', valor: true, leituras: [] },
+        'Entra no try: o código roda normalmente até alguma exceção ser lançada.',
+      );
+      let pendente: unknown = null;
+      try {
+        bloco(no.corpo);
+      } catch (e) {
+        if (e instanceof ErroInterno && e.exc) {
+          anunciar(e);
+          const exc = e.exc;
+          const alvo = no.catches.find((c) => casaExcecao(c.tipo, exc.tipo));
+          if (alvo) {
+            excAtual = { tipo: exc.tipo, mensagem: exc.msg, fase: 'capturada' };
+            emitir(
+              alvo.linha,
+              { tipo: 'capturar', valor: exc.tipo, leituras: [] },
+              `O catch (${alvo.tipo} ${alvo.nome}) combina com ${exc.tipo}: ele captura a exceção e o programa continua.`,
+            );
+            excVars.set(alvo.nome, exc);
+            try {
+              bloco(alvo.corpo);
+            } catch (e2) {
+              pendente = e2;
+            } finally {
+              excVars.delete(alvo.nome);
+            }
+            excAtual = null;
+          } else {
+            pendente = e;
+          }
+        } else {
+          pendente = e;
+        }
+      }
+      if (no.fin) {
+        emitir(
+          no.fin.linha,
+          { tipo: 'iniciar', valor: true, leituras: [] },
+          'O bloco finally sempre executa: houve erro, não houve ou o try deu return.',
+        );
+        try {
+          bloco(no.fin.corpo);
+        } catch (e3) {
+          pendente = e3;
+        }
+      }
+      if (pendente === null) excAtual = null;
+      if (pendente) throw pendente;
+      return;
     }
     if (no.k === 'if') {
       const rotulos = no.ramos.map((r) =>
@@ -1123,6 +1308,11 @@ export function executar(fonte: string): ResultadoExecucao {
     for (const no of arvore) executarNo(no);
   } catch (e) {
     if (e instanceof ErroInterno) {
+      try {
+        anunciar(e);
+      } catch {
+        /* limite de passos: segue com o erro original */
+      }
       return {
         ok: false,
         erro: { linha: e.linha ?? linhaAtual, tipo: e.tipo, mensagem: e.message },

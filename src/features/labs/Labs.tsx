@@ -17,6 +17,11 @@ const LABS = [
     descricao: 'Um robô move uma caixa por volta do laço; ajuste a condição e conte as voltas.',
   },
   {
+    para: '/lab/excecoes',
+    nome: 'Exceções (3D)',
+    descricao: 'try, catch e finally: veja a exceção subir pela pilha e ser capturada.',
+  },
+  {
     para: '/lab/metodos',
     nome: 'Métodos e pilha de chamadas (3D)',
     descricao: 'Veja cada chamada de método criar um quadro na pilha, com parâmetros e return.',

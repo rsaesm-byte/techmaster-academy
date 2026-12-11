@@ -33,7 +33,15 @@ export function Cena2D({
           ))}
         </ul>
       )}
-      {cena === 'pilha' && (
+      {cena === 'excecao' && snap.excecao && (
+        <p
+          role="alert"
+          className={`m-0 rounded-xl border-2 p-3 font-mono text-sm font-bold ${snap.excecao.fase === 'capturada' ? 'border-success bg-accent-soft' : 'border-danger bg-primary-soft'}`}
+        >
+          ⚠ {snap.excecao.tipo}: {snap.excecao.mensagem} ({snap.excecao.fase})
+        </p>
+      )}
+      {(cena === 'pilha' || cena === 'excecao') && (
         <div className="flex flex-col gap-2" aria-live="polite">
           <p className="m-0 text-sm text-muted">
             Pilha de chamadas (o quadro de cima é o que está executando)
