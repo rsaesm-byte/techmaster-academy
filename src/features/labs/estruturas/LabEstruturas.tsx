@@ -1,4 +1,5 @@
 import { useMemo, useReducer, useState } from 'react';
+import { EditorCodigo } from '@/features/labs/passos/EditorCodigo';
 import { useDesafioLab } from '../useDesafioLab';
 import { navReducer } from '../motor/estado';
 import { passosEstruturas } from '../passos/derivar';
@@ -197,15 +198,7 @@ export function LabEstruturas() {
       <label className="flex flex-col gap-1 font-semibold" htmlFor="est-codigo">
         Código (edite e execute)
       </label>
-      <textarea
-        id="est-codigo"
-        spellCheck={false}
-        rows={9}
-        maxLength={2000}
-        value={codigo}
-        onChange={(e) => editar(e.target.value)}
-        className="w-full rounded-xl border border-border bg-bg p-3 font-mono text-sm"
-      />
+      <EditorCodigo id="est-codigo" rows={9} value={codigo} onChange={editar} linha={atual.linha} />
 
       {!rodada && (
         <label className="flex flex-col gap-1">

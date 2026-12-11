@@ -1,4 +1,5 @@
 import { useMemo, useReducer, useState } from 'react';
+import { EditorCodigo } from '@/features/labs/passos/EditorCodigo';
 import { useDesafioLab } from '../useDesafioLab';
 import { navReducer } from '../motor/estado';
 import { passosGit } from '../passos/derivar';
@@ -254,14 +255,12 @@ export function LabGit() {
       <label className="flex flex-col gap-1 font-semibold" htmlFor="git-codigo">
         Comandos (edite e execute)
       </label>
-      <textarea
+      <EditorCodigo
         id="git-codigo"
-        spellCheck={false}
         rows={10}
-        maxLength={2000}
         value={codigo}
-        onChange={(e) => editar(e.target.value)}
-        className="w-full rounded-xl border border-border bg-bg p-3 font-mono text-sm"
+        onChange={editar}
+        linha={atual.linha}
       />
 
       {!rodada && (

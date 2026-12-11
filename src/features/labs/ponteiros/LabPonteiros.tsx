@@ -1,4 +1,5 @@
 import { useMemo, useReducer, useState } from 'react';
+import { EditorCodigo } from '@/features/labs/passos/EditorCodigo';
 import { navReducer } from '../motor/estado';
 import { FaixaExemplos } from '../passos/FaixaExemplos';
 import { PainelPassos } from '../passos/PainelPassos';
@@ -243,15 +244,7 @@ export function LabPonteiros({ variante = 'basico' }: { variante?: 'basico' | 'h
       <label className="flex flex-col gap-1 font-semibold" htmlFor="ptr-codigo">
         Código (edite e execute)
       </label>
-      <textarea
-        id="ptr-codigo"
-        spellCheck={false}
-        rows={9}
-        maxLength={2000}
-        value={codigo}
-        onChange={(e) => editar(e.target.value)}
-        className="w-full rounded-xl border border-border bg-bg p-3 font-mono text-sm"
-      />
+      <EditorCodigo id="ptr-codigo" rows={9} value={codigo} onChange={editar} linha={atual.linha} />
 
       {!rodada && (
         <label className="flex flex-col gap-1">

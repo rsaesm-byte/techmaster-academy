@@ -408,3 +408,11 @@ test('laboratório de RAII: unique_ptr libera sozinho e desafio', async ({ page 
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });
+
+test('o editor destaca a linha do passo atual', async ({ page }) => {
+  await abrir(page, '/lab/memoria');
+  await expect(page.getByTestId('linha-destacada')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByTestId('linha-destacada')).toHaveCount(1);
+  await expect(page.getByTestId('linha-destacada')).toBeVisible();
+});

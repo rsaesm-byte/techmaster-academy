@@ -1,4 +1,5 @@
 import { lazy, Suspense, useMemo, useReducer, useState } from 'react';
+import { EditorCodigo } from '@/features/labs/passos/EditorCodigo';
 import { usePrefereMenosMovimento } from '@/ui/usePrefereMenosMovimento';
 import { passosJava } from '../passos/derivar';
 import { FaixaExemplos } from '../passos/FaixaExemplos';
@@ -262,15 +263,7 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
       <label className="flex flex-col gap-1 font-semibold" htmlFor="lab-codigo">
         Código (edite e execute)
       </label>
-      <textarea
-        id="lab-codigo"
-        spellCheck={false}
-        rows={6}
-        maxLength={2000}
-        value={codigo}
-        onChange={(e) => editar(e.target.value)}
-        className="w-full rounded-xl border border-border bg-bg p-3 font-mono text-sm"
-      />
+      <EditorCodigo id="lab-codigo" rows={6} value={codigo} onChange={editar} linha={atual.linha} />
 
       {!rodada && (
         <label className="flex flex-col gap-1">

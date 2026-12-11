@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Linha atual destacada no editor
+
+- Nos laboratórios de código (Java, event loop, estruturas, Git e C++), a linha do passo atual agora é destacada **dentro do próprio editor**, que rola junto com o texto. A lista lateral com ◀ continua existindo.
+
 ## Laboratório de RAII e unique_ptr
 
 - Novo laboratório **RAII e unique_ptr** (`#/lab/raii`), no mesmo motor: blocos `{ }` com destruição ao sair do escopo, `std::unique_ptr` / `make_unique` / `std::move` / `reset()`, ponteiro comum que vaza ao sair do bloco, cópia de unique_ptr recusada e ponteiro pendurado para variável da pilha. Cobre as aulas b03 e c04 de C++.
