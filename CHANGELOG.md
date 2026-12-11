@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório 3D: interfaces
+
+- O modelo de objetos ganhou `interface` (métodos sem corpo), `implements` (inclusive várias) e reatribuição `variavel = new Classe();`.
+- Erros explicados: classe que não implementa todos os métodos do contrato, `new` de uma interface, `extends` de interface, `implements` de classe e interface declarada depois.
+- A cena mostra o contrato na cadeia do objeto (`Pato ▸ Falante`) e a variável do tipo da interface escolhendo o método da classe real.
+- Desafio: criar `Pato implements Falante` e usá-lo por uma variável `Falante`. A aula de interfaces usa o laboratório.
+
 ## Laboratório 3D: herança e polimorfismo
 
 - O modelo de objetos ganhou `extends`, herança de campos e métodos, `@Override`, `super.metodo()`, chamadas `obj.metodo()` e `instanceof`.

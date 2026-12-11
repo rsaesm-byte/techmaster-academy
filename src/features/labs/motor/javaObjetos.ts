@@ -43,12 +43,15 @@ const RESERVADAS = new Set([
 ]);
 
 interface Metodo {
+  abstrato?: boolean;
   linha: number;
   corpo: { linha: number; texto: string }[];
 }
 interface Classe {
   nome: string;
   pai: string | null;
+  ehInterface: boolean;
+  interfaces: string[];
   campos: { nome: string; tipo: TipoCampo }[];
   metodos: Map<string, Metodo>;
 }
@@ -86,15 +89,28 @@ const cadeia = (st: Estado, nome: string): string[] => {
   }
   return r;
 };
-const ehSub = (st: Estado, filho: string, pai: string) => cadeia(st, filho).includes(pai);
+/** Cadeia de classes + todas as interfaces implementadas (para exibir e checar tipos). */
+const supertipos = (st: Estado, nome: string): string[] => {
+  const r = cadeia(st, nome);
+  for (const c of cadeia(st, nome)) {
+    for (const i of st.classes.get(c)?.interfaces ?? []) if (!r.includes(i)) r.push(i);
+  }
+  return r;
+};
+const ehSub = (st: Estado, filho: string, pai: string) => supertipos(st, filho).includes(pai);
 const camposTodos = (st: Estado, nome: string) =>
   cadeia(st, nome)
     .reverse()
     .flatMap((c) => st.classes.get(c)?.campos ?? []);
-function procurar(st: Estado, classe: string, m: string): { classe: string; mt: Metodo } | null {
+function procurar(
+  st: Estado,
+  classe: string,
+  m: string,
+  concreto = false,
+): { classe: string; mt: Metodo } | null {
   for (const c of cadeia(st, classe)) {
     const mt = st.classes.get(c)?.metodos.get(m);
-    if (mt) return { classe: c, mt };
+    if (mt && !(concreto && mt.abstrato)) return { classe: c, mt };
   }
   return null;
 }
@@ -215,7 +231,7 @@ function foto(
     id: o.id,
     classe: o.classe,
     criadoAgora: o.id === marcas.novo,
-    cadeia: cadeia(st, o.classe),
+    cadeia: supertipos(st, o.classe),
     campos: [...o.valores].map(([nome, valor]) => {
       const tipo = (camposTodos(st, o.classe).find((c) => c.nome === nome)?.tipo ??
         'int') as string;
@@ -351,7 +367,7 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
       );
     const o = st.heap.find((x) => x.id === ref.alvo) as Obj;
     const doTipo = procurar(st, ref.classe, mnome);
-    const doReal = procurar(st, o.classe, mnome);
+    const doReal = procurar(st, o.classe, mnome, true);
     if (!doTipo) {
       throw new Erro(
         'semantico',
@@ -367,7 +383,7 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
       real: o.classe,
       metodo: mnome,
       definidoEm: ach.classe,
-      cadeia: cadeia(st, o.classe),
+      cadeia: supertipos(st, o.classe),
     };
     const anterior = st.ctx;
     st.ctx = o;
@@ -376,7 +392,7 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
         st,
         passo,
         n,
-        `${r}.${mnome}(): o compilador só confere que ${ref.classe} tem ${mnome}(). Na execução o Java olha o objeto REAL (#${o.id}, um ${o.classe}) e procura ${mnome}() subindo a hierarquia (${cadeia(st, o.classe).join(' → ')}): achou em ${ach.classe}. Isso é polimorfismo (ligação dinâmica).`,
+        `${r}.${mnome}(): o compilador só confere que ${ref.classe} tem ${mnome}(). Na execução o Java olha o objeto REAL (#${o.id}, um ${o.classe}) e procura ${mnome}() subindo a hierarquia (${supertipos(st, o.classe).join(' → ')}): achou em ${ach.classe}. Isso é polimorfismo (ligação dinâmica).`,
         {
           tipo: 'chamar',
           passo,
@@ -421,18 +437,54 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
       }
       if (emClasse) {
         if (l === '@Override') continue;
+        const ab = new RegExp(`^void\\s+(${ID})\\s*\\(\\s*\\)\\s*;$`).exec(l);
+        if (ab) {
+          const nome = (ab as unknown as [string, string])[1];
+          if (!emClasse.ehInterface)
+            throw new Erro(
+              'limite',
+              `Numa classe comum, o método ${nome}() precisa de corpo { ... }. Só interfaces declaram métodos sem corpo.`,
+            );
+          if (emClasse.metodos.has(nome))
+            throw new Erro('semantico', `O método "${nome}" já existe nesta interface.`);
+          emClasse.metodos.set(nome, { linha: n, corpo: [], abstrato: true });
+          continue;
+        }
         const mm = new RegExp(`^void\\s+(${ID})\\s*\\(\\s*\\)\\s*\\{$`).exec(l);
         if (mm) {
           const nome = (mm as unknown as [string, string])[1];
+          if (emClasse.ehInterface)
+            throw new Erro(
+              'semantico',
+              `Numa interface, ${nome}() é só uma assinatura: escreva void ${nome}(); sem corpo. Quem implementa é a classe.`,
+            );
           if (emClasse.metodos.has(nome))
             throw new Erro('semantico', `O método "${nome}" já existe nesta classe.`);
           emMetodo = { nome, linha: n, corpo: [] };
           continue;
         }
         if (l === '}') {
+          const fechada = emClasse;
+          if (!fechada.ehInterface) {
+            for (const i of supertipos(st, fechada.nome)) {
+              for (const [mn, mt] of st.classes.get(i)?.metodos ?? []) {
+                if (mt.abstrato && !procurar(st, fechada.nome, mn, true))
+                  throw new Erro(
+                    'semantico',
+                    `${fechada.nome} não implementa o método ${mn}() da interface ${i}. Toda classe que implements uma interface precisa escrever todos os métodos dela.`,
+                    linhaClasse,
+                  );
+              }
+            }
+          }
           emClasse = null;
           continue;
         }
+        if (emClasse.ehInterface)
+          throw new Erro(
+            'limite',
+            'Numa interface, este laboratório só entende assinaturas: void falar();',
+          );
         const m = new RegExp(`^(int|String|boolean)\\s+(${ID})\\s*;$`).exec(l);
         if (!m) {
           if (!l.endsWith(';'))
@@ -450,16 +502,63 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
         emClasse.campos.push({ nome, tipo: t });
         continue;
       }
-      const cl = new RegExp(`^class\\s+(${ID})(?:\\s+extends\\s+(${ID}))?\\s*\\{$`).exec(l);
+      const it = new RegExp(`^interface\\s+(${ID})\\s*\\{$`).exec(l);
+      if (it) {
+        const nome = (it as unknown as [string, string])[1];
+        if (st.classes.has(nome)) throw new Erro('semantico', `O tipo ${nome} já foi declarado.`);
+        emClasse = {
+          nome,
+          pai: null,
+          ehInterface: true,
+          interfaces: [],
+          campos: [],
+          metodos: new Map(),
+        };
+        st.classes.set(nome, emClasse);
+        linhaClasse = n;
+        continue;
+      }
+      if (/^interface\b/.test(l))
+        throw new Erro('sintaxe', 'Declare a interface assim: interface Nome {');
+      const cl = new RegExp(
+        `^class\\s+(${ID})(?:\\s+extends\\s+(${ID}))?(?:\\s+implements\\s+(${ID}(?:\\s*,\\s*${ID})*))?\\s*\\{$`,
+      ).exec(l);
       if (cl) {
-        const [, nome, pai] = cl as unknown as [string, string, string | undefined];
+        const [, nome, pai, impl] = cl as unknown as [
+          string,
+          string,
+          string | undefined,
+          string | undefined,
+        ];
+        const ifs = impl ? impl.split(',').map((x) => x.trim()) : [];
+        for (const i of ifs) {
+          if (!st.classes.get(i))
+            throw new Erro('semantico', `A interface ${i} precisa ser declarada ANTES de ${nome}.`);
+          if (!st.classes.get(i)?.ehInterface)
+            throw new Erro(
+              'semantico',
+              `${i} é uma classe, não uma interface: use extends para classes e implements para interfaces.`,
+            );
+        }
+        if (pai && st.classes.get(pai)?.ehInterface)
+          throw new Erro(
+            'semantico',
+            `${pai} é uma interface: uma classe a IMPLEMENTA (implements), não a estende.`,
+          );
         if (st.classes.has(nome)) throw new Erro('semantico', `A classe ${nome} já foi declarada.`);
         if (pai && !st.classes.has(pai))
           throw new Erro(
             'semantico',
             `A classe pai ${pai} precisa ser declarada ANTES de ${nome}.`,
           );
-        emClasse = { nome, pai: pai ?? null, campos: [], metodos: new Map() };
+        emClasse = {
+          nome,
+          pai: pai ?? null,
+          ehInterface: false,
+          interfaces: ifs,
+          campos: [],
+          metodos: new Map(),
+        };
         st.classes.set(nome, emClasse);
         linhaClasse = n;
         continue;
@@ -483,10 +582,15 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
           );
         if (!st.classes.has(cons))
           throw new Erro('semantico', `A classe ${cons} não foi declarada.`);
+        if (st.classes.get(cons)?.ehInterface)
+          throw new Erro(
+            'semantico',
+            `${cons} é uma interface e não pode ser instanciada com new. Crie um objeto de uma classe que a implemente e guarde-o numa variável do tipo ${cons}.`,
+          );
         if (!ehSub(st, cons, tipo))
           throw new Erro(
             'semantico',
-            `Incompatible types: ${cons} não é um ${tipo}. Uma variável ${tipo} só aceita objetos de ${tipo} ou de subclasses dele (class ${cons} extends ${tipo}).`,
+            `Incompatible types: ${cons} não é um ${tipo}. Uma variável ${tipo} só aceita objetos de ${tipo} ou de subclasses dele (class ${cons} ${st.classes.get(tipo)?.ehInterface ? 'implements' : 'extends'} ${tipo}).`,
           );
         if (st.refs.has(nome) || st.prims.has(nome))
           throw new Erro('semantico', `A variável "${nome}" já foi declarada.`);
@@ -628,8 +732,30 @@ export function executarObjetos(fonte: string): ResultadoExecucao {
           const ref = st.refs.get(nome) as { classe: string; alvo: number | null };
           const e = ex.trim();
           let alvo: number | null;
+          const nw = new RegExp(`^new\\s+(${ID})\\s*\\(\\s*\\)$`).exec(e);
           if (e === 'null') alvo = null;
-          else {
+          else if (nw) {
+            const cons = (nw as unknown as [string, string])[1];
+            if (!st.classes.has(cons))
+              throw new Erro('semantico', `A classe ${cons} não foi declarada.`);
+            if (st.classes.get(cons)?.ehInterface)
+              throw new Erro(
+                'semantico',
+                `${cons} é uma interface e não pode ser instanciada com new.`,
+              );
+            if (!ehSub(st, cons, ref.classe))
+              throw new Erro(
+                'semantico',
+                `Incompatible types: ${cons} não é um ${ref.classe}. A variável ${nome} só aceita ${ref.classe} ou quem o estende/implementa.`,
+              );
+            const obj: Obj = {
+              id: proximoId++,
+              classe: cons,
+              valores: new Map(camposTodos(st, cons).map((f) => [f.nome, padrao(f.tipo)])),
+            };
+            st.heap.push(obj);
+            alvo = obj.id;
+          } else {
             const o = st.refs.get(e);
             if (!o) throw new Erro('semantico', `"${e}" não é uma referência declarada.`);
             if (!ehSub(st, o.classe, ref.classe))

@@ -23,6 +23,12 @@ const LABS = [
       'extends, override e o método certo escolhido pelo objeto real, não pelo tipo da variável.',
   },
   {
+    para: '/lab/interfaces',
+    nome: 'Interfaces (3D)',
+    descricao:
+      'Um contrato (interface) cumprido por classes diferentes, usado por uma só variável.',
+  },
+  {
     para: '/lab/excecoes',
     nome: 'Exceções (3D)',
     descricao: 'try, catch e finally: veja a exceção subir pela pilha e ser capturada.',

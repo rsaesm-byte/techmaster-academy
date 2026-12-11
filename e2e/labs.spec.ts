@@ -188,3 +188,15 @@ test('laboratório de herança: polimorfismo e desafio', async ({ page }) => {
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });
+
+test('laboratório de interfaces: contrato e desafio', async ({ page }) => {
+  await abrir(page, '/lab/interfaces');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByLabel('Console')).toContainText('Au au');
+  const editor = page.getByRole('textbox', { name: /Código/ });
+  await editor.fill(
+    'interface Falante {\n    void falar();\n}\nclass Pato implements Falante {\n    void falar() {\n        System.out.println("Quack");\n    }\n}\nFalante p = new Pato();\np.falar();',
+  );
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});

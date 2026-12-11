@@ -35,14 +35,10 @@ export const jv09 = montar({
     limites: 'A tomada é universal; em Java as interfaces são por projeto.',
   },
   demo: {
-    titulo: 'Contrato em JS',
+    titulo: 'Cumprindo o contrato',
     instrucoes:
-      'Em JS não há interface formal, mas "duck typing" mostra a ideia: qualquer objeto com valor() serve.',
-    simulacao: {
-      tipo: 'js',
-      codigo:
-        '// Java: interface Pagavel { double valor(); }\nconst boleto = { valor: () => 100 };\nconst fatura = { valor: () => 250 };\nconsole.log([boleto, fatura].reduce((s, p) => s + p.valor(), 0));',
-    },
+      'Rode o laboratório: a variável do tipo da interface aceita qualquer classe que cumpra o contrato.',
+    simulacao: { tipo: 'lab-java', labId: 'interfaces' },
   },
   tecnica: {
     titulo: 'Resumo',

@@ -23,6 +23,11 @@ const LABS = {
     texto:
       'Veja o tipo da variável e o tipo real do objeto, e o método certo ser escolhido na hora de executar.',
   },
+  interfaces: {
+    titulo: 'Interfaces: contratos',
+    texto:
+      'Uma interface lista o que uma classe precisa saber fazer. Veja classes diferentes cumprirem o mesmo contrato.',
+  },
   excecoes: {
     titulo: 'Exceções: try, catch e finally',
     texto:
