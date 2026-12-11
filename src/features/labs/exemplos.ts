@@ -246,6 +246,26 @@ export const EXEMPLOS: Record<string, Exemplo[]> = {
       codigo: 'GET /produtos HTTP/1.1',
     },
   ],
+  git: [
+    {
+      nome: 'Merge fast-forward',
+      descricao: 'Só um ramo andou: o merge apenas avança a etiqueta.',
+      codigo:
+        'git init\ntouch a.txt\ngit add a.txt\ngit commit -m "primeiro"\ngit switch -c feature\ntouch b.txt\ngit add b.txt\ngit commit -m "segundo"\ngit switch main\ngit merge feature',
+    },
+    {
+      nome: 'Merge com divergência',
+      descricao: 'Os dois ramos ganham commits: nasce um commit de merge.',
+      codigo:
+        'git init\ntouch a.txt\ngit add a.txt\ngit commit -m "base"\ngit switch -c feature\ntouch b.txt\ngit add b.txt\ngit commit -m "da feature"\ngit switch main\ntouch c.txt\ngit add c.txt\ngit commit -m "do main"\ngit merge feature',
+    },
+    {
+      nome: 'Ramo sem merge',
+      descricao: 'O commit fica só no ramo; o main não o enxerga.',
+      codigo:
+        'git init\ntouch a.txt\ngit add a.txt\ngit commit -m "base"\ngit branch teste\ngit switch teste\ntouch x.txt\ngit add x.txt\ngit commit -m "so no teste"\ngit switch main\ngit log',
+    },
+  ],
   estruturas: [
     {
       nome: 'LIFO contra FIFO',

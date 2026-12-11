@@ -75,6 +75,12 @@ const LABS = [
     descricao: 'LIFO contra FIFO: veja quem sai primeiro e o que acontece com a estrutura vazia.',
   },
   {
+    para: '/lab/git',
+    nome: 'Git: commits e ramos',
+    descricao:
+      'Do staging ao merge: veja o grafo de commits, os ramos e a diferença entre fast-forward e merge.',
+  },
+  {
     para: '/lab/box-model',
     nome: 'Box model (CSS)',
     descricao: 'Conteúdo, padding, borda e margem: mexa nas camadas e calcule a largura total.',

@@ -1,4 +1,5 @@
 import type { SnapEstr } from '../estruturas/estruturasModelo';
+import type { SnapGit } from '../git/gitModelo';
 import type { SnapHttp } from '../http/httpModelo';
 import type { SnapLoop } from '../eventloop/loopModelo';
 import type { Snapshot } from '../motor/tipos';
@@ -165,6 +166,40 @@ export function passosEstruturas(snaps: SnapEstr[]): PassoInfo[] {
         : 'Passo';
     return {
       titulo: i === 0 ? 'Estado inicial' : primeiraFrase(s.explicacao, 40),
+      etiqueta,
+      texto: s.explicacao,
+      mudou: m,
+    };
+  });
+}
+
+export function passosGit(snaps: SnapGit[]): PassoInfo[] {
+  return snaps.map((s, i) => {
+    const a = snaps[i - 1];
+    const m: string[] = [];
+    if (a) {
+      if (s.criado) {
+        const c = s.commits.find((x) => x.id === s.criado);
+        m.push(
+          c && c.pais.length === 2 ? `commit de merge ${s.criado}` : `novo commit ${s.criado}`,
+        );
+      }
+      if (s.head !== a.head) m.push(`HEAD: ${a.head} → ${s.head}`);
+      for (const r of s.ramos) {
+        const antes = a.ramos.find((x) => x.nome === r.nome);
+        if (!antes) m.push(`novo ramo ${r.nome}`);
+        else if (antes.commit !== r.commit && !s.criado)
+          m.push(`${r.nome} avançou para ${r.commit}`);
+      }
+      if (s.staged.length > a.staged.length) m.push(`staging: ${s.staged.join(', ')}`);
+      if (s.novos.length > a.novos.length) m.push(`novo arquivo: ${s.novos[s.novos.length - 1]}`);
+      if (s.saida.length > a.saida.length)
+        m.push(`console: ${s.saida.slice(a.saida.length).join(' | ')}`);
+    }
+    const etiqueta =
+      i === 0 ? 'Início' : s.criado ? 'Commit' : s.head !== a?.head ? 'Ramo' : 'Passo';
+    return {
+      titulo: i === 0 ? 'Pasta vazia' : primeiraFrase(s.explicacao, 40),
       etiqueta,
       texto: s.explicacao,
       mudou: m,

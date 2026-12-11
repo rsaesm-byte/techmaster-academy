@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de Git
+
+- Novo laboratório **Git: commits e ramos** (`#/lab/git`): pasta → staging → commit, ramos, switch, merge (fast-forward e commit de merge), status e log, com grafo SVG do histórico, painel de passos, exemplos e desafio. Simulação didática, sem conflitos.
+
 ## Chips e saída animada
 
 - Chips de resumo (nº de exemplos, passos da execução, "simulação didática") acima dos exemplos.

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { executarGit } from './git/gitModelo';
+import { CODIGO_INICIAL_GIT } from './git/labGit';
 import { executarEstruturas } from './estruturas/estruturasModelo';
 import { executarLoop } from './eventloop/loopModelo';
 import { EXEMPLOS } from './exemplos';
@@ -41,6 +43,7 @@ describe('exemplos dos laboratórios', () => {
           let r: { ok: boolean; erro?: { mensagem: string } };
           if (id === 'eventloop') r = executarLoop(ex.codigo);
           else if (id === 'http') r = executarHttp(ex.codigo, SERVIDOR_INICIAL);
+          else if (id === 'git') r = executarGit(ex.codigo);
           else if (id === 'estruturas') r = executarEstruturas(ex.codigo);
           else {
             const lab = LABS[id as keyof typeof LABS];
@@ -56,4 +59,8 @@ describe('exemplos dos laboratórios', () => {
       expect(EXEMPLOS[id]![0]!.codigo, id).toBe(lab.codigoInicial);
     }
   });
+});
+
+it('o primeiro exemplo de Git é o código inicial', () => {
+  expect(EXEMPLOS.git![0]!.codigo).toBe(CODIGO_INICIAL_GIT);
 });

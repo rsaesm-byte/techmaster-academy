@@ -277,3 +277,14 @@ test('exemplos selecionáveis no laboratório de variáveis', async ({ page }) =
   await page.getByRole('button', { name: /Trocar dois valores/ }).click();
   await expect(page.getByRole('textbox', { name: /Código/ })).toHaveValue(/int t = a;/);
 });
+
+test('laboratório de Git: grafo, merge e desafio', async ({ page }) => {
+  await abrir(page, '/lab/git');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByRole('img', { name: /Histórico: 2 commits/ })).toBeVisible();
+  await page.getByRole('button', { name: /Merge com divergência/ }).click();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByRole('img', { name: /Histórico: 4 commits/ })).toBeVisible();
+});

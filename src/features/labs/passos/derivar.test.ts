@@ -51,3 +51,17 @@ describe('passos derivados dos snapshots', () => {
     expect(p[3]!.mudou.join()).toContain('console: 4');
   });
 });
+
+describe('passosGit', () => {
+  it('descreve commits, ramos e HEAD', async () => {
+    const { executarGit } = await import('../git/gitModelo');
+    const { CODIGO_INICIAL_GIT } = await import('../git/labGit');
+    const { passosGit } = await import('./derivar');
+    const r = executarGit(CODIGO_INICIAL_GIT);
+    const p = passosGit(r.snapshots);
+    expect(p[0]!.etiqueta).toBe('Início');
+    expect(p.some((x) => x.mudou.some((m) => m.startsWith('novo commit')))).toBe(true);
+    expect(p.some((x) => x.mudou.some((m) => m.startsWith('HEAD:')))).toBe(true);
+    expect(p.some((x) => x.mudou.some((m) => m.includes('avançou')))).toBe(true);
+  });
+});
