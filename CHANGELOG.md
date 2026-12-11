@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de memória dinâmica em C++
+
+- Novo laboratório **Memória dinâmica: new e delete** (`#/lab/heap-cpp`), no mesmo motor dos ponteiros: pilha e heap lado a lado, `new int(...)`, `delete`, vazamento no fim do programa, ponteiro pendurado (uso após liberação), liberação dupla, painel de passos, exemplos, previsão e desafio. Cobre a aula b03 (RAII e memória dinâmica).
+
 ## Laboratório de ponteiros em C++
 
 - Novo laboratório **Ponteiros em C++** (`#/lab/ponteiros`): variáveis com endereços fictícios, ponteiros guardando endereços, `*p` para ler e escrever, aliasing, troca de alvo, `nullptr` e ponteiro não inicializado (falha explicada), painel de passos, exemplos, previsão e desafio. Cobre a aula b01 de C++. Simulação didática, não é um compilador. Orçamento do JavaScript do app: 380 KB.

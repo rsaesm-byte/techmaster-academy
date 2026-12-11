@@ -7,8 +7,10 @@
 
 export interface Casa {
   nome: string;
-  tipo: 'int' | 'ptr';
+  tipo: 'int' | 'ptr' | 'heap';
   endereco: number;
+  /** Só para blocos do heap: ainda não foi liberado com delete? (nas outras casas é sempre true) */
+  vivo: boolean;
   /** Valor de um int. */
   valor: number | null;
   /** Para ponteiros: nome do alvo, 'nullptr' ou '?' (não inicializado). */
@@ -34,7 +36,8 @@ export interface ErroPtr {
 }
 
 export type ResultadoPtr =
-  { ok: true; snapshots: SnapPtr[] } | { ok: false; erro: ErroPtr; snapshots: SnapPtr[] };
+  | { ok: true; snapshots: SnapPtr[]; vazamentos: string[] }
+  | { ok: false; erro: ErroPtr; snapshots: SnapPtr[] };
 
 class Falha extends Error {
   constructor(
@@ -48,7 +51,10 @@ class Falha extends Error {
 const ID = '[A-Za-z_][A-Za-z0-9_]*';
 const BASE = 0x1000;
 const MAX_VARS = 8;
+const MAX_HEAP = 6;
+const BASE_HEAP = 0x5000;
 export const hex = (n: number) => `0x${n.toString(16)}`;
+const rotulo = (c: Casa) => (c.tipo === 'heap' ? `o bloco do heap em ${hex(c.endereco)}` : c.nome);
 
 export function executarPonteiros(fonte: string): ResultadoPtr {
   const linhas = fonte.split('\n');
@@ -56,6 +62,8 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
   const saida: string[] = [];
   const snaps: SnapPtr[] = [];
   let proximo = BASE;
+  let proximoHeap = BASE_HEAP;
+  let blocos = 0;
   let passo = 0;
 
   const foto = (
@@ -113,6 +121,15 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
         'segfault',
         `Comportamento indefinido: ${p.nome} nunca foi inicializado e aponta para lixo. Inicialize com &variável ou nullptr.`,
       );
+    const b = mem.get(p.alvo);
+    if (b?.tipo === 'heap') {
+      if (!b.vivo)
+        throw new Falha(
+          'segfault',
+          `Uso após liberação (use-after-free): ${p.nome} ainda guarda o endereço de um bloco que já passou por delete. Depois do delete, faça ${p.nome} = nullptr;.`,
+        );
+      return b;
+    }
     return inteira(p.alvo);
   };
   const aloca = (nome: string, tipo: Casa['tipo']): Casa => {
@@ -121,7 +138,7 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
       throw new Falha('limite', `Limite de ${MAX_VARS} variáveis nesta simulação.`);
     const tam = tipo === 'int' ? 4 : 8;
     if (proximo % tam !== 0) proximo += tam - (proximo % tam);
-    const c: Casa = { nome, tipo, endereco: proximo, valor: null, alvo: null };
+    const c: Casa = { nome, tipo, endereco: proximo, vivo: true, valor: null, alvo: null };
     proximo += tam;
     mem.set(nome, c);
     return c;
@@ -136,7 +153,7 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
       const alvo = alvoDe(ponteiro(m[1] as string));
       return {
         v: alvo.valor as number,
-        texto: `*${m[1]} (o valor de ${alvo.nome}, ${alvo.valor})`,
+        texto: `*${m[1]} (o valor de ${rotulo(alvo)}, ${alvo.valor})`,
       };
     }
     if ((m = new RegExp(`^&\\s*(${ID})$`).exec(t))) {
@@ -171,6 +188,22 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
     t = t.trim();
     if (t === 'nullptr') return 'nullptr';
     let m: RegExpExecArray | null;
+    if ((m = /^new\s+int\s*\((.*)\)$/.exec(t))) {
+      if (blocos >= MAX_HEAP)
+        throw new Falha('limite', `Limite de ${MAX_HEAP} alocações nesta simulação.`);
+      const v = expr(m[1] === '' ? '0' : (m[1] as string));
+      const b: Casa = {
+        nome: `#${++blocos}`,
+        tipo: 'heap',
+        endereco: proximoHeap,
+        vivo: true,
+        valor: v.v,
+        alvo: null,
+      };
+      proximoHeap += 16;
+      mem.set(b.nome, b);
+      return b.nome;
+    }
     if ((m = new RegExp(`^&\\s*(${ID})$`).exec(t))) return inteira(m[1] as string).nome;
     if (new RegExp(`^${ID}$`).test(t)) {
       const q = ponteiro(t);
@@ -180,8 +213,12 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
     }
     throw new Falha('sintaxe', 'Um ponteiro recebe &variável, nullptr ou outro ponteiro.');
   };
-  const descAlvo = (a: string) =>
-    a === 'nullptr' ? 'nullptr (não aponta para nada)' : `${a} (${hex(inteira(a).endereco)})`;
+  const descAlvo = (a: string) => {
+    if (a === 'nullptr') return 'nullptr (não aponta para nada)';
+    const b = mem.get(a);
+    if (b?.tipo === 'heap') return `um bloco novo no heap (${hex(b.endereco)})`;
+    return `${a} (${hex(inteira(a).endereco)})`;
+  };
 
   for (let i = 0; i < linhas.length; i++) {
     const n = i + 1;
@@ -236,13 +273,43 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
       }
       if (/^int\s+[A-Za-z_]\w*$/.test(c))
         throw new Falha('limite', 'Neste laboratório, todo int começa com valor (int x = 0;).');
+      if ((m = new RegExp(`^delete\\s+(${ID})$`).exec(c))) {
+        const p = ponteiro(m[1] as string);
+        if (p.alvo === 'nullptr') {
+          foto(n, `delete ${p.nome} com ${p.nome} == nullptr é seguro e não faz nada.`, p.nome);
+          continue;
+        }
+        if (p.alvo === null || p.alvo === '?')
+          throw new Falha(
+            'segfault',
+            `${p.nome} nunca foi inicializado: delete em lixo é comportamento indefinido.`,
+          );
+        const b = mem.get(p.alvo);
+        if (b?.tipo !== 'heap')
+          throw new Falha(
+            'semantico',
+            `delete só vale para memória criada com new. ${p.alvo} está na pilha e é liberada sozinha.`,
+          );
+        if (!b.vivo)
+          throw new Falha(
+            'segfault',
+            `Liberação dupla (double free): o bloco apontado por ${p.nome} já passou por delete.`,
+          );
+        b.vivo = false;
+        foto(
+          n,
+          `delete devolve o bloco ${hex(b.endereco)} ao sistema. ${p.nome} NÃO muda: continua guardando o endereço antigo (ponteiro pendurado) até receber nullptr.`,
+          b.nome,
+        );
+        continue;
+      }
       if ((m = new RegExp(`^\\*\\s*(${ID})\\s*=\\s*(.+)$`).exec(c))) {
         const alvo = alvoDe(ponteiro(m[1] as string));
         const v = expr(m[2] as string);
         alvo.valor = v.v;
         foto(
           n,
-          `*${m[1]} = ${v.v} segue o endereço guardado em ${m[1]} até ${alvo.nome} e escreve lá: ${alvo.nome} agora vale ${v.v}. (Escrita via ponteiro.)`,
+          `*${m[1]} = ${v.v} segue o endereço guardado em ${m[1]} até ${rotulo(alvo)} e escreve lá: ${rotulo(alvo)} agora vale ${v.v}. (Escrita via ponteiro.)`,
           alvo.nome,
           {
             nome: alvo.nome,
@@ -295,7 +362,18 @@ export function executarPonteiros(fonte: string): ResultadoPtr {
       throw e;
     }
   }
-  return { ok: true, snapshots: snaps };
+  const vazamentos = [...mem.values()]
+    .filter((c) => c.tipo === 'heap' && c.vivo)
+    .map((c) => c.nome);
+  if (vazamentos.length > 0) {
+    passo++;
+    foto(
+      linhas.length,
+      `Fim do programa: ${vazamentos.length} bloco(s) do heap nunca passaram por delete. Isso é um vazamento de memória (memory leak).`,
+      vazamentos[0] ?? null,
+    );
+  }
+  return { ok: true, snapshots: snaps, vazamentos };
 }
 
 export interface PassoPtr {
@@ -313,24 +391,32 @@ export function passosPonteiros(snaps: SnapPtr[]): PassoPtr[] {
       const antes = a?.casas.find((x) => x.nome === c.nome);
       if (!antes)
         m.push(
-          `nova variável ${c.tipo === 'ptr' ? 'ponteiro ' : ''}${c.nome} em ${hex(c.endereco)}`,
+          c.tipo === 'heap'
+            ? `novo bloco no heap em ${hex(c.endereco)}`
+            : `nova variável ${c.tipo === 'ptr' ? 'ponteiro ' : ''}${c.nome} em ${hex(c.endereco)}`,
         );
-      else if (c.tipo === 'int' && c.valor !== antes.valor)
+      else if (c.tipo === 'heap' && c.vivo !== antes.vivo)
+        m.push(`bloco ${hex(c.endereco)} liberado`);
+      else if (c.tipo !== 'ptr' && c.valor !== antes.valor)
         m.push(`${c.nome}: ${antes.valor} → ${c.valor}`);
       else if (c.tipo === 'ptr' && c.alvo !== antes.alvo) m.push(`${c.nome} aponta para ${c.alvo}`);
     }
     if (a && s.saida.length > a.saida.length)
       m.push(`console: ${s.saida.slice(a.saida.length).join(' | ')}`);
     const etiqueta =
-      i === 0
-        ? 'Início'
-        : s.escrita
-          ? s.escrita.via === 'ponteiro'
-            ? 'Via ponteiro'
-            : 'Atribuição'
-          : s.saida.length > (a?.saida.length ?? 0)
-            ? 'Imprimir'
-            : 'Declarar';
+      i > 0 && s.explicacao.startsWith('Fim do programa')
+        ? 'Vazamento'
+        : i === 0
+          ? 'Início'
+          : s.escrita
+            ? s.escrita.via === 'ponteiro'
+              ? 'Via ponteiro'
+              : 'Atribuição'
+            : s.explicacao.startsWith('delete')
+              ? 'Liberar'
+              : s.saida.length > (a?.saida.length ?? 0)
+                ? 'Imprimir'
+                : 'Declarar';
     return {
       titulo: i === 0 ? 'Memória vazia' : (s.explicacao.split(/[.:]/)[0] ?? '').slice(0, 40),
       etiqueta,
@@ -376,5 +462,45 @@ export function verificarPtr(todos: SnapPtr[]): { ok: boolean; feedback: string 
     ok: true,
     feedback:
       'Correto: x mudou para 42 sem nenhuma atribuição direta. O ponteiro guardou o endereço de x e *p escreveu lá.',
+  };
+}
+
+export const CODIGO_INICIAL_HEAP =
+  'int* p = new int(5);\nstd::cout << *p;\ndelete p;\np = nullptr;';
+export const META_HEAP =
+  'Aloque um int no heap com new, use-o (imprima o valor), libere com delete e termine sem vazamento e sem nenhum ponteiro pendurado (aponte para nullptr depois do delete).';
+export const DICAS_HEAP = [
+  'Conceito: tudo que nasce com new precisa de um delete. Depois do delete o ponteiro ainda guarda o endereço antigo, então ele fica "pendurado".',
+  'Direção: int* p = new int(...); use *p; delete p; p = nullptr; — nessa ordem.',
+  'Exemplo: int* p = new int(7); std::cout << *p; delete p; p = nullptr;',
+];
+
+export function verificarHeap(
+  todos: SnapPtr[],
+  vazamentos: string[],
+): { ok: boolean; feedback: string } {
+  const f = todos[todos.length - 1] as SnapPtr;
+  const blocos = f.casas.filter((c) => c.tipo === 'heap');
+  if (blocos.length === 0)
+    return { ok: false, feedback: 'Nenhuma alocação no heap: use int* p = new int(5);.' };
+  if (vazamentos.length > 0)
+    return {
+      ok: false,
+      feedback: `Vazamento: ${vazamentos.length} bloco(s) nunca foram liberados. Cada new precisa do seu delete.`,
+    };
+  if (!todos.some((s) => s.saida.length > 0))
+    return { ok: false, feedback: 'Use o valor alocado antes de liberar (std::cout << *p;).' };
+  const pendurado = f.casas.find(
+    (c) => c.tipo === 'ptr' && c.alvo !== null && blocos.some((b) => b.nome === c.alvo),
+  );
+  if (pendurado)
+    return {
+      ok: false,
+      feedback: `${pendurado.nome} ainda aponta para um bloco liberado (ponteiro pendurado). Depois do delete, atribua nullptr.`,
+    };
+  return {
+    ok: true,
+    feedback:
+      'Correto: new, uso, delete e nullptr — sem vazamento e sem ponteiro pendurado. Em C++ moderno, ponteiros inteligentes (unique_ptr) fazem esse delete por você.',
   };
 }

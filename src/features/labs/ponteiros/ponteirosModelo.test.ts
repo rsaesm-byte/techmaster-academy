@@ -4,6 +4,7 @@ import {
   esperadoPtr,
   executarPonteiros,
   passosPonteiros,
+  verificarHeap,
   verificarPtr,
   type SnapPtr,
 } from './ponteirosModelo';
@@ -83,5 +84,55 @@ describe('ponteiros (simulação)', () => {
     expect(executarPonteiros(s)).toMatchObject({ ok: false, erro: { tipo: 'limite' } });
     const r = executarPonteiros(CODIGO_INICIAL_PTR);
     expect(passosPonteiros(r.snapshots).some((p) => p.mudou.includes('x: 10 → 20'))).toBe(true);
+  });
+});
+
+describe('heap (new/delete)', () => {
+  it('ciclo completo sem vazamento', () => {
+    const r = executarPonteiros('int* p = new int(5);\nstd::cout << *p;\ndelete p;\np = nullptr;');
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.vazamentos).toEqual([]);
+    expect(esperadoPtr(r.snapshots)).toBe('5');
+    expect(ultimo(r).casas.find((c) => c.tipo === 'heap')).toMatchObject({
+      vivo: false,
+      endereco: 0x5000,
+    });
+  });
+  it('detecta vazamento ao fim do programa', () => {
+    const r = executarPonteiros('int* p = new int(1);\np = new int(2);\ndelete p;');
+    expect(r.ok && r.vazamentos).toEqual(['#1']);
+    expect(ultimo(r).explicacao).toContain('vazamento');
+    expect(passosPonteiros(r.snapshots).pop()?.etiqueta).toBe('Vazamento');
+  });
+  it('uso após liberação e delete duplo viram erros', () => {
+    expect(executarPonteiros('int* p = new int(3);\ndelete p;\nstd::cout << *p;')).toMatchObject({
+      ok: false,
+      erro: { tipo: 'segfault', linha: 3 },
+    });
+    expect(
+      executarPonteiros('int* p = new int(3);\nint* q = p;\ndelete p;\ndelete q;'),
+    ).toMatchObject({
+      ok: false,
+      erro: { tipo: 'segfault', linha: 4 },
+    });
+  });
+  it('delete nullptr é seguro; delete de pilha é erro; escrita pelo heap funciona', () => {
+    expect(executarPonteiros('int* p = nullptr;\ndelete p;').ok).toBe(true);
+    expect(executarPonteiros('int x = 1;\nint* p = &x;\ndelete p;')).toMatchObject({
+      ok: false,
+      erro: { tipo: 'semantico' },
+    });
+    const r = executarPonteiros('int* p = new int(1);\n*p = *p + 4;\nstd::cout << *p;\ndelete p;');
+    expect(esperadoPtr(r.snapshots)).toBe('5');
+  });
+  it('desafio do heap', () => {
+    const ok = executarPonteiros('int* p = new int(7);\nstd::cout << *p;\ndelete p;\np = nullptr;');
+    expect(ok.ok && verificarHeap(ok.snapshots, ok.vazamentos).ok).toBe(true);
+    const pend = executarPonteiros('int* p = new int(7);\nstd::cout << *p;\ndelete p;');
+    expect(pend.ok && verificarHeap(pend.snapshots, pend.vazamentos).feedback).toContain(
+      'pendurado',
+    );
+    const vaz = executarPonteiros('int* p = new int(7);\nstd::cout << *p;');
+    expect(vaz.ok && verificarHeap(vaz.snapshots, vaz.vazamentos).feedback).toContain('Vazamento');
   });
 });

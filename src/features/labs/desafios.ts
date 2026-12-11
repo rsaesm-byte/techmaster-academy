@@ -19,4 +19,5 @@ export const NOMES_DESAFIO: Record<string, string> = {
   hash: 'Senhas, hash e sal',
   phishing: 'Phishing',
   ponteiros: 'Ponteiros em C++',
+  heapcpp: 'Memória dinâmica (C++)',
 };

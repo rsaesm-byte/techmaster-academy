@@ -4,14 +4,18 @@ import { FaixaExemplos } from '../passos/FaixaExemplos';
 import { PainelPassos } from '../passos/PainelPassos';
 import { useDesafioLab } from '../useDesafioLab';
 import {
+  CODIGO_INICIAL_HEAP,
   CODIGO_INICIAL_PTR,
+  DICAS_HEAP,
   DICAS_PTR,
+  META_HEAP,
   META_PTR,
   PREVISAO_PTR,
   esperadoPtr,
   executarPonteiros,
   hex,
   passosPonteiros,
+  verificarHeap,
   verificarPtr,
   type ResultadoPtr,
   type SnapPtr,
@@ -34,48 +38,84 @@ function Memoria({ s }: { s: SnapPtr }) {
         Nenhuma variável criada ainda.
       </p>
     );
+  const pilha = s.casas.filter((c) => c.tipo !== 'heap');
+  const heap = s.casas.filter((c) => c.tipo === 'heap');
+  const alvoTexto = (c: SnapPtr['casas'][number]) => {
+    if (c.alvo === 'nullptr') return 'nullptr';
+    if (c.alvo === '?') return '??? (lixo)';
+    const t = s.casas.find((x) => x.nome === c.alvo);
+    if (t?.tipo === 'heap') return `→ ${hex(t.endereco)} (heap${t.vivo ? '' : ', LIBERADO!'})`;
+    return `→ ${hex(t?.endereco ?? 0)} (${c.alvo})`;
+  };
+  const caixa = (c: SnapPtr['casas'][number]) => {
+    const apontadoPor = s.casas
+      .filter((p) => p.tipo === 'ptr' && p.alvo === c.nome)
+      .map((p) => p.nome);
+    const foco = s.foco === c.nome;
+    const alvo = c.tipo === 'ptr' ? s.casas.find((x) => x.nome === c.alvo) : undefined;
+    const invalido =
+      c.tipo === 'ptr' &&
+      (c.alvo === 'nullptr' || c.alvo === '?' || (alvo?.tipo === 'heap' && !alvo.vivo));
+    const liberado = c.tipo === 'heap' && !c.vivo;
+    return (
+      <li
+        key={c.nome}
+        aria-label={`${c.tipo === 'ptr' ? 'Ponteiro' : c.tipo === 'heap' ? 'Bloco do heap' : 'Variável'} ${c.tipo === 'heap' ? hex(c.endereco) : c.nome}`}
+        className={`flex flex-col gap-1 rounded-xl border-2 p-3 ${foco ? 'tm-lab-pulso border-primary bg-primary-soft' : 'border-border bg-surface'} ${invalido || liberado ? 'border-dashed' : ''} ${liberado ? 'opacity-60' : ''}`}
+      >
+        <span className="font-mono text-xs text-muted">{hex(c.endereco)}</span>
+        <span className="font-mono font-bold">
+          {c.tipo === 'ptr' ? 'int*' : c.tipo === 'heap' ? 'new int' : 'int'}{' '}
+          {c.tipo === 'heap' ? '' : c.nome}
+        </span>
+        {c.tipo === 'ptr' ? (
+          <span className={`font-mono text-sm ${invalido ? 'text-danger' : ''}`}>
+            {alvoTexto(c)}
+          </span>
+        ) : (
+          <span className="font-mono text-lg">{liberado ? 'liberado' : c.valor}</span>
+        )}
+        {apontadoPor.length > 0 && (
+          <span className="text-xs text-muted">◀ apontado por {apontadoPor.join(', ')}</span>
+        )}
+      </li>
+    );
+  };
   return (
-    <ul aria-label="Memória" className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-4">
-      {s.casas.map((c) => {
-        const apontadoPor = s.casas
-          .filter((p) => p.tipo === 'ptr' && p.alvo === c.nome)
-          .map((p) => p.nome);
-        const foco = s.foco === c.nome;
-        const invalido = c.tipo === 'ptr' && (c.alvo === 'nullptr' || c.alvo === '?');
-        return (
-          <li
-            key={c.nome}
-            aria-label={`${c.tipo === 'ptr' ? 'Ponteiro' : 'Variável'} ${c.nome}`}
-            className={`flex flex-col gap-1 rounded-xl border-2 p-3 ${foco ? 'tm-lab-pulso border-primary bg-primary-soft' : 'border-border bg-surface'} ${invalido ? 'border-dashed' : ''}`}
+    <div className="flex flex-col gap-3">
+      <div>
+        <p className="m-0 mb-1 text-xs font-bold tracking-wide text-muted uppercase">
+          Pilha (variáveis)
+        </p>
+        <ul
+          aria-label="Memória"
+          className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {pilha.map(caixa)}
+        </ul>
+      </div>
+      {heap.length > 0 && (
+        <div>
+          <p className="m-0 mb-1 text-xs font-bold tracking-wide text-muted uppercase">
+            Heap (new / delete)
+          </p>
+          <ul
+            aria-label="Heap"
+            className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-4"
           >
-            <span className="font-mono text-xs text-muted">{hex(c.endereco)}</span>
-            <span className="font-mono font-bold">
-              {c.tipo === 'ptr' ? 'int*' : 'int'} {c.nome}
-            </span>
-            {c.tipo === 'int' ? (
-              <span className="font-mono text-lg">{c.valor}</span>
-            ) : (
-              <span className={`font-mono text-sm ${invalido ? 'text-danger' : ''}`}>
-                {c.alvo === 'nullptr'
-                  ? 'nullptr'
-                  : c.alvo === '?'
-                    ? '??? (lixo)'
-                    : `→ ${hex(s.casas.find((x) => x.nome === c.alvo)?.endereco ?? 0)} (${c.alvo})`}
-              </span>
-            )}
-            {apontadoPor.length > 0 && (
-              <span className="text-xs text-muted">◀ apontado por {apontadoPor.join(', ')}</span>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+            {heap.map(caixa)}
+          </ul>
+        </div>
+      )}
+    </div>
   );
 }
 
-export function LabPonteiros() {
-  const { concluido, marcar } = useDesafioLab('ponteiros');
-  const [codigo, setCodigo] = useState(CODIGO_INICIAL_PTR);
+export function LabPonteiros({ variante = 'basico' }: { variante?: 'basico' | 'heap' }) {
+  const heap = variante === 'heap';
+  const labId = heap ? 'heapcpp' : 'ponteiros';
+  const { concluido, marcar } = useDesafioLab(labId);
+  const [codigo, setCodigo] = useState(heap ? CODIGO_INICIAL_HEAP : CODIGO_INICIAL_PTR);
   const [previsao, setPrevisao] = useState('');
   const [rodada, setRodada] = useState<ResultadoPtr | null>(null);
   const [nav, despachar] = useReducer(navReducer, { indice: 0, total: 1 });
@@ -120,7 +160,7 @@ export function LabPonteiros() {
       });
       return;
     }
-    const res = verificarPtr(r.snapshots);
+    const res = heap ? verificarHeap(r.snapshots, r.vazamentos) : verificarPtr(r.snapshots);
     setVeredito(res);
     if (res.ok) marcar();
   }
@@ -129,17 +169,30 @@ export function LabPonteiros() {
   const previu = previsao.trim().replace(/\s+/g, ' ');
 
   return (
-    <section aria-label="Ponteiros em C++" className="flex flex-col gap-4">
+    <section
+      aria-label={heap ? 'Memória dinâmica em C++' : 'Ponteiros em C++'}
+      className="flex flex-col gap-4"
+    >
       <p className="m-0 rounded-xl border border-border bg-accent-soft px-3 py-2 text-sm font-semibold">
         Simulação didática — não é um compilador de C++, e os endereços são fictícios. Entende{' '}
         <code>int x = 10;</code>, <code>int* p = &amp;x;</code>, <code>nullptr</code>,{' '}
         <code>*p = 5;</code>, <code>p = &amp;y;</code>, <code>x = ...;</code> e{' '}
-        <code>std::cout &lt;&lt; ...;</code>. Até 8 variáveis.
+        <code>std::cout &lt;&lt; ...;</code>
+        {heap && (
+          <>
+            , <code>new int(5)</code> e <code>delete p;</code>
+          </>
+        )}
+        . Até 8 variáveis e 6 alocações.
       </p>
       <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm text-muted">
         <li>• Ver que um ponteiro é uma variável que guarda um endereço.</li>
         <li>• Ver *p ler e escrever na variável apontada (e dois ponteiros para o mesmo alvo).</li>
-        <li>• Ver o que acontece com nullptr e ponteiro não inicializado.</li>
+        {heap ? (
+          <li>• Ver vazamento, ponteiro pendurado (use-after-free) e liberação dupla.</li>
+        ) : (
+          <li>• Ver o que acontece com nullptr e ponteiro não inicializado.</li>
+        )}
       </ul>
 
       <Memoria s={atual} />
@@ -156,7 +209,7 @@ export function LabPonteiros() {
       />
 
       <FaixaExemplos
-        labId="ponteiros"
+        labId={labId}
         codigoAtual={codigo}
         aoEscolher={editar}
         passos={rodada ? snaps.length : 0}
@@ -246,7 +299,7 @@ export function LabPonteiros() {
         <p className="m-0 font-bold">
           Desafio {concluido && <span className="text-success">✓ concluído</span>}
         </p>
-        <p className="m-0">{META_PTR}</p>
+        <p className="m-0">{heap ? META_HEAP : META_PTR}</p>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
@@ -266,7 +319,7 @@ export function LabPonteiros() {
         </div>
         {dicas > 0 && (
           <ol className="m-0 pl-5">
-            {DICAS_PTR.slice(0, dicas).map((d) => (
+            {(heap ? DICAS_HEAP : DICAS_PTR).slice(0, dicas).map((d) => (
               <li key={d}>{d}</li>
             ))}
           </ol>

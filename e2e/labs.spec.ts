@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/19/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/20/ }),
   ).toBeVisible();
 });
 
@@ -378,6 +378,20 @@ test('laboratório de ponteiros: memória, erro de nullptr e desafio', async ({ 
   await page
     .getByRole('textbox', { name: /Código/ })
     .fill('int x = 1;\nint* p = &x;\n*p = 42;\nstd::cout << x;');
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+});
+
+test('laboratório de memória dinâmica: vazamento, erro e desafio', async ({ page }) => {
+  await abrir(page, '/lab/heap-cpp');
+  await page.getByRole('button', { name: /Esqueceu o delete/ }).click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByRole('list', { name: 'Heap' })).toContainText('0x5000');
+  await expect(page.getByText(/vazamento de memória/).first()).toBeVisible();
+  await page.getByRole('button', { name: /Erro: ponteiro pendurado/ }).click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByRole('alert')).toContainText('Uso após liberação');
+  await page.getByRole('button', { name: /new e delete certinhos/ }).click();
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });

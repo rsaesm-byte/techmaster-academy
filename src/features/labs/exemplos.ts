@@ -268,6 +268,33 @@ export const EXEMPLOS: Record<string, Exemplo[]> = {
       codigo: 'int x = 1;\nint* p = nullptr;\nstd::cout << *p;',
     },
   ],
+  heapcpp: [
+    {
+      nome: 'new e delete certinhos',
+      descricao: 'Aloca, usa, libera e zera o ponteiro.',
+      codigo: 'int* p = new int(5);\nstd::cout << *p;\ndelete p;\np = nullptr;',
+    },
+    {
+      nome: 'Esqueceu o delete',
+      descricao: 'Vazamento de memória: o bloco nunca volta.',
+      codigo: 'int* p = new int(10);\nstd::cout << *p;',
+    },
+    {
+      nome: 'Perdeu o único ponteiro',
+      descricao: 'Reatribuir p deixa o primeiro bloco órfão.',
+      codigo: 'int* p = new int(1);\np = new int(2);\nstd::cout << *p;\ndelete p;',
+    },
+    {
+      nome: 'Erro: ponteiro pendurado',
+      descricao: 'Usar o bloco depois do delete.',
+      codigo: 'int* p = new int(3);\ndelete p;\nstd::cout << *p;',
+    },
+    {
+      nome: 'Erro: delete duplo',
+      descricao: 'Liberar o mesmo bloco duas vezes.',
+      codigo: 'int* p = new int(3);\nint* q = p;\ndelete p;\ndelete q;',
+    },
+  ],
   phishing: [
     { nome: 'Conta bloqueada', descricao: 'Um e-mail "do banco" com urgência.', codigo: 'banco' },
     { nome: 'Extrato mensal', descricao: 'Um aviso comum e legítimo.', codigo: 'extrato' },
