@@ -7,10 +7,15 @@ import { gzipSync } from 'node:zlib';
 const LIMITES = {
   entrada: 190, // index-*.js: tudo que carrega na primeira tela
   pedaco: 60, // qualquer outro pedaço carregado sob demanda
-  total: 380, // soma do JavaScript do app (sem as aulas nem o Three.js); subiu de 260 em 2026-11 e de 280 , 290 , 300 e 320, 340 e 360 em 2026-12 (laboratórios: fluxo, objetos, event loop, HTTP e GC)
+  total: 240, // soma do JavaScript do app SEM aulas, Three.js e laboratórios (o que pesa de verdade: tela inicial, trilha, revisão, progresso…)
+  labs: 520, // soma dos laboratórios; cada um só é baixado quando o aluno o abre, então o total não é o que a pessoa baixa. A proteção real é o teto por arquivo (pedaco) e o da entrada.
   cena3d: 200, // o Three.js (cena3d-*), baixado só quando alguém abre um laboratório 3D
   conteudo: 1300, // (subiu de 700 em 2026-12: cursos de Java, C#, C++, Infraestrutura e explicações extras "Ainda não entendi") soma dos pedaços de aulas (carregados só quando a disciplina é aberta)
 };
+
+// Pedaços que pertencem aos laboratórios (cada laboratório é carregado sob demanda).
+const ELAB =
+  /^(Lab|.+Sim-|Visualizador|LacoGrafico|FaixaExemplos|PainelPassos|derivar|EditorCodigo|useDesafioLab|Cena3D|ExpressaoDemo|Demo|worker|lexer|rodarJs|rede-|usePrefereMenosMovimento|armazenamento)/;
 
 const pasta = 'dist/assets';
 const kb = (b) => Math.round((b / 1024) * 10) / 10;
@@ -23,10 +28,12 @@ const problemas = [];
 let total = 0;
 let conteudo = 0;
 let cena3d = 0;
+let labs = 0;
 for (const { nome, gz } of arquivos) {
   const eCena = nome.startsWith('cena3d-');
   if (nome.startsWith('aulas-')) conteudo += gz;
   else if (eCena) cena3d += gz;
+  else if (ELAB.test(nome)) labs += gz;
   else total += gz;
   const limite = nome.startsWith('index-')
     ? LIMITES.entrada
@@ -36,12 +43,14 @@ for (const { nome, gz } of arquivos) {
   if (kb(gz) > limite) problemas.push(`${nome}: ${kb(gz)} KB (limite ${limite} KB)`);
 }
 if (kb(total) > LIMITES.total) problemas.push(`app: ${kb(total)} KB (limite ${LIMITES.total} KB)`);
+if (kb(labs) > LIMITES.labs)
+  problemas.push(`laboratórios: ${kb(labs)} KB (limite ${LIMITES.labs} KB)`);
 
 console.log('Maiores arquivos JS (gzip):');
 for (const a of arquivos.slice(0, 6))
   console.log(`  ${kb(a.gz).toString().padStart(6)} KB  ${a.nome}`);
 console.log(
-  `  3D: ${kb(cena3d)} KB; app: ${kb(total)} KB; aulas: ${kb(conteudo)} KB; ${arquivos.length} arquivos`,
+  `  3D: ${kb(cena3d)} KB; app: ${kb(total)} KB; labs: ${kb(labs)} KB; aulas: ${kb(conteudo)} KB; ${arquivos.length} arquivos`,
 );
 if (kb(conteudo) > LIMITES.conteudo)
   problemas.push(`aulas: ${kb(conteudo)} KB (limite ${LIMITES.conteudo} KB)`);

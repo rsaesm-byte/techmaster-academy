@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Orçamento de tamanho separado por laboratórios
+
+- O teste de tamanho agora tem uma linha própria para os laboratórios (cada um só é baixado quando aberto). O "total do app" passou a medir só o que pesa de verdade na abertura (211 KB, limite 240), e os laboratórios têm limite 520 (hoje 160). Os tetos da primeira tela (190 KB) e por arquivo (60 KB) não mudaram. Assim, novos laboratórios não obrigam mais a subir o teto.
+
 ## Laboratório de sub-redes (CIDR)
 
 - Novo laboratório **Sub-redes (CIDR)** (`#/lab/sub-redes`): divida uma rede emprestando bits, veja os 32 bits coloridos (rede, emprestados, equipamentos), a tabela de sub-redes com faixa de equipamentos e broadcast, 5 exemplos (incluindo um erro) e um desafio de 4 sub-redes com 50 equipamentos cada.
