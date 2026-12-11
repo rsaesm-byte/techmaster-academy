@@ -23,6 +23,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/injecao-sql': 'injecao',
   '/lab/hash-senhas': 'hash',
   '/lab/sub-redes': 'subredes',
+  '/lab/active-directory': 'ad',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
@@ -114,6 +115,11 @@ const LABS = [
     nome: 'Injeção de SQL (defesa)',
     descricao:
       'Veja a consulta concatenada ser enganada e a parametrizada resistir, com dados fictícios.',
+  },
+  {
+    para: '/lab/active-directory',
+    nome: 'Active Directory: OUs e políticas',
+    descricao: 'Mova máquinas entre OUs e veja as políticas (GPOs) herdadas mudarem.',
   },
   {
     para: '/lab/sub-redes',

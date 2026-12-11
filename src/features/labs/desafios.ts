@@ -18,6 +18,7 @@ export const NOMES_DESAFIO: Record<string, string> = {
   injecao: 'Injeção de SQL',
   hash: 'Senhas, hash e sal',
   subredes: 'Sub-redes (CIDR)',
+  ad: 'Active Directory: OUs e políticas',
   phishing: 'Phishing',
   ponteiros: 'Ponteiros em C++',
   heapcpp: 'Memória dinâmica (C++)',

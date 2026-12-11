@@ -336,6 +336,33 @@ export const EXEMPLOS: Record<string, Exemplo[]> = {
     { nome: 'Extrato mensal', descricao: 'Um aviso comum e legítimo.', codigo: 'extrato' },
     { nome: 'Folha de pagamento', descricao: 'Um "RH" com anexo.', codigo: 'rh' },
   ],
+  ad: [
+    {
+      nome: 'Liberar máquina bloqueada',
+      descricao: 'O processo completo: Bloqueio → Realocação → SP.',
+      codigo: 'mover PC-0231 Realocacao\nunidade mover PC-0231 SP\ngpo PC-0231',
+    },
+    {
+      nome: 'Ver políticas herdadas',
+      descricao: 'Compare o que SP e RJ recebem da OU de cima.',
+      codigo: 'gpo PC-0105\ngpo PC-0310',
+    },
+    {
+      nome: 'Bloquear uma máquina',
+      descricao: 'Ao entrar na OU Bloqueio, a máquina ganha "Bloquear logon".',
+      codigo: 'mover PC-0105 Bloqueio\ngpo PC-0105',
+    },
+    {
+      nome: 'Erro: pular a Realocação',
+      descricao: 'O Suporte não leva da Bloqueio direto para a unidade.',
+      codigo: 'mover PC-0231 SP',
+    },
+    {
+      nome: 'Erro: papel errado',
+      descricao: 'Da Realocação para a unidade quem move é o TI da unidade.',
+      codigo: 'mover PC-0231 Realocacao\nmover PC-0231 SP',
+    },
+  ],
   subredes: [
     {
       nome: 'Dividir em 4 (/26)',

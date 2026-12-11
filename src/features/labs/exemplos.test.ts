@@ -7,6 +7,7 @@ import {
 } from './ponteiros/ponteirosModelo';
 import { EMAILS } from './phishing/phishingModelo';
 import { analisarVazamento } from './hash/hashModelo';
+import { CODIGO_INICIAL_AD, executarAd } from './ad/adModelo';
 import { dividir } from './subredes/subredesModelo';
 import { tentarLogin } from './injecao/injecaoModelo';
 import { executarGit } from './git/gitModelo';
@@ -59,6 +60,10 @@ describe('exemplos dos laboratórios', () => {
           } else if (id === 'phishing') {
             expect(EMAILS.some((e) => e.id === ex.codigo)).toBe(true);
             r = { ok: true };
+          } else if (id === 'ad') {
+            r = executarAd(ex.codigo);
+            expect(r.ok).toBe(!ex.nome.startsWith('Erro:'));
+            r = { ok: true };
           } else if (id === 'subredes') {
             const [rd = '', p = ''] = ex.codigo.split('\n');
             expect(dividir(rd, Number(p)).ok).toBe(!ex.nome.startsWith('Erro:'));
@@ -103,4 +108,8 @@ it('o primeiro exemplo de heap é o código inicial', () => {
 
 it('o primeiro exemplo de RAII é o código inicial', () => {
   expect(EXEMPLOS.raii![0]!.codigo).toBe(CODIGO_INICIAL_RAII);
+});
+
+it('o primeiro exemplo do AD é o código inicial', () => {
+  expect(EXEMPLOS.ad![0]!.codigo).toBe(CODIGO_INICIAL_AD);
 });

@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/22/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/23/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -433,4 +433,15 @@ test('laboratório de sub-redes: dividir, ver a tabela e vencer o desafio', asyn
   await page.getByRole('button', { name: /Erro: prefixo menor/ }).click();
   await page.getByRole('button', { name: 'Executar tudo' }).click();
   await expect(page.getByRole('alert')).toContainText('MAIOR');
+});
+
+test('laboratório de Active Directory: processo, erro de papel e desafio', async ({ page }) => {
+  await abrir(page, '/lab/active-directory');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByRole('list', { name: 'Máquinas em SP' })).toContainText('PC-0231');
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+  await page.getByRole('button', { name: /Erro: papel errado/ }).click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByRole('alert')).toContainText('TI da unidade');
 });

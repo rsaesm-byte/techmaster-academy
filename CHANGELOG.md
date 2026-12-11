@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de Active Directory (OUs e políticas)
+
+- Novo laboratório **Active Directory: OUs e políticas** (`#/lab/active-directory`): árvore de OUs fictícia com políticas (GPOs) herdadas de cima para baixo, comandos `mover`, `unidade mover`, `gpo` e `listar`, e o processo real de liberar uma máquina bloqueada (Bloqueio → Realocação → OU da unidade), cada passo por um papel diferente. 5 exemplos (dois de erro) e desafio.
+
 ## Orçamento de tamanho separado por laboratórios
 
 - O teste de tamanho agora tem uma linha própria para os laboratórios (cada um só é baixado quando aberto). O "total do app" passou a medir só o que pesa de verdade na abertura (221 KB, limite 240), e os laboratórios têm limite 520 (hoje 150). Os tetos da primeira tela (190 KB) e por arquivo (60 KB) não mudaram. Assim, novos laboratórios não obrigam mais a subir o teto.
