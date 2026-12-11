@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratórios 3D: motor e primeiro laboratório
+
+- Novo motor de laboratórios (interpretador didático de Java, passo a passo, histórico, desafios validados por estado) e o laboratório "Variáveis e memória" com cena 3D (Three.js, carregado só quando abre) e alternativa 2D.
+- Antes de executar, o aluno prevê o resultado; depois vê a comparação. Dicas em 3 níveis. Aviso fixo: simulação didática, não é uma JVM.
+- Aula de Java "Variáveis e contas" agora usa o laboratório; também em Laboratórios.
+
 ## Botão "Ainda não entendi" nas aulas
 
 - Cada etapa de explicação e de exemplo ganhou um botão que abre uma explicação extra: contexto (por que importa e onde aparece), como funciona por dentro, passo a passo, e casos práticos resolvidos.

@@ -2,6 +2,11 @@ import { Link } from 'react-router';
 
 const LABS = [
   {
+    para: '/lab/memoria',
+    nome: 'Variáveis e memória (3D)',
+    descricao: 'Veja variáveis Java virarem compartimentos de memória, passo a passo, em 3D ou 2D.',
+  },
+  {
     para: '/lab/algoritmos',
     nome: 'Visualizador de Algoritmos',
     descricao: 'Execute Portugol linha por linha e veja a memória mudar.',

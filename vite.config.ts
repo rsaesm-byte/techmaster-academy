@@ -89,6 +89,7 @@ export default defineConfig(({ command }) => ({
       output: {
         codeSplitting: {
           groups: [
+            { name: 'cena3d-three', test: /node_modules[\\/]three[\\/]/ },
             { name: 'aulas-logica', test: /[\\/]content[\\/]logica[\\/]/ },
             { name: 'aulas-fundamentos-a', test: /[\\/]content[\\/]fundamentos[\\/][ab]\d\d-/ },
             { name: 'aulas-fundamentos-b', test: /[\\/]content[\\/]fundamentos[\\/][cd]\d\d-/ },

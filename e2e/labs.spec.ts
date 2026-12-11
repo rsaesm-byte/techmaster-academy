@@ -83,3 +83,23 @@ test('laboratório de dados: RAID e cifra de César', async ({ page }) => {
   await expect(page.getByText(/^chave 25:/)).toBeVisible();
   expectSemErros();
 });
+
+test('laboratório 3D de variáveis: passo a passo, desafio e alternativa 2D', async ({ page }) => {
+  await abrir(page, '/lab/memoria');
+  await expect(page.getByText('não é uma JVM').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByLabel('Console')).toContainText('26');
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/mostrou 26/)).toBeVisible();
+  const editor = page.getByRole('textbox', { name: /Código/ });
+  await editor.fill(
+    'int idade = 30;\nint proximaIdade = idade + 1;\nSystem.out.println(proximaIdade);',
+  );
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+  // a alternativa 2D mostra os mesmos compartimentos
+  const alternar = page.getByRole('button', { name: /Ver em (2D|3D)/ });
+  if ((await alternar.textContent())?.includes('2D')) await alternar.click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByText('proximaIdade').first()).toBeVisible();
+});

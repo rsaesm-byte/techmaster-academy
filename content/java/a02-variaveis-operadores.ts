@@ -38,13 +38,10 @@ export const jv02 = montar({
     limites: 'Calculadoras decimais mostram tudo; em Java o tipo decide o resultado.',
   },
   demo: {
-    titulo: 'Divisão inteira',
-    instrucoes: 'Compare, em JS, o que Java faz com int: divisão truncada e resto.',
-    simulacao: {
-      tipo: 'js',
-      codigo:
-        '// Java: int q = 7 / 2; int r = 7 % 2;\nconst q = Math.trunc(7 / 2), r = 7 % 2;\nconsole.log(q, r);\n// Java: double d = 7 / 2.0;\nconsole.log(7 / 2);',
-    },
+    titulo: 'Variáveis e memória, passo a passo',
+    instrucoes:
+      'Veja cada variável virar um compartimento com nome e valor. Antes de executar, **preveja** o que vai aparecer no console. Depois experimente trocar o código: `int q = 7 / 2;` mostra a divisão inteira (3) e `int r = 7 % 2;` mostra o resto (1). Por fim, resolva o desafio.',
+    simulacao: { tipo: 'lab-java', labId: 'variaveis' },
   },
   tecnica: {
     titulo: 'Cuidados',
