@@ -307,6 +307,18 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/15/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/16/ }),
   ).toBeVisible();
+});
+
+test('laboratório de injeção de SQL: ataque, defesa e desafio', async ({ page }) => {
+  await abrir(page, '/lab/injecao-sql');
+  await page.getByRole('button', { name: /Truque do/ }).click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByText(/Isso NÃO deveria acontecer/)).toBeVisible();
+  await page.getByLabel('Parametrizada (segura)').check();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByText('Acesso negado.')).toBeVisible();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
 });

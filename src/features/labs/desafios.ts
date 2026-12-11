@@ -15,4 +15,5 @@ export const NOMES_DESAFIO: Record<string, string> = {
   http: 'HTTP',
   estruturas: 'Pilhas e filas',
   git: 'Git',
+  injecao: 'Injeção de SQL',
 };

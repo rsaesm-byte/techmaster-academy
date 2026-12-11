@@ -20,6 +20,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/http': 'http',
   '/lab/pilhas-filas': 'estruturas',
   '/lab/git': 'git',
+  '/lab/injecao-sql': 'injecao',
 };
 
 const LABS = [
@@ -101,6 +102,12 @@ const LABS = [
     nome: 'Git: commits e ramos',
     descricao:
       'Do staging ao merge: veja o grafo de commits, os ramos e a diferença entre fast-forward e merge.',
+  },
+  {
+    para: '/lab/injecao-sql',
+    nome: 'Injeção de SQL (defesa)',
+    descricao:
+      'Veja a consulta concatenada ser enganada e a parametrizada resistir, com dados fictícios.',
   },
   {
     para: '/lab/box-model',

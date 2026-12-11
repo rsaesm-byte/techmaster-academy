@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de injeção de SQL (defesa)
+
+- Novo laboratório **Injeção de SQL: ataque e defesa** (`#/lab/injecao-sql`): consulta concatenada contra parametrizada, com dados fictícios, mini-interpretador de WHERE, painel de passos, exemplos, previsão e desafio (entra como admin só na versão vulnerável; a parametrizada barra a mesma entrada). Cobre a aula de cibersegurança.
+
 ## Laboratórios no "Meu progresso"
 
 - Nova seção com os 15 desafios de laboratório (✓ nos concluídos) e atalho para a lista. Orçamento do JavaScript do app subiu para 360 KB.

@@ -246,6 +246,28 @@ export const EXEMPLOS: Record<string, Exemplo[]> = {
       codigo: 'GET /produtos HTTP/1.1',
     },
   ],
+  injecao: [
+    {
+      nome: 'Login normal',
+      descricao: 'Usuário e senha certos: nada de estranho.',
+      codigo: 'ana\nana123',
+    },
+    {
+      nome: "Truque do ' OR '1'='1",
+      descricao: 'A condição vira sempre verdadeira.',
+      codigo: "ana\nx' OR '1'='1",
+    },
+    {
+      nome: 'Comentário que corta a senha',
+      descricao: 'O -- faz o banco ignorar o resto.',
+      codigo: "admin'--\nqualquer",
+    },
+    {
+      nome: 'Aspas soltas',
+      descricao: 'Quebra a sintaxe e denuncia a falha.',
+      codigo: "ana'\nx",
+    },
+  ],
   git: [
     {
       nome: 'Merge fast-forward',
