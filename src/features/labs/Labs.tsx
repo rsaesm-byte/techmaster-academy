@@ -1,4 +1,26 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { useRepositorioOpcional } from '@/persistence/RepositorioProvider';
+import { labsConcluidos } from './useDesafioLab';
+
+/** Rota → id do laboratório com desafio salvo. */
+const ID_DESAFIO: Record<string, string> = {
+  '/lab/memoria': 'variaveis',
+  '/lab/condicionais': 'condicionais',
+  '/lab/repeticoes': 'repeticoes',
+  '/lab/heranca': 'heranca',
+  '/lab/interfaces': 'interfaces',
+  '/lab/gc': 'gc',
+  '/lab/excecoes': 'excecoes',
+  '/lab/metodos': 'metodos',
+  '/lab/recursao': 'recursao',
+  '/lab/arrays': 'arrays',
+  '/lab/objetos': 'objetos',
+  '/lab/event-loop': 'eventloop',
+  '/lab/http': 'http',
+  '/lab/pilhas-filas': 'estruturas',
+  '/lab/git': 'git',
+};
 
 const LABS = [
   {
@@ -154,6 +176,18 @@ const LABS = [
 ];
 
 export default function Labs() {
+  const repo = useRepositorioOpcional();
+  const [feitos, setFeitos] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (!repo) return;
+    let ativo = true;
+    void labsConcluidos(repo, Object.values(ID_DESAFIO)).then((s) => {
+      if (ativo) setFeitos(s);
+    });
+    return () => {
+      ativo = false;
+    };
+  }, [repo]);
   return (
     <div className="flex flex-col gap-6">
       <h1 className="m-0 text-3xl font-bold tracking-tight">Laboratórios</h1>
@@ -168,7 +202,17 @@ export default function Labs() {
               to={l.para}
               className="flex h-full flex-col gap-2 rounded-2xl border border-border bg-surface p-5 no-underline hover:border-primary"
             >
-              <span className="text-lg font-semibold text-text">{l.nome}</span>
+              <span className="text-lg font-semibold text-text">
+                {l.nome}
+                {feitos.has(ID_DESAFIO[l.para] ?? '') && (
+                  <span
+                    className="ml-2 text-sm font-bold text-success"
+                    aria-label="desafio concluído"
+                  >
+                    ✓ desafio
+                  </span>
+                )}
+              </span>
               <span className="text-muted">{l.descricao}</span>
             </Link>
           </li>

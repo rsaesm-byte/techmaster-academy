@@ -288,3 +288,14 @@ test('laboratório de Git: grafo, merge e desafio', async ({ page }) => {
   await page.getByRole('button', { name: 'Executar tudo' }).click();
   await expect(page.getByRole('img', { name: /Histórico: 4 commits/ })).toBeVisible();
 });
+
+test('desafio concluído fica salvo e aparece na lista de laboratórios', async ({ page }) => {
+  await abrir(page, '/lab/git');
+  await page.getByRole('button', { name: /Merge com divergência/ }).click();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+  await abrir(page, '/labs');
+  await expect(page.getByLabel('desafio concluído')).toHaveCount(1);
+});

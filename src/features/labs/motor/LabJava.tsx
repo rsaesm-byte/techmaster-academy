@@ -5,6 +5,7 @@ import { FaixaExemplos } from '../passos/FaixaExemplos';
 import { PainelPassos } from '../passos/PainelPassos';
 import { TelaCheia } from '../passos/TelaCheia';
 import { Cena2D } from './Cena2D';
+import { useDesafioLab } from '../useDesafioLab';
 import { navReducer } from './estado';
 import { executar as executarFluxo } from './javaModelo';
 import { LAB_HERANCA } from './labHeranca';
@@ -64,7 +65,7 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
   const [nav, despachar] = useReducer(navReducer, { indice: 0, total: 1 });
   const [dicas, setDicas] = useState(0);
   const [veredito, setVeredito] = useState<{ ok: boolean; feedback: string } | null>(null);
-  const [concluido, setConcluido] = useState(false);
+  const { concluido, marcar: setConcluidoLab } = useDesafioLab(lab.id);
   const [modo2D, setModo2D] = useState(() => !temWebGL());
   const [aviso3D, setAviso3D] = useState<string | null>(() =>
     temWebGL() ? null : 'WebGL indisponível neste navegador: usando a visualização 2D.',
@@ -123,7 +124,7 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
     });
     setVeredito(res);
     // Conclusão idempotente: só marca uma vez.
-    if (res.ok) setConcluido(true);
+    if (res.ok) setConcluidoLab();
   }
 
   const esperado = rodada?.ok ? lab.previsao.esperado(rodada.snapshots) : null;

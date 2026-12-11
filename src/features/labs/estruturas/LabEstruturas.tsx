@@ -1,4 +1,5 @@
 import { useMemo, useReducer, useState } from 'react';
+import { useDesafioLab } from '../useDesafioLab';
 import { navReducer } from '../motor/estado';
 import { passosEstruturas } from '../passos/derivar';
 import { FaixaExemplos } from '../passos/FaixaExemplos';
@@ -103,7 +104,7 @@ export function LabEstruturas() {
   const [nav, despachar] = useReducer(navReducer, { indice: 0, total: 1 });
   const [dicas, setDicas] = useState(0);
   const [veredito, setVeredito] = useState<{ ok: boolean; feedback: string } | null>(null);
-  const [concluido, setConcluido] = useState(false);
+  const { concluido, marcar: setConcluidoLab } = useDesafioLab('estruturas');
 
   const snaps = useMemo(() => (rodada?.snapshots.length ? rodada.snapshots : [VAZIO]), [rodada]);
   const atual = snaps[Math.min(nav.indice, snaps.length - 1)] as SnapEstr;
@@ -145,7 +146,7 @@ export function LabEstruturas() {
     }
     const res = verificarEst(r.snapshots);
     setVeredito(res);
-    if (res.ok) setConcluido(true);
+    if (res.ok) setConcluidoLab();
   }
 
   const esperado = rodada?.ok ? esperadoEst(rodada.snapshots) : null;

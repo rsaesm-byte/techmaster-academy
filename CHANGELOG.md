@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Desafios dos laboratórios ficam salvos
+
+- Ao vencer o desafio de um laboratório, a conclusão é gravada no progresso (entra no backup e na sincronização) e volta a aparecer ao reabrir. A lista de laboratórios mostra "✓ desafio" nos concluídos.
+
 ## Laboratório de Git
 
 - Novo laboratório **Git: commits e ramos** (`#/lab/git`): pasta → staging → commit, ramos, switch, merge (fast-forward e commit de merge), status e log, com grafo SVG do histórico, painel de passos, exemplos e desafio. Simulação didática, sem conflitos.

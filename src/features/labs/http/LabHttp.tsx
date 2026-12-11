@@ -1,4 +1,5 @@
 import { useMemo, useReducer, useState } from 'react';
+import { useDesafioLab } from '../useDesafioLab';
 import { navReducer } from '../motor/estado';
 import { passosHttp } from '../passos/derivar';
 import { FaixaExemplos } from '../passos/FaixaExemplos';
@@ -42,7 +43,7 @@ export function LabHttp() {
   const [nav, despachar] = useReducer(navReducer, { indice: 0, total: 1 });
   const [dicas, setDicas] = useState(0);
   const [veredito, setVeredito] = useState<{ ok: boolean; feedback: string } | null>(null);
-  const [concluido, setConcluido] = useState(false);
+  const { concluido, marcar: setConcluidoLab } = useDesafioLab('http');
 
   const snaps: SnapHttp[] = useMemo(() => rodada?.resultado.snapshots ?? [], [rodada]);
   const atual: SnapHttp | null = snaps.length
@@ -99,7 +100,7 @@ export function LabHttp() {
     }
     const res = verificarHttp(r.resultado.snapshots, r.antes, r.resultado.servidorDepois);
     setVeredito(res);
-    if (res.ok) setConcluido(true);
+    if (res.ok) setConcluidoLab();
   }
 
   const esperado = rodada?.resultado.ok ? esperadoHttp(rodada.resultado.snapshots) : null;

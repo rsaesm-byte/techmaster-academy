@@ -20,3 +20,9 @@ export function useRepositorio(): ProgressRepository {
   if (!repo) throw new Error('useRepositorio precisa estar dentro de <RepositorioProvider>');
   return repo;
 }
+
+/** Como useRepositorio, mas devolve null fora do provider (telas que funcionam sem salvar). */
+// eslint-disable-next-line react-refresh/only-export-components
+export function useRepositorioOpcional(): ProgressRepository | null {
+  return use(RepositorioContext);
+}

@@ -1,4 +1,5 @@
 import { useMemo, useReducer, useState } from 'react';
+import { useDesafioLab } from '../useDesafioLab';
 import { navReducer } from '../motor/estado';
 import { passosLoop } from '../passos/derivar';
 import { FaixaExemplos } from '../passos/FaixaExemplos';
@@ -71,7 +72,7 @@ export function LabEventLoop() {
   const [nav, despachar] = useReducer(navReducer, { indice: 0, total: 1 });
   const [dicas, setDicas] = useState(0);
   const [veredito, setVeredito] = useState<{ ok: boolean; feedback: string } | null>(null);
-  const [concluido, setConcluido] = useState(false);
+  const { concluido, marcar: setConcluidoLab } = useDesafioLab('eventloop');
 
   const snaps = useMemo(() => (rodada?.snapshots.length ? rodada.snapshots : [VAZIO]), [rodada]);
   const atual = snaps[Math.min(nav.indice, snaps.length - 1)] as SnapLoop;
@@ -113,7 +114,7 @@ export function LabEventLoop() {
     }
     const res = verificarLoop(r.snapshots);
     setVeredito(res);
-    if (res.ok) setConcluido(true);
+    if (res.ok) setConcluidoLab();
   }
 
   const esperado = rodada?.ok ? esperadoLoop(rodada.snapshots) : null;
