@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório: HTTP
+
+- Novo simulador didático (`/lab/http`): escreva uma requisição (método, caminho, cabeçalhos e corpo), acompanhe cliente → rede → servidor → resposta e veja a resposta completa.
+- API fictícia de produtos em memória: GET lista e por id, POST com validação (415, 400, 422), DELETE com token (401, 404, 204), 405 com `Allow` e 400 sem `Host`. O estado do servidor persiste entre envios; há botão para reiniciar.
+- Exemplos prontos, previsão do código de status e erros de escrita explicados.
+- Desafio validado pelo estado do servidor: um POST válido que devolve 201 e cria o produto. A aula de DNS e HTTP usa o laboratório.
+
 ## Laboratório: event loop do JavaScript
 
 - Novo simulador didático (`/lab/event-loop`): pilha de chamadas, Web APIs (timers), fila de microtarefas e fila de tarefas, com relógio virtual e console.

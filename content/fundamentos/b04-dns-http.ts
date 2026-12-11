@@ -41,10 +41,10 @@ export const f09 = montar({
       'Na vida real, uma ligação ocupa a linha. Na web, cada pedido é independente, e o navegador faz dezenas deles por página. Além disso, o DNS guarda respostas em cache para não consultar toda vez.',
   },
   demo: {
-    titulo: 'Acompanhe a abertura de um site',
+    titulo: 'Converse com um servidor HTTP',
     instrucoes:
-      'Avance passo a passo e observe quem fala com quem: navegador, servidor DNS ou servidor do site. Troque o site e veja o IP mudar. Repare no que cada mensagem pede e devolve.',
-    simulacao: { tipo: 'web' },
+      'Preveja o código de status, envie a requisição passo a passo e veja o servidor decidir. Troque o método, o caminho ou os cabeçalhos e compare os resultados (200, 201, 400, 401, 404...).',
+    simulacao: { tipo: 'lab-js', labId: 'http' },
   },
   tecnica: {
     titulo: 'Códigos de status e URLs',

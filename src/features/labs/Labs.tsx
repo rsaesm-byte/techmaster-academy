@@ -60,6 +60,11 @@ const LABS = [
     descricao: 'Pilha, Web APIs, microtarefas e tarefas: veja por que a promessa vence o timer.',
   },
   {
+    para: '/lab/http',
+    nome: 'HTTP: pedido e resposta',
+    descricao: 'Monte uma requisição, veja o servidor decidir e entenda os códigos 2xx e 4xx.',
+  },
+  {
     para: '/lab/box-model',
     nome: 'Box model (CSS)',
     descricao: 'Conteúdo, padding, borda e margem: mexa nas camadas e calcule a largura total.',

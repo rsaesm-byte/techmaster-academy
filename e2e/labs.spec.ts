@@ -213,3 +213,13 @@ test('laboratório de event loop: ordem e desafio', async ({ page }) => {
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto/)).toBeVisible();
 });
+
+test('laboratório de HTTP: status e desafio do POST', async ({ page }) => {
+  await abrir(page, '/lab/http');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByLabel('Resposta')).toContainText('404 Not Found');
+  await page.getByRole('button', { name: 'POST criar' }).click();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto/)).toBeVisible();
+  await expect(page.getByLabel('Produtos no servidor')).toContainText('Lápis');
+});

@@ -68,6 +68,7 @@ const LabCss = lazy(() =>
   import('@/features/labs/css/LabCss').then((m) => ({ default: m.LabCss })),
 );
 const LabEventLoop = lazy(() => import('@/features/labs/eventloop/LabEventLoop'));
+const LabHttp = lazy(() => import('@/features/labs/http/LabHttp'));
 const LabJava = lazy(() => import('@/features/labs/motor/LabJava'));
 const LacoGrafico = lazy(() =>
   import('@/features/labs/laco/LacoGrafico').then((m) => ({ default: m.LacoGrafico })),
@@ -99,7 +100,7 @@ export function Demo({ simulacao }: { simulacao: Simulacao }) {
           case 'lab-css':
             return <LabCss labId={simulacao.labId} />;
           case 'lab-js':
-            return <LabEventLoop />;
+            return simulacao.labId === 'http' ? <LabHttp /> : <LabEventLoop />;
           case 'lab-java':
             return <LabJava labId={simulacao.labId} />;
           case 'laco-grafico':
