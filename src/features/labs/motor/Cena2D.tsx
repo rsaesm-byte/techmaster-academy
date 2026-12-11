@@ -1,7 +1,13 @@
-import type { Snapshot } from './tipos';
+import type { LabDefinicao, Snapshot } from './tipos';
 
 /** Visualização 2D da memória: a alternativa funcional ao 3D (WebGL indisponível ou preferência). */
-export function Cena2D({ snap }: { snap: Snapshot }) {
+export function Cena2D({
+  snap,
+  cena = 'memoria',
+}: {
+  snap: Snapshot;
+  cena?: LabDefinicao['cena'];
+}) {
   return (
     <div className="flex min-h-48 flex-col gap-3 rounded-2xl border border-border bg-bg p-4">
       <p className="m-0 text-sm text-muted">Memória (modelo conceitual, não são endereços reais)</p>
@@ -26,6 +32,113 @@ export function Cena2D({ snap }: { snap: Snapshot }) {
             </li>
           ))}
         </ul>
+      )}
+      {cena === 'objetos' && (
+        <div className="grid gap-3 sm:grid-cols-2" aria-live="polite">
+          <section aria-label="Pilha (referências)" className="flex flex-col gap-2">
+            <h3 className="m-0 text-sm font-semibold text-muted">Pilha: variáveis e referências</h3>
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              {(snap.refs ?? []).map((r) => (
+                <li
+                  key={r.nome}
+                  className={`rounded-xl border-2 p-2 font-mono text-sm ${r.alteradaAgora ? 'border-accent bg-accent-soft' : 'border-border bg-surface'}`}
+                >
+                  {r.classe} {r.nome} → {r.alvo === null ? 'null' : `objeto #${r.alvo}`}
+                </li>
+              ))}
+              {snap.variaveis.map((v) => (
+                <li
+                  key={v.nome}
+                  className={`rounded-xl border-2 p-2 font-mono text-sm ${v.alteradaAgora ? 'border-accent bg-accent-soft' : 'border-border bg-surface'}`}
+                >
+                  int {v.nome} = {v.valor}
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section aria-label="Heap (objetos)" className="flex flex-col gap-2">
+            <h3 className="m-0 text-sm font-semibold text-muted">Heap: objetos</h3>
+            {(snap.heap ?? []).length === 0 && (
+              <p className="m-0 text-muted">Nenhum objeto ainda.</p>
+            )}
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              {(snap.heap ?? []).map((o) => (
+                <li
+                  key={o.id}
+                  className={`rounded-xl border-2 p-2 font-mono text-sm ${o.criadoAgora ? 'border-accent bg-accent-soft' : 'border-border bg-surface'}`}
+                >
+                  <strong>
+                    #{o.id} {o.classe}
+                  </strong>
+                  <ul className="m-0 list-none p-0">
+                    {o.campos.map((c) => (
+                      <li key={c.nome} className={c.alteradoAgora ? 'font-bold text-accent' : ''}>
+                        {c.nome}:{' '}
+                        {c.valor === null
+                          ? 'null'
+                          : typeof c.valor === 'string'
+                            ? `"${c.valor}"`
+                            : String(c.valor)}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      )}
+      {cena === 'condicional' && snap.decisao && (
+        <div className="flex flex-col gap-2" aria-live="polite">
+          <p
+            className={`m-0 rounded-xl border-2 p-3 font-mono ${
+              snap.decisao.resultado === null
+                ? 'border-border'
+                : snap.decisao.resultado
+                  ? 'border-success bg-accent-soft'
+                  : 'border-danger bg-primary-soft'
+            }`}
+          >
+            Condição: {snap.decisao.condicao}
+            {snap.decisao.resultado !== null && (
+              <strong> → {snap.decisao.resultado ? 'verdadeiro' : 'falso'}</strong>
+            )}
+          </p>
+          <ul className="m-0 flex list-none gap-3 p-0">
+            {snap.decisao.rotulos.map((r, i) => (
+              <li
+                key={r}
+                className={`flex-1 rounded-xl border-2 p-3 text-center font-mono text-sm ${
+                  snap.decisao?.escolhido === i
+                    ? 'border-success bg-accent-soft font-bold'
+                    : 'border-border bg-surface text-muted'
+                }`}
+              >
+                {r}
+                <br />
+                {snap.decisao?.escolhido === i ? '✔ executou' : 'não executou'}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {cena === 'esteira' && (
+        <div className="flex flex-col gap-2" aria-live="polite">
+          <p className="m-0 font-mono text-sm">
+            {snap.laco ? `Laço: ${snap.laco.condicao}` : 'O laço ainda não começou.'} · voltas:{' '}
+            <strong>{snap.iteracoes}</strong>
+          </p>
+          <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="Caixas movidas">
+            {Array.from({ length: Math.min(snap.iteracoes, 12) }, (_, k) => (
+              <li
+                key={k}
+                className="rounded-lg border-2 border-accent bg-accent-soft px-3 py-2 font-mono"
+              >
+                📦 {k}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );

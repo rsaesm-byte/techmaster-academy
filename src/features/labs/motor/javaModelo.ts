@@ -1,12 +1,22 @@
 /**
  * Modelo didático de um subconjunto minúsculo de Java — NÃO é uma JVM.
- * Suporta, uma instrução por linha: `int x = expr;`, `x = expr;` e
- * `System.out.println(expr);`, com + - * / % e parênteses, em int de 32 bits.
+ * Suporta (uma instrução por linha, blocos com chaves): `int x = expr;`, `x = expr;`,
+ * `x += expr;`, `x++;`, `System.out.println(expr);`, `if / else if / else`, `for` e `while`,
+ * com int de 32 bits, comparações e && || !.
  * Qualquer outra sintaxe vira um erro explícito (nunca é executada "no chute").
  */
-import type { ErroLab, Evento, ResultadoExecucao, Snapshot, Valor, VariavelEstado } from './tipos';
+import type {
+  Decisao,
+  ErroLab,
+  Evento,
+  Laco,
+  ResultadoExecucao,
+  Snapshot,
+  Valor,
+  VariavelEstado,
+} from './tipos';
 
-export const LIMITES = { linhas: 40, caracteres: 2000, passos: 60 } as const;
+export const LIMITES = { linhas: 60, caracteres: 3000, passos: 200 } as const;
 
 type Token =
   | { t: 'num'; v: number }
@@ -18,10 +28,13 @@ class ErroInterno extends Error {
   constructor(
     readonly tipo: ErroLab['tipo'],
     mensagem: string,
+    readonly linha?: number,
   ) {
     super(mensagem);
   }
 }
+
+const OPS2 = ['==', '!=', '<=', '>=', '&&', '||'];
 
 function tokenizar(src: string): Token[] {
   const out: Token[] = [];
@@ -55,7 +68,15 @@ function tokenizar(src: string): Token[] {
       if (j < 0) throw new ErroInterno('sintaxe', 'Faltou fechar as aspas do texto.');
       out.push({ t: 'str', v: src.slice(i + 1, j) });
       i = j + 1;
-    } else if ('+-*/%()'.includes(c)) {
+    } else if (OPS2.includes(src.slice(i, i + 2))) {
+      out.push({ t: 'op', v: src.slice(i, i + 2) });
+      i += 2;
+    } else if (c === '=') {
+      throw new ErroInterno(
+        'semantico',
+        'Um único = guarda um valor numa variável. Para comparar, use == (igual) ou >=, <=, !=.',
+      );
+    } else if ('+-*/%()<>!'.includes(c)) {
       out.push({ t: 'op', v: c });
       i++;
     } else {
@@ -65,8 +86,47 @@ function tokenizar(src: string): Token[] {
   return out;
 }
 
-interface Contexto {
-  vars: Map<string, number>;
+/** Memória com escopos de bloco: o `i` de um for some quando o laço termina. */
+class Memoria {
+  escopos: Map<string, number>[] = [new Map()];
+  tem(n: string) {
+    return this.escopos.some((e) => e.has(n));
+  }
+  ler(n: string): number {
+    for (let i = this.escopos.length - 1; i >= 0; i--) {
+      const v = this.escopos[i]?.get(n);
+      if (v !== undefined) return v;
+    }
+    return 0;
+  }
+  escrever(n: string, v: number) {
+    for (let i = this.escopos.length - 1; i >= 0; i--) {
+      const e = this.escopos[i] as Map<string, number>;
+      if (e.has(n)) {
+        e.set(n, v);
+        return;
+      }
+    }
+  }
+  declarar(n: string, v: number) {
+    (this.escopos[this.escopos.length - 1] as Map<string, number>).set(n, v);
+  }
+  abrir() {
+    this.escopos.push(new Map());
+  }
+  fechar() {
+    this.escopos.pop();
+  }
+  lista(alterada?: string): VariavelEstado[] {
+    return this.escopos.flatMap((e) =>
+      [...e].map(([nome, valor]) => ({
+        nome,
+        tipo: 'int' as const,
+        valor,
+        alteradaAgora: nome === alterada,
+      })),
+    );
+  }
 }
 
 interface Avaliado {
@@ -76,84 +136,185 @@ interface Avaliado {
   texto: string;
 }
 
-function avaliar(tokens: Token[], ctx: Contexto): Avaliado {
+function avaliar(fonte: string, mem: Memoria): Avaliado {
+  const tokens = tokenizar(fonte);
   let pos = 0;
   const leituras: string[] = [];
-  const peek = () => tokens[pos];
-  const op = (v: string) => {
-    const t = peek();
-    return t !== undefined && t.t === 'op' && t.v === v;
+  const op = (...vs: string[]) => {
+    const t = tokens[pos];
+    return t !== undefined && t.t === 'op' && vs.includes(t.v);
+  };
+  type R = { v: Valor; s: string };
+  const num = (r: R, o: string): number => {
+    if (typeof r.v !== 'number') {
+      throw new ErroInterno('semantico', `O operador ${o} só funciona com números.`);
+    }
+    return r.v;
   };
 
-  function primario(): { v: Valor; s: string } {
+  // `on` = false avalia sem efeito (lado direito de && ou || que foi pulado por curto-circuito).
+  function primario(on: boolean): R {
     const t = tokens[pos++];
     if (!t) throw new ErroInterno('sintaxe', 'A expressão está incompleta.');
     if (t.t === 'num') return { v: t.v, s: String(t.v) };
     if (t.t === 'str') return { v: t.v, s: `"${t.v}"` };
     if (t.t === 'id') {
-      if (!ctx.vars.has(t.v)) {
+      if (t.v === 'true' || t.v === 'false') return { v: t.v === 'true', s: t.v };
+      if (!mem.tem(t.v)) {
         throw new ErroInterno(
           'semantico',
-          `A variável "${t.v}" não foi declarada antes de ser usada. Declare com: int ${t.v} = valor;`,
+          `A variável "${t.v}" não foi declarada antes de ser usada (ou já saiu de escopo). Declare com: int ${t.v} = valor;`,
         );
       }
-      if (!leituras.includes(t.v)) leituras.push(t.v);
-      const v = ctx.vars.get(t.v) as number;
+      if (on && !leituras.includes(t.v)) leituras.push(t.v);
+      const v = mem.ler(t.v);
       return { v, s: String(v) };
     }
     if (t.v === '(') {
-      const r = soma();
+      const r = ou(on);
       if (!op(')')) throw new ErroInterno('sintaxe', 'Faltou fechar o parêntese.');
       pos++;
       return { v: r.v, s: `(${r.s})` };
     }
-    if (t.v === '-') {
-      const r = primario();
-      if (typeof r.v !== 'number') throw new ErroInterno('semantico', 'Só dá para negar números.');
-      return { v: -r.v | 0, s: `-${r.s}` };
-    }
     throw new ErroInterno('sintaxe', `Símbolo "${t.v}" inesperado na expressão.`);
   }
-
-  function produto(): { v: Valor; s: string } {
-    let a = primario();
-    while (op('*') || op('/') || op('%')) {
-      const o = (tokens[pos++] as { v: string }).v;
-      const b = primario();
-      if (typeof a.v !== 'number' || typeof b.v !== 'number') {
-        throw new ErroInterno('semantico', `O operador ${o} só funciona com números.`);
+  function unario(on: boolean): R {
+    if (op('-')) {
+      pos++;
+      const r = unario(on);
+      return { v: -num(r, '-') | 0, s: `-${r.s}` };
+    }
+    if (op('!')) {
+      pos++;
+      const r = unario(on);
+      if (typeof r.v !== 'boolean') {
+        throw new ErroInterno('semantico', 'O operador ! só funciona com verdadeiro/falso.');
       }
-      if ((o === '/' || o === '%') && b.v === 0) {
+      return { v: !r.v, s: `!${r.s}` };
+    }
+    return primario(on);
+  }
+  function produto(on: boolean): R {
+    let a = unario(on);
+    while (op('*', '/', '%')) {
+      const o = (tokens[pos++] as { v: string }).v;
+      const b = unario(on);
+      const x = num(a, o);
+      const y = num(b, o);
+      if (on && (o === '/' || o === '%') && y === 0) {
         throw new ErroInterno('semantico', 'Divisão por zero: em Java isso lança uma exceção.');
       }
-      const v = o === '*' ? Math.imul(a.v, b.v) : o === '/' ? Math.trunc(a.v / b.v) : a.v % b.v;
+      const v = y === 0 ? 0 : o === '*' ? Math.imul(x, y) : o === '/' ? Math.trunc(x / y) : x % y;
       a = { v, s: `${a.s} ${o} ${b.s}` };
     }
     return a;
   }
-
-  function soma(): { v: Valor; s: string } {
-    let a = produto();
-    while (op('+') || op('-')) {
+  function soma(on: boolean): R {
+    let a = produto(on);
+    while (op('+', '-')) {
       const o = (tokens[pos++] as { v: string }).v;
-      const b = produto();
+      const b = produto(on);
       if (o === '+' && (typeof a.v === 'string' || typeof b.v === 'string')) {
         a = { v: String(a.v) + String(b.v), s: `${a.s} + ${b.s}` };
-      } else if (typeof a.v === 'number' && typeof b.v === 'number') {
-        a = { v: (o === '+' ? a.v + b.v : a.v - b.v) | 0, s: `${a.s} ${o} ${b.s}` };
       } else {
-        throw new ErroInterno('semantico', 'O operador - só funciona com números.');
+        a = {
+          v: (o === '+' ? num(a, o) + num(b, o) : num(a, o) - num(b, o)) | 0,
+          s: `${a.s} ${o} ${b.s}`,
+        };
       }
     }
     return a;
   }
+  function relacional(on: boolean): R {
+    let a = soma(on);
+    while (op('<', '>', '<=', '>=')) {
+      const o = (tokens[pos++] as { v: string }).v;
+      const b = soma(on);
+      const x = num(a, o);
+      const y = num(b, o);
+      const v = o === '<' ? x < y : o === '>' ? x > y : o === '<=' ? x <= y : x >= y;
+      a = { v, s: `${a.s} ${o} ${b.s}` };
+    }
+    return a;
+  }
+  function igualdade(on: boolean): R {
+    let a = relacional(on);
+    while (op('==', '!=')) {
+      const o = (tokens[pos++] as { v: string }).v;
+      const b = relacional(on);
+      if (typeof a.v === 'string' || typeof b.v === 'string') {
+        throw new ErroInterno(
+          'limite',
+          'Em Java, textos (String) se comparam com .equals(). Este laboratório só compara números e verdadeiro/falso.',
+        );
+      }
+      if (typeof a.v !== typeof b.v) {
+        throw new ErroInterno(
+          'semantico',
+          `Não dá para comparar ${o} um número com verdadeiro/falso.`,
+        );
+      }
+      a = { v: o === '==' ? a.v === b.v : a.v !== b.v, s: `${a.s} ${o} ${b.s}` };
+    }
+    return a;
+  }
+  function e(on: boolean): R {
+    let a = igualdade(on);
+    while (op('&&')) {
+      pos++;
+      if (typeof a.v !== 'boolean') {
+        throw new ErroInterno('semantico', 'O operador && só funciona com verdadeiro/falso.');
+      }
+      const b = igualdade(on && a.v); // curto-circuito: se já é falso, o lado direito não roda
+      if (typeof b.v !== 'boolean') {
+        throw new ErroInterno('semantico', 'O operador && só funciona com verdadeiro/falso.');
+      }
+      a = { v: a.v && b.v, s: `${a.s} && ${b.s}` };
+    }
+    return a;
+  }
+  function ou(on: boolean): R {
+    let a = e(on);
+    while (op('||')) {
+      pos++;
+      if (typeof a.v !== 'boolean') {
+        throw new ErroInterno('semantico', 'O operador || só funciona com verdadeiro/falso.');
+      }
+      const b = e(on && !a.v); // curto-circuito: se já é verdadeiro, o lado direito não roda
+      if (typeof b.v !== 'boolean') {
+        throw new ErroInterno('semantico', 'O operador || só funciona com verdadeiro/falso.');
+      }
+      a = { v: a.v || b.v, s: `${a.s} || ${b.s}` };
+    }
+    return a;
+  }
 
-  const r = soma();
+  const r = ou(true);
   if (pos < tokens.length) {
     throw new ErroInterno('sintaxe', 'Há algo sobrando no fim da expressão.');
   }
   return { valor: r.v, leituras, texto: r.s };
 }
+
+// ---------------------------------------------------------------- análise (linhas → blocos)
+
+type Simples =
+  | { k: 'decl'; linha: number; nome: string; expr: string }
+  | { k: 'atrib'; linha: number; nome: string; op: '=' | '+=' | '-='; expr: string; mais?: 1 | -1 }
+  | { k: 'print'; linha: number; expr: string };
+
+type No =
+  | Simples
+  | { k: 'if'; linha: number; ramos: { linha: number; cond: string | null; corpo: No[] }[] }
+  | {
+      k: 'for';
+      linha: number;
+      init: Simples | null;
+      cond: string;
+      atualiza: Simples | null;
+      corpo: No[];
+    }
+  | { k: 'while'; linha: number; cond: string; corpo: No[] };
 
 const ID = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const RESERVADAS = new Set([
@@ -166,7 +327,152 @@ const RESERVADAS = new Set([
   'new',
   'return',
   'System',
+  'true',
+  'false',
 ]);
+
+function parseSimples(instr: string, linha: number): Simples {
+  const decl = /^int\s+([^=]+?)\s*=\s*(.+)$/.exec(instr);
+  const print = /^System\.out\.println\s*\((.*)\)$/.exec(instr);
+  const incdec = /^([A-Za-z_]\w*)\s*(\+\+|--)$/.exec(instr);
+  const atrib = /^([A-Za-z_]\w*)\s*(\+=|-=|=)\s*(.+)$/.exec(instr);
+  if (decl) {
+    const nome = (decl[1] as string).trim();
+    if (!ID.test(nome) || RESERVADAS.has(nome)) {
+      throw new ErroInterno('sintaxe', `"${nome}" não é um nome de variável válido.`, linha);
+    }
+    return { k: 'decl', linha, nome, expr: decl[2] as string };
+  }
+  if (print) {
+    if ((print[1] as string).trim() === '') {
+      throw new ErroInterno('sintaxe', 'println precisa de algo para imprimir.', linha);
+    }
+    return { k: 'print', linha, expr: print[1] as string };
+  }
+  if (incdec) {
+    const mais = incdec[2] === '++' ? 1 : -1;
+    return { k: 'atrib', linha, nome: incdec[1] as string, op: '+=', expr: String(mais), mais };
+  }
+  if (atrib && !(atrib[3] as string).startsWith('=')) {
+    return {
+      k: 'atrib',
+      linha,
+      nome: atrib[1] as string,
+      op: atrib[2] as '=' | '+=' | '-=',
+      expr: atrib[3] as string,
+    };
+  }
+  throw new ErroInterno(
+    'limite',
+    'Esta instrução ainda não é suportada. O laboratório entende: int x = ...;  x = ...;  x++;  System.out.println(...);  if, for e while com chaves.',
+    linha,
+  );
+}
+
+function tirarParenteses(t: string, linha: number): string {
+  const m = /^\((.*)\)$/.exec(t.trim());
+  if (!m) throw new ErroInterno('sintaxe', 'A condição precisa ficar entre parênteses ( ).', linha);
+  return (m[1] as string).trim();
+}
+
+function analisar(linhas: string[]): No[] {
+  interface Quadro {
+    nos: No[];
+    abertura: number;
+    dono?: Extract<No, { k: 'if' }>;
+  }
+  const raiz: Quadro = { nos: [], abertura: 0 };
+  const pilha: Quadro[] = [raiz];
+  const topo = () => pilha[pilha.length - 1] as Quadro;
+
+  for (let n = 0; n < linhas.length; n++) {
+    const numero = n + 1;
+    const crua = (linhas[n] as string).replace(/\/\/.*$/, '').trim();
+    if (crua === '') continue;
+
+    let m: RegExpExecArray | null;
+    if ((m = /^\}\s*else\s+if\s*(\(.*\))\s*\{$/.exec(crua)) || /^\}\s*else\s*\{$/.test(crua)) {
+      const fechado = pilha.pop();
+      if (!fechado || !fechado.dono || pilha.length === 0) {
+        throw new ErroInterno('sintaxe', 'Este else não tem um if logo antes dele.', numero);
+      }
+      const ramo = {
+        linha: numero,
+        cond: m ? tirarParenteses(m[1] as string, numero) : null,
+        corpo: [] as No[],
+      };
+      fechado.dono.ramos.push(ramo);
+      pilha.push({ nos: ramo.corpo, abertura: numero, dono: fechado.dono });
+    } else if (crua === '}') {
+      if (pilha.length === 1) {
+        throw new ErroInterno('sintaxe', 'Esta chave } não fecha nenhum bloco aberto.', numero);
+      }
+      pilha.pop();
+    } else if ((m = /^if\s*(\(.*\))\s*\{$/.exec(crua))) {
+      const no: Extract<No, { k: 'if' }> = {
+        k: 'if',
+        linha: numero,
+        ramos: [{ linha: numero, cond: tirarParenteses(m[1] as string, numero), corpo: [] }],
+      };
+      topo().nos.push(no);
+      pilha.push({ nos: (no.ramos[0] as { corpo: No[] }).corpo, abertura: numero, dono: no });
+    } else if ((m = /^while\s*(\(.*\))\s*\{$/.exec(crua))) {
+      const no: No = {
+        k: 'while',
+        linha: numero,
+        cond: tirarParenteses(m[1] as string, numero),
+        corpo: [],
+      };
+      topo().nos.push(no);
+      pilha.push({ nos: no.corpo, abertura: numero });
+    } else if ((m = /^for\s*\((.*)\)\s*\{$/.exec(crua))) {
+      const partes = (m[1] as string).split(';');
+      if (partes.length !== 3) {
+        throw new ErroInterno(
+          'sintaxe',
+          'O for precisa de três partes separadas por ;  (início; condição; passo).',
+          numero,
+        );
+      }
+      const [a, b, c] = partes.map((x) => x.trim()) as [string, string, string];
+      const no: No = {
+        k: 'for',
+        linha: numero,
+        init: a === '' ? null : parseSimples(a, numero),
+        cond: b === '' ? 'true' : b,
+        atualiza: c === '' ? null : parseSimples(c, numero),
+        corpo: [],
+      };
+      topo().nos.push(no);
+      pilha.push({ nos: no.corpo, abertura: numero });
+    } else if (
+      /^(for|while|if|else|do|switch|class|public|static|void|return)\b/.test(crua) ||
+      crua.endsWith('{')
+    ) {
+      throw new ErroInterno(
+        'limite',
+        'Esta estrutura não é suportada ou está escrita de forma diferente da esperada. Use: if (cond) {  } else {  }, while (cond) {  } ou for (início; condição; passo) {  } com a chave { no fim da linha.',
+        numero,
+      );
+    } else {
+      if (!crua.endsWith(';')) {
+        throw new ErroInterno(
+          'sintaxe',
+          'Faltou o ponto e vírgula (;) no fim da instrução.',
+          numero,
+        );
+      }
+      topo().nos.push(parseSimples(crua.slice(0, -1).trim(), numero));
+    }
+  }
+  if (pilha.length > 1) {
+    const q = topo();
+    throw new ErroInterno('sintaxe', 'Faltou fechar a chave { aberta nesta linha.', q.abertura);
+  }
+  return raiz.nos;
+}
+
+// ---------------------------------------------------------------- execução
 
 function inicial(): Snapshot {
   return {
@@ -176,161 +482,249 @@ function inicial(): Snapshot {
     saida: [],
     evento: null,
     explicacao: 'Nada foi executado ainda. A memória está vazia.',
+    decisao: null,
+    laco: null,
+    iteracoes: 0,
   };
 }
 
 export function executar(fonte: string): ResultadoExecucao {
   const snaps: Snapshot[] = [inicial()];
+  const falha = (linha: number, tipo: ErroLab['tipo'], mensagem: string): ResultadoExecucao => ({
+    ok: false,
+    erro: { linha, tipo, mensagem },
+    snapshots: snaps,
+  });
   if (fonte.length > LIMITES.caracteres) {
-    return {
-      ok: false,
-      erro: {
-        linha: 1,
-        tipo: 'limite',
-        mensagem: `O código passou de ${LIMITES.caracteres} caracteres.`,
-      },
-      snapshots: snaps,
-    };
+    return falha(1, 'limite', `O código passou de ${LIMITES.caracteres} caracteres.`);
   }
   const linhas = fonte.split('\n');
   if (linhas.length > LIMITES.linhas) {
-    return {
-      ok: false,
-      erro: {
-        linha: LIMITES.linhas + 1,
-        tipo: 'limite',
-        mensagem: `O limite é de ${LIMITES.linhas} linhas.`,
-      },
-      snapshots: snaps,
-    };
+    return falha(LIMITES.linhas + 1, 'limite', `O limite é de ${LIMITES.linhas} linhas.`);
   }
-  const ctx: Contexto = { vars: new Map() };
-  const ordem: string[] = [];
+
+  const mem = new Memoria();
   const saida: string[] = [];
-  let passo = 0;
+  let iteracoes = 0;
+  let decisaoAtual: Decisao | null = null;
+  let lacoAtual: Laco | null = null;
+  let linhaAtual = 1;
 
-  for (let n = 0; n < linhas.length; n++) {
-    const numero = n + 1;
-    const crua = (linhas[n] as string).replace(/\/\/.*$/, '').trim();
-    if (crua === '') continue;
-    try {
-      if (++passo > LIMITES.passos) {
-        throw new ErroInterno('limite', `O limite é de ${LIMITES.passos} passos.`);
-      }
-      if (
-        /^(for|while|do|if|else|switch|class|public|static|void|return|\}|\{)\b|^[{}]/.test(crua)
-      ) {
-        throw new ErroInterno(
-          'limite',
-          'Esta estrutura ainda não é suportada neste laboratório (ele só entende declarações, atribuições e println).',
-        );
-      }
-      if (!crua.endsWith(';')) {
-        throw new ErroInterno('sintaxe', 'Faltou o ponto e vírgula (;) no fim da instrução.');
-      }
-      const instr = crua.slice(0, -1).trim();
-      let evento: Evento;
-      let explicacao: string;
-
-      const m = /^int\s+([^=]+?)\s*=\s*(.+)$/.exec(instr);
-      const m2 = /^System\.out\.println\s*\((.*)\)$/.exec(instr);
-      const m3 = /^([^=\s]+)\s*=\s*(.+)$/.exec(instr);
-      if (m) {
-        const nome = (m[1] as string).trim();
-        if (!ID.test(nome) || RESERVADAS.has(nome)) {
-          throw new ErroInterno('sintaxe', `"${nome}" não é um nome de variável válido.`);
-        }
-        if (ctx.vars.has(nome)) {
-          throw new ErroInterno(
-            'semantico',
-            `A variável "${nome}" já foi declarada. Para mudar o valor, escreva só: ${nome} = valor;`,
-          );
-        }
-        const r = avaliar(tokenizar(m[2] as string), ctx);
-        if (typeof r.valor !== 'number') {
-          throw new ErroInterno(
-            'semantico',
-            'Uma variável int só guarda números inteiros, não texto.',
-          );
-        }
-        ctx.vars.set(nome, r.valor);
-        ordem.push(nome);
-        evento = {
-          tipo: 'declarar',
-          passo,
-          linhaFonte: numero,
-          nome,
-          valor: r.valor,
-          leituras: r.leituras,
-        };
-        explicacao = r.leituras.length
-          ? `Cria o compartimento "${nome}" e guarda ${r.texto} = ${r.valor}.`
-          : `Cria o compartimento "${nome}" e guarda o valor ${r.valor}.`;
-      } else if (m2) {
-        const arg = (m2[1] as string).trim();
-        if (arg === '') throw new ErroInterno('sintaxe', 'println precisa de algo para imprimir.');
-        const r = avaliar(tokenizar(arg), ctx);
-        saida.push(String(r.valor));
-        evento = {
-          tipo: 'imprimir',
-          passo,
-          linhaFonte: numero,
-          valor: r.valor,
-          leituras: r.leituras,
-        };
-        explicacao = r.leituras.length
-          ? `Calcula ${r.texto} = ${r.valor} e mostra no console.`
-          : `Mostra ${r.valor} no console.`;
-      } else if (m3 && ID.test(m3[1] as string) && !(m3[2] as string).startsWith('=')) {
-        const nome = m3[1] as string;
-        if (!ctx.vars.has(nome)) {
-          throw new ErroInterno(
-            'semantico',
-            `A variável "${nome}" não existe. Declare primeiro com: int ${nome} = valor;`,
-          );
-        }
-        const r = avaliar(tokenizar(m3[2] as string), ctx);
-        if (typeof r.valor !== 'number') {
-          throw new ErroInterno(
-            'semantico',
-            'Uma variável int só guarda números inteiros, não texto.',
-          );
-        }
-        const antigo = ctx.vars.get(nome) as number;
-        ctx.vars.set(nome, r.valor);
-        evento = {
-          tipo: 'atribuir',
-          passo,
-          linhaFonte: numero,
-          nome,
-          valor: r.valor,
-          leituras: r.leituras,
-        };
-        explicacao = `Troca o valor de "${nome}": era ${antigo}, agora é ${r.valor}.`;
-      } else {
-        throw new ErroInterno(
-          'limite',
-          'Esta instrução ainda não é suportada. O laboratório entende: int x = ...;  x = ...;  System.out.println(...);',
-        );
-      }
-
-      const variaveis: VariavelEstado[] = ordem.map((nome) => ({
-        nome,
-        tipo: 'int',
-        valor: ctx.vars.get(nome) as number,
-        alteradaAgora: evento.nome === nome,
-      }));
-      snaps.push({ passo, linha: numero, variaveis, saida: [...saida], evento, explicacao });
-    } catch (e) {
-      if (e instanceof ErroInterno) {
-        return {
-          ok: false,
-          erro: { linha: numero, tipo: e.tipo, mensagem: e.message },
-          snapshots: snaps,
-        };
-      }
-      throw e;
+  function emitir(
+    linha: number,
+    evento: Omit<Evento, 'passo' | 'linhaFonte'>,
+    explicacao: string,
+    alterada?: string,
+  ) {
+    const passo = snaps.length;
+    if (passo > LIMITES.passos) {
+      throw new ErroInterno(
+        'limite',
+        `A simulação passou do limite de ${LIMITES.passos} passos. Se for um laço, confira se a condição algum dia fica falsa.`,
+        linha,
+      );
     }
+    snaps.push({
+      passo,
+      linha,
+      variaveis: mem.lista(alterada),
+      saida: [...saida],
+      evento: { ...evento, passo, linhaFonte: linha },
+      explicacao,
+      decisao: decisaoAtual,
+      laco: lacoAtual,
+      iteracoes,
+    });
+  }
+
+  function condicao(
+    texto: string,
+    linha: number,
+  ): { ok: boolean; mostrado: string; leituras: string[] } {
+    linhaAtual = linha;
+    const r = avaliar(texto, mem);
+    if (typeof r.valor !== 'boolean') {
+      throw new ErroInterno(
+        'semantico',
+        'A condição precisa dar verdadeiro ou falso (use uma comparação, como nota >= 60).',
+        linha,
+      );
+    }
+    return { ok: r.valor, mostrado: r.texto, leituras: r.leituras };
+  }
+
+  function simples(no: Simples) {
+    linhaAtual = no.linha;
+    if (no.k === 'decl') {
+      const r = avaliar(no.expr, mem);
+      if (typeof r.valor !== 'number') {
+        throw new ErroInterno(
+          'semantico',
+          'Uma variável int só guarda números inteiros.',
+          no.linha,
+        );
+      }
+      if (mem.tem(no.nome)) {
+        throw new ErroInterno(
+          'semantico',
+          `A variável "${no.nome}" já foi declarada. Para mudar o valor, escreva só: ${no.nome} = valor;`,
+          no.linha,
+        );
+      }
+      mem.declarar(no.nome, r.valor);
+      emitir(
+        no.linha,
+        { tipo: 'declarar', nome: no.nome, valor: r.valor, leituras: r.leituras },
+        r.leituras.length
+          ? `Cria o compartimento "${no.nome}" e guarda ${r.texto} = ${r.valor}.`
+          : `Cria o compartimento "${no.nome}" e guarda o valor ${r.valor}.`,
+        no.nome,
+      );
+    } else if (no.k === 'print') {
+      const r = avaliar(no.expr, mem);
+      saida.push(String(r.valor));
+      emitir(
+        no.linha,
+        { tipo: 'imprimir', valor: r.valor, leituras: r.leituras },
+        r.leituras.length
+          ? `Calcula ${r.texto} = ${String(r.valor)} e mostra no console.`
+          : `Mostra ${String(r.valor)} no console.`,
+      );
+    } else {
+      if (!mem.tem(no.nome)) {
+        throw new ErroInterno(
+          'semantico',
+          `A variável "${no.nome}" não existe. Declare primeiro com: int ${no.nome} = valor;`,
+          no.linha,
+        );
+      }
+      const r = avaliar(no.expr, mem);
+      if (typeof r.valor !== 'number') {
+        throw new ErroInterno(
+          'semantico',
+          'Uma variável int só guarda números inteiros.',
+          no.linha,
+        );
+      }
+      const antigo = mem.ler(no.nome);
+      const novo =
+        no.op === '=' ? r.valor : no.op === '+=' ? (antigo + r.valor) | 0 : (antigo - r.valor) | 0;
+      mem.escrever(no.nome, novo);
+      const leituras =
+        no.op === '=' ? r.leituras : [no.nome, ...r.leituras.filter((x) => x !== no.nome)];
+      emitir(
+        no.linha,
+        { tipo: no.mais ? 'incrementar' : 'atribuir', nome: no.nome, valor: novo, leituras },
+        no.mais
+          ? `${no.mais === 1 ? 'Incrementa' : 'Decrementa'} "${no.nome}": era ${antigo}, agora é ${novo}.`
+          : `Troca o valor de "${no.nome}": era ${antigo}, agora é ${novo}.`,
+        no.nome,
+      );
+    }
+  }
+
+  function bloco(nos: No[]) {
+    mem.abrir();
+    try {
+      for (const no of nos) executarNo(no);
+    } finally {
+      mem.fechar();
+    }
+  }
+
+  function executarNo(no: No) {
+    if (no.k === 'decl' || no.k === 'atrib' || no.k === 'print') return simples(no);
+    if (no.k === 'if') {
+      const rotulos = no.ramos.map((r) =>
+        r.cond === null ? 'senão' : `${r.linha === no.linha ? 'se' : 'senão se'} (${r.cond})`,
+      );
+      for (let i = 0; i < no.ramos.length; i++) {
+        const ramo = no.ramos[i] as (typeof no.ramos)[number];
+        if (ramo.cond === null) {
+          decisaoAtual = {
+            rotulos,
+            escolhido: i,
+            condicao: 'nenhuma condição anterior foi verdadeira',
+            resultado: true,
+          };
+          emitir(
+            ramo.linha,
+            { tipo: 'condicao', valor: true, leituras: [] },
+            'Nenhuma condição anterior foi verdadeira, então o bloco do senão executa.',
+          );
+          return bloco(ramo.corpo);
+        }
+        const c = condicao(ramo.cond, ramo.linha);
+        decisaoAtual = {
+          rotulos,
+          escolhido: c.ok ? i : null,
+          condicao: c.mostrado,
+          resultado: c.ok,
+        };
+        emitir(
+          ramo.linha,
+          { tipo: 'condicao', valor: c.ok, leituras: c.leituras },
+          `Testa ${c.mostrado} → ${c.ok ? 'verdadeiro: executa este bloco' : 'falso: pula este bloco'}.`,
+        );
+        if (c.ok) return bloco(ramo.corpo);
+      }
+      decisaoAtual = { ...(decisaoAtual as Decisao), escolhido: null };
+      return;
+    }
+    // laços
+    mem.abrir();
+    try {
+      let voltas = 0;
+      const rotuloCond = no.cond;
+      if (no.k === 'for' && no.init) {
+        lacoAtual = { fase: 'inicio', condicao: rotuloCond, voltas };
+        simples(no.init);
+        const ultimo = snaps[snaps.length - 1] as Snapshot;
+        ultimo.laco = lacoAtual;
+        ultimo.explicacao = `Início do laço (roda uma única vez): ${ultimo.explicacao}`;
+      }
+      for (;;) {
+        const c = condicao(no.cond, no.linha);
+        lacoAtual = { fase: c.ok ? 'condicao' : 'fim', condicao: c.mostrado, voltas };
+        emitir(
+          no.linha,
+          { tipo: 'condicao', valor: c.ok, leituras: c.leituras },
+          c.ok
+            ? `Testa ${c.mostrado} → verdadeiro: executa o corpo do laço (volta ${voltas + 1}).`
+            : `Testa ${c.mostrado} → falso: o laço termina.`,
+        );
+        if (!c.ok) break;
+        const antes = snaps.length;
+        bloco(no.corpo);
+        voltas++;
+        iteracoes++;
+        const ultimo = snaps[snaps.length - 1] as Snapshot;
+        if (snaps.length > antes) ultimo.iteracoes = iteracoes;
+        lacoAtual = { fase: 'corpo', condicao: c.mostrado, voltas };
+        if (snaps.length > antes) ultimo.laco = lacoAtual;
+        if (no.k === 'for' && no.atualiza) {
+          lacoAtual = { fase: 'incremento', condicao: c.mostrado, voltas };
+          simples(no.atualiza);
+          (snaps[snaps.length - 1] as Snapshot).laco = lacoAtual;
+        }
+      }
+    } finally {
+      mem.fechar();
+    }
+  }
+
+  try {
+    const arvore = analisar(linhas);
+    for (const no of arvore) executarNo(no);
+  } catch (e) {
+    if (e instanceof ErroInterno) {
+      return {
+        ok: false,
+        erro: { linha: e.linha ?? linhaAtual, tipo: e.tipo, mensagem: e.message },
+        snapshots: snaps,
+      };
+    }
+    throw e;
   }
   return { ok: true, snapshots: snaps };
 }

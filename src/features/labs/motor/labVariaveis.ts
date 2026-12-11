@@ -5,6 +5,7 @@ const ultima = (s: Snapshot[]) => s[s.length - 1] as Snapshot;
 export const LAB_VARIAVEIS: LabDefinicao = {
   id: 'variaveis',
   schemaVersion: 1,
+  cena: 'memoria',
   titulo: 'Variáveis e memória',
   objetivos: [
     'Ver que declarar uma variável cria um compartimento com nome e valor.',
@@ -25,7 +26,7 @@ export const LAB_VARIAVEIS: LabDefinicao = {
       'Direção: se o resultado precisa ser 31, qual valor de idade, somado a 1, dá 31?',
       'Exemplo parcial: troque a primeira linha para int idade = ...; usando o valor que você descobriu e execute de novo.',
     ],
-    verificar: (final, todos) => {
+    verificar: ({ final, todos }) => {
       const idade = final.variaveis.find((v) => v.nome === 'idade');
       const prox = final.variaveis.find((v) => v.nome === 'proximaIdade');
       const saida = final.saida[final.saida.length - 1];

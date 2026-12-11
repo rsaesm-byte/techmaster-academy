@@ -3,7 +3,7 @@
  * A lógica didática vive aqui; o renderer (2D ou 3D) apenas representa o Snapshot.
  */
 
-export type Valor = number | string;
+export type Valor = number | string | boolean;
 
 export interface VariavelEstado {
   nome: string;
@@ -15,13 +15,54 @@ export interface VariavelEstado {
 
 /** Evento semântico produzido pelo runtime a cada comando executado. */
 export interface Evento {
-  tipo: 'declarar' | 'atribuir' | 'imprimir';
+  tipo: 'declarar' | 'atribuir' | 'imprimir' | 'condicao' | 'iniciar' | 'incrementar';
   passo: number;
   linhaFonte: number;
   nome?: string;
   valor: Valor;
   /** Variáveis lidas para calcular o valor (dependências). */
   leituras: string[];
+}
+
+/** Decisão (if / else if / else) em andamento ou já resolvida. */
+export interface Decisao {
+  /** Um rótulo por ramo: "se (nota >= 60)", "senão". */
+  rotulos: string[];
+  /** Índice do ramo executado, ou null enquanto ainda se testa. */
+  escolhido: number | null;
+  /** Condição que acabou de ser testada, com os valores já trocados. */
+  condicao: string;
+  resultado: boolean | null;
+}
+
+export interface Laco {
+  fase: 'inicio' | 'condicao' | 'corpo' | 'incremento' | 'fim';
+  condicao: string;
+  /** Quantas vezes o corpo já executou (neste laço). */
+  voltas: number;
+}
+
+/** Referência (variável de objeto): vive na "pilha" e aponta para um objeto do "heap". */
+export interface ReferenciaEstado {
+  nome: string;
+  classe: string;
+  /** id do objeto apontado; null = null. */
+  alvo: number | null;
+  alteradaAgora: boolean;
+}
+
+export interface CampoEstado {
+  nome: string;
+  tipo: string;
+  valor: Valor | null;
+  alteradoAgora: boolean;
+}
+
+export interface ObjetoEstado {
+  id: number;
+  classe: string;
+  campos: CampoEstado[];
+  criadoAgora: boolean;
 }
 
 export interface Snapshot {
@@ -33,6 +74,13 @@ export interface Snapshot {
   saida: string[];
   evento: Evento | null;
   explicacao: string;
+  decisao: Decisao | null;
+  laco: Laco | null;
+  /** Total de voltas de laço executadas até aqui (alimenta a esteira). */
+  iteracoes: number;
+  /** Só nos labs de objetos. */
+  refs?: ReferenciaEstado[];
+  heap?: ObjetoEstado[];
 }
 
 export interface ErroLab {
@@ -46,18 +94,30 @@ export type ResultadoExecucao =
   | { ok: true; snapshots: Snapshot[] }
   | { ok: false; erro: ErroLab; /** Passos que rodaram antes do erro. */ snapshots: Snapshot[] };
 
+export interface ContextoVerificacao {
+  fonte: string;
+  final: Snapshot;
+  todos: Snapshot[];
+  /** Roda outro código no mesmo modelo (para testar casos de fronteira). */
+  rodar: (fonte: string) => ResultadoExecucao;
+}
+
 export interface Desafio {
   id: string;
   meta: string;
   /** Dicas progressivas: conceito, direção e exemplo parcial. */
   dicas: [string, string, string];
-  /** Predicado seguro sobre o estado final (nunca avalia texto do aluno). */
-  verificar: (final: Snapshot, todos: Snapshot[]) => { ok: boolean; feedback: string };
+  /** Predicado seguro (nunca avalia texto do aluno como código do navegador). */
+  verificar: (ctx: ContextoVerificacao) => { ok: boolean; feedback: string };
 }
 
 export interface LabDefinicao {
   id: string;
   schemaVersion: 1;
+  /** Qual cena representa este laboratório. */
+  cena: 'memoria' | 'condicional' | 'esteira' | 'objetos';
+  /** Interpretador próprio do laboratório (padrão: o modelo Java de variáveis/fluxo). */
+  motor?: (fonte: string) => ResultadoExecucao;
   titulo: string;
   objetivos: string[];
   codigoInicial: string;

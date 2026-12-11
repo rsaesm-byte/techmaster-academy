@@ -2,13 +2,21 @@ import { lazy, Suspense, useMemo, useReducer, useState } from 'react';
 import { usePrefereMenosMovimento } from '@/ui/usePrefereMenosMovimento';
 import { Cena2D } from './Cena2D';
 import { navReducer } from './estado';
-import { executar } from './javaModelo';
+import { executar as executarFluxo } from './javaModelo';
+import { LAB_OBJETOS } from './labObjetos';
+import { LAB_CONDICIONAIS } from './labCondicionais';
+import { LAB_REPETICOES } from './labRepeticoes';
 import { LAB_VARIAVEIS } from './labVariaveis';
 import type { LabDefinicao, ResultadoExecucao, Snapshot } from './tipos';
 
 const Cena3D = lazy(() => import('./Cena3D'));
 
-const LABS: Record<string, LabDefinicao> = { variaveis: LAB_VARIAVEIS };
+const LABS: Record<string, LabDefinicao> = {
+  variaveis: LAB_VARIAVEIS,
+  condicionais: LAB_CONDICIONAIS,
+  repeticoes: LAB_REPETICOES,
+  objetos: LAB_OBJETOS,
+};
 
 export function temWebGL(): boolean {
   try {
@@ -32,6 +40,7 @@ export function LabJava({ labId }: { labId: string }) {
 }
 
 function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
+  const executar = lab.motor ?? executarFluxo;
   const [codigo, setCodigo] = useState(lab.codigoInicial);
   const [previsao, setPrevisao] = useState('');
   const [rodada, setRodada] = useState<ResultadoExecucao | null>(null);
@@ -89,7 +98,12 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
       return;
     }
     const final = r.snapshots[r.snapshots.length - 1] as Snapshot;
-    const res = lab.desafio.verificar(final, r.snapshots);
+    const res = lab.desafio.verificar({
+      fonte: codigo,
+      final,
+      todos: r.snapshots,
+      rodar: executar,
+    });
     setVeredito(res);
     // Conclusão idempotente: só marca uma vez.
     if (res.ok) setConcluido(true);
@@ -101,9 +115,20 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
   return (
     <section aria-label={lab.titulo} className="flex flex-col gap-4">
       <p className="m-0 rounded-xl border border-border bg-accent-soft px-3 py-2 text-sm font-semibold">
-        Simulação didática — não é uma JVM. Entende só três tipos de linha: declarar (
-        <code>int x = 5;</code>), atribuir (<code>x = x + 1;</code>) e imprimir (
-        <code>System.out.println(x);</code>).
+        Simulação didática — não é uma JVM.{' '}
+        {lab.cena === 'objetos' ? (
+          <>
+            Entende classes só com campos, <code>new Classe();</code>, <code>b = a;</code>,{' '}
+            <code>a.campo = valor;</code> e <code>System.out.println</code>. Sem métodos nem
+            construtores com argumentos.
+          </>
+        ) : (
+          <>
+            Entende um subconjunto pequeno de Java: variáveis inteiras (<code>int x = 5;</code>),
+            atribuições (<code>x += 1;</code>), <code>System.out.println</code>,{' '}
+            <code>if / else</code>, <code>for</code> e <code>while</code>.
+          </>
+        )}
       </p>
 
       <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm text-muted">
@@ -164,7 +189,7 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
           </p>
         )}
         {modo2D ? (
-          <Cena2D snap={atual} />
+          <Cena2D snap={atual} cena={lab.cena} />
         ) : (
           <Suspense
             fallback={
@@ -175,6 +200,7 @@ function LabJavaConteudo({ lab }: { lab: LabDefinicao }) {
           >
             <Cena3D
               snap={atual}
+              cena={lab.cena}
               reduzirMovimento={reduzir}
               resetCamera={resetCamera}
               zoom={zoom}

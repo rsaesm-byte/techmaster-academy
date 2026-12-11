@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { executar, LIMITES } from './javaModelo';
 import { LAB_VARIAVEIS } from './labVariaveis';
+import { LAB_CONDICIONAIS } from './labCondicionais';
+import { LAB_REPETICOES } from './labRepeticoes';
 import { navReducer } from './estado';
 
 const ok = (src: string) => {
@@ -41,7 +43,10 @@ describe('modelo Java didático', () => {
     ['System.out.println(z);', 1, 'semantico', 'não foi declarada'],
     ['int x = 1 / 0;', 1, 'semantico', 'Divisão por zero'],
     ['int x = 1.5;', 1, 'limite', 'inteiros'],
-    ['for (int i = 0; i < 3; i++) {', 1, 'limite', 'ainda não é suportada'],
+    ['if (1 < 2) {\nint x = 1;', 1, 'sintaxe', ''],
+    ['}', 1, 'sintaxe', ''],
+    ['else { }', 1, 'limite', ''],
+    ['int x = 1;\nif (x = 1) {\n}', 2, 'semantico', '=='],
     ['int x = "a";', 1, 'semantico', 'só guarda números'],
     ['int x = (1 + 2;', 1, 'sintaxe', 'parêntese'],
   ])('erro em %j', (src, linha, tipo, trecho) => {
@@ -70,7 +75,12 @@ describe('modelo Java didático', () => {
 describe('desafio', () => {
   const avaliar = (src: string) => {
     const s = ok(src);
-    return LAB_VARIAVEIS.desafio.verificar(s[s.length - 1]!, s);
+    return LAB_VARIAVEIS.desafio.verificar({
+      fonte: src,
+      final: s[s.length - 1]!,
+      todos: s,
+      rodar: executar,
+    });
   };
   it('aceita idade 30', () => {
     expect(
@@ -106,5 +116,87 @@ describe('navegação', () => {
     e = navReducer(e, { tipo: 'proximo' });
     expect(e.indice).toBe(2);
     expect(navReducer(e, { tipo: 'reiniciar' }).indice).toBe(0);
+  });
+});
+
+const ult = (src: string) => {
+  const r = executar(src);
+  if (!r.ok) throw new Error(r.erro.mensagem);
+  return r.snapshots[r.snapshots.length - 1]!;
+};
+
+describe('condicionais e laços', () => {
+  it('if/else escolhe o ramo certo', () => {
+    const a = ult(
+      'int n = 70;\nif (n >= 60) {\nSystem.out.println("A");\n} else {\nSystem.out.println("R");\n}',
+    );
+    expect(a.saida).toEqual(['A']);
+    const b = ult(
+      'int n = 10;\nif (n >= 60) {\nSystem.out.println("A");\n} else {\nSystem.out.println("R");\n}',
+    );
+    expect(b.saida).toEqual(['R']);
+  });
+  it('else if em cadeia', () => {
+    const src = (n: number) =>
+      `int n = ${n};\nif (n > 90) {\nSystem.out.println("a");\n} else if (n > 50) {\nSystem.out.println("b");\n} else {\nSystem.out.println("c");\n}`;
+    expect(ult(src(95)).saida).toEqual(['a']);
+    expect(ult(src(60)).saida).toEqual(['b']);
+    expect(ult(src(1)).saida).toEqual(['c']);
+  });
+  it('for conta voltas e imprime', () => {
+    const f = ult('for (int i = 0; i < 4; i++) {\nSystem.out.println(i);\n}');
+    expect(f.iteracoes).toBe(4);
+    expect(f.saida).toEqual(['0', '1', '2', '3']);
+  });
+  it('for com zero voltas', () => {
+    expect(ult('for (int i = 0; i < 0; i++) {\nSystem.out.println(i);\n}').iteracoes).toBe(0);
+  });
+  it('while com += e escopo', () => {
+    const f = ult(
+      'int s = 0;\nint k = 1;\nwhile (k <= 3) {\ns += k;\nk++;\n}\nSystem.out.println(s);',
+    );
+    expect(f.saida).toEqual(['6']);
+  });
+  it('variável do bloco não existe fora dele', () => {
+    const r = executar('if (1 < 2) {\nint a = 1;\n}\nSystem.out.println(a);');
+    expect(r.ok).toBe(false);
+  });
+  it('laço infinito é interrompido pelo limite', () => {
+    const r = executar('int k = 0;\nwhile (k < 1) {\nint z = 1;\n}');
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.erro.tipo).toBe('limite');
+  });
+  it('curto-circuito evita divisão por zero', () => {
+    expect(ult('int x = 0;\nif (x != 0 && 10 / x > 1) {\nSystem.out.println(1);\n}').saida).toEqual(
+      [],
+    );
+  });
+});
+
+describe('desafios dos labs', () => {
+  const run = (lab: { desafio: { verificar: (c: never) => { ok: boolean } } }, fonte: string) => {
+    const r = executar(fonte);
+    if (!r.ok) throw new Error(r.erro.mensagem);
+    return lab.desafio.verificar({
+      fonte,
+      final: r.snapshots.at(-1)!,
+      todos: r.snapshots,
+      rodar: executar,
+    } as never).ok;
+  };
+  const cond = (op: string, lim: number) =>
+    `int nota = 70;\nif (nota ${op} ${lim}) {\nSystem.out.println("Aprovado");\n} else {\nSystem.out.println("Reprovado");\n}`;
+  it('condicionais: aceita >= 75 e > 74, rejeita > 75 e o código inicial', () => {
+    expect(run(LAB_CONDICIONAIS, cond('>=', 75))).toBe(true);
+    expect(run(LAB_CONDICIONAIS, cond('>', 74))).toBe(true);
+    expect(run(LAB_CONDICIONAIS, cond('>', 75))).toBe(false);
+    expect(run(LAB_CONDICIONAIS, LAB_CONDICIONAIS.codigoInicial)).toBe(false);
+  });
+  it('repetições: aceita < 6, rejeita <= 6 e o código inicial', () => {
+    const f = (c: string) => `for (int i = 0; ${c}; i++) {\nSystem.out.println(i);\n}`;
+    expect(run(LAB_REPETICOES, f('i < 6'))).toBe(true);
+    expect(run(LAB_REPETICOES, f('i <= 5'))).toBe(true);
+    expect(run(LAB_REPETICOES, f('i <= 6'))).toBe(false);
+    expect(run(LAB_REPETICOES, LAB_REPETICOES.codigoInicial)).toBe(false);
   });
 });

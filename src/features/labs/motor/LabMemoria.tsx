@@ -1,16 +1,35 @@
 import { LabJava } from './LabJava';
 
-export default function LabMemoria() {
+const LABS = {
+  variaveis: {
+    titulo: 'Variáveis e memória',
+    texto: 'Escreva o código, preveja o resultado e acompanhe cada linha mudando a memória.',
+  },
+  condicionais: {
+    titulo: 'Condicionais: escolhendo um caminho',
+    texto: 'Veja a condição virar verdadeiro ou falso e só um dos caminhos executar.',
+  },
+  repeticoes: {
+    titulo: 'Repetições: o laço for',
+    texto: 'Acompanhe cada volta do laço: teste da condição, corpo e passo.',
+  },
+  objetos: {
+    titulo: 'Classes e objetos: referências e heap',
+    texto:
+      'Veja variáveis de objeto virarem setas para objetos no heap e o que acontece quando duas setas apontam para o mesmo objeto.',
+  },
+} as const;
+
+export default function LabMemoria({ labId = 'variaveis' }: { labId?: keyof typeof LABS }) {
+  const l = LABS[labId];
   return (
     <div className="flex flex-col gap-6">
       <div>
         <p className="m-0 text-sm text-muted">Laboratório</p>
-        <h1 className="m-0 text-3xl font-bold tracking-tight">Variáveis e memória</h1>
-        <p className="mt-2 mb-0 max-w-[70ch] text-muted">
-          Escreva o código, preveja o resultado e acompanhe cada linha mudando a memória.
-        </p>
+        <h1 className="m-0 text-3xl font-bold tracking-tight">{l.titulo}</h1>
+        <p className="mt-2 mb-0 max-w-[70ch] text-muted">{l.texto}</p>
       </div>
-      <LabJava labId="variaveis" />
+      <LabJava labId={labId} />
     </div>
   );
 }

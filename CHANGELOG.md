@@ -2,6 +2,19 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório 3D: classes e objetos
+
+- Novo laboratório "Classes e objetos" (`/lab/objetos`): classe com campos, `new`, cópia de referência (`b = a`), `==` entre referências e `null` com aviso de NullPointerException.
+- Cena 3D com pilha (referências) e heap (objetos) ligados por setas, mais equivalente 2D.
+- Desafio validado pelo estado: `a` e `b` devem apontar para objetos diferentes e o console deve mostrar 20.
+
+## Laboratórios 3D: condicionais e repetições
+
+- O modelo Java didático agora entende `if / else if / else`, `for`, `while`, operadores lógicos e de comparação, `+=`, `++` e escopo de blocos, com limite de 200 passos (laço infinito vira erro explicado).
+- Dois novos laboratórios com cena 3D (portão de decisão e esteira com robô) e equivalente 2D: Condicionais e Repetições.
+- Desafios validados por comportamento (rodam o programa do aluno com vários valores, incluindo fronteiras), não por texto.
+- A aula de condicionais de Java usa o novo laboratório.
+
 ## Laboratórios 3D: motor e primeiro laboratório
 
 - Novo motor de laboratórios (interpretador didático de Java, passo a passo, histórico, desafios validados por estado) e o laboratório "Variáveis e memória" com cena 3D (Three.js, carregado só quando abre) e alternativa 2D.

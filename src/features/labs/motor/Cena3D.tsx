@@ -1,25 +1,31 @@
 import { useEffect, useRef } from 'react';
 import {
   AmbientLight,
+  BufferGeometry,
   BoxGeometry,
   CanvasTexture,
   Color,
+  CylinderGeometry,
   DirectionalLight,
   GridHelper,
   Group,
+  Line,
+  LineBasicMaterial,
   Mesh,
   MeshStandardMaterial,
   OrthographicCamera,
   Scene,
   Sprite,
   SpriteMaterial,
+  Vector3,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import type { Snapshot } from './tipos';
+import type { LabDefinicao, Snapshot } from './tipos';
 
 interface Props {
   snap: Snapshot;
+  cena: LabDefinicao['cena'];
   reduzirMovimento: boolean;
   /** Chamado se o WebGL falhar de forma irrecuperável (o chamador mostra o 2D). */
   aoFalhar: (motivo: string) => void;
@@ -40,6 +46,63 @@ interface Item {
 
 const AZUL = new Color('#3b82f6');
 const AMBAR = new Color('#f59e0b');
+const VERDE = new Color('#16a34a');
+const CINZA = new Color('#94a3b8');
+
+/** Posição na tela: d = distância horizontal, f = deslocamento para perto da câmera. */
+const pos = (d: number, f: number) => ({
+  x: (d + f) / Math.SQRT2,
+  z: (-d + f) / Math.SQRT2,
+});
+
+function textoQuebrado(
+  c: CanvasRenderingContext2D,
+  linhas: string[],
+  w: number,
+  y0: number,
+  passo: number,
+  fonte: string,
+) {
+  let tam = 30;
+  const med = () => Math.max(...linhas.map((l) => c.measureText(l).width));
+  c.font = `${fonte} ${tam}px ui-monospace, monospace`;
+  while (med() > w - 36 && tam > 12) {
+    tam -= 2;
+    c.font = `${fonte} ${tam}px ui-monospace, monospace`;
+  }
+  linhas.forEach((l, i) => c.fillText(l, w / 2, y0 + i * passo));
+}
+
+function criarRotuloLivre(
+  linhas: string[],
+  largura: number,
+  altura: number,
+  cor: string,
+  borda: string,
+) {
+  const canvas = document.createElement('canvas');
+  canvas.width = largura;
+  canvas.height = altura;
+  const c = canvas.getContext('2d');
+  if (c) {
+    c.fillStyle = cor;
+    c.strokeStyle = borda;
+    c.lineWidth = 6;
+    c.beginPath();
+    c.roundRect(6, 6, largura - 12, altura - 12, 22);
+    c.fill();
+    c.stroke();
+    c.fillStyle = '#111827';
+    c.textAlign = 'center';
+    textoQuebrado(c, linhas, largura, altura / 2 - (linhas.length - 1) * 18 + 10, 36, '700');
+  }
+  const textura = new CanvasTexture(canvas);
+  const material = new SpriteMaterial({ map: textura, depthTest: false });
+  const sprite = new Sprite(material);
+  sprite.renderOrder = 10;
+  sprite.scale.set(largura / 100, altura / 100, 1);
+  return { sprite, textura, material };
+}
 
 function desenharRotulo(item: Item, nome: string, valor: number, ativo: boolean) {
   const chave = `${nome}|${valor}|${ativo}`;
@@ -70,7 +133,26 @@ function desenharRotulo(item: Item, nome: string, valor: number, ativo: boolean)
   item.textura.needsUpdate = true;
 }
 
-export default function Cena3D({ snap, reduzirMovimento, aoFalhar, resetCamera, zoom }: Props) {
+function faseTexto(f: string) {
+  return f === 'inicio'
+    ? 'início'
+    : f === 'condicao'
+      ? 'testando'
+      : f === 'corpo'
+        ? 'corpo'
+        : f === 'incremento'
+          ? 'passo'
+          : 'fim';
+}
+
+export default function Cena3D({
+  snap,
+  cena,
+  reduzirMovimento,
+  aoFalhar,
+  resetCamera,
+  zoom,
+}: Props) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<{
     sincronizar: (s: Snapshot) => void;
@@ -162,7 +244,7 @@ export default function Cena3D({ snap, reduzirMovimento, aoFalhar, resetCamera, 
       renderer.setSize(w, h, false);
       canvasGl.style.width = '100%';
       canvasGl.style.height = '100%';
-      const meio = 3.4;
+      const meio = cena === 'memoria' ? 3.4 : 4.6;
       const asp = w / h;
       camera.left = -meio * asp;
       camera.right = meio * asp;
@@ -223,16 +305,202 @@ export default function Cena3D({ snap, reduzirMovimento, aoFalhar, resetCamera, 
           scene.add(grupo);
           itens.set(v.nome, it);
         }
-        const d = (i - (n - 1) / 2) * 2.3;
         // alinhado ao eixo horizontal da tela (a câmera olha na diagonal)
-        it.grupo.position.x = d;
-        it.grupo.position.z = -d;
+        const p = pos(
+          (i - (n - 1) / 2) * 3.1,
+          cena === 'memoria' ? 0 : cena === 'condicional' ? -3.4 : cena === 'objetos' ? 4.2 : -2.3,
+        );
+        it.grupo.position.x = p.x;
+        it.grupo.position.z = p.z;
         it.alvoY = v.alteradaAgora ? 0.35 : 0;
         it.caixa.material.color.copy(v.alteradaAgora ? AMBAR : AZUL);
         desenharRotulo(it, v.nome, v.valor, v.alteradaAgora);
       });
+
+      reconstruirExtras(s);
       pedirQuadro();
     }
+
+    // ---- elementos extras por tipo de laboratório (decisão, esteira)
+    const extras = new Group();
+    scene.add(extras);
+    const descartaveis: { textura: CanvasTexture; material: SpriteMaterial }[] = [];
+    const matCache = new Map<string, MeshStandardMaterial>();
+    const mat = (cor: Color) => {
+      const k = cor.getHexString();
+      let m = matCache.get(k);
+      if (!m) {
+        m = new MeshStandardMaterial({ color: cor, roughness: 0.6 });
+        matCache.set(k, m);
+      }
+      return m;
+    };
+    const plataformaGeo = new BoxGeometry(2.4, 0.3, 2.0);
+    const caixotePequenoGeo = new BoxGeometry(0.85, 0.85, 0.85);
+    const roboGeo = new CylinderGeometry(0.35, 0.45, 0.9, 20);
+    function limparExtras() {
+      extras.clear();
+      for (const l of linhasGeo.splice(0)) {
+        l.geo.dispose();
+        l.mt.dispose();
+      }
+      for (const d of descartaveis.splice(0)) {
+        d.textura.dispose();
+        d.material.dispose();
+      }
+    }
+    function rotulo(
+      linhas: string[],
+      w: number,
+      h: number,
+      cor: string,
+      borda: string,
+      x: number,
+      y: number,
+      z: number,
+    ) {
+      const r = criarRotuloLivre(linhas, w, h, cor, borda);
+      r.sprite.position.set(x, y, z);
+      extras.add(r.sprite);
+      descartaveis.push({ textura: r.textura, material: r.material });
+    }
+    function reconstruirExtras(s: Snapshot) {
+      limparExtras();
+      if (cena === 'condicional' && s.decisao) {
+        const d = s.decisao;
+        const n = d.rotulos.length;
+        d.rotulos.forEach((r, i) => {
+          const escolhido = d.escolhido === i;
+          const p = pos((i - (n - 1) / 2) * 3.1, 1.8);
+          const base = new Mesh(plataformaGeo, mat(escolhido ? VERDE : CINZA));
+          base.position.set(p.x, 0.15, p.z);
+          extras.add(base);
+          rotulo(
+            [
+              r,
+              escolhido
+                ? '✔ executou'
+                : d.escolhido === null && d.resultado === null
+                  ? ''
+                  : 'não executou',
+            ],
+            320,
+            128,
+            escolhido ? '#dcfce7' : '#f1f5f9',
+            escolhido ? '#15803d' : '#64748b',
+            p.x,
+            1.25,
+            p.z,
+          );
+        });
+        const c = pos(0, 0.1);
+        rotulo(
+          [d.condicao, d.resultado === null ? '' : d.resultado ? '→ verdadeiro' : '→ falso'],
+          380,
+          128,
+          d.resultado ? '#dcfce7' : '#fee2e2',
+          d.resultado ? '#15803d' : '#b91c1c',
+          c.x,
+          2.6,
+          c.z,
+        );
+      }
+      if (cena === 'objetos') {
+        const heap = s.heap ?? [];
+        const refs = s.refs ?? [];
+        const posObj = new Map<number, { x: number; z: number }>();
+        heap.forEach((o, i) => {
+          const p = pos((i - (heap.length - 1) / 2) * 3.4, -2.6);
+          posObj.set(o.id, p);
+          const base = new Mesh(plataformaGeo, mat(o.criadoAgora ? AMBAR : VERDE));
+          base.position.set(p.x, 0.15, p.z);
+          extras.add(base);
+          rotulo(
+            [
+              `#${o.id} ${o.classe}`,
+              ...o.campos.map(
+                (c) =>
+                  `${c.alteradoAgora ? '▶ ' : ''}${c.nome}: ${c.valor === null ? 'null' : typeof c.valor === 'string' ? `"${c.valor}"` : String(c.valor)}`,
+              ),
+            ],
+            330,
+            90 + o.campos.length * 38,
+            o.criadoAgora ? '#fef3c7' : '#ffffff',
+            '#15803d',
+            p.x,
+            1.5 + o.campos.length * 0.2,
+            p.z,
+          );
+        });
+        refs.forEach((r, i) => {
+          const p = pos((i - (refs.length - 1) / 2) * 2.6, 2.0);
+          const cx = new Mesh(caixotePequenoGeo, mat(r.alteradaAgora ? AMBAR : AZUL));
+          cx.position.set(p.x, 0.45, p.z);
+          extras.add(cx);
+          rotulo(
+            [`${r.classe} ${r.nome}`, r.alvo === null ? 'null' : `→ #${r.alvo}`],
+            280,
+            110,
+            '#eff6ff',
+            '#1d4ed8',
+            p.x,
+            1.55,
+            p.z,
+          );
+          const alvo = r.alvo === null ? undefined : posObj.get(r.alvo);
+          if (alvo) {
+            const geo = new BufferGeometry().setFromPoints([
+              new Vector3(p.x, 1.2, p.z),
+              new Vector3(alvo.x, 0.4, alvo.z),
+            ]);
+            const mt = new LineBasicMaterial({ color: r.alteradaAgora ? AMBAR : AZUL });
+            extras.add(new Line(geo, mt));
+            linhasGeo.push({ geo, mt });
+          }
+        });
+      }
+      if (cena === 'esteira') {
+        const slots = 8;
+        const larg = 1.3;
+        const f = 1.8;
+        const inicio = -((slots - 1) / 2) * larg * Math.SQRT2;
+        const faixa = new Mesh(new BoxGeometry(slots * larg * 1.0, 0.18, 1.5), mat(CINZA));
+        const pf = pos(0, f);
+        faixa.position.set(pf.x, 0.0, pf.z);
+        faixa.rotation.y = Math.PI / 4;
+        faixa.scale.set(Math.SQRT2, 1, 1);
+        extras.add(faixa);
+        faixaGeos.push(faixa.geometry);
+        const caixas = Math.min(s.iteracoes, slots);
+        for (let k = 0; k < caixas; k++) {
+          const p = pos(inicio + k * larg * Math.SQRT2, f);
+          const c = new Mesh(caixotePequenoGeo, mat(AMBAR));
+          c.position.set(p.x, 0.55, p.z);
+          extras.add(c);
+        }
+        const rk = Math.min(s.iteracoes, slots - 1);
+        const pr = pos(inicio + rk * larg * Math.SQRT2, f);
+        const robo = new Mesh(roboGeo, mat(AZUL));
+        robo.position.set(pr.x, 1.5, pr.z);
+        extras.add(robo);
+        const l = s.laco;
+        rotulo(
+          [
+            `voltas: ${s.iteracoes}${s.iteracoes > slots ? ` (mostrando ${slots})` : ''}`,
+            l ? `${faseTexto(l.fase)}: ${l.condicao}` : 'laço ainda não começou',
+          ],
+          440,
+          128,
+          '#ffffff',
+          '#1e3a8a',
+          pf.x,
+          3.5,
+          pf.z,
+        );
+      }
+    }
+    const faixaGeos: BoxGeometry[] = [];
+    const linhasGeo: { geo: BufferGeometry; mt: LineBasicMaterial }[] = [];
 
     api.current = {
       sincronizar,
@@ -254,6 +522,12 @@ export default function Cena3D({ snap, reduzirMovimento, aoFalhar, resetCamera, 
 
     return () => {
       api.current = null;
+      limparExtras();
+      plataformaGeo.dispose();
+      caixotePequenoGeo.dispose();
+      roboGeo.dispose();
+      faixaGeos.forEach((g) => g.dispose());
+      matCache.forEach((m) => m.dispose());
       cancelAnimationFrame(quadro);
       ro.disconnect();
       io.disconnect();
@@ -272,7 +546,7 @@ export default function Cena3D({ snap, reduzirMovimento, aoFalhar, resetCamera, 
       renderer.forceContextLoss();
       canvasGl.remove();
     };
-  }, []);
+  }, [cena]);
 
   useEffect(() => {
     reduzirRef.current = reduzirMovimento;

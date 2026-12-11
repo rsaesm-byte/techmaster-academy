@@ -7,6 +7,22 @@ const LABS = [
     descricao: 'Veja variáveis Java virarem compartimentos de memória, passo a passo, em 3D ou 2D.',
   },
   {
+    para: '/lab/condicionais',
+    nome: 'Condicionais (3D)',
+    descricao: 'Veja o if/else testar uma condição e escolher só um caminho.',
+  },
+  {
+    para: '/lab/repeticoes',
+    nome: 'Repetições: o laço for (3D)',
+    descricao: 'Um robô move uma caixa por volta do laço; ajuste a condição e conte as voltas.',
+  },
+  {
+    para: '/lab/objetos',
+    nome: 'Classes e objetos (3D)',
+    descricao:
+      'Veja referências (setas) e objetos no heap: new, cópia de referência e == entre objetos.',
+  },
+  {
     para: '/lab/algoritmos',
     nome: 'Visualizador de Algoritmos',
     descricao: 'Execute Portugol linha por linha e veja a memória mudar.',

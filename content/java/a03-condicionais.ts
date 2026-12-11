@@ -35,13 +35,10 @@ export const jv03 = montar({
       'Na estrada você vê todas as placas; no código só uma condição verdadeira é executada.',
   },
   demo: {
-    titulo: 'Faixas de nota',
-    instrucoes: 'Mude a nota e veja o conceito. Compare com o if/else do Java.',
-    simulacao: {
-      tipo: 'js',
-      codigo:
-        '// Java: if (nota >= 90) ... else if (nota >= 70) ... else ...\nconst nota = 85;\nconst conceito = nota >= 90 ? "A" : nota >= 70 ? "B" : "C";\nconsole.log(conceito);',
-    },
+    titulo: 'O if/else escolhendo um caminho',
+    instrucoes:
+      'Execute passo a passo: a condição vira verdadeiro ou falso e só um ramo executa. Depois tente o desafio.',
+    simulacao: { tipo: 'lab-java', labId: 'condicionais' },
   },
   tecnica: {
     titulo: 'Dicas',

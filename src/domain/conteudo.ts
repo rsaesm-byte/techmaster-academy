@@ -268,7 +268,10 @@ export const SimulacaoSchema = z.discriminatedUnion('tipo', [
   }),
   z.object({ tipo: z.literal('laco-grafico') }),
   /** Laboratório do motor didático (cena 3D com alternativa 2D). */
-  z.object({ tipo: z.literal('lab-java'), labId: z.enum(['variaveis']) }),
+  z.object({
+    tipo: z.literal('lab-java'),
+    labId: z.enum(['variaveis', 'condicionais', 'repeticoes', 'objetos']),
+  }),
   z.object({
     tipo: z.literal('ordenacao'),
     algoritmo: z.enum(['bolha', 'selecao', 'insercao', 'linear', 'binaria']).default('bolha'),
