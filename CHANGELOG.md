@@ -2,6 +2,15 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Incidente de DNS mais claro no celular
+
+- O incidente agora mostra as 4 etapas (evidência, causa, correção, validação) com ✓ conforme você avança, e o resultado de "Testar o site" e "Verificar desafio" aparece logo abaixo dos botões, e não depois das dicas (no celular ele ficava fora da tela).
+
+## Piloto C: da tela ao banco (SQL passo a passo)
+
+- Novo laboratório **Da tela ao banco** (`#/lab/app-banco`): tela → API → consulta parametrizada → banco → resposta. As tabelas `clientes` e `pedidos` (fictícias) têm as linhas em jogo marcadas (✓) e o resultado intermediário muda a cada etapa: LEFT JOIN (cliente sem pedido aparece com NULL), WHERE e GROUP BY (COUNT e SUM com NULL). O trecho do SQL em execução fica sublinhado. O desafio conclui ao acertar todas as previsões.
+- O motor de simulações ganhou tabelas, consulta com trecho destacado, linhas em jogo e resultado intermediário, tudo validado pelo schema.
+
 ## Motor de simulações por cenas e piloto DNS/TCP/HTTPS
 
 - Novo motor por dados em `src/features/simulations/`: schema Zod (entidades, conexões, cenas, eventos, previsões), estado determinístico por cena, player com topologia SVG, pacotes animados, inspector, previsão e descrição textual das mensagens. Reaproveita o painel de passos (trilha, reprodução, atalhos).

@@ -3,6 +3,7 @@ import { useDesafioLab } from '@/features/labs/useDesafioLab';
 import {
   avaliarIncidente,
   CAUSAS,
+  DNS_BOM,
   INCIDENTE_INICIAL,
   nslookup,
   OPCOES_DNS,
@@ -50,6 +51,22 @@ export function IncidenteDns() {
         Reproduza, encontre a causa, corrija e valide. O terminal é simulado: nada é executado no
         seu computador.
       </p>
+
+      <ol
+        aria-label="Etapas do incidente"
+        className="m-0 flex list-none flex-col gap-1 p-0 text-sm"
+      >
+        {[
+          [e.viuTimeout, '1. Evidência: rode o nslookup e veja o timeout'],
+          [e.causa === 'dns', '2. Causa: marque o que o timeout indica'],
+          [e.dns === DNS_BOM, '3. Correção: troque o servidor DNS'],
+          [e.testou && e.dns === DNS_BOM, '4. Validação: toque em "Testar o site"'],
+        ].map(([feito, texto]) => (
+          <li key={String(texto)} className={feito ? 'font-semibold text-success' : 'text-muted'}>
+            {feito ? '✓' : '○'} {texto as string}
+          </li>
+        ))}
+      </ol>
 
       <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
         <label className="flex flex-col gap-1 font-semibold">
@@ -149,13 +166,6 @@ export function IncidenteDns() {
           {teste.mensagem}
         </p>
       )}
-      {dicas > 0 && (
-        <ol className="m-0 pl-5">
-          {DICAS.slice(0, dicas).map((d) => (
-            <li key={d}>{d}</li>
-          ))}
-        </ol>
-      )}
       {veredito && (
         <p
           role="status"
@@ -164,6 +174,13 @@ export function IncidenteDns() {
           {veredito.ok ? '✓ ' : '✗ '}
           {veredito.feedback}
         </p>
+      )}
+      {dicas > 0 && (
+        <ol className="m-0 pl-5">
+          {DICAS.slice(0, dicas).map((d) => (
+            <li key={d}>{d}</li>
+          ))}
+        </ol>
       )}
     </section>
   );

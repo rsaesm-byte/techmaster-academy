@@ -13,8 +13,15 @@ export const TIPOS_ENTIDADE = [
   'roteador',
   'servidor',
   'terminal',
+  'banco',
+  'tabela',
 ] as const;
 export const TIPOS_EVENTO = ['requisicao', 'resposta', 'alerta', 'falha'] as const;
+
+export const TabelaSchema = z.object({
+  colunas: z.array(z.string().min(1)).min(1),
+  linhas: z.array(z.array(z.string())),
+});
 
 export const EntidadeSchema = z.object({
   id: Id,
@@ -24,6 +31,9 @@ export const EntidadeSchema = z.object({
   y: z.number().min(0).max(300),
   /** Estado inicial mostrado no inspector (chave → valor). */
   estado: Campos.default({}),
+  /** Tabela exibida abaixo da topologia (dados fictícios). */
+  tabela: TabelaSchema.optional(),
+  nomeTabela: z.string().optional(),
 });
 
 export const ConexaoSchema = z.object({
@@ -54,6 +64,14 @@ export const PrevisaoSchema = z
   })
   .refine((p) => p.correta < p.opcoes.length, { message: 'correta fora das opções' });
 
+export const ConsultaSchema = z.object({
+  sql: z.string().min(1),
+  /** Trecho do SQL que está em execução nesta cena (precisa existir em `sql`). */
+  parte: z.string().optional(),
+});
+
+export const ResultadoSchema = TabelaSchema.extend({ titulo: z.string().min(1) });
+
 export const CenaSchema = z.object({
   id: Id,
   /** Etiqueta curta da etapa (aparece na trilha): "DNS", "TCP"… */
@@ -66,6 +84,11 @@ export const CenaSchema = z.object({
   /** Mudanças de estado aplicadas ao ENTRAR na cena: entidade → chave → valor. */
   mudancas: z.record(Id, Campos).default({}),
   previsao: PrevisaoSchema.optional(),
+  consulta: ConsultaSchema.optional(),
+  /** Linhas em jogo nesta cena: entidade (com tabela) → índices das linhas. */
+  destaques: z.record(Id, z.array(z.number().int().min(0))).default({}),
+  /** Tabela intermediária ou final produzida nesta etapa. */
+  resultado: ResultadoSchema.optional(),
 });
 
 export const SimulacaoSchema = z.object({
@@ -109,12 +132,28 @@ export function validarSimulacao(dados: unknown): Simulacao {
   for (const c of sim.conexoes)
     for (const id of [c.de, c.para])
       if (!ents.includes(id)) throw new Error(`conexão ${c.id}: entidade "${id}" não existe`);
+  for (const e of sim.entidades)
+    for (const l of e.tabela?.linhas ?? [])
+      if (l.length !== e.tabela?.colunas.length)
+        throw new Error(`entidade ${e.id}: linha da tabela com número errado de colunas`);
   for (const cena of sim.cenas) {
     for (const f of cena.foco)
       if (!ents.includes(f)) throw new Error(`cena ${cena.id}: foco "${f}" não existe`);
     for (const e of cena.eventos)
       if (!cons.includes(e.conexao))
         throw new Error(`cena ${cena.id}: conexão "${e.conexao}" não existe`);
+    if (cena.consulta?.parte && !cena.consulta.sql.includes(cena.consulta.parte))
+      throw new Error(`cena ${cena.id}: trecho destacado não existe no SQL`);
+    for (const [id, linhas] of Object.entries(cena.destaques)) {
+      const t = sim.entidades.find((e) => e.id === id)?.tabela;
+      if (!t) throw new Error(`cena ${cena.id}: "${id}" não tem tabela para destacar`);
+      for (const n of linhas)
+        if (n >= t.linhas.length)
+          throw new Error(`cena ${cena.id}: linha ${n} fora da tabela de "${id}"`);
+    }
+    for (const l of cena.resultado?.linhas ?? [])
+      if (l.length !== cena.resultado?.colunas.length)
+        throw new Error(`cena ${cena.id}: linha do resultado com número errado de colunas`);
     for (const id of Object.keys(cena.mudancas))
       if (!ents.includes(id)) throw new Error(`cena ${cena.id}: mudança em "${id}" inexistente`);
   }

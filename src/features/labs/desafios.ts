@@ -20,6 +20,7 @@ export const NOMES_DESAFIO: Record<string, string> = {
   subredes: 'Sub-redes (CIDR)',
   ad: 'Active Directory: OUs e políticas',
   dnshttps: 'DNS, TCP e HTTPS (incidente)',
+  appbanco: 'Da tela ao banco (SQL)',
   phishing: 'Phishing',
   ponteiros: 'Ponteiros em C++',
   heapcpp: 'Memória dinâmica (C++)',

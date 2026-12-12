@@ -25,6 +25,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/sub-redes': 'subredes',
   '/lab/active-directory': 'ad',
   '/lab/dns-https': 'dnshttps',
+  '/lab/app-banco': 'appbanco',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
@@ -116,6 +117,12 @@ const LABS = [
     nome: 'Injeção de SQL (defesa)',
     descricao:
       'Veja a consulta concatenada ser enganada e a parametrizada resistir, com dados fictícios.',
+  },
+  {
+    para: '/lab/app-banco',
+    nome: 'Da tela ao banco: SQL passo a passo',
+    descricao:
+      'Tela → API → consulta → banco: veja JOIN, WHERE e GROUP BY transformarem as tabelas.',
   },
   {
     para: '/lab/dns-https',

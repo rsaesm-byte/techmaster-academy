@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/24/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/25/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -504,6 +504,9 @@ test('simulação DNS/TCP/HTTPS: cenas, previsão, inspector e incidente', async
   await expect(page.getByText(/Página aberta/)).toBeVisible();
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto: evidência/)).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Etapas do incidente' })).toContainText(
+    '✓ 4. Validação',
+  );
 });
 
 test('simulação em 360 px: sem rolagem horizontal da página', async ({ page }) => {
@@ -514,4 +517,33 @@ test('simulação em 360 px: sem rolagem horizontal da página', async ({ page }
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
   );
   expect(estoura).toBe(false);
+});
+
+test('simulação tela → banco: tabelas mudam por etapa e previsões concluem o desafio', async ({
+  page,
+}) => {
+  await abrir(page, '/lab/app-banco');
+  await expect(page.getByRole('heading', { name: /Da tela ao banco/ })).toBeVisible();
+  const prever = async (opcao: RegExp) => {
+    await page.getByRole('radio', { name: opcao }).check();
+  };
+  await prever(/A API controla/);
+  await page.getByRole('button', { name: /Próximo passo/ }).click();
+  await expect(page.getByText('Trecho em execução (sublinhado): $1')).toBeVisible();
+  await page.getByRole('button', { name: /Próximo passo/ }).click();
+  await expect(
+    page.getByRole('table', { name: /Tabela depois do LEFT JOIN \(5 linhas\)/ }),
+  ).toBeVisible();
+  await prever(/Fica na lista, com NULL/);
+  await page.getByRole('button', { name: /Próximo passo/ }).click();
+  await expect(
+    page.getByRole('table', { name: /Tabela depois do WHERE \(4 linhas\)/ }),
+  ).toBeVisible();
+  await prever(/^4$/);
+  await page.getByRole('button', { name: /Próximo passo/ }).click();
+  const grupo = page.getByRole('table', { name: /Resultado do GROUP BY/ });
+  await expect(grupo).toContainText('Carla');
+  await prever(/^NULL$/);
+  await expect(page.getByText('✓ desafio concluído')).toBeVisible();
+  await expect(page.getByText(/Previsões certas: 4 de 4/)).toBeVisible();
 });

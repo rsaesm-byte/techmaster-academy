@@ -10,6 +10,8 @@ const ICONE: Record<string, string> = {
   roteador: '🔀',
   servidor: '🗄',
   terminal: '⌨',
+  banco: '🛢',
+  tabela: '📋',
 };
 const SIMBOLO: Record<Evento['tipo'], string> = {
   requisicao: '▶',
@@ -252,6 +254,121 @@ function Topologia({
   );
 }
 
+function Celula({ v }: { v: string }) {
+  return v === 'NULL' ? <i className="text-muted">NULL</i> : <>{v}</>;
+}
+
+function Tabela({
+  titulo,
+  colunas,
+  linhas,
+  destaque,
+  animar,
+}: {
+  titulo: string;
+  colunas: string[];
+  linhas: string[][];
+  destaque?: number[] | undefined;
+  animar?: boolean;
+}) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-left font-mono text-xs">
+        <caption className="pb-1 text-left font-sans text-sm font-bold">{titulo}</caption>
+        <thead>
+          <tr className="text-muted">
+            {destaque && <th className="w-5" aria-label="Em jogo" />}
+            {colunas.map((c) => (
+              <th key={c} className="pr-3">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {linhas.map((l, n) => {
+            const em = destaque?.includes(n) ?? false;
+            return (
+              <tr
+                key={n}
+                className={`${em ? 'bg-accent-soft font-bold' : ''} ${animar ? 'tm-lab-entra' : ''}`}
+              >
+                {destaque && <td aria-label={em ? 'em jogo' : undefined}>{em ? '✓' : ''}</td>}
+                {l.map((v, k) => (
+                  <td key={k} className="pr-3">
+                    <Celula v={v} />
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function PainelDados({ sim, cena }: { sim: Simulacao; cena: Cena }) {
+  const tabelas = sim.entidades.filter((e) => e.tabela);
+  if (!cena.consulta && tabelas.length === 0 && !cena.resultado) return null;
+  const c = cena.consulta;
+  const ini = c?.parte ? c.sql.indexOf(c.parte) : -1;
+  return (
+    <section
+      aria-label="Consulta e dados"
+      className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-3"
+    >
+      {c && (
+        <div>
+          <p className="m-0 mb-1 text-sm font-bold">Consulta SQL</p>
+          <pre className="m-0 overflow-x-auto rounded-lg bg-bg p-2 font-mono text-xs whitespace-pre-wrap">
+            {ini >= 0 && c.parte ? (
+              <>
+                {c.sql.slice(0, ini)}
+                <mark className="rounded bg-accent-soft px-0.5 font-bold text-text underline decoration-2">
+                  {c.parte}
+                </mark>
+                {c.sql.slice(ini + c.parte.length)}
+              </>
+            ) : (
+              c.sql
+            )}
+          </pre>
+          {c.parte && (
+            <p className="m-0 mt-1 text-xs text-muted">
+              Trecho em execução (sublinhado): {c.parte}
+            </p>
+          )}
+        </div>
+      )}
+      {tabelas.length > 0 && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {tabelas.map((e) =>
+            e.tabela ? (
+              <Tabela
+                key={e.id}
+                titulo={`Tabela ${e.nomeTabela ?? e.nome}`}
+                colunas={e.tabela.colunas}
+                linhas={e.tabela.linhas}
+                destaque={cena.destaques[e.id] ?? []}
+              />
+            ) : null,
+          )}
+        </div>
+      )}
+      {cena.resultado && (
+        <Tabela
+          key={cena.id}
+          titulo={cena.resultado.titulo}
+          colunas={cena.resultado.colunas}
+          linhas={cena.resultado.linhas}
+          animar
+        />
+      )}
+    </section>
+  );
+}
+
 function CartaoPrevisao({
   cena,
   resposta,
@@ -291,7 +408,14 @@ function CartaoPrevisao({
   );
 }
 
-export function PlayerSimulacao({ sim }: { sim: Simulacao }) {
+export function PlayerSimulacao({
+  sim,
+  aoAcertarTodas,
+}: {
+  sim: Simulacao;
+  /** Chamado quando todas as previsões da simulação foram respondidas corretamente. */
+  aoAcertarTodas?: () => void;
+}) {
   const passos = useMemo(() => passosDaSimulacao(sim), [sim]);
   const [nav, despachar] = useReducer(navReducer, { indice: 0, total: sim.cenas.length });
   const [respostas, setRespostas] = useState<Record<string, number>>({});
@@ -308,6 +432,11 @@ export function PlayerSimulacao({ sim }: { sim: Simulacao }) {
   const acertos = comPrevisao.filter((c) => respostas[c.id] === c.previsao?.correta).length;
   const respondidas = comPrevisao.filter((c) => respostas[c.id] !== undefined).length;
 
+  const todasCertas = comPrevisao.length > 0 && acertos === comPrevisao.length;
+  useEffect(() => {
+    if (todasCertas) aoAcertarTodas?.();
+  }, [todasCertas, aoAcertarTodas]);
+
   function irPara(acao: Parameters<typeof despachar>[0]) {
     setSelEvento(null);
     setSelEntidade(null);
@@ -317,7 +446,7 @@ export function PlayerSimulacao({ sim }: { sim: Simulacao }) {
   return (
     <section aria-label={sim.titulo} className="flex flex-col gap-4">
       <p className="m-0 rounded-xl border border-border bg-accent-soft px-3 py-2 text-sm font-semibold">
-        Simulação didática: domínio .test e IPs de documentação, nada de rede real.
+        Simulação didática: dados e endereços fictícios, nada de rede ou banco real.
       </p>
       <details className="rounded-xl border border-border bg-surface p-3 text-sm">
         <summary className="cursor-pointer font-semibold">
@@ -392,6 +521,8 @@ export function PlayerSimulacao({ sim }: { sim: Simulacao }) {
           </p>
         </aside>
       </div>
+
+      <PainelDados sim={sim} cena={cena} />
 
       <PainelPassos
         passos={passos}
