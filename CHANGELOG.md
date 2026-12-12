@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Matemática e Estatística para Computação e IA
+
+- Disciplina nova com 5 aulas: estatística descritiva, probabilidade e Bayes, vetores e cosseno, matrizes, derivada e gradiente descendente.
+- Cada aula tem desafio por execução (mediana, Bayes, cosseno, multiplicação de matrizes, gradiente descendente), aprofundamento e 12 termos novos no glossário.
+- Ligada ao laboratório de temperatura e top-k no quadro do Padrão 2.0.
+
 ## Glossário ampliado e 2 laboratórios novos
 
 - Glossário: 56 termos novos (web, JavaScript, Python, Java, C#, C++, suporte, redes e servidores corporativos, infra, IA, prompt) ligados às aulas.

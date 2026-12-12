@@ -195,7 +195,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Uma variável que guarda vários valores do mesmo tipo, um em cada posição numerada.',
     tecnico:
       'Estrutura homogênea de tamanho fixo cujos elementos são acessados por índice em tempo constante (array unidimensional).',
-    aulas: ['logica.m02.a01'],
+    aulas: ['logica.m02.a01', 'matematica.m01.a03'],
   },
   {
     id: 'indice',
@@ -1429,7 +1429,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Lista de números que representa o significado de um texto.',
     tecnico:
       'Vetor denso que coloca textos semelhantes próximos, base da busca semântica e do RAG.',
-    aulas: ['ia.m04.a01'],
+    aulas: ['ia.m04.a01', 'matematica.m01.a03'],
   },
   {
     id: 'atencao',
@@ -2855,5 +2855,91 @@ export const glossario: TermoEntrada[] = [
     tecnico:
       'Documento com prompts, quando usar, entradas esperadas, exemplos de saída e avaliação.',
     aulas: ['prompt.m04.a05'],
+  },
+  {
+    id: 'media',
+    termo: 'Média',
+    simples: 'Soma dos valores dividida pela quantidade deles.',
+    tecnico: 'Medida de tendência central, sensível a valores extremos.',
+    aulas: ['matematica.m01.a01'],
+  },
+  {
+    id: 'mediana',
+    termo: 'Mediana',
+    simples: 'O valor do meio de uma lista ordenada.',
+    tecnico: 'Medida de tendência central robusta a outliers; o percentil 50.',
+    aulas: ['matematica.m01.a01'],
+  },
+  {
+    id: 'desvio-padrao',
+    termo: 'Desvio padrão',
+    simples: 'Quanto os valores costumam se afastar da média.',
+    tecnico:
+      'Raiz quadrada da variância, que é a média dos quadrados das diferenças em relação à média.',
+    aulas: ['matematica.m01.a01'],
+  },
+  {
+    id: 'outlier',
+    termo: 'Outlier',
+    simples: 'Um valor muito afastado do resto.',
+    tecnico: 'Observação atípica que pode ser erro de medição ou evento raro relevante.',
+    aulas: ['matematica.m01.a01'],
+  },
+  {
+    id: 'probabilidade',
+    termo: 'Probabilidade',
+    simples: 'Número de 0 a 1 que diz o quão provável é algo.',
+    tecnico: 'Medida de incerteza; em casos equiprováveis, favoráveis dividido por possíveis.',
+    aulas: ['matematica.m01.a02'],
+  },
+  {
+    id: 'teorema-de-bayes',
+    termo: 'Teorema de Bayes',
+    simples: 'Regra para atualizar uma crença quando chega uma evidência nova.',
+    tecnico: 'P(A|B) = P(B|A)·P(A)/P(B); combina a probabilidade a priori com a verossimilhança.',
+    aulas: ['matematica.m01.a02'],
+  },
+  {
+    id: 'produto-escalar',
+    termo: 'Produto escalar',
+    simples: 'Multiplicar dois vetores posição por posição e somar.',
+    tecnico: 'Soma dos produtos das coordenadas correspondentes; mede o alinhamento entre vetores.',
+    aulas: ['matematica.m01.a03'],
+  },
+  {
+    id: 'similaridade-cosseno',
+    termo: 'Similaridade do cosseno',
+    simples: 'Mede o quanto dois vetores apontam para o mesmo lado.',
+    tecnico: 'Produto escalar dividido pelo produto das normas; varia de −1 a 1.',
+    aulas: ['matematica.m01.a03'],
+  },
+  {
+    id: 'matriz',
+    termo: 'Matriz',
+    simples: 'Tabela de números em linhas e colunas.',
+    tecnico: 'Arranjo bidimensional; representa dados e transformações lineares.',
+    aulas: ['matematica.m01.a04'],
+  },
+  {
+    id: 'derivada',
+    termo: 'Derivada',
+    simples: 'A inclinação de uma função num ponto.',
+    tecnico: 'Taxa de variação instantânea de uma função em relação a sua variável.',
+    aulas: ['matematica.m01.a05'],
+  },
+  {
+    id: 'gradiente-descendente',
+    termo: 'Gradiente descendente',
+    simples: 'Método que desce a ladeira do erro em passos pequenos.',
+    tecnico:
+      'Algoritmo iterativo que atualiza parâmetros no sentido oposto ao gradiente da função de perda.',
+    aulas: ['matematica.m01.a05'],
+  },
+  {
+    id: 'taxa-de-aprendizagem',
+    termo: 'Taxa de aprendizagem',
+    simples: 'O tamanho do passo ao treinar um modelo.',
+    tecnico: 'Hiperparâmetro que escala a atualização dos pesos a cada iteração.',
+    aulas: ['matematica.m01.a05'],
   },
 ];

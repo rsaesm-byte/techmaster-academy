@@ -32,8 +32,8 @@ Legenda: ✅ coberto (≥ 15 aulas) · 🟡 parcial (5–14 aulas) · ❌ sem co
 | Segurança da informação                                | `ciberseguranca` (5) + `servcorp`               | 🟡       |
 | Governança de TI (ITIL, COBIT, ISO 27001), LGPD        | só em `suporte`/`servcorp`, de passagem         | ❌       |
 | Sistemas de informação nas organizações (ERP, CRM, BI) | —                                               | ❌       |
-| Matemática: discreta, cálculo, álgebra linear          | —                                               | ❌       |
-| Estatística e probabilidade                            | —                                               | ❌       |
+| Matemática: discreta, cálculo, álgebra linear          | `matematica` (5: vetores, matrizes, derivada)   | 🟡       |
+| Estatística e probabilidade                            | `matematica` (5: estatística, Bayes)            | 🟡       |
 | Inteligência artificial (introdução)                   | `ia` (20) + `prompt` (20)                       | ✅       |
 | Empreendedorismo, ética e legislação em TI             | —                                               | ❌       |
 | Projeto integrador / TCC                               | `javascript` m03 (projeto de tarefas)           | 🟡       |
@@ -45,7 +45,7 @@ Legenda: ✅ coberto (≥ 15 aulas) · 🟡 parcial (5–14 aulas) · ❌ sem co
 3. ~~Banco de dados ampliado~~ (feito: ER avançado, relacional, mapeamento, álgebra, NoSQL).
    (O Rick está estudando exatamente isso agora.)
 4. ~~Sistemas operacionais~~ (feito: processos, escalonamento, memória virtual, deadlock, arquivos; faltam E/S, segurança do SO e sistemas distribuídos).
-5. **Matemática para computação** e **estatística**, já voltadas para IA.
+5. ~~Matemática e estatística para IA~~ (feito o módulo 1: estatística, probabilidade, vetores, matrizes e gradiente; faltam matemática discreta, lógica proposicional e combinatória).
 6. **Governança, segurança e LGPD**, **SI nas organizações**, **gestão de projetos**.
 7. **Empreendedorismo, ética e projeto integrador**.
 

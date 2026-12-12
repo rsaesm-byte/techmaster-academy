@@ -74,6 +74,12 @@ import { so02 } from './so/a02-escalonamento';
 import { so03 } from './so/a03-memoria-virtual';
 import { so04 } from './so/a04-deadlock';
 import { so05 } from './so/a05-sistema-arquivos';
+import { matematica } from './matematica/disciplina';
+import { mt01 } from './matematica/a01-estatistica';
+import { mt02 } from './matematica/a02-probabilidade';
+import { mt03 } from './matematica/a03-vetores';
+import { mt04 } from './matematica/a04-matrizes';
+import { mt05 } from './matematica/a05-gradiente';
 import { estruturas } from './estruturas/disciplina';
 import { ed01 } from './estruturas/a01-complexidade';
 import { ed02 } from './estruturas/a02-pilha-fila';
@@ -356,6 +362,7 @@ export const disciplinas = [
   poo,
   so,
   estruturas,
+  matematica,
   engsoft,
   infra,
   ia,
@@ -618,6 +625,11 @@ export const aulas = [
   ed03,
   ed04,
   ed05,
+  mt01,
+  mt02,
+  mt03,
+  mt04,
+  mt05,
   es01,
   es02,
   es03,
