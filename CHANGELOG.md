@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Testes E2E mais estáveis
+
+- O tempo máximo de espera dos testes de ponta a ponta subiu de 5 s para 10 s. Em máquinas de 2 núcleos, blocos carregados sob demanda às vezes demoravam mais que 5 s e geravam falhas aleatórias em testes diferentes a cada rodada.
+
 ## Laboratório de Active Directory (OUs e políticas)
 
 - Novo laboratório **Active Directory: OUs e políticas** (`#/lab/active-directory`): árvore de OUs fictícia com políticas (GPOs) herdadas de cima para baixo, comandos `mover`, `unidade mover`, `gpo` e `listar`, e o processo real de liberar uma máquina bloqueada (Bloqueio → Realocação → OU da unidade), cada passo por um papel diferente. 5 exemplos (dois de erro) e desafio.

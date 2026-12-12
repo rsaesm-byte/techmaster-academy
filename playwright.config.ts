@@ -10,6 +10,8 @@ const chromeLocal = process.env.PW_CHROME;
 
 export default defineConfig({
   testDir: 'e2e',
+  // 2 núcleos carregando blocos sob demanda: 5 s (padrão) às vezes não bastam e geram falsos erros.
+  expect: { timeout: 10_000 },
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
