@@ -2187,4 +2187,52 @@ export const glossario: TermoEntrada[] = [
     tecnico: 'Banco de itens de configuração e relacionamentos.',
     aulas: ['servcorp.m04.a03'],
   },
+  {
+    id: 'big-o',
+    termo: 'Big-O (complexidade)',
+    simples: 'Medida de como o número de passos de um algoritmo cresce quando os dados crescem.',
+    tecnico:
+      'Notação assintótica que limita superiormente o custo (tempo ou memória) em função do tamanho n da entrada, em geral no pior caso.',
+    aulas: ['estruturas.m01.a01'],
+  },
+  {
+    id: 'pilha-lifo',
+    termo: 'Pilha (LIFO)',
+    simples: 'Estrutura em que o último item a entrar é o primeiro a sair.',
+    tecnico:
+      'Tipo abstrato de dados com operações push, pop e peek, que segue a ordem last-in, first-out.',
+    aulas: ['estruturas.m01.a02'],
+  },
+  {
+    id: 'fila-fifo',
+    termo: 'Fila (FIFO)',
+    simples: 'Estrutura em que o primeiro item a entrar é o primeiro a sair.',
+    tecnico:
+      'Tipo abstrato de dados com operações enqueue e dequeue, que segue a ordem first-in, first-out.',
+    aulas: ['estruturas.m01.a02'],
+  },
+  {
+    id: 'lista-ligada',
+    termo: 'Lista ligada',
+    simples: 'Sequência de nós em que cada um aponta para o próximo.',
+    tecnico:
+      'Estrutura de nós com valor e referência ao próximo (e, na duplamente ligada, ao anterior); inserção nas pontas em O(1) e acesso por posição em O(n).',
+    aulas: ['estruturas.m01.a03'],
+  },
+  {
+    id: 'arvore-binaria-busca',
+    termo: 'Árvore binária de busca',
+    simples: 'Árvore em que os menores ficam à esquerda e os maiores à direita de cada nó.',
+    tecnico:
+      'Árvore binária com a invariante esquerda < nó < direita; busca e inserção em O(altura), O(log n) se equilibrada.',
+    aulas: ['estruturas.m01.a04'],
+  },
+  {
+    id: 'tabela-hash',
+    termo: 'Tabela hash',
+    simples: 'Estrutura que guarda pares chave-valor e acha o valor direto pela chave.',
+    tecnico:
+      'Estrutura que usa uma função de hash para mapear chaves a posições, com acesso médio O(1) e tratamento de colisões.',
+    aulas: ['estruturas.m01.a05'],
+  },
 ];

@@ -68,6 +68,12 @@ import { cs14 } from './web/d04-desempenho';
 import { cs15 } from './web/d05-projeto-final';
 import { bancos } from './bancos/disciplina';
 import { poo } from './poo/disciplina';
+import { estruturas } from './estruturas/disciplina';
+import { ed01 } from './estruturas/a01-complexidade';
+import { ed02 } from './estruturas/a02-pilha-fila';
+import { ed03 } from './estruturas/a03-lista-ligada';
+import { ed04 } from './estruturas/a04-arvore-busca';
+import { ed05 } from './estruturas/a05-tabela-hash';
 import { engsoft } from './engsoft/disciplina';
 import { infra } from './infra/disciplina';
 import { ia } from './ia/disciplina';
@@ -332,6 +338,7 @@ export const disciplinas = [
   ciberseguranca,
   bancos,
   poo,
+  estruturas,
   engsoft,
   infra,
   ia,
@@ -579,6 +586,11 @@ export const aulas = [
   o03,
   o04,
   o05,
+  ed01,
+  ed02,
+  ed03,
+  ed04,
+  ed05,
   es01,
   es02,
   es03,
