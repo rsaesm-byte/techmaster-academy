@@ -19,7 +19,7 @@ Legenda: ✅ coberto (≥ 15 aulas) · 🟡 parcial (5–14 aulas) · ❌ sem co
 | Linguagens (Python, JS, Java, C#, C++)                 | `python`, `javascript`, `java`, `csharp`, `cpp` | ✅       |
 | Programação orientada a objetos                        | `poo` (5) + aulas por linguagem                 | 🟡       |
 | Estruturas de dados                                    | lab `estruturas` (sem trilha de aulas)          | 🟡       |
-| Banco de dados (modelagem, SQL, transações)            | `bancos` (5) + `sql` (10)                       | 🟡       |
+| Banco de dados (modelagem, SQL, transações)            | `bancos` (10) + `sql` (10)                      | ✅       |
 | Desenvolvimento web                                    | `web` (20) + `javascript`                       | ✅       |
 | Engenharia de software (UML, arquitetura, testes)      | `engsoft` (5)                                   | 🟡       |
 | Análise e projeto de sistemas (UML, casos de uso)      | só menções em `engsoft`                         | ❌       |
@@ -42,7 +42,7 @@ Legenda: ✅ coberto (≥ 15 aulas) · 🟡 parcial (5–14 aulas) · ❌ sem co
 
 1. **Estruturas de dados e algoritmos**: trilha de aulas ligada aos labs que já existem.
 2. **Engenharia de software ampliada**: UML, casos de uso, arquitetura, Scrum a fundo.
-3. **Banco de dados ampliado**: modelagem ER completa, álgebra relacional, transações.
+3. ~~Banco de dados ampliado~~ (feito: ER avançado, relacional, mapeamento, álgebra, NoSQL).
    (O Rick está estudando exatamente isso agora.)
 4. **Sistemas operacionais**: processos, memória, escalonamento, arquivos.
 5. **Matemática para computação** e **estatística**, já voltadas para IA.

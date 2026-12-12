@@ -2282,4 +2282,52 @@ export const glossario: TermoEntrada[] = [
     tecnico: 'Produto da probabilidade pelo impacto, usado para priorizar o tratamento de riscos.',
     aulas: ['engsoft.m02.a05'],
   },
+  {
+    id: 'entidade-fraca',
+    termo: 'Entidade fraca',
+    simples: 'Entidade que só é identificada junto com outra, a entidade forte.',
+    tecnico:
+      'Entidade sem chave própria, identificada pela chave de uma entidade forte combinada com uma chave parcial.',
+    aulas: ['bancos.m02.a01'],
+  },
+  {
+    id: 'participacao-total',
+    termo: 'Participação total e parcial',
+    simples: 'Diz se todos os itens participam de um relacionamento ou só alguns.',
+    tecnico:
+      'Restrição estrutural do ER: total quando toda ocorrência participa (obrigatório) e parcial quando pode não participar.',
+    aulas: ['bancos.m02.a01'],
+  },
+  {
+    id: 'chave-candidata',
+    termo: 'Chave candidata',
+    simples: 'Conjunto mínimo de colunas que identifica cada linha.',
+    tecnico:
+      'Superchave mínima: nenhum atributo pode ser removido sem perder a unicidade; a chave primária é escolhida entre as candidatas.',
+    aulas: ['bancos.m02.a02'],
+  },
+  {
+    id: 'tabela-associativa',
+    termo: 'Tabela associativa',
+    simples: 'Tabela que liga duas entidades num relacionamento muitos para muitos.',
+    tecnico:
+      'Relação criada no mapeamento de N:M, com as chaves estrangeiras das duas entidades e os atributos do relacionamento.',
+    aulas: ['bancos.m02.a03'],
+  },
+  {
+    id: 'algebra-relacional',
+    termo: 'Álgebra relacional',
+    simples: 'Conjunto de operações matemáticas sobre tabelas que sustenta o SQL.',
+    tecnico:
+      'Linguagem formal de consulta com seleção, projeção, junção, união, interseção, diferença e produto cartesiano.',
+    aulas: ['bancos.m02.a04'],
+  },
+  {
+    id: 'nosql',
+    termo: 'NoSQL',
+    simples: 'Bancos de dados que não usam o modelo de tabelas fixas.',
+    tecnico:
+      'Família de bancos de chave-valor, documento, colunar e grafo, em geral com esquema flexível e escala horizontal.',
+    aulas: ['bancos.m02.a05'],
+  },
 ];

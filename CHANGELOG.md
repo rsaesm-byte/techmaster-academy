@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Banco de Dados ampliado
+
+- Novo módulo `bancos.m02` com 5 aulas completas: ER avançado (entidade fraca, participação, atributos), modelo relacional e chaves (superchave, candidata, primária), mapeamento do ER para tabelas, álgebra relacional (σ, π, ⋈, ∪, ∩, −) e bancos NoSQL (quatro modelos, CAP). Desafios corrigidos automaticamente (SQL com LEFT JOIN, superchave, conversão ER, seleção e projeção, documentos embutidos) e 6 termos novos no glossário.
+
 ## Engenharia de Software: análise, projeto e gestão
 
 - Novo módulo `engsoft.m02` com 5 aulas completas: casos de uso e atores, diagrama de classes (UML), arquitetura de software (camadas, MVC, monolito x microsserviços), Scrum a fundo e estimativas e riscos (PERT e exposição). Desafios corrigidos por casos de teste (verificar dependências entre camadas, burndown, prioridade de riscos, total do pedido) e 6 termos novos no glossário.

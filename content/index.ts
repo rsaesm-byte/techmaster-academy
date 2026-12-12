@@ -149,6 +149,11 @@ import { b02 } from './bancos/a02-normalizacao';
 import { b03 } from './bancos/a03-chaves';
 import { b04 } from './bancos/a04-indices';
 import { b05 } from './bancos/a05-transacoes';
+import { bd06 } from './bancos/b01-er-avancado';
+import { bd07 } from './bancos/b02-modelo-relacional';
+import { bd08 } from './bancos/b03-mapeamento';
+import { bd09 } from './bancos/b04-algebra-relacional';
+import { bd10 } from './bancos/b05-nosql';
 import { s01, s02, s03, s04, s05 } from './sql/aulas';
 import { s06, s07, s08, s09, s10 } from './sql/aulas2';
 import { python } from './python/disciplina';
@@ -586,6 +591,11 @@ export const aulas = [
   b03,
   b04,
   b05,
+  bd06,
+  bd07,
+  bd08,
+  bd09,
+  bd10,
   o01,
   o02,
   o03,

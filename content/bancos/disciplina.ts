@@ -20,5 +20,18 @@ export const bancos: DisciplinaEntrada = {
         'bancos.m01.a05',
       ],
     },
+    {
+      id: 'bancos.m02',
+      titulo: 'Do modelo ao banco',
+      descricao:
+        'ER avançado, modelo relacional, mapeamento ER para tabelas, álgebra relacional e bancos NoSQL.',
+      aulas: [
+        'bancos.m02.a01',
+        'bancos.m02.a02',
+        'bancos.m02.a03',
+        'bancos.m02.a04',
+        'bancos.m02.a05',
+      ],
+    },
   ],
 };
