@@ -15,7 +15,7 @@ const LIMITES = {
 
 // Pedaços que pertencem aos laboratórios (cada laboratório é carregado sob demanda).
 const ELAB =
-  /^(Lab|.+Sim-|Visualizador|LacoGrafico|FaixaExemplos|PainelPassos|derivar|EditorCodigo|useDesafioLab|Cena3D|ExpressaoDemo|Demo|worker|lexer|rodarJs|rede-|usePrefereMenosMovimento|armazenamento)/;
+  /^(Lab|Player|.+Sim-|Visualizador|LacoGrafico|FaixaExemplos|PainelPassos|derivar|EditorCodigo|useDesafioLab|Cena3D|ExpressaoDemo|Demo|worker|lexer|rodarJs|rede-|usePrefereMenosMovimento|armazenamento)/;
 
 const pasta = 'dist/assets';
 const kb = (b) => Math.round((b / 1024) * 10) / 10;

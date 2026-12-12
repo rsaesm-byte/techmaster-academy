@@ -24,6 +24,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/hash-senhas': 'hash',
   '/lab/sub-redes': 'subredes',
   '/lab/active-directory': 'ad',
+  '/lab/dns-https': 'dnshttps',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
@@ -115,6 +116,12 @@ const LABS = [
     nome: 'Injeção de SQL (defesa)',
     descricao:
       'Veja a consulta concatenada ser enganada e a parametrizada resistir, com dados fictícios.',
+  },
+  {
+    para: '/lab/dns-https',
+    nome: 'DNS, TCP e HTTPS: da URL à página',
+    descricao:
+      'Mensagem por mensagem: DNS, TCP, TLS e HTTP, e um incidente de DNS para diagnosticar.',
   },
   {
     para: '/lab/active-directory',

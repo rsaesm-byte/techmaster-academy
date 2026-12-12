@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Motor de simulações por cenas e piloto DNS/TCP/HTTPS
+
+- Novo motor por dados em `src/features/simulations/`: schema Zod (entidades, conexões, cenas, eventos, previsões), estado determinístico por cena, player com topologia SVG, pacotes animados, inspector, previsão e descrição textual das mensagens. Reaproveita o painel de passos (trilha, reprodução, atalhos).
+- Piloto **DNS, TCP e HTTPS** (`#/lab/dns-https`): endereço → DNS → TCP (SYN/SYN-ACK/ACK) → TLS → HTTP, com IPs e domínio fictícios, mais o cenário "Quando o DNS falha" e um incidente com terminal simulado (`nslookup`), diagnóstico, correção e validação.
+- Documentação: benchmark de referências, ADR 0003, guia de autoria e matriz de aceite (com o que não foi executado).
+
 ## Atalhos de teclado nos passos dos laboratórios
 
 - Em todos os laboratórios com painel de passos: **← →** avançam e voltam, **P** reproduz/pausa e **R** reinicia (ignorados enquanto você digita em um campo). A dica aparece sob o painel.

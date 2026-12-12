@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/23/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/24/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -476,4 +476,42 @@ test('atalhos de teclado nos passos: setas, R e P', async ({ page }) => {
     'aria-current',
     'step',
   );
+});
+
+test('simulação DNS/TCP/HTTPS: cenas, previsão, inspector e incidente', async ({ page }) => {
+  await abrir(page, '/lab/dns-https');
+  await expect(page.getByRole('heading', { name: /DNS, TCP e HTTPS/ })).toBeVisible();
+  // Avança até o TCP com o teclado e confere as 3 mensagens em texto.
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  const eventos = page.getByRole('region', { name: 'Eventos desta cena' });
+  await expect(eventos).toContainText('SYN-ACK');
+  // Previsão: a opção correta mostra o feedback.
+  await page.getByRole('radio', { name: '3', exact: true }).check();
+  await expect(page.getByText(/aperto de mão de 3 vias/).first()).toBeVisible();
+  // Inspector mostra os campos do pacote.
+  await eventos.getByRole('button', { name: /SYN-ACK/ }).click();
+  await expect(page.getByRole('complementary', { name: 'Inspector' })).toContainText('ack');
+  // Cenário de falha e incidente.
+  await page.getByRole('button', { name: 'Quando o DNS falha' }).click();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/reúna evidência/)).toBeVisible();
+  await page.getByRole('button', { name: 'Executar comando' }).click();
+  await expect(page.getByRole('log', { name: 'Saída do terminal' })).toContainText('timed out');
+  await page.getByRole('radio', { name: /DNS configurado não responde/ }).check();
+  await page.getByLabel('Servidor DNS configurado na máquina').selectOption('192.0.2.53');
+  await page.getByRole('button', { name: 'Testar o site' }).click();
+  await expect(page.getByText(/Página aberta/)).toBeVisible();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto: evidência/)).toBeVisible();
+});
+
+test('simulação em 360 px: sem rolagem horizontal da página', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await abrir(page, '/lab/dns-https');
+  await expect(page.getByRole('heading', { name: /DNS, TCP e HTTPS/ })).toBeVisible();
+  const estoura = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(estoura).toBe(false);
 });
