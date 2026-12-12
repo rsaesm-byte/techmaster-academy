@@ -26,7 +26,7 @@ Legenda: ✅ coberto (≥ 15 aulas) · 🟡 parcial (5–14 aulas) · ❌ sem co
 | Gestão de projetos (Scrum, PMBOK, custos, riscos)      | só Scrum básico em `engsoft`                    | ❌       |
 | UX/UI e IHC                                            | `ux` (5)                                        | 🟡       |
 | Arquitetura e organização de computadores              | `fundamentos` (20)                              | ✅       |
-| Sistemas operacionais (processos, memória, arquivos)   | `fundamentos` (parcial) + `infra` (5)           | 🟡       |
+| Sistemas operacionais (processos, memória, arquivos)   | `so` (5, nova) + `fundamentos` + `infra` (5)    | 🟡       |
 | Redes de computadores                                  | `redes` (10) + `redescorp` (20)                 | ✅       |
 | Servidores e infraestrutura                            | `servcorp` (20) + `infra` (5)                   | ✅       |
 | Segurança da informação                                | `ciberseguranca` (5) + `servcorp`               | 🟡       |
@@ -44,7 +44,7 @@ Legenda: ✅ coberto (≥ 15 aulas) · 🟡 parcial (5–14 aulas) · ❌ sem co
 2. **Engenharia de software ampliada**: UML, casos de uso, arquitetura, Scrum a fundo.
 3. ~~Banco de dados ampliado~~ (feito: ER avançado, relacional, mapeamento, álgebra, NoSQL).
    (O Rick está estudando exatamente isso agora.)
-4. **Sistemas operacionais**: processos, memória, escalonamento, arquivos.
+4. ~~Sistemas operacionais~~ (feito: processos, escalonamento, memória virtual, deadlock, arquivos; faltam E/S, segurança do SO e sistemas distribuídos).
 5. **Matemática para computação** e **estatística**, já voltadas para IA.
 6. **Governança, segurança e LGPD**, **SI nas organizações**, **gestão de projetos**.
 7. **Empreendedorismo, ética e projeto integrador**.

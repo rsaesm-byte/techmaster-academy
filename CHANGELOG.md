@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Sistemas Operacionais
+
+- Nova disciplina **Sistemas Operacionais** (escola A, 5 aulas completas): processos e threads, escalonamento de CPU (FCFS, SJF, Round Robin), memória virtual e paginação, concorrência e deadlock e sistemas de arquivos. Desafios com solução testada (máquina de estados de processo, Round Robin, tradução de endereços, detecção de ciclo de espera, espaço em blocos) e 4 termos novos no glossário.
+
 ## Banco de Dados ampliado
 
 - Novo módulo `bancos.m02` com 5 aulas completas: ER avançado (entidade fraca, participação, atributos), modelo relacional e chaves (superchave, candidata, primária), mapeamento do ER para tabelas, álgebra relacional (σ, π, ⋈, ∪, ∩, −) e bancos NoSQL (quatro modelos, CAP). Desafios corrigidos automaticamente (SQL com LEFT JOIN, superchave, conversão ER, seleção e projeção, documentos embutidos) e 6 termos novos no glossário.

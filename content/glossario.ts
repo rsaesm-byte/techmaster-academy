@@ -2330,4 +2330,36 @@ export const glossario: TermoEntrada[] = [
       'Família de bancos de chave-valor, documento, colunar e grafo, em geral com esquema flexível e escala horizontal.',
     aulas: ['bancos.m02.a05'],
   },
+  {
+    id: 'page-fault',
+    termo: 'Page fault',
+    simples: 'Acesso a uma página de memória que não está na RAM.',
+    tecnico:
+      'Exceção gerada quando a página referenciada não está num quadro, levando o sistema a carregá-la do disco.',
+    aulas: ['so.m01.a03'],
+  },
+  {
+    id: 'deadlock',
+    termo: 'Deadlock (impasse)',
+    simples: 'Processos esperando uns pelos outros para sempre.',
+    tecnico:
+      'Estado em que um conjunto de processos está bloqueado em espera circular por recursos, com as quatro condições de Coffman verdadeiras.',
+    aulas: ['so.m01.a04'],
+  },
+  {
+    id: 'inode',
+    termo: 'Inode',
+    simples: 'Estrutura que guarda os dados de controle de um arquivo no Linux.',
+    tecnico:
+      'Estrutura de metadados (dono, permissões, tamanho, ponteiros para blocos) de um arquivo em sistemas Unix; o nome fica no diretório.',
+    aulas: ['so.m01.a05'],
+  },
+  {
+    id: 'journaling',
+    termo: 'Journaling',
+    simples: 'Diário que protege o sistema de arquivos contra quedas.',
+    tecnico:
+      'Técnica que registra as operações num diário antes de aplicá-las, permitindo recuperar a consistência após falhas.',
+    aulas: ['so.m01.a05'],
+  },
 ];
