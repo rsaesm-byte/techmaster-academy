@@ -252,7 +252,7 @@ test('painel de passos: trilha, o que mudou e reprodução automática', async (
   await abrir(page, '/lab/pilhas-filas');
   await page.getByRole('button', { name: /Próximo passo/ }).click();
   await expect(page.getByText('PASSO 1/')).toBeVisible();
-  await page.getByRole('button', { name: 'Ir ao passo 3' }).click();
+  await page.getByRole('button', { name: 'Ir ao passo 3', exact: true }).click();
   await expect(page.getByText('PASSO 3/')).toBeVisible();
   await expect(page.getByText('O que mudou')).toBeVisible();
   await page.getByRole('button', { name: 'Reiniciar' }).click();
@@ -444,4 +444,36 @@ test('laboratório de Active Directory: processo, erro de papel e desafio', asyn
   await page.getByRole('button', { name: /Erro: papel errado/ }).click();
   await page.getByRole('button', { name: 'Executar tudo' }).click();
   await expect(page.getByRole('alert')).toContainText('TI da unidade');
+});
+
+test('atalhos de teclado nos passos: setas, R e P', async ({ page }) => {
+  await abrir(page, '/lab/git');
+  await expect(page.getByRole('button', { name: 'Próximo passo' })).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('button', { name: 'Ir ao passo 1', exact: true })).toHaveAttribute(
+    'aria-current',
+    'step',
+  );
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('button', { name: 'Ir ao passo 2', exact: true })).toHaveAttribute(
+    'aria-current',
+    'step',
+  );
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByRole('button', { name: 'Ir ao passo 1', exact: true })).toHaveAttribute(
+    'aria-current',
+    'step',
+  );
+  await page.keyboard.press('r');
+  await expect(page.getByRole('button', { name: 'Ir ao passo 0', exact: true })).toHaveAttribute(
+    'aria-current',
+    'step',
+  );
+  // Digitando no editor, as setas não trocam de passo.
+  await page.getByRole('textbox', { name: /Comandos/ }).click();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('button', { name: 'Ir ao passo 0', exact: true })).toHaveAttribute(
+    'aria-current',
+    'step',
+  );
 });

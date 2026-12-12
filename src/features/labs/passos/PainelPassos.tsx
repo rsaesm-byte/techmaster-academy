@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { rotuloCurto, type PassoInfo } from './tipos';
 import { useAutoplay } from './useAutoplay';
 
@@ -59,6 +59,32 @@ export function PainelPassos({
     else if (fim) aoReiniciar();
     setTocando(true);
   }
+
+  // Atalhos: ← → passo, P reproduzir, R reiniciar (ignorados ao digitar em campos).
+  useEffect(() => {
+    function tecla(e: KeyboardEvent) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const alvo = e.target as HTMLElement | null;
+      if (alvo && (alvo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName)))
+        return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setTocando(false);
+        aoProximo();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setTocando(false);
+        aoAnterior();
+      } else if (e.key === 'r' || e.key === 'R') {
+        setTocando(false);
+        aoReiniciar();
+      } else if (e.key === 'p' || e.key === 'P') {
+        alternarTocar();
+      }
+    }
+    document.addEventListener('keydown', tecla);
+    return () => document.removeEventListener('keydown', tecla);
+  });
 
   return (
     <section aria-label="Passos da lição" className="flex flex-col gap-3">
@@ -195,6 +221,10 @@ export function PainelPassos({
           Reiniciar
         </button>
       </div>
+      <p className="m-0 text-xs text-muted">
+        Atalhos: <kbd>←</kbd> <kbd>→</kbd> passo a passo · <kbd>P</kbd> reproduzir · <kbd>R</kbd>{' '}
+        reiniciar
+      </p>
     </section>
   );
 }

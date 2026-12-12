@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Atalhos de teclado nos passos dos laboratórios
+
+- Em todos os laboratórios com painel de passos: **← →** avançam e voltam, **P** reproduz/pausa e **R** reinicia (ignorados enquanto você digita em um campo). A dica aparece sob o painel.
+
 ## Testes E2E mais estáveis
 
 - O tempo máximo de espera dos testes de ponta a ponta subiu de 5 s para 10 s. Em máquinas de 2 núcleos, blocos carregados sob demanda às vezes demoravam mais que 5 s e geravam falhas aleatórias em testes diferentes a cada rodada.
