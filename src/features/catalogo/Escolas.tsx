@@ -1,6 +1,9 @@
 import { Link } from 'react-router';
 import { catalogo } from '@/content';
+import { avaliarPadrao } from '@/content/padrao';
 import { ESCOLAS } from '@/content/escolas';
+
+const PADRAO = new Map(avaliarPadrao(catalogo).map((p) => [p.disciplinaId, p]));
 
 /** Catálogo das 12 escolas. Só as que têm disciplina publicada levam a algum lugar. */
 export default function Escolas() {
@@ -11,6 +14,11 @@ export default function Escolas() {
         <p className="mt-2 mb-0 max-w-[70ch] text-muted">
           O currículo completo tem 12 escolas. As primeiras já estão abertas; as outras entram uma
           de cada vez, sempre com aulas completas — nada de página vazia.
+        </p>
+        <p className="mt-2 mb-0">
+          <Link to="/padrao" className="font-semibold">
+            Ver quais disciplinas já estão no Padrão 2.0 →
+          </Link>
         </p>
       </div>
       <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
@@ -50,7 +58,7 @@ export default function Escolas() {
                 {disciplina
                   ? varias
                     ? `Disponível · ${doEscola.length} disciplinas`
-                    : 'Disponível · entrar →'
+                    : `Disponível · entrar →${PADRAO.get(disciplina.id)?.completo ? ' · Padrão 2.0 ✓' : ''}`
                   : 'No roadmap'}
               </span>
             </>
@@ -68,6 +76,12 @@ export default function Escolas() {
                           className="inline-block rounded-lg border border-primary px-3 py-1.5 text-sm font-semibold text-primary no-underline"
                         >
                           {d.titulo}
+                          {PADRAO.get(d.id)?.completo && (
+                            <span className="ml-1.5 text-xs text-success">
+                              <span aria-hidden="true">✓</span>
+                              <span className="sr-only"> Padrão 2.0 completo</span>
+                            </span>
+                          )}
                         </Link>
                       </li>
                     ))}

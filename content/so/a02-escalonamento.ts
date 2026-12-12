@@ -68,6 +68,14 @@ export const so02 = montar({
       { linha: 7, texto: 'O mais longo, P0, termina por último.' },
     ],
   },
+  extra: {
+    contexto:
+      'Com um núcleo e muitos programas, alguém precisa dividir o tempo. A escolha do algoritmo muda a sensação de rapidez do sistema.',
+    fundamentos:
+      '**Métricas:** vazão (quantos terminam por segundo), tempo de espera, tempo de retorno e tempo de resposta.\n\n**Comparando:** o SJF dá a menor espera média, mas exige conhecer a duração e pode causar inanição. O Round Robin é justo e responde rápido, ao custo de trocas de contexto. Prioridades atendem o que é urgente, mas exigem *envelhecimento* (aumentar a prioridade de quem espera muito) para evitar inanição.\n\n**No mundo real:** o Linux usa o CFS (escalonador completamente justo); o Windows usa prioridades com filas multinível.',
+    casos:
+      '**Caso 1: efeito comboio.** Um processo de 100 ms na frente de três de 1 ms faz os curtos esperarem 100 ms no FCFS; no Round Robin eles terminam logo.\n\n**Caso 2: quantum mal escolhido.** Com quantum de 1 ms e troca de contexto de 0,5 ms, um terço do tempo se perde só trocando.\n\n**Caso 3: sistema de tempo real.** Um freio ABS precisa de prazo garantido: usa prioridade fixa, não Round Robin.',
+  },
   guiado: [
     prever(
       'Em FCFS, três processos de 6, 3 e 1 unidades chegam juntos. Qual é a espera do terceiro?',

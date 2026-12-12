@@ -69,6 +69,14 @@ export const ed04 = montar({
       { linha: 4, texto: 'Vai só para um lado: é daí que vem o O(log n).' },
     ],
   },
+  extra: {
+    contexto:
+      'Árvores guardam dados de forma hierárquica e, quando ordenadas, permitem busca rápida sem precisar ordenar tudo toda vez.',
+    fundamentos:
+      '**Invariante:** para todo nó, a subárvore esquerda tem valores menores e a direita, maiores. Inserção e busca seguem o mesmo caminho: comparar e descer.\n\n**Altura:** é o que decide o custo. Equilibrada: cerca de log₂ n. Degenerada: n.\n\n**Percursos:** em ordem (E, N, D) dá os valores ordenados; pré-ordem (N, E, D) serve para copiar a árvore; pós-ordem (E, D, N) serve para apagar; em largura usa uma fila.\n\n**Auto-balanceadas:** AVL e rubro-negra giram nós após inserções para manter a altura baixa. Bancos de dados usam B-trees, que têm muitos filhos por nó para reduzir leituras de disco.',
+    casos:
+      '**Caso 1: dados já ordenados.** Inserir 1, 2, 3, 4, 5 cria uma árvore reta de altura 5: busca O(n).\n\n**Caso 2: índice de banco.** Procurar um cliente por id passa por poucos nós, não pela tabela toda.\n\n**Caso 3: sistema de arquivos.** Pastas e arquivos formam uma árvore, embora nem sempre ordenada.',
+  },
   guiado: [
     prever(
       'Em ordem, o que a árvore com raiz 5, esquerda 2 e direita 9 devolve?',

@@ -68,6 +68,14 @@ export const ed05 = montar({
       { linha: 4, texto: 'O resto da divisão escolhe uma das gavetas.' },
     ],
   },
+  extra: {
+    contexto:
+      'Procurar por chave sem percorrer tudo é uma necessidade constante: cadastros, caches, contagens. A tabela hash entrega isso em tempo médio constante.',
+    fundamentos:
+      '**Funcionamento:** hash(chave) % gavetas dá a posição. A mesma chave sempre cai na mesma gaveta.\n\n**Colisões:** encadeamento (cada gaveta guarda uma lista) ou endereçamento aberto (procura a próxima gaveta livre).\n\n**Fator de carga:** itens ÷ gavetas. Acima de cerca de 0,75 o desempenho cai, e a tabela cresce e redistribui (rehash).\n\n**Limites:** não há ordem entre as chaves; chaves mutáveis podem "sumir" se mudarem depois de inseridas; hash criptográfico (SHA-256) é para integridade, não para tabelas.',
+    casos:
+      '**Caso 1: contar palavras.** Um Map de palavra para quantidade conta um texto em um único laço.\n\n**Caso 2: cache.** Redis é uma tabela hash em rede.\n\n**Caso 3: detectar duplicados.** Um Set acusa repetição em O(1) por item.',
+  },
   guiado: [
     prever(
       'O que o código imprime? (códigos: "a"=97, "b"=98)',

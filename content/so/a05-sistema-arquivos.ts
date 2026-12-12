@@ -69,6 +69,14 @@ export const so05 = montar({
       { linha: 4, texto: 'df -i mostra os inodes livres: o disco pode "encher" por falta deles.' },
     ],
   },
+  extra: {
+    contexto:
+      'Pastas e arquivos são uma ilusão bem organizada sobre blocos numerados do disco. Entender isso explica espaço "sumido", recuperação e falhas depois de queda de energia.',
+    fundamentos:
+      '**Alocação:** contígua (rápida, mas fragmenta), encadeada (FAT, lenta no acesso aleatório) e indexada (inode com ponteiros diretos e indiretos, usada no ext4).\n\n**Links:** o link físico é outro nome para o mesmo inode (só existe dentro do mesmo sistema de arquivos); o simbólico guarda um caminho e quebra se o alvo some.\n\n**Consistência:** sem journaling, uma queda no meio de uma gravação deixa metadados incoerentes e exige varredura longa (fsck). Com journaling, o sistema reaplica ou descarta o que estava no diário.\n\n**SSD:** o apagamento de blocos inteiros e o TRIM mudam como o espaço livre é tratado.',
+    casos:
+      '**Caso 1: disco "cheio" com espaço livre.** Acabaram os inodes (muitos arquivos minúsculos); df -i mostra.\n\n**Caso 2: recuperar arquivo apagado.** Os blocos ainda existem até serem sobrescritos; parar de usar o disco aumenta a chance de recuperar.\n\n**Caso 3: queda de energia.** Com journaling o sistema liga em segundos; sem ele, pode exigir verificação demorada.',
+  },
   guiado: [
     prever(
       'Arquivo de 5000 bytes em blocos de 4096. Quantos blocos ele usa?',

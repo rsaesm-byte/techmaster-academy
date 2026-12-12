@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Quadro do Padrão TechMaster 2.0
+
+- Nova página `#/padrao` com a evidência, calculada do conteúdo real, de quais disciplinas atendem a cinco critérios (aulas completas, desafio por execução, aprofundamento, glossário e laboratório). Selo "Padrão 2.0 ✓" nas disciplinas completas em Escolas e link para o quadro.
+- Aprofundamento ("Ainda não entendi") nas 10 aulas novas de Sistemas Operacionais e Estruturas de Dados, e 2 termos novos no glossário.
+
 ## Sistemas Operacionais
 
 - Nova disciplina **Sistemas Operacionais** (escola A, 5 aulas completas): processos e threads, escalonamento de CPU (FCFS, SJF, Round Robin), memória virtual e paginação, concorrência e deadlock e sistemas de arquivos. Desafios com solução testada (máquina de estados de processo, Round Robin, tradução de endereços, detecção de ciclo de espera, espaço em blocos) e 4 termos novos no glossário.

@@ -76,6 +76,14 @@ export const so04 = montar({
       { linha: 4, texto: 'Com a mesma ordem, a espera circular se torna impossível.' },
     ],
   },
+  extra: {
+    contexto:
+      'Quando vários programas dividem recursos, dois problemas aparecem: resultados errados por acesso simultâneo e travamento por espera mútua.',
+    fundamentos:
+      '**Condição de corrida:** ler, somar e gravar não é uma operação única. Duas threads podem ler o mesmo valor e uma sobrescrever a outra. A solução é tornar o trecho **atômico** com exclusão mútua (mutex).\n\n**Deadlock:** exige as quatro condições de Coffman juntas. Prevenção: negar uma delas (ordem global de recursos nega a espera circular). Detecção: procurar ciclo no grafo de espera. Recuperação: encerrar ou reverter um processo.\n\n**Problema dos filósofos:** cinco filósofos e cinco garfos; se todos pegam o garfo da esquerda ao mesmo tempo, ninguém come.',
+    casos:
+      '**Caso 1: dois depósitos simultâneos.** Saldo 100, dois depósitos de 10 sem trava podem terminar em 110 em vez de 120.\n\n**Caso 2: banco de dados.** Duas transações que atualizam as mesmas duas linhas em ordem oposta entram em deadlock; o banco encerra uma delas.\n\n**Caso 3: servidor congelado.** Duas threads seguram cada uma uma trava que a outra quer; o thread dump mostra o ciclo.',
+  },
   guiado: [
     mc(
       'Qual condição de Coffman se quebra ao pedir os recursos sempre na mesma ordem?',

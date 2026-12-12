@@ -2362,4 +2362,12 @@ export const glossario: TermoEntrada[] = [
       'Técnica que registra as operações num diário antes de aplicá-las, permitindo recuperar a consistência após falhas.',
     aulas: ['so.m01.a05'],
   },
+  {
+    id: 'memoria-virtual',
+    termo: 'Memória virtual',
+    simples: 'Técnica que dá a cada programa a ilusão de ter a memória só para si.',
+    tecnico:
+      'Mecanismo em que endereços virtuais são traduzidos em físicos por paginação, permitindo isolamento e uso de disco como extensão da RAM.',
+    aulas: ['so.m01.a03'],
+  },
 ];

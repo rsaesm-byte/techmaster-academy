@@ -68,6 +68,14 @@ export const ed03 = montar({
       { linha: 7, texto: 'Resultado: 1 -> 2 -> 3.' },
     ],
   },
+  extra: {
+    contexto:
+      'Quando é preciso inserir e remover muito nas pontas, o custo de deslocar itens de um array pesa. A lista ligada troca esse custo por ponteiros.',
+    fundamentos:
+      '**Estrutura:** cada nó guarda um valor e a referência ao próximo; a lista guarda a cabeça (e, às vezes, a cauda).\n\n**Custos:** inserir no começo O(1); inserir no fim O(1) com ponteiro para a cauda; buscar por posição ou valor O(n).\n\n**Inverter:** troque o ponteiro de cada nó para o anterior, guardando o próximo antes de mexer (três variáveis: anterior, atual, próximo).\n\n**Armadilhas:** esquecer de tratar a lista vazia, perder a referência ao próximo antes de reapontar e criar ciclos sem querer.',
+    casos:
+      '**Caso 1: cache LRU.** Lista duplamente ligada mais tabela hash: mover um item para a frente é O(1).\n\n**Caso 2: editor de texto.** Cada linha como um nó facilita inserir e apagar linhas no meio.\n\n**Caso 3: fila.** A lista ligada resolve o dequeue em O(1) sem o custo do shift().',
+  },
   guiado: [
     prever(
       'O que o código imprime?',

@@ -71,6 +71,14 @@ export const ed01 = montar({
       { linha: 3, texto: 'Laço interno dentro do externo: O(n²) no total.' },
     ],
   },
+  extra: {
+    contexto:
+      'Dois programas que dão a mesma resposta podem ter custos muito diferentes quando os dados crescem. Big-O é a linguagem para discutir isso.',
+    fundamentos:
+      '**Classes comuns:** O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ). Em n = 1.000.000, O(n) faz um milhão de passos; O(n²) faria um trilhão.\n\n**Como analisar:** conte os laços que dependem de n; laços aninhados multiplicam, sequências somam e vale o maior termo.\n\n**Tempo x memória:** muitas vezes se troca um pelo outro. O Set do desafio gasta memória extra para ganhar velocidade.\n\n**Cuidado:** Big-O ignora constantes; para n pequeno, um algoritmo "pior" pode ser mais rápido.',
+    casos:
+      '**Caso 1: duplicados.** Dois laços: 10.000 itens fazem cerca de 50 milhões de comparações. Com Set: 10.000 passos.\n\n**Caso 2: busca em lista telefônica.** Linear: 1.000.000 de nomes, até 1.000.000 de passos. Binária: cerca de 20.\n\n**Caso 3: site que fica lento com mais usuários.** Um laço O(n²) escondido numa consulta explica a lentidão.',
+  },
   guiado: [
     prever(
       'Quantas vezes o console.log roda?',

@@ -67,6 +67,14 @@ export const ed02 = montar({
       { linha: 4, texto: 'Sai do começo: o mais antigo.' },
     ],
   },
+  extra: {
+    contexto:
+      'Pilhas e filas aparecem em todo lugar: desfazer, histórico, impressão, mensagens. Elas diferem apenas pela regra de saída.',
+    fundamentos:
+      '**Operações e custos:** push, pop e peek da pilha são O(1). A fila ideal também tem enqueue e dequeue em O(1); com array e shift() o dequeue vira O(n).\n\n**Fila circular:** usa um vetor fixo e dois índices (início e fim) que dão a volta, sem deslocar itens.\n\n**Pilha de chamadas:** cada chamada de função empilha um quadro; recursão sem fim estoura a pilha (stack overflow).\n\n**Variações:** deque (as duas pontas) e fila de prioridade (sai o de maior prioridade, não o mais antigo).',
+    casos:
+      '**Caso 1: parênteses.** Um compilador confere chaves e parênteses com uma pilha.\n\n**Caso 2: histórico do navegador.** Voltar desempilha; abrir uma página nova empilha.\n\n**Caso 3: fila de impressão.** O primeiro documento enviado é impresso primeiro.',
+  },
   guiado: [
     prever(
       'O que o código imprime?',

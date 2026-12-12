@@ -71,6 +71,14 @@ export const so01 = montar({
       { linha: 2, texto: 'kill envia um sinal pedindo que o processo 1234 termine.' },
     ],
   },
+  extra: {
+    contexto:
+      'Todo programa que você usa vira um ou mais processos. Entender o ciclo de vida explica por que um app "trava" sem derrubar o resto e por que o computador fica lento com processos demais.',
+    fundamentos:
+      '**O que o sistema guarda de cada processo (PCB):** PID, estado, contador de programa, registradores, tabela de memória e arquivos abertos.\n\n**Troca de contexto:** salva o PCB do processo que sai e carrega o do que entra. É trabalho que não produz resultado para o usuário, por isso o sistema evita trocar sem necessidade.\n\n**Processo x thread:** processos têm memória separada (isolamento); threads do mesmo processo dividem a memória (rapidez, mas risco de condição de corrida).\n\n**Processos especiais:** o *zumbi* terminou mas ainda não foi "recolhido" pelo pai; o *órfão* perdeu o pai e é adotado pelo processo init.',
+    casos:
+      '**Caso 1: aba do navegador travou.** Cada aba é um processo; o sistema encerra só aquele e as outras seguem.\n\n**Caso 2: lentidão geral.** O Gerenciador de Tarefas mostra um processo usando 100% da CPU; encerrá-lo (kill) resolve.\n\n**Caso 3: servidor com milhares de conexões.** Um processo por conexão custa muita memória; por isso servidores usam threads ou eventos.',
+  },
   guiado: [
     mc(
       'Um processo pediu para ler um arquivo do disco e aguarda. Qual é o estado dele?',

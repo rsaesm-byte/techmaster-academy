@@ -75,6 +75,14 @@ export const so03 = montar({
       { linha: 5, texto: 'O quadro 7 começa no endereço físico 112; somamos o deslocamento 4.' },
     ],
   },
+  extra: {
+    contexto:
+      'A memória virtual dá a cada programa a ilusão de ter a memória só para si e permite rodar mais coisas do que cabe na RAM.',
+    fundamentos:
+      '**Por que páginas de tamanho fixo?** Elas eliminam a fragmentação externa: qualquer quadro livre serve para qualquer página.\n\n**Custo:** cada acesso exigiria ler a tabela de páginas na RAM; por isso existe a TLB, um cache das traduções recentes.\n\n**Substituição de páginas:** quando não há quadro livre, escolhe-se uma página para despejar (FIFO, LRU). LRU despeja a menos usada recentemente e costuma ir melhor.\n\n**Proteção:** cada entrada da tabela guarda bits de permissão (ler, escrever, executar), por isso um programa não consegue mexer na memória de outro.',
+    casos:
+      '**Caso 1: computador lento e disco a 100%.** Pouca RAM e muitos programas: o sistema troca páginas o tempo todo (thrashing).\n\n**Caso 2: segmentation fault.** O programa acessou um endereço sem página válida ou sem permissão; o sistema o encerra.\n\n**Caso 3: duas VMs com o mesmo sistema.** O hipervisor pode compartilhar páginas idênticas e economizar memória.',
+  },
   guiado: [
     prever(
       'Páginas de 16. Qual é o deslocamento do endereço virtual 37?',

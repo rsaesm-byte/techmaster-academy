@@ -571,3 +571,14 @@ test('busca linear: previsão, alvo ausente, vetor vazio e desafio do pior caso'
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/Correto: o alvo só aparece/)).toBeVisible();
 });
+
+test('quadro do Padrão 2.0 mostra critérios por disciplina', async ({ page }) => {
+  await abrir(page, '/escolas');
+  await page.getByRole('link', { name: /Ver quais disciplinas já estão no Padrão 2.0/ }).click();
+  await expect(page.getByRole('heading', { name: 'Padrão TechMaster 2.0' })).toBeVisible();
+  await expect(
+    page.getByRole('status').filter({ hasText: /disciplinas atendem aos 5 critérios/ }),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Estruturas de Dados e Algoritmos' })).toBeVisible();
+  await expect(page.getByText('Aulas completas de 14 etapas').first()).toBeVisible();
+});

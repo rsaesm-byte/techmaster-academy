@@ -63,3 +63,14 @@ Só começa depois do núcleo. Rascunho do que vem:
 - **Desenvolvimento**: TypeScript/React avançado, APIs (REST, FastAPI), testes,
   arquitetura limpa, mensageria, containers, CI/CD, nuvem, observabilidade.
 - Projeto final integrando os dois (aplicação com modelo de IA publicada).
+
+## Padrão TechMaster 2.0 (evidência no app)
+
+O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é
+automática (`content/padrao.ts`) e usa cinco critérios: aulas completas de 14 etapas (5 ou
+mais), desafio corrigido por execução, aprofundamento "Ainda não entendi", glossário (um
+termo por aula, no mínimo) e laboratório interativo.
+
+Limites honestos do quadro: a ligação disciplina-laboratório é manual; o critério de desafio
+por execução tende a reprovar matérias conceituais (UX, IA) mesmo quando elas estão boas; e o
+quadro mede **presença** dos recursos, não a qualidade pedagógica de cada aula.
