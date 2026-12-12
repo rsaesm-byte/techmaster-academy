@@ -22,6 +22,8 @@ export const NOMES_DESAFIO: Record<string, string> = {
   dnshttps: 'DNS, TCP e HTTPS (incidente)',
   appbanco: 'Da tela ao banco (SQL)',
   buscalinear: 'Busca linear: pior caso',
+  temperatura: 'Temperatura e top-k',
+  contraste: 'Contraste de cores (WCAG)',
   phishing: 'Phishing',
   ponteiros: 'Ponteiros em C++',
   heapcpp: 'Memória dinâmica (C++)',

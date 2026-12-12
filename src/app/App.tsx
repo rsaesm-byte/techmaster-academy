@@ -26,6 +26,8 @@ const LabCssPagina = lazy(() => import('@/features/labs/css/LabCssPagina'));
 const LabEventLoopPagina = lazy(() => import('@/features/labs/eventloop/LabEventLoopPagina'));
 const LabHttpPagina = lazy(() => import('@/features/labs/http/LabHttpPagina'));
 const LabInjecaoPagina = lazy(() => import('@/features/labs/injecao/LabInjecaoPagina'));
+const LabTemperaturaPagina = lazy(() => import('@/features/labs/temperatura/LabTemperaturaPagina'));
+const LabContrastePagina = lazy(() => import('@/features/labs/contraste/LabContrastePagina'));
 const LabBuscaLinearPagina = lazy(() => import('@/features/labs/buscalinear/LabBuscaLinearPagina'));
 const LabAppBancoPagina = lazy(() => import('@/features/simulations/components/LabAppBancoPagina'));
 const LabDnsHttpsPagina = lazy(() => import('@/features/simulations/components/LabDnsHttpsPagina'));
@@ -113,6 +115,8 @@ export function App({ repositorio }: { repositorio?: ProgressRepository }) {
               <Route path="lab/event-loop" element={preguicoso(<LabEventLoopPagina />)} />
               <Route path="lab/http" element={preguicoso(<LabHttpPagina />)} />
               <Route path="lab/injecao-sql" element={preguicoso(<LabInjecaoPagina />)} />
+              <Route path="lab/temperatura" element={preguicoso(<LabTemperaturaPagina />)} />
+              <Route path="lab/contraste" element={preguicoso(<LabContrastePagina />)} />
               <Route path="lab/busca-linear" element={preguicoso(<LabBuscaLinearPagina />)} />
               <Route path="lab/app-banco" element={preguicoso(<LabAppBancoPagina />)} />
               <Route path="lab/dns-https" element={preguicoso(<LabDnsHttpsPagina />)} />

@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Glossário ampliado e 2 laboratórios novos
+
+- Glossário: 56 termos novos (web, JavaScript, Python, Java, C#, C++, suporte, redes e servidores corporativos, infra, IA, prompt) ligados às aulas.
+- Laboratório novo "Como o modelo escolhe a próxima palavra" (temperatura e top-k, sorteio reproduzível, desafio de duas configurações).
+- Laboratório novo "Contraste de cores (WCAG)" (razão de contraste, AA/AAA, desafio sem preto puro).
+- Quadro do Padrão 2.0: laboratórios ligados a SO, infra, SQL, IA, prompt e UX.
+
 ## Quadro do Padrão TechMaster 2.0
 
 - Nova página `#/padrao` com a evidência, calculada do conteúdo real, de quais disciplinas atendem a cinco critérios (aulas completas, desafio por execução, aprofundamento, glossário e laboratório). Selo "Padrão 2.0 ✓" nas disciplinas completas em Escolas e link para o quadro.

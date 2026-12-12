@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/26/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/28/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -581,4 +581,29 @@ test('quadro do Padrão 2.0 mostra critérios por disciplina', async ({ page }) 
   ).toBeVisible();
   await expect(page.getByRole('link', { name: 'Estruturas de Dados e Algoritmos' })).toBeVisible();
   await expect(page.getByText('Aulas completas de 14 etapas').first()).toBeVisible();
+});
+
+test('lab de temperatura: duas configurações concluem o desafio', async ({ page }) => {
+  await abrir(page, '/lab/temperatura');
+  await page.getByLabel(/Temperatura:/).fill('0.3');
+  await page.getByRole('button', { name: 'Guardar como previsível' }).click();
+  await expect(page.getByText(/Previsível salva/)).toBeVisible();
+  await page.getByLabel(/Temperatura:/).fill('2');
+  await page.getByRole('button', { name: 'Guardar como criativa' }).click();
+  await expect(page.getByText(/Criativa salva/)).toBeVisible();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de contraste: razão em tempo real e desafio AAA sem preto', async ({ page }) => {
+  await abrir(page, '/lab/contraste');
+  await page.getByLabel('Cor do texto (hex)').fill('#000000');
+  await page.getByLabel('Cor do fundo (hex)').fill('#ffffff');
+  await expect(page.getByText('Razão de contraste: 21,00:1')).toBeVisible();
+  await page.getByRole('button', { name: 'Usar o fundo do desafio' }).click();
+  await page.getByLabel('Cor do texto (hex)').fill('#000000');
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/preto puro não vale/)).toBeVisible();
+  await page.getByLabel('Cor do texto (hex)').fill('#3b2f00');
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/atinge o AAA/)).toBeVisible();
 });

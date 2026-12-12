@@ -27,6 +27,8 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/dns-https': 'dnshttps',
   '/lab/app-banco': 'appbanco',
   '/lab/busca-linear': 'buscalinear',
+  '/lab/temperatura': 'temperatura',
+  '/lab/contraste': 'contraste',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
@@ -118,6 +120,16 @@ const LABS = [
     nome: 'Injeção de SQL (defesa)',
     descricao:
       'Veja a consulta concatenada ser enganada e a parametrizada resistir, com dados fictícios.',
+  },
+  {
+    para: '/lab/temperatura',
+    nome: 'Como o modelo escolhe a próxima palavra',
+    descricao: 'Mexa na temperatura e no top-k e veja as probabilidades e o sorteio mudarem.',
+  },
+  {
+    para: '/lab/contraste',
+    nome: 'Contraste de cores (WCAG)',
+    descricao: 'Ajuste texto e fundo e veja a razão de contraste e os níveis AA e AAA.',
   },
   {
     para: '/lab/busca-linear',

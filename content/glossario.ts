@@ -457,7 +457,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'A "lista telefônica" da internet: traduz nomes de sites em endereços IP.',
     tecnico:
       'Sistema distribuído de nomes que mapeia domínios a registros (A, AAAA, CNAME...), com cache por TTL.',
-    aulas: ['fundamentos.m02.a04'],
+    aulas: ['fundamentos.m02.a04', 'redescorp.m02.a05'],
   },
   {
     id: 'http',
@@ -793,7 +793,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'Exceção',
     simples: 'Erro que ocorre durante a execução e pode ser tratado pelo programa.',
     tecnico: 'Em Python, tratada com try/except/else/finally e lançada com raise.',
-    aulas: ['python.m02.a04'],
+    aulas: ['python.m02.a04', 'cpp.m04.a01'],
   },
   {
     id: 'pip',
@@ -857,7 +857,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Serviço que entrega IP, gateway e DNS automaticamente.',
     tecnico:
       'Ciclo DORA: Discover, Offer, Request, Acknowledge; o IP é emprestado por um tempo (lease).',
-    aulas: ['redes.m01.a05'],
+    aulas: ['redes.m01.a05', 'redescorp.m02.a04'],
   },
   {
     id: 'nat',
@@ -865,14 +865,14 @@ export const glossario: TermoEntrada[] = [
     simples: 'Troca o IP privado pelo público na saída da rede.',
     tecnico:
       'Mantém uma tabela de tradução (com portas) para devolver as respostas ao dispositivo certo.',
-    aulas: ['redes.m01.a05'],
+    aulas: ['redes.m01.a05', 'redescorp.m03.a03'],
   },
   {
     id: 'firewall',
     termo: 'Firewall',
     simples: 'Filtro que permite ou bloqueia tráfego conforme regras.',
     tecnico: 'Avalia regras em ordem (a primeira que casa vence); o ideal é negar por padrão.',
-    aulas: ['redes.m01.a05'],
+    aulas: ['redes.m01.a05', 'redescorp.m03.a03'],
   },
   {
     id: 'vpn',
@@ -880,7 +880,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Túnel criptografado que estende uma rede privada pela internet.',
     tecnico:
       'O pacote original é criptografado e encapsulado em outro; protocolos: IPsec, OpenVPN, WireGuard.',
-    aulas: ['redes.m02.a04'],
+    aulas: ['redes.m02.a04', 'redescorp.m03.a04'],
   },
   {
     id: 'tls',
@@ -958,7 +958,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'Backup 3-2-1',
     simples: 'Regra de backup: 3 cópias, em 2 tipos de mídia, com 1 fora do local.',
     tecnico: 'Protege contra falhas e ransomware; a restauração precisa ser testada.',
-    aulas: ['ciberseguranca.m01.a05'],
+    aulas: ['ciberseguranca.m01.a05', 'servcorp.m02.a04'],
   },
   {
     id: 'html',
@@ -1140,7 +1140,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'RPO e RTO',
     simples: 'Quanto de dado posso perder e em quanto tempo preciso voltar.',
     tecnico: 'RPO = tempo desde o último backup; RTO = tempo máximo de recuperação.',
-    aulas: ['infra.m01.a05'],
+    aulas: ['infra.m01.a05', 'servcorp.m04.a05'],
   },
   {
     id: 'aprendizado-de-maquina',
@@ -1621,7 +1621,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'Generics',
     simples: 'Tipos parametrizados, como List<String>.',
     tecnico: 'Permitem classes e métodos genéricos com segurança de tipos em compilação.',
-    aulas: ['java.m03.a03'],
+    aulas: ['java.m03.a03', 'csharp.m03.a03'],
   },
   {
     id: 'stream-java',
@@ -2369,5 +2369,491 @@ export const glossario: TermoEntrada[] = [
     tecnico:
       'Mecanismo em que endereços virtuais são traduzidos em físicos por paginação, permitindo isolamento e uso de disco como extensão da RAM.',
     aulas: ['so.m01.a03'],
+  },
+  {
+    id: 'tipografia-web',
+    termo: 'Tipografia web',
+    simples: 'Escolha e ajuste de fontes, tamanhos e espaçamentos do texto.',
+    tecnico:
+      'Conjunto de propriedades CSS (font-family, font-size, line-height, letter-spacing) que define legibilidade; tamanhos em rem respeitam a preferência do usuário.',
+    aulas: ['web.m02.a03'],
+  },
+  {
+    id: 'contexto-de-empilhamento',
+    termo: 'Contexto de empilhamento (z-index)',
+    simples: 'Regra que decide qual elemento fica por cima de qual.',
+    tecnico:
+      'Agrupamento criado por position com z-index, opacity, transform e outras propriedades; z-index só compete dentro do mesmo contexto.',
+    aulas: ['web.m02.a04'],
+  },
+  {
+    id: 'pseudo-classe',
+    termo: 'Pseudo-classe',
+    simples: 'Seletor que aplica estilo conforme o estado do elemento, como :hover.',
+    tecnico:
+      'Palavra-chave com dois pontos (:hover, :focus, :nth-child) que seleciona elementos por estado ou posição; pseudo-elementos (::before) criam partes virtuais.',
+    aulas: ['web.m02.a05'],
+  },
+  {
+    id: 'transicao-css',
+    termo: 'Transição CSS',
+    simples: 'Mudança suave entre dois estilos em vez de um salto.',
+    tecnico:
+      'Propriedade transition que interpola valores (duração, curva, atraso); animações com @keyframes cobrem sequências mais longas.',
+    aulas: ['web.m03.a05'],
+  },
+  {
+    id: 'movimento-reduzido',
+    termo: 'Movimento reduzido',
+    simples: 'Opção do usuário para diminuir animações na tela.',
+    tecnico:
+      'Preferência detectada por @media (prefers-reduced-motion: reduce), que deve desligar ou simplificar animações para evitar desconforto.',
+    aulas: ['web.m04.a02'],
+  },
+  {
+    id: 'landing-page',
+    termo: 'Landing page',
+    simples: 'Página única feita para apresentar algo e levar a uma ação.',
+    tecnico:
+      'Página com foco em conversão: título claro, benefícios, prova social e chamada para ação, responsiva e leve.',
+    aulas: ['web.m04.a05'],
+  },
+  {
+    id: 'desestruturacao',
+    termo: 'Desestruturação',
+    simples: 'Jeito curto de tirar valores de objetos e arrays para variáveis.',
+    tecnico:
+      'Sintaxe const { nome, idade } = pessoa e const [a, b] = lista, com valores padrão e renomeação; o operador spread copia sem mutar.',
+    aulas: ['javascript.m02.a02'],
+  },
+  {
+    id: 'try-catch',
+    termo: 'try/catch',
+    simples: 'Bloco que tenta executar algo e trata o erro se ele acontecer.',
+    tecnico:
+      'Estrutura de tratamento de exceções com try, catch, finally e throw; erros não tratados interrompem o programa.',
+    aulas: ['javascript.m02.a04', 'java.m03.a01', 'csharp.m03.a01', 'python.m02.a04'],
+  },
+  {
+    id: 'renderizacao-estado',
+    termo: 'Renderização a partir do estado',
+    simples: 'A tela é desenhada a partir de dados, não editada à mão.',
+    tecnico:
+      'Padrão em que uma função recebe o estado e gera a interface; ao mudar o estado, a tela é redesenhada.',
+    aulas: ['javascript.m03.a02'],
+  },
+  {
+    id: 'indentacao',
+    termo: 'Indentação',
+    simples: 'Recuo das linhas que define quais comandos pertencem a um bloco.',
+    tecnico:
+      'Em Python, a indentação é sintaxe: quatro espaços por nível delimitam blocos de if, laços e funções.',
+    aulas: ['python.m01.a02'],
+  },
+  {
+    id: 'lista-python',
+    termo: 'Lista (Python)',
+    simples: 'Sequência ordenada e alterável de valores.',
+    tecnico:
+      'Estrutura list com índices, fatiamento e métodos append, pop e sort; aceita tipos misturados.',
+    aulas: ['python.m01.a03'],
+  },
+  {
+    id: 'docstring',
+    termo: 'Docstring',
+    simples: 'Texto de documentação logo no início de uma função.',
+    tecnico:
+      'String entre aspas triplas que descreve o que a função faz, acessível por help() e ferramentas de documentação.',
+    aulas: ['python.m01.a04'],
+  },
+  {
+    id: 'metodo-de-string',
+    termo: 'Método de string',
+    simples: 'Função própria de texto, como maiúsculas ou substituir.',
+    tecnico:
+      'Métodos como upper, strip, split, replace e find; strings são imutáveis e cada método devolve um novo texto.',
+    aulas: ['python.m02.a01'],
+  },
+  {
+    id: 'arquivo-texto',
+    termo: 'Arquivo de texto',
+    simples: 'Dados guardados em disco que o programa lê e escreve.',
+    tecnico:
+      'Uso de open() com modos r, w e a, preferencialmente dentro de with, que fecha o arquivo sozinho.',
+    aulas: ['python.m02.a03'],
+  },
+  {
+    id: 'construtor',
+    termo: 'Construtor',
+    simples: 'Método que prepara um objeto no momento em que ele nasce.',
+    tecnico:
+      'Método especial (__init__ no Python, mesmo nome da classe em Java, C# e C++) que inicializa os atributos do objeto.',
+    aulas: ['python.m03.a03', 'java.m02.a01', 'csharp.m02.a01', 'cpp.m02.a02'],
+  },
+  {
+    id: 'regex',
+    termo: 'Expressão regular',
+    simples: 'Padrão que descreve formatos de texto para buscar e validar.',
+    tecnico:
+      'Sintaxe compacta (re no Python) com classes de caracteres, quantificadores e grupos para busca, validação e extração.',
+    aulas: ['python.m03.a05'],
+  },
+  {
+    id: 'automacao-script',
+    termo: 'Automação com script',
+    simples: 'Programa que faz sozinho uma tarefa repetitiva.',
+    tecnico:
+      'Script que lê entradas, aplica regras e produz saídas (arquivos, relatórios, chamadas de API), idealmente com logs e tratamento de erros.',
+    aulas: ['python.m04.a05', 'ia.m03.a04'],
+  },
+  {
+    id: 'scanner-java',
+    termo: 'Scanner',
+    simples: 'Classe do Java para ler o que o usuário digita.',
+    tecnico:
+      'Classe java.util.Scanner, com métodos nextInt, nextLine e similares; precisa ser fechada ou usada em try-with-resources.',
+    aulas: ['java.m01.a02'],
+  },
+  {
+    id: 'switch',
+    termo: 'switch',
+    simples: 'Estrutura que escolhe um caminho entre vários valores possíveis.',
+    tecnico:
+      'Comando que compara uma expressão com vários casos; usa break (ou setas nas versões novas) para não cair no caso seguinte.',
+    aulas: ['java.m01.a03', 'csharp.m01.a03', 'cpp.m01.a03'],
+  },
+  {
+    id: 'indice-fora-limites',
+    termo: 'Índice fora dos limites',
+    simples: 'Erro ao acessar uma posição que não existe no array.',
+    tecnico:
+      'Acesso com índice menor que zero ou maior ou igual ao tamanho, que gera exceção em Java e C# e comportamento indefinido em C++.',
+    aulas: ['java.m01.a04', 'cpp.m01.a04'],
+  },
+  {
+    id: 'sobrecarga-de-metodo',
+    termo: 'Sobrecarga de método',
+    simples: 'Vários métodos com o mesmo nome e parâmetros diferentes.',
+    tecnico:
+      'Overload: o compilador escolhe a versão pelos tipos e pela quantidade de argumentos; o tipo de retorno não distingue.',
+    aulas: ['java.m01.a05', 'csharp.m01.a05'],
+  },
+  {
+    id: 'static-java',
+    termo: 'static',
+    simples: 'Membro que pertence à classe, não a cada objeto.',
+    tecnico:
+      'Campo ou método compartilhado por todas as instâncias, acessado pelo nome da classe; não usa this.',
+    aulas: ['java.m02.a02', 'csharp.m02.a05'],
+  },
+  {
+    id: 'sobrescrita',
+    termo: 'Sobrescrita (override)',
+    simples: 'A classe filha reescreve um método herdado.',
+    tecnico:
+      'Redefinição de um método da classe pai com a mesma assinatura, base do polimorfismo (@Override em Java, override em C#).',
+    aulas: ['java.m02.a03', 'csharp.m02.a02'],
+  },
+  {
+    id: 'try-with-resources',
+    termo: 'try-with-resources',
+    simples: 'Forma do Java de fechar recursos automaticamente.',
+    tecnico: 'Sintaxe try (Recurso r = ...) que chama close() ao sair do bloco, mesmo com exceção.',
+    aulas: ['java.m03.a01'],
+  },
+  {
+    id: 'colecoes-java',
+    termo: 'Coleções (List, Set, Map)',
+    simples: 'Estruturas prontas para guardar vários elementos.',
+    tecnico:
+      'Interfaces do Java Collections Framework: List mantém ordem e repetidos, Set não repete e Map associa chave a valor.',
+    aulas: ['java.m03.a02'],
+  },
+  {
+    id: 'endpoint',
+    termo: 'Endpoint',
+    simples: 'Endereço de uma API que executa uma operação.',
+    tecnico:
+      'Combinação de método HTTP e caminho (GET /chamados/1) que expõe um recurso do servidor.',
+    aulas: ['java.m04.a05', 'csharp.m04.a05'],
+  },
+  {
+    id: 'var-csharp',
+    termo: 'var (tipo inferido)',
+    simples: 'Deixa o compilador descobrir o tipo da variável.',
+    tecnico:
+      'Palavra var com tipagem estática: o tipo é inferido na compilação a partir do valor inicial.',
+    aulas: ['csharp.m01.a02'],
+  },
+  {
+    id: 'operador-ternario',
+    termo: 'Operador ternário',
+    simples: 'Escolhe entre dois valores numa só linha.',
+    tecnico:
+      'Expressão condicao ? valorSe : valorSenao, que devolve um valor e substitui if-else simples.',
+    aulas: ['csharp.m01.a03', 'java.m01.a03'],
+  },
+  {
+    id: 'list-csharp',
+    termo: 'List<T>',
+    simples: 'Lista que cresce e guarda elementos de um tipo.',
+    tecnico:
+      'Coleção genérica do .NET, com Add, Remove, Count e acesso por índice, mais flexível que um array.',
+    aulas: ['csharp.m01.a04'],
+  },
+  {
+    id: 'ref-out',
+    termo: 'Parâmetros ref e out',
+    simples: 'Passam uma variável por referência em vez de copiar.',
+    tecnico:
+      'ref exige valor inicial e permite alterar a variável original; out obriga o método a atribuir o valor antes de retornar.',
+    aulas: ['csharp.m01.a05'],
+  },
+  {
+    id: 'propriedade',
+    termo: 'Propriedade (get/set)',
+    simples: 'Campo com acesso controlado por leitura e escrita.',
+    tecnico:
+      'Membro com acessadores get e set, que permite validar valores e manter o campo privado.',
+    aulas: ['csharp.m02.a01'],
+  },
+  {
+    id: 'classe-abstrata',
+    termo: 'Classe abstrata',
+    simples: 'Classe que serve de modelo e não pode ser instanciada.',
+    tecnico:
+      'Classe com membros abstratos que as filhas devem implementar; difere da interface por poder ter estado e código.',
+    aulas: ['csharp.m02.a03', 'java.m02.a04'],
+  },
+  {
+    id: 'namespace',
+    termo: 'Namespace',
+    simples: 'Agrupador de nomes para organizar e evitar conflitos.',
+    tecnico:
+      'Espaço de nomes (namespace em C#, package em Java) que organiza tipos e evita colisão de nomes.',
+    aulas: ['csharp.m02.a05'],
+  },
+  {
+    id: 'excecao-personalizada',
+    termo: 'Exceção personalizada',
+    simples: 'Tipo de erro criado para o seu domínio.',
+    tecnico:
+      'Classe que herda de Exception com mensagem e dados próprios, usada para sinalizar erros de regra de negócio.',
+    aulas: ['csharp.m03.a01', 'java.m03.a01'],
+  },
+  {
+    id: 'crud',
+    termo: 'CRUD',
+    simples: 'As quatro operações básicas sobre dados: criar, ler, atualizar e apagar.',
+    tecnico:
+      'Create, Read, Update, Delete, que mapeiam para POST, GET, PUT ou PATCH e DELETE em APIs REST e para INSERT, SELECT, UPDATE e DELETE em SQL.',
+    aulas: ['csharp.m04.a05', 'cpp.m04.a05', 'java.m04.a05'],
+  },
+  {
+    id: 'compilacao',
+    termo: 'Compilação',
+    simples: 'Tradução do código-fonte para um programa executável.',
+    tecnico:
+      'Etapas de pré-processamento, compilação, montagem e ligação (linking) que geram o binário a partir do código C++.',
+    aulas: ['cpp.m01.a01'],
+  },
+  {
+    id: 'vector-cpp',
+    termo: 'std::vector',
+    simples: 'Array dinâmico da biblioteca padrão do C++.',
+    tecnico:
+      'Contêiner contíguo que cresce automaticamente, com push_back, size e acesso por índice; gerencia a própria memória.',
+    aulas: ['cpp.m01.a04'],
+  },
+  {
+    id: 'referencia-cpp',
+    termo: 'Referência (C++)',
+    simples: 'Outro nome para uma variável que já existe.',
+    tecnico:
+      'Alias declarado com &, que não pode ser nulo nem reatribuído; evita cópias ao passar argumentos.',
+    aulas: ['cpp.m01.a05'],
+  },
+  {
+    id: 'destrutor',
+    termo: 'Destrutor',
+    simples: 'Código que roda quando o objeto deixa de existir.',
+    tecnico:
+      'Método ~Classe() chamado ao sair do escopo ou com delete, usado para liberar recursos (base do RAII).',
+    aulas: ['cpp.m02.a02'],
+  },
+  {
+    id: 'sobrecarga-de-operador',
+    termo: 'Sobrecarga de operador',
+    simples: 'Dar um significado a +, == ou << para a sua classe.',
+    tecnico:
+      'Definição de operator+ e similares, que permite que tipos de valor se comportem como os tipos nativos.',
+    aulas: ['cpp.m02.a05'],
+  },
+  {
+    id: 'mutex',
+    termo: 'Mutex',
+    simples: 'Trava que deixa só uma thread entrar por vez.',
+    tecnico:
+      'Objeto de exclusão mútua (std::mutex) usado com lock_guard para proteger regiões críticas.',
+    aulas: ['cpp.m04.a02', 'so.m01.a04', 'python.m04.a03'],
+  },
+  {
+    id: 'diagnostico-sintoma-causa',
+    termo: 'Diagnóstico: do sintoma à causa',
+    simples: 'Método de ir do que o usuário vê até o que realmente quebrou.',
+    tecnico:
+      'Ciclo de coletar o sintoma, formular hipóteses, testar uma variável por vez e confirmar a causa antes de aplicar a correção.',
+    aulas: ['suporte.m01.a03', 'redescorp.m01.a05'],
+  },
+  {
+    id: 'base-de-conhecimento',
+    termo: 'Base de conhecimento',
+    simples: 'Biblioteca de soluções que o time consulta e atualiza.',
+    tecnico:
+      'Conjunto de artigos curtos e pesquisáveis com sintoma, causa e solução, que reduz tempo de atendimento e reincidência.',
+    aulas: ['suporte.m01.a04'],
+  },
+  {
+    id: 'visualizador-de-eventos',
+    termo: 'Visualizador de Eventos',
+    simples: 'Ferramenta do Windows que mostra os registros do sistema.',
+    tecnico:
+      'Event Viewer: logs de Aplicativo, Sistema e Segurança, com níveis de erro, aviso e informação e IDs de evento.',
+    aulas: ['suporte.m01.a05'],
+  },
+  {
+    id: 'gerenciador-de-tarefas',
+    termo: 'Gerenciador de Tarefas',
+    simples: 'Tela do Windows que mostra o que está usando CPU, memória e disco.',
+    tecnico:
+      'Ferramenta que lista processos, desempenho e inicialização e permite encerrar processos travados.',
+    aulas: ['suporte.m04.a02', 'so.m01.a01'],
+  },
+  {
+    id: 'diagnostico-em-camadas',
+    termo: 'Diagnóstico em camadas',
+    simples: 'Testar a conexão de baixo para cima: cabo, IP, DNS, serviço.',
+    tecnico:
+      'Roteiro que verifica a camada física, o endereço IP, o gateway, a resolução de nomes e a aplicação, nessa ordem.',
+    aulas: ['suporte.m04.a03', 'redescorp.m04.a01'],
+  },
+  {
+    id: 'crc-erros',
+    termo: 'Erros de CRC na porta',
+    simples: 'Contagem de quadros corrompidos que chegam a uma porta.',
+    tecnico:
+      'Contadores de CRC, colisões e descartes numa interface de switch, que indicam cabo, conector ou duplex com problema.',
+    aulas: ['redescorp.m01.a04'],
+  },
+  {
+    id: 'modelo-osi',
+    termo: 'Modelo OSI',
+    simples: 'Divisão da comunicação em sete camadas para organizar o diagnóstico.',
+    tecnico:
+      'Referência de sete camadas (física, enlace, rede, transporte, sessão, apresentação, aplicação) usada para localizar onde a falha acontece.',
+    aulas: ['redescorp.m04.a01', 'redes.m01.a01'],
+  },
+  {
+    id: 'test-netconnection',
+    termo: 'Test-NetConnection',
+    simples: 'Comando do PowerShell que testa se uma porta responde.',
+    tecnico:
+      'Cmdlet que combina ping, teste de porta TCP e rota (traceroute), útil para separar problema de rede de problema de serviço.',
+    aulas: ['redescorp.m04.a02'],
+  },
+  {
+    id: 'windows-server',
+    termo: 'Windows Server',
+    simples: 'Sistema operacional da Microsoft para servidores.',
+    tecnico:
+      'Edição de servidor do Windows, com funções (roles) como AD DS, DNS, DHCP, arquivos e Hyper-V, administrada pelo Gerenciador do Servidor e PowerShell.',
+    aulas: ['servcorp.m01.a01'],
+  },
+  {
+    id: 'lsdou',
+    termo: 'Precedência de GPO (LSDOU)',
+    simples: 'Ordem em que as políticas de grupo são aplicadas.',
+    tecnico:
+      'Ordem local, site, domínio e OU; a última aplicada vence em conflito, salvo política Enforced ou bloqueio de herança.',
+    aulas: ['servcorp.m01.a03'],
+  },
+  {
+    id: 'powershell',
+    termo: 'PowerShell',
+    simples: 'Terminal da Microsoft que trabalha com objetos.',
+    tecnico:
+      'Shell e linguagem de script em que comandos (cmdlets) passam objetos pelo pipeline, usada para automatizar a administração do Windows.',
+    aulas: ['servcorp.m01.a05'],
+  },
+  {
+    id: 'comandos-linux',
+    termo: 'Comandos essenciais do Linux',
+    simples: 'Os comandos básicos para navegar e diagnosticar um servidor Linux.',
+    tecnico:
+      'ls, cd, cat, grep, ps, top, df, systemctl e journalctl, combinados com pipes e redirecionamento.',
+    aulas: ['servcorp.m02.a05', 'infra.m01.a02'],
+  },
+  {
+    id: 'capacidade-servidor',
+    termo: 'Monitoramento de capacidade',
+    simples: 'Acompanhar o uso de recursos para agir antes de faltar.',
+    tecnico:
+      'Medição de CPU, memória, disco e rede ao longo do tempo, com tendência e limites de alerta para planejar crescimento.',
+    aulas: ['servcorp.m04.a01'],
+  },
+  {
+    id: 'resposta-a-incidentes',
+    termo: 'Resposta a incidentes',
+    simples: 'Passos para conter, investigar e se recuperar de um ataque.',
+    tecnico:
+      'Ciclo de preparação, detecção, contenção, erradicação, recuperação e lições aprendidas, com papéis e registro definidos.',
+    aulas: ['servcorp.m04.a04', 'servcorp.m04.a05'],
+  },
+  {
+    id: 'systemd',
+    termo: 'systemd e logs',
+    simples: 'Gerenciador de serviços do Linux e seus registros.',
+    tecnico:
+      'Sistema que inicia e supervisiona serviços (systemctl) e centraliza logs consultados com journalctl.',
+    aulas: ['infra.m01.a02'],
+  },
+  {
+    id: 'revisao-humana',
+    termo: 'Revisão humana',
+    simples: 'Conferir o que a IA produziu antes de usar.',
+    tecnico:
+      'Etapa obrigatória de checagem de fatos, tom e riscos, porque a IA pode errar com segurança aparente.',
+    aulas: ['ia.m03.a01', 'ia.m03.a02'],
+  },
+  {
+    id: 'codigo-gerado-por-ia',
+    termo: 'Código gerado por IA',
+    simples: 'Código sugerido por um assistente que precisa ser revisado.',
+    tecnico:
+      'Trechos produzidos por modelos que devem passar por leitura, testes e revisão de segurança antes de entrar no projeto.',
+    aulas: ['ia.m03.a03', 'prompt.m03.a05'],
+  },
+  {
+    id: 'especificidade-prompt',
+    termo: 'Especificidade do prompt',
+    simples: 'Quanto o prompt diz de forma precisa o que se quer.',
+    tecnico:
+      'Qualidade de indicar tarefa, contexto, formato, tamanho e critérios de sucesso, reduzindo ambiguidade.',
+    aulas: ['prompt.m01.a03'],
+  },
+  {
+    id: 'iteracao-de-prompt',
+    termo: 'Iteração de prompt',
+    simples: 'Melhorar o prompt em rodadas, a partir do resultado.',
+    tecnico: 'Ciclo de testar, observar falhas, ajustar uma coisa por vez e comparar versões.',
+    aulas: ['prompt.m02.a04'],
+  },
+  {
+    id: 'playbook-de-prompts',
+    termo: 'Playbook de prompts',
+    simples: 'Coleção organizada de prompts testados para reutilizar.',
+    tecnico:
+      'Documento com prompts, quando usar, entradas esperadas, exemplos de saída e avaliação.',
+    aulas: ['prompt.m04.a05'],
   },
 ];
