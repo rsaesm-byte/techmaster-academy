@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/28/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/29/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -606,4 +606,19 @@ test('lab de contraste: razão em tempo real e desafio AAA sem preto', async ({ 
   await page.getByLabel('Cor do texto (hex)').fill('#3b2f00');
   await page.getByRole('button', { name: 'Verificar desafio' }).click();
   await expect(page.getByText(/atinge o AAA/)).toBeVisible();
+});
+
+test('lab de cosseno: três configurações concluem o desafio', async ({ page }) => {
+  await abrir(page, '/lab/cosseno');
+  const ajustar = async (nome: string, v: string) => await page.getByLabel(nome).fill(v);
+  await ajustar('Ângulo da seta A (graus)', '30');
+  await ajustar('Comprimento da seta A', '4');
+  await ajustar('Comprimento da seta B', '2');
+  await ajustar('Ângulo da seta B (graus)', '30');
+  await page.getByRole('button', { name: 'Guardar como mesma direção' }).click();
+  await ajustar('Ângulo da seta B (graus)', '120');
+  await page.getByRole('button', { name: 'Guardar como ângulo reto' }).click();
+  await ajustar('Ângulo da seta B (graus)', '210');
+  await page.getByRole('button', { name: 'Guardar como direções opostas' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
 });

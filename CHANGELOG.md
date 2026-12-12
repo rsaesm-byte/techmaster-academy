@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de vetores e cosseno
+
+- Laboratório novo: duas setas com ângulo e comprimento ajustáveis, produto escalar e cosseno em tempo real, com desafio de três configurações.
+- Matemática e Estatística passa a ter laboratório próprio no quadro do Padrão 2.0.
+
 ## Matemática e Estatística para Computação e IA
 
 - Disciplina nova com 5 aulas: estatística descritiva, probabilidade e Bayes, vetores e cosseno, matrizes, derivada e gradiente descendente.

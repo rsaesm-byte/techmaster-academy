@@ -29,6 +29,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/busca-linear': 'buscalinear',
   '/lab/temperatura': 'temperatura',
   '/lab/contraste': 'contraste',
+  '/lab/cosseno': 'cosseno',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
@@ -125,6 +126,11 @@ const LABS = [
     para: '/lab/temperatura',
     nome: 'Como o modelo escolhe a próxima palavra',
     descricao: 'Mexa na temperatura e no top-k e veja as probabilidades e o sorteio mudarem.',
+  },
+  {
+    para: '/lab/cosseno',
+    nome: 'Vetores e cosseno',
+    descricao: 'Gire e estique duas setas e veja o produto escalar e o cosseno mudarem.',
   },
   {
     para: '/lab/contraste',
