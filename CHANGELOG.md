@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Engenharia de Software: análise, projeto e gestão
+
+- Novo módulo `engsoft.m02` com 5 aulas completas: casos de uso e atores, diagrama de classes (UML), arquitetura de software (camadas, MVC, monolito x microsserviços), Scrum a fundo e estimativas e riscos (PERT e exposição). Desafios corrigidos por casos de teste (verificar dependências entre camadas, burndown, prioridade de riscos, total do pedido) e 6 termos novos no glossário.
+
 ## Piloto B: busca linear passo a passo
 
 - Novo laboratório **Busca linear** (`#/lab/busca-linear`), em cima do motor de algoritmos existente: vetor (até 10 números) e alvo editáveis, células com ✓/✗/▶, pseudocódigo com a linha atual, contador de comparações, previsão de quantas comparações, exemplos (achar, melhor e pior caso, alvo ausente, vetor vazio, erro de texto) e desafio do pior caso.

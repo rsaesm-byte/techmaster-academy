@@ -134,6 +134,11 @@ import { es02 } from './engsoft/a02-git';
 import { es03 } from './engsoft/a03-testes';
 import { es04 } from './engsoft/a04-requisitos';
 import { es05 } from './engsoft/a05-qualidade';
+import { es06 } from './engsoft/b01-casos-de-uso';
+import { es07 } from './engsoft/b02-diagrama-classes';
+import { es08 } from './engsoft/b03-arquitetura';
+import { es09 } from './engsoft/b04-scrum';
+import { es10 } from './engsoft/b05-estimativas-riscos';
 import { o01 } from './poo/a01-classes';
 import { o02 } from './poo/a02-encapsulamento';
 import { o03 } from './poo/a03-heranca';
@@ -596,6 +601,11 @@ export const aulas = [
   es03,
   es04,
   es05,
+  es06,
+  es07,
+  es08,
+  es09,
+  es10,
   inf01,
   inf02,
   inf03,

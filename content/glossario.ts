@@ -2235,4 +2235,51 @@ export const glossario: TermoEntrada[] = [
       'Estrutura que usa uma função de hash para mapear chaves a posições, com acesso médio O(1) e tratamento de colisões.',
     aulas: ['estruturas.m01.a05'],
   },
+  {
+    id: 'caso-de-uso',
+    termo: 'Caso de uso',
+    simples: 'Descrição de um objetivo que um ator atinge usando o sistema.',
+    tecnico:
+      'Especificação do comportamento do sistema do ponto de vista de um ator, com fluxo principal, fluxos alternativos e de exceção.',
+    aulas: ['engsoft.m02.a01'],
+  },
+  {
+    id: 'diagrama-classes',
+    termo: 'Diagrama de classes',
+    simples: 'Desenho das classes do sistema e de como elas se relacionam.',
+    tecnico:
+      'Diagrama estrutural da UML com classes, atributos, métodos e relações de associação, agregação, composição e herança.',
+    aulas: ['engsoft.m02.a02'],
+  },
+  {
+    id: 'arquitetura-camadas',
+    termo: 'Arquitetura em camadas',
+    simples: 'Divisão do sistema em apresentação, negócio e dados.',
+    tecnico:
+      'Padrão em que cada camada só depende da imediatamente inferior, isolando interface, regras e persistência.',
+    aulas: ['engsoft.m02.a03'],
+  },
+  {
+    id: 'sprint',
+    termo: 'Sprint',
+    simples: 'Ciclo curto de trabalho do Scrum que entrega um incremento.',
+    tecnico:
+      'Time-box de um a quatro semanas do Scrum, com planejamento, daily, revisão e retrospectiva.',
+    aulas: ['engsoft.m02.a04'],
+  },
+  {
+    id: 'estimativa-pert',
+    termo: 'Estimativa PERT',
+    simples: 'Estimativa que usa o prazo otimista, o provável e o pessimista.',
+    tecnico:
+      'Média ponderada (O + 4M + P) / 6 de três estimativas, que incorpora a incerteza da tarefa.',
+    aulas: ['engsoft.m02.a05'],
+  },
+  {
+    id: 'exposicao-risco',
+    termo: 'Exposição ao risco',
+    simples: 'Quanto um risco pesa: chance de acontecer vezes o estrago que causa.',
+    tecnico: 'Produto da probabilidade pelo impacto, usado para priorizar o tratamento de riscos.',
+    aulas: ['engsoft.m02.a05'],
+  },
 ];
