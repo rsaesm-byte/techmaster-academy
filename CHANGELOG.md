@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Piloto B: busca linear passo a passo
+
+- Novo laboratório **Busca linear** (`#/lab/busca-linear`), em cima do motor de algoritmos existente: vetor (até 10 números) e alvo editáveis, células com ✓/✗/▶, pseudocódigo com a linha atual, contador de comparações, previsão de quantas comparações, exemplos (achar, melhor e pior caso, alvo ausente, vetor vazio, erro de texto) e desafio do pior caso.
+
 ## Incidente de DNS mais claro no celular
 
 - O incidente agora mostra as 4 etapas (evidência, causa, correção, validação) com ✓ conforme você avança, e o resultado de "Testar o site" e "Verificar desafio" aparece logo abaixo dos botões, e não depois das dicas (no celular ele ficava fora da tela).

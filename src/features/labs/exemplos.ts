@@ -336,6 +336,38 @@ export const EXEMPLOS: Record<string, Exemplo[]> = {
     { nome: 'Extrato mensal', descricao: 'Um aviso comum e legítimo.', codigo: 'extrato' },
     { nome: 'Folha de pagamento', descricao: 'Um "RH" com anexo.', codigo: 'rh' },
   ],
+  buscalinear: [
+    {
+      nome: 'Achar o 20 (3 comparações)',
+      descricao: 'O exemplo clássico: o alvo está na posição 3.',
+      codigo: '12, 7, 20, 4\n20',
+    },
+    {
+      nome: 'Achar logo no começo',
+      descricao: 'Melhor caso: 1 comparação, mesmo com vetor grande.',
+      codigo: '9, 14, 3, 8, 21, 6\n9',
+    },
+    {
+      nome: 'Pior caso: só no fim',
+      descricao: 'O alvo está na última posição: uma comparação por elemento.',
+      codigo: '3, 8, 1, 9, 5\n5',
+    },
+    {
+      nome: 'Alvo ausente',
+      descricao: 'Sem o alvo, a busca precisa olhar todos os elementos.',
+      codigo: '12, 7, 20, 4\n99',
+    },
+    {
+      nome: 'Vetor vazio',
+      descricao: 'Nada para comparar: 0 comparações e "não encontrou".',
+      codigo: '\n5',
+    },
+    {
+      nome: 'Erro: texto no vetor',
+      descricao: 'O vetor aceita só números inteiros.',
+      codigo: '12, sete, 20\n20',
+    },
+  ],
   ad: [
     {
       nome: 'Liberar máquina bloqueada',

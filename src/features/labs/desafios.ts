@@ -21,6 +21,7 @@ export const NOMES_DESAFIO: Record<string, string> = {
   ad: 'Active Directory: OUs e políticas',
   dnshttps: 'DNS, TCP e HTTPS (incidente)',
   appbanco: 'Da tela ao banco (SQL)',
+  buscalinear: 'Busca linear: pior caso',
   phishing: 'Phishing',
   ponteiros: 'Ponteiros em C++',
   heapcpp: 'Memória dinâmica (C++)',

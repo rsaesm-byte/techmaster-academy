@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/25/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/26/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -546,4 +546,28 @@ test('simulação tela → banco: tabelas mudam por etapa e previsões concluem 
   await prever(/^NULL$/);
   await expect(page.getByText('✓ desafio concluído')).toBeVisible();
   await expect(page.getByText(/Previsões certas: 4 de 4/)).toBeVisible();
+});
+
+test('busca linear: previsão, alvo ausente, vetor vazio e desafio do pior caso', async ({
+  page,
+}) => {
+  await abrir(page, '/lab/busca-linear');
+  await page.getByLabel('Previsão', { exact: false }).fill('3');
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByText('Sua previsão estava certa.')).toBeVisible();
+  await expect(
+    page.getByRole('listitem', { name: /Posição 3, valor 20, encontrado/ }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: /Alvo ausente/ }).click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByText(/foram 4 comparações/).first()).toBeVisible();
+  await page.getByRole('button', { name: /Vetor vazio/ }).click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByText(/vetor está vazio/).first()).toBeVisible();
+  await page.getByRole('button', { name: /Erro: texto no vetor/ }).click();
+  await page.getByRole('button', { name: 'Executar tudo' }).click();
+  await expect(page.getByRole('alert')).toContainText('sete');
+  await page.getByRole('button', { name: /Pior caso: só no fim/ }).click();
+  await page.getByRole('button', { name: 'Verificar desafio' }).click();
+  await expect(page.getByText(/Correto: o alvo só aparece/)).toBeVisible();
 });

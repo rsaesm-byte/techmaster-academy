@@ -26,6 +26,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/active-directory': 'ad',
   '/lab/dns-https': 'dnshttps',
   '/lab/app-banco': 'appbanco',
+  '/lab/busca-linear': 'buscalinear',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
@@ -117,6 +118,12 @@ const LABS = [
     nome: 'Injeção de SQL (defesa)',
     descricao:
       'Veja a consulta concatenada ser enganada e a parametrizada resistir, com dados fictícios.',
+  },
+  {
+    para: '/lab/busca-linear',
+    nome: 'Busca linear passo a passo',
+    descricao:
+      'Troque o vetor e o alvo, preveja as comparações e veja o pior caso e o alvo ausente.',
   },
   {
     para: '/lab/app-banco',

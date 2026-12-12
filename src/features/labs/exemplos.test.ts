@@ -8,6 +8,7 @@ import {
 import { EMAILS } from './phishing/phishingModelo';
 import { analisarVazamento } from './hash/hashModelo';
 import { CODIGO_INICIAL_AD, executarAd } from './ad/adModelo';
+import { lerAlvo, lerVetor } from './buscalinear/buscaModelo';
 import { dividir } from './subredes/subredesModelo';
 import { tentarLogin } from './injecao/injecaoModelo';
 import { executarGit } from './git/gitModelo';
@@ -59,6 +60,11 @@ describe('exemplos dos laboratórios', () => {
             r = ex.nome.startsWith('Erro:') ? { ok: !res.ok } : res;
           } else if (id === 'phishing') {
             expect(EMAILS.some((e) => e.id === ex.codigo)).toBe(true);
+            r = { ok: true };
+          } else if (id === 'buscalinear') {
+            const [vt = '', at = ''] = ex.codigo.split('\n');
+            const v = lerVetor(vt);
+            expect(v.ok && lerAlvo(at) !== null).toBe(!ex.nome.startsWith('Erro:'));
             r = { ok: true };
           } else if (id === 'ad') {
             r = executarAd(ex.codigo);
