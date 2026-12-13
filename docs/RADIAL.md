@@ -68,7 +68,6 @@ catalogo.disciplinas → adaptar() → SubjectPresentation[] → RadialSubjectNa
 - Não houve teste em celular físico nem medição de FPS; apenas emulação de celular no Chrome.
 - O seletor tem teto de orçamento próprio (`vitrine`, 30 KB gzip) em `scripts/orcamento.mjs`.
 
-
 ## Cenas únicas por matéria
 
 Cada disciplina do catálogo tem uma ilustração SVG original em `src/features/radial/cenas.tsx` (registro `CENAS`, indexado pelo `id` da disciplina). O registro também define o `matiz` da matéria. Disciplina sem cena cai na arte genérica da escola (`arte.tsx`) e continua funcionando.
