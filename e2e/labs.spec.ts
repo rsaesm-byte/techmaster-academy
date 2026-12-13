@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/36/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/37/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -728,5 +728,24 @@ test('lab de integração: reposição, recusa e divergência concluem o desafio
   await qtd.fill('30');
   await expect(page.getByText(/Divergência de 30 unidades/)).toBeVisible();
   await page.getByRole('button', { name: 'Guardar como divergência' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de divisão: exata, quociente negativo e divisão por zero concluem o desafio', async ({
+  page,
+}) => {
+  await abrir(page, '/lab/divisao');
+  const a = page.getByLabel(/a \(dividendo\)/);
+  const b = page.getByLabel(/b \(divisor\)/);
+  await a.fill('12');
+  await b.fill('4');
+  await page.getByRole('button', { name: 'Guardar como divisão exata' }).click();
+  await a.fill('-5');
+  await b.fill('2');
+  await expect(page.getByText(/int r = -5 % 2;/)).toContainText('-1');
+  await page.getByRole('button', { name: 'Guardar como quociente negativo' }).click();
+  await b.fill('0');
+  await expect(page.getByText(/DivideByZeroException/).first()).toBeVisible();
+  await page.getByRole('button', { name: 'Guardar como divisão por zero' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });

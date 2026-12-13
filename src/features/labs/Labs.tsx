@@ -37,6 +37,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/caminho': 'caminho',
   '/lab/equilibrio': 'equilibrio',
   '/lab/integracao': 'integracao',
+  '/lab/divisao': 'divisao',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
@@ -133,6 +134,11 @@ const LABS = [
     para: '/lab/temperatura',
     nome: 'Como o modelo escolhe a próxima palavra',
     descricao: 'Mexa na temperatura e no top-k e veja as probabilidades e o sorteio mudarem.',
+  },
+  {
+    para: '/lab/divisao',
+    nome: 'Divisão e resto (C#)',
+    descricao: 'Veja o que / e % devolvem em C# com inteiros, negativos e divisão por zero.',
   },
   {
     para: '/lab/integracao',

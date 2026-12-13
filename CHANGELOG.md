@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-13 · Laboratório de divisão e resto (C#)
+
+- Novo laboratório `/lab/divisao` ligado a C#: escolha dois inteiros e veja `/`, `%` e a divisão real, com truncamento em direção a zero, resto com o sinal do dividendo e divisão por zero; desafio de 3 situações.
+- Teste de modelo e E2E; contagem de desafios de laboratório sobe para 37. Com ele, todas as disciplinas do catálogo têm laboratório.
+
 ## 2026-12-13 · Laboratório de ERP integrado contra planilhas
 
 - Novo laboratório `/lab/integracao` ligado a Sistemas de Informação: registre uma venda com sistema integrado ou com planilhas separadas e veja estoque, contas a receber, alerta de reposição, recusa e divergência; desafio de 3 situações.
