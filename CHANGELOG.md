@@ -4,7 +4,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
 ## Gestos no celular
 
-- Três dedos na tela abrem a busca rápida.
+- Dois dedos deslizando de baixo para cima abrem a busca rápida.
 - Ao deslizar o carrossel das abas, zoom na aba central e vinheta nas bordas.
 
 ## Projeto integrador, holofote no carrossel e busca rápida

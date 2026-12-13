@@ -27,4 +27,4 @@
 
 - No carrossel, a aba sob o mouse cresce e fica mais clara; as demais escurecem (`NavCarrossel3D.tsx`). Captura: `docs/evidencias/webgl/holofote.png`.
 - **Ctrl+K / ⌘K** abre a busca rápida (`src/features/spotlight/`): aulas, termos, laboratórios e atalhos para as abas; setas, Enter e Esc. Carregada só no primeiro uso.
-- No celular: tocar a tela com **três dedos** ao mesmo tempo abre a busca rápida (alguns Androids usam 3 dedos para capturar a tela; nesse caso use o campo de busca do topo). Ao deslizar o carrossel, a aba do centro ganha zoom e brilho e as bordas escurecem em vinheta.
+- No celular: **dois dedos deslizando de baixo para cima** abrem a busca rápida (o campo de busca do topo continua disponível). Ao deslizar o carrossel, a aba do centro ganha zoom e brilho e as bordas escurecem em vinheta.

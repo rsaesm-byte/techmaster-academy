@@ -148,7 +148,7 @@ test('carrossel: a aba sob o mouse ganha holofote', async ({ page, isMobile }) =
   await faixa.screenshot({ path: 'docs/evidencias/webgl/holofote.png' });
 });
 
-test('celular: três dedos abrem a busca e o arrastar do carrossel ganha vinheta', async ({
+test('celular: dois dedos deslizando para cima abrem a busca e o arrastar do carrossel ganha vinheta', async ({
   page,
   isMobile,
 }) => {
@@ -180,16 +180,15 @@ test('celular: três dedos abrem a busca e o arrastar do carrossel ganha vinheta
   }
   await page.mouse.up();
   await expect(page.locator('[data-nav3d]')).not.toHaveAttribute('data-arrastando', '1');
-  // três dedos tocando a tela ao mesmo tempo
+  // dois dedos deslizando de baixo para cima
   await page.evaluate(() => {
-    const toque = (id: number, x: number) =>
-      new Touch({ identifier: id, target: document.body, clientX: x, clientY: 300 });
-    window.dispatchEvent(
-      new TouchEvent('touchstart', {
-        touches: [toque(1, 100), toque(2, 180), toque(3, 260)],
-        bubbles: true,
-      }),
-    );
+    const toque = (id: number, x: number, y: number) =>
+      new Touch({ identifier: id, target: document.body, clientX: x, clientY: y });
+    const enviar = (tipo: string, ts: Touch[]) =>
+      window.dispatchEvent(new TouchEvent(tipo, { touches: ts, bubbles: true }));
+    enviar('touchstart', [toque(1, 120, 600), toque(2, 220, 600)]);
+    enviar('touchmove', [toque(1, 120, 540), toque(2, 220, 540)]);
+    enviar('touchmove', [toque(1, 122, 450), toque(2, 222, 450)]);
   });
   await expect(page.getByRole('dialog', { name: 'Busca rápida' })).toBeVisible({ timeout: 10_000 });
   await page.keyboard.press('Escape');
