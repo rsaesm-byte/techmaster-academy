@@ -128,6 +128,7 @@ export default function Revisao() {
         <QuestaoCard
           key={`${atual.cartao.id}-${feitos}`}
           questao={atual.questao}
+          aulaId={atual.cartao.aulaId}
           aoRegistrar={aoRegistrarQuestao}
         />
       )}

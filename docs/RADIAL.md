@@ -75,3 +75,5 @@ Cada disciplina do catálogo tem uma ilustração SVG original em `src/features/
 Para uma matéria nova: adicione uma entrada em `CENAS` (viewBox 160×90, foco visual entre x≈55 e x≈150; a esquerda fica calma para o texto). O teste `apresentacao.test.ts` falha se algum id do catálogo ficar sem cena.
 
 Animações ambiente (`radial.css`): classes `r-fluxo`, `r-pulso`, `r-flutua`, `r-gira`, `r-pisca`, `r-varre`. Só rodam no fundo principal (`viva`), pausam fora da tela (`data-fora-da-tela`) e desligam com `prefers-reduced-motion`/`.reduzir-movimento`. Segmentos da roda ficam estáticos.
+
+A ordem e o rótulo de nível (Iniciante, Intermediário, Avançado) vêm de `src/content/jornada.ts`, a mesma fonte da página Trilhas.

@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-13 — Jornada de estudo e referências de revisão
+
+- Página Trilhas ganhou a "Sua jornada de estudo": 3 etapas (iniciante, intermediário, avançado), todas as matérias em ordem, progresso e "próxima parada". O seletor radial segue a mesma ordem.
+- Todo exercício tem "Não lembro ou ainda não aprendi isto", com links para a própria aula, as aulas de base e os termos do glossário.
+- Glossário passou para um pedaço próprio (conteúdo); orçamento do app voltou para ~206 KB.
+
 ## 2026-12-12 — Empreendedorismo, Ética e Carreira em TI
 
 - Nova disciplina `carreira` (escola F) com 5 aulas: proposta de valor e Canvas, custos e ponto de equilíbrio, MVP e validação, ética, licenças e dados, carreira e precificação, com desafios em JavaScript.

@@ -111,6 +111,7 @@ export function EtapaView({
         <QuestaoCard
           key={q.id}
           questao={q}
+          aulaId={aula.id}
           numero={lista.length > 1 ? i + 1 : undefined}
           jaAcertou={jaAcertou(q.id)}
           aoRegistrar={aoRegistrar}

@@ -1,5 +1,6 @@
 import type { Disciplina } from '@/domain/conteudo';
 import { ESCOLAS, type Escola } from '@/content/escolas';
+import { nivelDe, posicaoNaJornada, rotuloNivel } from '@/content/jornada';
 import { CENAS } from './cenas';
 
 /**
@@ -78,18 +79,25 @@ export function toPresentation(
   const escola = escolas.find((e) => e.letra === d.escola);
   const indice = escola ? escolas.indexOf(escola) : 0;
   const title = d.titulo.trim() || d.id;
+  const nivel = nivelDe(d.id);
+  const ordem = posicaoNaJornada(d.id);
   return {
     id: d.id,
     title,
     description: resumir(d.descricao) || 'Aulas, exercícios e laboratórios desta matéria.',
     route: `/trilha/${d.id}`,
-    eyebrow: escola ? `Escola ${escola.letra} · ${escola.nome}` : 'Matéria',
+    eyebrow: nivel
+      ? `${rotuloNivel(nivel)} · Escola ${escola?.letra ?? ''} · ${escola?.nome ?? ''}`
+      : escola
+        ? `Escola ${escola.letra} · ${escola.nome}`
+        : 'Matéria',
     hero: {
       alt: `Ilustração temática da matéria ${title}`,
       motivo: MOTIVO_POR_ESCOLA[d.escola] ?? 'institucional',
       semente: d.id,
     },
     matiz: CENAS[d.id]?.matiz ?? (indice * 31 + 205) % 360,
+    ...(ordem !== undefined ? { order: ordem } : {}),
     enabled: true,
   };
 }

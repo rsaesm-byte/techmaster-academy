@@ -19,6 +19,7 @@ import {
   EntradaPrograma,
 } from '@/features/exercicios/Entradas';
 import { ComoResponder } from '@/features/exercicios/ComoResponder';
+import { Referencias } from './Referencias';
 import { RespostaAbertaCard } from '@/features/exercicios/RespostaAbertaCard';
 import { BlocoCodigo } from '@/ui/BlocoCodigo';
 import { TextoRico } from '@/ui/TextoRico';
@@ -66,11 +67,19 @@ function respostaCertaEmTexto(q: Questao): string {
  * Uma questão completa: enunciado, entrada, pistas graduais, verificação,
  * feedback específico e — só depois de errar — a opção de ver a resposta.
  */
-export function QuestaoCard(props: Parameters<typeof QuestaoFechada>[0]) {
-  if (props.questao.tipo === 'resposta-aberta') {
-    return <RespostaAbertaCard questao={props.questao} aoRegistrar={props.aoRegistrar} />;
-  }
-  return <QuestaoFechada {...props} />;
+export function QuestaoCard(
+  props: Parameters<typeof QuestaoFechada>[0] & { aulaId?: string | undefined },
+) {
+  return (
+    <div className="flex flex-col gap-3">
+      {props.questao.tipo === 'resposta-aberta' ? (
+        <RespostaAbertaCard questao={props.questao} aoRegistrar={props.aoRegistrar} />
+      ) : (
+        <QuestaoFechada {...props} />
+      )}
+      <Referencias aulaId={props.aulaId} />
+    </div>
+  );
 }
 
 function QuestaoFechada({

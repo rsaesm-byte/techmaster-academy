@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { catalogo } from '@/content';
 import { avaliarPadrao } from '@/content/padrao';
 import { ESCOLAS } from '@/content/escolas';
+import { Jornada } from './Jornada';
 
 const PADRAO = new Map(avaliarPadrao(catalogo).map((p) => [p.disciplinaId, p]));
 
@@ -21,6 +22,8 @@ export default function Escolas() {
           </Link>
         </p>
       </div>
+      <Jornada />
+      <h2 className="m-0 text-2xl font-bold tracking-tight">Por escola</h2>
       <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {ESCOLAS.map((e) => {
           const doEscola = catalogo.disciplinas.filter((d) => d.escola === e.letra);
