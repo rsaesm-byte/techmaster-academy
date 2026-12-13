@@ -221,7 +221,11 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
       const k = Math.round(-rot / passo);
       return ((k % n) + n) % n;
     };
+    let eraAberta = true;
     const aoBaixar = (e: PointerEvent) => {
+      // No toque, o primeiro contato só abre a faixa; o toque seguinte escolhe a aba.
+      eraAberta =
+        e.pointerType === 'mouse' || !!canvas.closest('[data-nav3d]')?.hasAttribute('data-aberta');
       arrastando = true;
       x0 = e.clientX;
       movido = 0;
@@ -244,7 +248,7 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
       sobre = indiceMaisProximo();
       const dx = e.clientX - x0;
       movido = Math.max(movido, Math.abs(dx));
-      if (movido >= 6) canvas.parentElement?.setAttribute('data-arrastando', '1');
+      if (movido >= 6) canvas.closest('[data-nav3d]')?.setAttribute('data-arrastando', '1');
       rot = rot0 + dx * 0.006;
       alvo = rot;
       pedir();
@@ -253,8 +257,12 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
       if (!arrastando) return;
       arrastando = false;
       sobre = -1;
-      canvas.parentElement?.removeAttribute('data-arrastando');
+      canvas.closest('[data-nav3d]')?.removeAttribute('data-arrastando');
       if (movido < 6) {
+        if (!eraAberta) {
+          aplicarAtivo();
+          return;
+        }
         const r = canvas.getBoundingClientRect();
         ponteiro.set(
           ((e.clientX - r.left) / r.width) * 2 - 1,
@@ -326,7 +334,7 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
       ref={ref}
       aria-hidden="true"
       data-testid="nav3d"
-      className="block h-20 w-full sm:h-28 cursor-grab touch-pan-y bg-transparent active:cursor-grabbing"
+      className="block h-full w-full cursor-grab touch-pan-y bg-transparent active:cursor-grabbing"
     />
   );
 }

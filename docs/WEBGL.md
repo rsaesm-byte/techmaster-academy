@@ -28,3 +28,4 @@
 - No carrossel, a aba sob o mouse cresce e fica mais clara; as demais escurecem (`NavCarrossel3D.tsx`). Captura: `docs/evidencias/webgl/holofote.png`.
 - **Ctrl+K / ⌘K** abre a busca rápida (`src/features/spotlight/`): aulas, termos, laboratórios e atalhos para as abas; setas, Enter e Esc. Carregada só no primeiro uso.
 - No celular: **dois dedos deslizando de baixo para cima** abrem a busca rápida (o campo de busca do topo continua disponível). Ao deslizar o carrossel, a aba do centro ganha zoom e brilho e as bordas escurecem em vinheta.
+- A faixa é compacta em repouso e **cresce por cima do conteúdo** (sem empurrá-lo) quando o mouse entra ou o dedo toca; recolhe sozinha depois. No toque, o primeiro contato só abre a faixa e o toque seguinte escolhe a aba, para não errar o alvo enquanto ela cresce. Capturas: `faixa-recolhida.png` e `faixa-aberta.png`.

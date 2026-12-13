@@ -195,3 +195,48 @@ test('celular: dois dedos deslizando para cima abrem a busca e o arrastar do car
   await expect(page.getByRole('dialog', { name: 'Busca rápida' })).toHaveCount(0);
   expectSemErros();
 });
+
+test('a faixa do carrossel cresce sobre o conteúdo ao passar o mouse e recolhe depois', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile === true, 'o mouse não existe no celular');
+  const { expectSemErros } = vigiarErros(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('tm-nav3d', '1');
+    sessionStorage.setItem('tm-intro-visto', '1');
+    localStorage.setItem('tm:boasVindas', 'feita');
+  });
+  await page.goto('./#/escolas');
+  const faixa = page.getByTestId('nav3d');
+  await expect(faixa).toBeVisible({ timeout: 15_000 });
+  const titulo = page.getByRole('heading', { name: 'Escolas' });
+  const yTitulo = (await titulo.boundingBox())?.y ?? 0;
+  const antes = (await faixa.boundingBox())?.height ?? 0;
+  if (process.env['CAPTURAR_3D'] === '1') {
+    await page.screenshot({
+      path: 'docs/evidencias/webgl/faixa-recolhida.png',
+      clip: { x: 0, y: 0, width: 1280, height: 260 },
+    });
+  }
+  const c = await faixa.boundingBox();
+  if (!c) throw new Error('sem caixa');
+  await page.mouse.move(c.x + c.width / 2 + 200, c.y + c.height / 2);
+  await expect
+    .poll(async () => (await faixa.boundingBox())?.height ?? 0, { timeout: 5_000 })
+    .toBeGreaterThan(antes + 60);
+  // o conteúdo não se mexe: a faixa cresce por cima
+  expect((await titulo.boundingBox())?.y ?? 0).toBe(yTitulo);
+  await page.waitForTimeout(600);
+  if (process.env['CAPTURAR_3D'] === '1') {
+    await page.screenshot({
+      path: 'docs/evidencias/webgl/faixa-aberta.png',
+      clip: { x: 0, y: 0, width: 1280, height: 260 },
+    });
+  }
+  await page.mouse.move(640, 600);
+  await expect
+    .poll(async () => (await faixa.boundingBox())?.height ?? 0, { timeout: 5_000 })
+    .toBeLessThan(antes + 10);
+  expectSemErros();
+});

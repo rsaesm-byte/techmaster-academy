@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Faixa do carrossel que cresce ao tocar
+
+- Compacta em repouso; ao passar o mouse ou tocar, cresce sobre o conteúdo com cartões e emblemas maiores, e recolhe depois. Facilita acertar a aba, principalmente no celular.
+
 ## Pré-requisitos revisados
 
 - 13 primeiras aulas de matérias que ainda não tinham base declarada (Java, C#, C++, Suporte, Redes corporativas, Servidores, Estruturas, Matemática, Governança, Projetos, Carreira, IA com assistentes, Prompt) agora apontam as aulas anteriores que dão a base; os links "Não lembro…" dos exercícios ficam mais precisos. Só as aulas de entrada (Lógica, Fundamentos, SI) seguem sem pré-requisito.

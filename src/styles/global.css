@@ -416,3 +416,38 @@ main :not(pre) > code {
 [data-nav3d][data-arrastando='1'] .tm-nav3d-vinheta {
   opacity: 1;
 }
+
+/* Faixa do carrossel 3D: compacta em repouso, cresce sobre o conteúdo ao tocar/passar o mouse. */
+.tm-nav3d {
+  --tm-nav3d-h: 72px;
+  --tm-nav3d-h-aberta: 156px;
+  position: relative;
+  z-index: 30;
+  height: var(--tm-nav3d-h);
+}
+@media (min-width: 640px) {
+  .tm-nav3d {
+    --tm-nav3d-h: 84px;
+    --tm-nav3d-h-aberta: 184px;
+  }
+}
+.tm-nav3d-caixa {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--tm-nav3d-h);
+  overflow: hidden;
+  background: var(--tm-surface);
+  border-bottom: 1px solid var(--tm-border);
+  transition:
+    height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s ease;
+}
+.tm-nav3d[data-aberta] .tm-nav3d-caixa {
+  height: var(--tm-nav3d-h-aberta);
+  box-shadow: 0 22px 44px -18px rgb(2 6 23 / 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-nav3d-caixa {
+    transition: none;
+  }
+}
