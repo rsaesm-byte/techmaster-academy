@@ -45,7 +45,7 @@ export const JORNADA: Etapa[] = [
     nivel: 'avancado',
     titulo: 'Avançado · o fim da jornada',
     resumo:
-      'Baixo nível, infraestrutura corporativa, segurança, inteligência artificial e o passo final para a carreira.',
+      'Baixo nível, infraestrutura corporativa, segurança, inteligência artificial o projeto integrador e o passo final para a carreira.',
     disciplinas: [
       'cpp',
       'infra',
@@ -55,6 +55,7 @@ export const JORNADA: Etapa[] = [
       'ia',
       'prompt',
       'carreira',
+      'integrador',
     ],
   },
 ];

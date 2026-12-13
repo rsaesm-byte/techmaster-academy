@@ -99,3 +99,51 @@ test('clicar na marca do cabeçalho toca a abertura de novo', async ({ page }) =
   await expect(page.getByTestId('abertura')).toHaveCount(0, { timeout: 5_000 });
   expectSemErros();
 });
+
+test('Ctrl+K abre a busca rápida, acha uma aula e navega com o teclado', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile === true, 'atalho de teclado');
+  const { expectSemErros } = vigiarErros(page);
+  await page.addInitScript(() => {
+    sessionStorage.setItem('tm-intro-visto', '1');
+    localStorage.setItem('tm:boasVindas', 'feita');
+  });
+  await page.goto('./');
+  await page.keyboard.press('Control+k');
+  const painel = page.getByRole('dialog', { name: 'Busca rápida' });
+  await expect(painel).toBeVisible({ timeout: 10_000 });
+  const caixa = page.getByRole('combobox', { name: /Buscar aulas/ });
+  await expect(caixa).toBeFocused();
+  // sem texto, mostra atalhos para as abas
+  await expect(page.getByRole('option', { name: /Laboratórios/ })).toBeVisible();
+  await caixa.fill('equilíbrio');
+  await expect(page.getByRole('option').first()).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(painel).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/(aula|glossario)/);
+  // Esc fecha
+  await page.keyboard.press('Control+k');
+  await expect(painel).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(painel).toHaveCount(0);
+  expectSemErros();
+});
+
+test('carrossel: a aba sob o mouse ganha holofote', async ({ page, isMobile }) => {
+  test.skip(isMobile === true || process.env['CAPTURAR_3D'] !== '1', 'só captura em desktop');
+  await page.addInitScript(() => {
+    localStorage.setItem('tm-nav3d', '1');
+    sessionStorage.setItem('tm-intro-visto', '1');
+    localStorage.setItem('tm:boasVindas', 'feita');
+  });
+  await page.goto('./#/escolas');
+  const faixa = page.getByTestId('nav3d');
+  await expect(faixa).toBeVisible({ timeout: 15_000 });
+  const c = await faixa.boundingBox();
+  if (!c) throw new Error('sem caixa');
+  await page.mouse.move(c.x + c.width / 2 + 330, c.y + c.height / 2);
+  await page.waitForTimeout(1200);
+  await faixa.screenshot({ path: 'docs/evidencias/webgl/holofote.png' });
+});

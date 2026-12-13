@@ -6,6 +6,7 @@ import { useVersaoDados } from '@/sync/sincronizador';
 import { usePreferencias } from '@/app/preferencias';
 import { Logo } from '@/ui/Logo';
 import { Nav3D } from '@/features/nav3d/Nav3D';
+import { Spotlight } from '@/features/spotlight/Spotlight';
 import { carrosselPermitido } from '@/features/nav3d/permitido';
 
 const itens = [
@@ -85,6 +86,7 @@ export function AppShell() {
           </button>
         </div>
       )}
+      <Spotlight />
       <header className="flex items-center gap-4 border-b border-border bg-surface px-4 py-3 sm:px-6">
         <NavLink
           to="/"
@@ -120,7 +122,7 @@ export function AppShell() {
               type="search"
               value={consulta}
               onChange={(e) => setConsulta(e.target.value)}
-              placeholder="Buscar…"
+              placeholder="Buscar… (Ctrl+K)"
               className="min-w-0 flex-1 bg-transparent text-text outline-offset-4"
             />
           </label>

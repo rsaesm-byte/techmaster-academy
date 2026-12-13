@@ -278,3 +278,123 @@ main :not(pre) > code {
     transform: none;
   }
 }
+
+/* Busca rápida (Ctrl+K / ⌘K) */
+.tm-spot-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh 1rem 1rem;
+  background: rgb(4 10 28 / 0.55);
+  backdrop-filter: blur(6px);
+  animation: tm-spot-fundo 0.15s ease both;
+}
+.tm-spot {
+  width: min(640px, 100%);
+  max-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--tm-border);
+  background: var(--tm-surface);
+  color: var(--tm-text);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.45);
+  animation: tm-spot-entra 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.tm-spot-topo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--tm-border);
+  color: var(--tm-muted);
+}
+.tm-spot-entrada {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--tm-text);
+  font-size: 1.05rem;
+  outline: none;
+}
+.tm-spot-tecla {
+  border: 1px solid var(--tm-border);
+  border-radius: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.72rem;
+}
+.tm-spot-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  overflow-y: auto;
+}
+.tm-spot-item {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.7rem;
+  cursor: pointer;
+}
+.tm-spot-item-sel {
+  background: var(--tm-primary-soft);
+}
+.tm-spot-sub {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tm-muted);
+}
+.tm-spot-titulo {
+  font-weight: 600;
+}
+.tm-spot-trecho {
+  font-size: 0.85rem;
+  color: var(--tm-muted);
+}
+.tm-spot-vazio {
+  padding: 1rem;
+  color: var(--tm-muted);
+}
+.tm-spot-rodape {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--tm-border);
+  font-size: 0.75rem;
+  color: var(--tm-muted);
+}
+@keyframes tm-spot-fundo {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tm-spot-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-spot-fundo,
+  .tm-spot {
+    animation: none;
+  }
+}
+
+.tm-spot-cobre {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+.tm-spot {
+  position: relative;
+}

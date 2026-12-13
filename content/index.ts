@@ -81,6 +81,12 @@ import { gv03 } from './governanca/a03-lgpd';
 import { gv04 } from './governanca/a04-riscos';
 import { gv05 } from './governanca/a05-sla';
 import { carreira } from './carreira/disciplina';
+import { integrador } from './integrador/disciplina';
+import { ig01 } from './integrador/a01-escopo';
+import { ig02 } from './integrador/a02-historias';
+import { ig03 } from './integrador/a03-construcao';
+import { ig04 } from './integrador/a04-qualidade';
+import { ig05 } from './integrador/a05-apresentacao';
 import { cr01 } from './carreira/a01-modelo';
 import { cr02 } from './carreira/a02-equilibrio';
 import { cr03 } from './carreira/a03-mvp';
@@ -391,6 +397,7 @@ export const disciplinas = [
   sio,
   projetos,
   carreira,
+  integrador,
   engsoft,
   infra,
   ia,
@@ -678,6 +685,11 @@ export const aulas = [
   cr03,
   cr04,
   cr05,
+  ig01,
+  ig02,
+  ig03,
+  ig04,
+  ig05,
   es01,
   es02,
   es03,

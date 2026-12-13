@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Projeto integrador, holofote no carrossel e busca rápida
+
+- Nova matéria **Projeto Integrador** (5 aulas: escopo, histórias de usuário, construção, qualidade e LGPD, README e portfólio), com cena, glossário e jornada.
+- Carrossel 3D com efeito holofote: a aba sob o mouse dá zoom e acende; as outras escurecem.
+- Atalho **Ctrl+K / ⌘K** abre a busca rápida da plataforma.
+
 ## Sem menu duplicado no celular
 
 - Com o carrossel 3D ativo, o menu horizontal do celular fica só para teclado e leitor de tela (visual único).

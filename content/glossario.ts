@@ -1111,7 +1111,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'História de usuário',
     simples: 'Necessidade escrita como "Como, quero, para", com critérios de aceite.',
     tecnico: 'Boas histórias seguem o INVEST e são priorizadas por valor e esforço.',
-    aulas: ['engsoft.m01.a04'],
+    aulas: ['engsoft.m01.a04', 'integrador.m01.a02'],
   },
   {
     id: 'ci-cd',
@@ -1452,7 +1452,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Lei brasileira que protege dados pessoais.',
     tecnico:
       'Lei Geral de Proteção de Dados (13.709/2018): finalidade, necessidade, base legal e direitos do titular.',
-    aulas: ['ia.m04.a03', 'governanca.m01.a03'],
+    aulas: ['ia.m04.a03', 'governanca.m01.a03', 'integrador.m01.a04'],
   },
   {
     id: 'vies-algoritmico',
@@ -3204,7 +3204,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'Scope creep',
     simples: 'O escopo que vai crescendo sem controle durante o projeto.',
     tecnico: 'Aumento não controlado do escopo sem ajuste de prazo, custo ou recursos.',
-    aulas: ['projetos.m01.a01'],
+    aulas: ['projetos.m01.a01', 'integrador.m01.a01'],
   },
   {
     id: 'caminho-critico',
@@ -3255,7 +3255,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'Backlog',
     simples: 'Lista priorizada de tudo o que falta fazer no produto.',
     tecnico: 'Lista ordenada de itens de trabalho mantida pelo Product Owner.',
-    aulas: ['projetos.m01.a05'],
+    aulas: ['projetos.m01.a05', 'integrador.m01.a01'],
   },
   {
     id: 'velocidade',
@@ -3376,5 +3376,91 @@ export const glossario: TermoEntrada[] = [
     tecnico:
       'Parcela do tempo de trabalho efetivamente faturável, descontadas reuniões, administração e estudo.',
     aulas: ['carreira.m01.a05'],
+  },
+  {
+    id: 'readme',
+    termo: 'README',
+    simples: 'Texto de entrada do projeto: o que é, como rodar e o que foi decidido.',
+    tecnico:
+      'Arquivo (geralmente README.md) na raiz do repositório que apresenta e documenta o projeto.',
+    aulas: ['integrador.m01.a05'],
+  },
+  {
+    id: 'moscow',
+    termo: 'MoSCoW',
+    simples: 'Jeito de priorizar em: deve, deveria, poderia e não agora.',
+    tecnico:
+      "Técnica de priorização que classifica requisitos em Must, Should, Could e Won't have (por enquanto).",
+    aulas: ['integrador.m01.a01'],
+  },
+  {
+    id: 'criterio-de-aceite',
+    termo: 'Critério de aceite',
+    simples: 'Condição que dá para verificar para saber se uma história está pronta.',
+    tecnico:
+      'Condição objetiva e testável que um item de trabalho deve satisfazer para ser aceito.',
+    aulas: ['integrador.m01.a02'],
+  },
+  {
+    id: 'epico',
+    termo: 'Épico',
+    simples: 'História grande demais, que precisa ser dividida em histórias menores.',
+    tecnico:
+      'Item de backlog amplo que agrupa várias histórias de usuário e se desdobra ao longo de várias iterações.',
+    aulas: ['integrador.m01.a02'],
+  },
+  {
+    id: 'commit-atomico',
+    termo: 'Commit atômico',
+    simples: 'Um commit com uma única mudança e uma única intenção.',
+    tecnico:
+      'Registro no controle de versão que agrupa apenas alterações relacionadas, facilitando revisão e reversão.',
+    aulas: ['integrador.m01.a03'],
+  },
+  {
+    id: 'integracao-continua',
+    termo: 'Integração contínua',
+    simples: 'Verificar o projeto automaticamente (testes, build) a cada envio.',
+    tecnico:
+      'Prática de integrar alterações com frequência, executando automaticamente compilação e testes a cada mudança.',
+    aulas: ['integrador.m01.a03'],
+  },
+  {
+    id: 'checklist',
+    termo: 'Checklist',
+    simples: 'Lista de itens para marcar e não esquecer nenhum passo.',
+    tecnico:
+      'Lista de verificação usada para garantir que critérios de qualidade e segurança foram cumpridos.',
+    aulas: ['integrador.m01.a04'],
+  },
+  {
+    id: 'dados-sinteticos',
+    termo: 'Dados sintéticos',
+    simples: 'Dados inventados, usados em demonstrações sem expor ninguém.',
+    tecnico:
+      'Dados gerados artificialmente que imitam a estrutura de dados reais sem conter informações pessoais.',
+    aulas: ['integrador.m01.a04'],
+  },
+  {
+    id: 'minimo-privilegio',
+    termo: 'Menor privilégio',
+    simples: 'Dar a cada pessoa ou programa só o acesso de que precisa.',
+    tecnico:
+      'Princípio de segurança em que cada entidade recebe apenas as permissões necessárias à sua função.',
+    aulas: ['integrador.m01.a04'],
+  },
+  {
+    id: 'pitch',
+    termo: 'Pitch',
+    simples: 'Apresentação curta que conta o problema e a solução.',
+    tecnico: 'Exposição breve e objetiva de um projeto ou ideia, normalmente de 3 a 5 minutos.',
+    aulas: ['integrador.m01.a05'],
+  },
+  {
+    id: 'roadmap',
+    termo: 'Roadmap',
+    simples: 'Mapa dos próximos passos planejados para o projeto.',
+    tecnico: 'Plano de alto nível das evoluções futuras de um produto, ordenadas por prioridade.',
+    aulas: ['integrador.m01.a05'],
   },
 ];

@@ -2062,6 +2062,91 @@ const carreira: Cena = {
   ),
 };
 
+const integrador: Cena = {
+  matiz: 265,
+  desenhar: (c) => (
+    <g>
+      <rect
+        x="56"
+        y="14"
+        width="92"
+        height="62"
+        rx="5"
+        fill={c.traco}
+        fillOpacity="0.14"
+        stroke={c.claro}
+        strokeOpacity="0.7"
+        strokeWidth="0.8"
+      />
+      <line
+        x1="56"
+        y1="24"
+        x2="148"
+        y2="24"
+        stroke={c.claro}
+        strokeOpacity="0.5"
+        strokeWidth="0.6"
+      />
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={62 + i * 6}
+          cy="19"
+          r="1.6"
+          fill={i === 2 ? c.pop : c.claro}
+          fillOpacity="0.8"
+        />
+      ))}
+      <g className="r-flutua">
+        <polygon
+          points="84,33 102,40 84,47 66,40"
+          fill={c.destaque}
+          fillOpacity="0.4"
+          stroke={c.claro}
+          strokeWidth="0.7"
+        />
+        <polyline
+          points="66,46 84,54 102,46"
+          fill="none"
+          stroke={c.claro}
+          strokeOpacity="0.8"
+          strokeWidth="0.7"
+        />
+        <polyline
+          points="66,53 84,61 102,53"
+          fill="none"
+          stroke={c.pop}
+          strokeOpacity="0.8"
+          strokeWidth="0.7"
+        />
+        <circle cx="84" cy="40" r="2.4" fill={c.pop} className="r-pulso" />
+      </g>
+      <rect x="110" y="31" width="28" height="4" rx="1" fill={c.claro} fillOpacity="0.8" />
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i}>
+          <rect
+            x="110"
+            y={41 + i * 8}
+            width={i % 2 ? 22 : 26}
+            height="2.4"
+            rx="1"
+            fill={c.claro}
+            fillOpacity="0.4"
+          />
+          <path
+            d={`M105,${42 + i * 8} l1.6,1.8 l3,-3.4`}
+            fill="none"
+            stroke={c.pop}
+            strokeWidth="0.9"
+            className={i === 3 ? 'r-pisca' : undefined}
+          />
+        </g>
+      ))}
+      <polygon points="134,6 146,6 140,12" fill={c.destaque} fillOpacity="0.8" />
+    </g>
+  ),
+};
+
 /** Registro de cenas por id de disciplina. Disciplina nova sem cena usa a arte da escola. */
 export const CENAS: Readonly<Record<string, Cena>> = {
   fundamentos,
@@ -2092,4 +2177,5 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   sio,
   projetos,
   carreira,
+  integrador,
 };

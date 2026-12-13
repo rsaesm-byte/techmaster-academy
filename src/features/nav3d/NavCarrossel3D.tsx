@@ -123,28 +123,36 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
     let arrastando = false;
     let quadroPendente = false;
     let visivel = true;
+    // Holofote: a aba sob o ponteiro cresce e acende; as outras escurecem.
+    let sobre = -1;
+    let mistura = 0;
+    const foco = itens.map(() => 0);
 
     const desenhar = () => {
       quadroPendente = false;
       const tempo = (performance.now() - inicioT) / 1000;
+      mistura += ((sobre >= 0 ? 1 : 0) - mistura) * 0.14;
       malhas.forEach((m, i) => {
         const th = i * passo + rot;
         const prof = (Math.cos(th) + 1) / 2; // 1 = de frente, 0 = atrás
         m.position.set(Math.sin(th) * rx, 0, (Math.cos(th) - 1) * rz);
         m.rotation.y = Math.sin(th) * 0.4;
-        m.scale.setScalar(0.8 + 0.2 * prof);
+        const fo = (foco[i] = (foco[i] ?? 0) + ((i === sobre ? 1 : 0) - (foco[i] ?? 0)) * 0.18);
+        m.scale.setScalar((0.8 + 0.2 * prof) * (1 + 0.2 * fo));
+        m.position.z += 0.7 * fo;
+        m.rotation.y *= 1 - 0.75 * fo;
         const mat = m.material as MeshBasicMaterial;
         mat.map = (i === ativoRef.current ? texAtiva[i] : texInativa[i]) ?? null;
-        mat.opacity = 0.3 + 0.7 * prof;
-        mat.color.setScalar(0.45 + 0.55 * prof);
+        mat.opacity = Math.min(1, (0.3 + 0.7 * prof) * (1 - 0.5 * mistura * (1 - fo)) + 0.6 * fo);
+        mat.color.setScalar((0.45 + 0.55 * prof) * (1 - 0.6 * mistura * (1 - fo)) + 0.55 * fo);
         mat.needsUpdate = true;
-        m.renderOrder = Math.round(prof * 100);
+        m.renderOrder = Math.round(prof * 100) + Math.round(fo * 200);
         const em = emblemas[i];
         if (em) {
           const alvoE = i === ativoRef.current ? 1 : 0;
           energias[i] = (energias[i] ?? 0) + (alvoE - (energias[i] ?? 0)) * 0.08;
           em.animar(tempo, energias[i] ?? 0);
-          const f = 0.3 + 0.7 * prof;
+          const f = Math.min(1, (0.3 + 0.7 * prof) * (1 - 0.5 * mistura * (1 - fo)) + 0.6 * fo);
           em.materiais.forEach((x) => (x.mat.opacity = x.base * f));
           em.grupo.scale.setScalar(0.74 * (1 + 0.18 * (energias[i] ?? 0)));
         }
@@ -221,7 +229,19 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
       canvas.setPointerCapture(e.pointerId);
     };
     const aoMover = (e: PointerEvent) => {
-      if (!arrastando) return;
+      if (!arrastando) {
+        const r = canvas.getBoundingClientRect();
+        ponteiro.set(
+          ((e.clientX - r.left) / r.width) * 2 - 1,
+          -((e.clientY - r.top) / r.height) * 2 + 1,
+        );
+        raio.setFromCamera(ponteiro, camera);
+        const topo = raio.intersectObjects(malhas, false)[0];
+        sobre = topo ? malhas.findIndex((m) => m === topo.object) : -1;
+        canvas.style.cursor = sobre >= 0 ? 'pointer' : '';
+        return;
+      }
+      sobre = -1;
       const dx = e.clientX - x0;
       movido = Math.max(movido, Math.abs(dx));
       rot = rot0 + dx * 0.006;
@@ -262,6 +282,11 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
     };
     canvas.addEventListener('pointerdown', aoBaixar);
     canvas.addEventListener('pointermove', aoMover);
+    const aoSair = () => {
+      sobre = -1;
+      canvas.style.cursor = '';
+    };
+    canvas.addEventListener('pointerleave', aoSair);
     canvas.addEventListener('pointerup', aoSoltar);
     canvas.addEventListener('pointercancel', aoSoltar);
     canvas.addEventListener('wheel', aoRodar, { passive: false });
@@ -282,6 +307,7 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
       mo.disconnect();
       canvas.removeEventListener('pointerdown', aoBaixar);
       canvas.removeEventListener('pointermove', aoMover);
+      canvas.removeEventListener('pointerleave', aoSair);
       canvas.removeEventListener('pointerup', aoSoltar);
       canvas.removeEventListener('pointercancel', aoSoltar);
       canvas.removeEventListener('wheel', aoRodar);

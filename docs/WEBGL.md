@@ -22,3 +22,8 @@
 
 - `e2e/webgl3d.spec.ts` força a abertura (`sessionStorage tm-intro-forcar`) e a faixa (`localStorage tm-nav3d`). `CAPTURAR_3D=1` regera `docs/evidencias/webgl/`.
 - Não verificado: FPS em aparelhos reais, celular real, vídeo da animação. A renderização foi conferida em Chromium com renderização por software.
+
+## Holofote e busca rápida
+
+- No carrossel, a aba sob o mouse cresce e fica mais clara; as demais escurecem (`NavCarrossel3D.tsx`). Captura: `docs/evidencias/webgl/holofote.png`.
+- **Ctrl+K / ⌘K** abre a busca rápida (`src/features/spotlight/`): aulas, termos, laboratórios e atalhos para as abas; setas, Enter e Esc. Carregada só no primeiro uso.
