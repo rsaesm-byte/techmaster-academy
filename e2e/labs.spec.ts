@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/37/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/38/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -747,5 +747,18 @@ test('lab de divisão: exata, quociente negativo e divisão por zero concluem o 
   await b.fill('0');
   await expect(page.getByText(/DivideByZeroException/).first()).toBeVisible();
   await page.getByRole('button', { name: 'Guardar como divisão por zero' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de regressão: convergir e divergir concluem o desafio', async ({ page }) => {
+  await abrir(page, '/lab/regressao');
+  await page.getByLabel('Taxa de aprendizagem').selectOption({ label: '0,05' });
+  await page.getByRole('button', { name: 'Dar 100 passos' }).click();
+  await expect(page.getByText(/perda \(erro quadrático médio\)/)).toContainText('0.02');
+  await page.getByRole('button', { name: 'Guardar como treino convergiu' }).click();
+  await page.getByRole('button', { name: 'Reiniciar' }).click();
+  await page.getByLabel('Taxa de aprendizagem').selectOption({ label: '0,1' });
+  await page.getByRole('button', { name: 'Dar 10 passos' }).click();
+  await page.getByRole('button', { name: 'Guardar como treino divergiu' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });

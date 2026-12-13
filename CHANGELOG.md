@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório "Treinar uma reta" (ML)
+
+- Novo `/lab/regressao`: gradiente descendente passo a passo sobre pontos fictícios, comparação com a reta exata e desafio de fazer o treino convergir e explodir com a taxa de aprendizagem.
+- `ml-python` passa a ter laboratório próprio (além de `/lab/outliers`).
+
 ## Machine Learning com Python (fase 2)
 
 - Nova disciplina `ml-python` (escola K, 5 aulas × 14 etapas): regressão linear, gradiente descendente, treino e teste, precisão e revocação, k-means.

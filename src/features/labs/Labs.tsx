@@ -38,6 +38,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/equilibrio': 'equilibrio',
   '/lab/integracao': 'integracao',
   '/lab/divisao': 'divisao',
+  '/lab/regressao': 'regressao',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
@@ -134,6 +135,12 @@ const LABS = [
     para: '/lab/temperatura',
     nome: 'Como o modelo escolhe a próxima palavra',
     descricao: 'Mexa na temperatura e no top-k e veja as probabilidades e o sorteio mudarem.',
+  },
+  {
+    para: '/lab/regressao',
+    nome: 'Treinar uma reta (gradiente descendente)',
+    descricao:
+      'Dê passos de gradiente descendente, compare com a reta exata e veja a taxa de aprendizagem fazer o treino convergir ou explodir.',
   },
   {
     para: '/lab/divisao',
