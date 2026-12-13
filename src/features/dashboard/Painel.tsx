@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Link, Navigate } from 'react-router';
 import { BotaoAtualizar } from '@/app/BotaoAtualizar';
 import { usePreferencias } from '@/app/preferencias';
@@ -12,6 +13,8 @@ import {
   useProgressoGeral,
   type ProgressoGeral,
 } from '@/features/trilha/useProgressoGeral';
+
+const Vitrine = lazy(() => import('@/features/radial/Vitrine'));
 
 const DIAS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 const DIAS_EXTENSO = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
@@ -71,6 +74,17 @@ export function Painel() {
         </h1>
         <BotaoAtualizar />
       </div>
+
+      <Suspense
+        fallback={
+          <div
+            aria-hidden="true"
+            className="h-[36rem] rounded-3xl bg-surface-2 sm:h-auto sm:aspect-video"
+          />
+        }
+      >
+        <Vitrine />
+      </Suspense>
 
       {destino && (
         <section

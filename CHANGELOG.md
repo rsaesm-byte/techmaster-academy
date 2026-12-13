@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Seletor radial cinematográfico de matérias
+
+- Tela inicial ganha uma roda de imagens que gira e revela cada matéria, com fundo, texto e botão sincronizados.
+- Alimentado direto pelo catálogo: matéria nova entra sozinha; rotação infinita nos dois sentidos.
+- Botões, setas do teclado, swipe no celular, reduzir movimento e anúncio para leitor de tela.
+- Documentação em `docs/RADIAL.md`; capturas em `docs/evidencias/radial/`.
+
 ## Governança de TI, Riscos e LGPD
 
 - Disciplina nova com 5 aulas: ITIL, COBIT e ISO 27001, LGPD, gestão de riscos e SLA com indicadores.
