@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-13 · Laboratório de progresso ponderado
+
+- Novo laboratório `/lab/marcos` ligado ao Projeto Integrador: marque marcos com pesos e compare o progresso ponderado com a contagem simples; desafio de 3 situações (50%, 60% com no máximo 2 marcos, 100%).
+- Teste de modelo e E2E; contagem de desafios de laboratório sobe para 33.
+
 ## 2026-12-13 · Laboratório de fatiamento de listas
 
 - Novo laboratório `/lab/fatias` ligado a Python: início, fim e passo (inclusive negativos) mostram quais posições entram na fatia, com a regra do Python; desafio de 3 fatias (inversa, posições pares, três últimos).

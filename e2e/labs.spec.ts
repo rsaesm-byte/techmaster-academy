@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/32/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/33/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -660,5 +660,20 @@ test('lab de fatias: inversa, posições pares e três últimos concluem o desaf
   await page.getByLabel('Passo').fill('');
   await page.getByLabel('Início').fill('-3');
   await page.getByRole('button', { name: 'Guardar como três últimos' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de marcos: 50%, 60% com poucos marcos e 100% concluem o desafio', async ({ page }) => {
+  await abrir(page, '/lab/marcos');
+  await page.getByLabel(/Tela principal completa/).check();
+  await page.getByLabel(/Estrutura mínima/).check();
+  await expect(page.getByText(/Ponderado: 50%/)).toBeVisible();
+  await page.getByRole('button', { name: 'Guardar como 50%' }).click();
+  await page.getByLabel(/Estrutura mínima/).uncheck();
+  await page.getByLabel(/Cadastro de clientes/).check();
+  await page.getByRole('button', { name: 'Guardar como 60% com poucos marcos' }).click();
+  for (const n of [/Estrutura mínima/, /Relatório mensal/, /Testes automáticos/, /Publicação/])
+    await page.getByLabel(n).check();
+  await page.getByRole('button', { name: 'Guardar como 100%' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });
