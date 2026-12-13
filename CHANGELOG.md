@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Sem menu duplicado no celular
+
+- Com o carrossel 3D ativo, o menu horizontal do celular fica só para teclado e leitor de tela (visual único).
+
 ## Abertura fecha com o logo, repete ao clicar na marca; carrossel no celular
 
 - A abertura termina formando o logo completo.

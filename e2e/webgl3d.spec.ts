@@ -57,8 +57,10 @@ test('carrossel 3D das abas navega ao tocar num cartão e acompanha o menu', asy
   await page.waitForTimeout(500);
   if (CAPTURAR) await page.screenshot({ path: 'docs/evidencias/webgl/carrossel-2.png' });
   // o menu lateral continua funcionando e a faixa acompanha
-  await page.getByRole('link', { name: 'Laboratórios' }).click();
-  await expect(page).toHaveURL(/#\/labs$/);
+  if (!isMobile) {
+    await page.getByRole('link', { name: 'Laboratórios' }).click();
+    await expect(page).toHaveURL(/#\/labs$/);
+  }
   if (CAPTURAR) {
     const nomes = [
       'Painel',

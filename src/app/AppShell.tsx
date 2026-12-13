@@ -6,6 +6,7 @@ import { useVersaoDados } from '@/sync/sincronizador';
 import { usePreferencias } from '@/app/preferencias';
 import { Logo } from '@/ui/Logo';
 import { Nav3D } from '@/features/nav3d/Nav3D';
+import { carrosselPermitido } from '@/features/nav3d/permitido';
 
 const itens = [
   { para: '/', rotulo: 'Painel', fim: true, icone: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10' },
@@ -55,6 +56,8 @@ export function AppShell() {
   const { prefs } = usePreferencias();
   // Modo foco: dentro de uma aula, o menu some para reduzir distrações.
   const esconder = prefs.modoFoco && pathname.startsWith('/aula/');
+  // No celular o carrossel 3D substitui o menu horizontal; o <nav> segue no DOM para teclado e leitor de tela.
+  const carrossel = !esconder && carrosselPermitido(prefs.reduzirMovimento);
   const [consulta, setConsulta] = useState('');
   const [temAtualizacao, setTemAtualizacao] = useState(false);
   useEffect(() => aoTerAtualizacao(() => setTemAtualizacao(true)), []);
@@ -129,7 +132,9 @@ export function AppShell() {
         <nav
           hidden={esconder}
           aria-label="Principal"
-          className="flex w-full gap-1 overflow-x-auto border-b border-border bg-surface p-3 text-sm font-medium whitespace-nowrap sm:w-56 sm:flex-col sm:overflow-visible sm:border-r sm:border-b-0"
+          className={`flex w-full gap-1 overflow-x-auto border-b border-border bg-surface p-3 text-sm font-medium whitespace-nowrap sm:w-56 sm:flex-col sm:overflow-visible sm:border-r sm:border-b-0${
+            carrossel ? ' max-sm:sr-only max-sm:focus-within:not-sr-only' : ''
+          }`}
         >
           {itens.map((item) => (
             <NavLink

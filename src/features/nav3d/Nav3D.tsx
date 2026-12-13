@@ -2,6 +2,7 @@ import { lazy, Suspense, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { usePreferencias } from '@/app/preferencias';
 import type { ItemCarrossel } from './NavCarrossel3D';
+import { carrosselPermitido } from './permitido';
 
 const NavCarrossel3D = lazy(() => import('./NavCarrossel3D'));
 
@@ -9,18 +10,6 @@ interface ItemRota {
   rotulo: string;
   para: string;
   fim: boolean;
-}
-
-/** A faixa 3D só aparece fora de automação (a não ser que o teste force) e sem "reduzir movimento". */
-function permitido(reduzirPref: boolean): boolean {
-  try {
-    if (localStorage.getItem('tm-nav3d') === '1') return true;
-  } catch {
-    /* sem armazenamento */
-  }
-  if (reduzirPref) return false;
-  if (navigator.webdriver) return false;
-  return !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
 /** Carrossel 3D (WebGL) entre as abas do menu; o menu acessível continua sendo o <nav>. */
@@ -32,7 +21,7 @@ export function Nav3D({ itens }: { itens: readonly ItemRota[] }) {
     () => itens.map((i) => ({ chave: i.para, rotulo: i.rotulo })),
     [itens],
   );
-  if (!permitido(prefs.reduzirMovimento)) return null;
+  if (!carrosselPermitido(prefs.reduzirMovimento)) return null;
   const ativo = itens.findIndex((i) => (i.fim ? pathname === i.para : pathname.startsWith(i.para)));
   return (
     <div className="border-b border-border bg-surface" data-nav3d>
