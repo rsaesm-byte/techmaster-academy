@@ -1,4 +1,4 @@
-import { associar, mc, montar, prever } from './montar';
+import { mc, montar, prever, programaJs } from './montar';
 
 export const f10 = montar({
   id: 'fundamentos.m02.a05',
@@ -138,15 +138,28 @@ export const f10 = montar({
       2,
     ),
   ],
-  desafio: associar(
-    'Associe cada prática à ameaça que ela reduz.',
+  desafio: programaJs(
+    'Escreva combinacoes(tamanho, alfabeto): devolve quantas senhas diferentes existem com esse tamanho, em que alfabeto é a quantidade de símbolos possíveis em cada posição (10 para dígitos, 26 para letras minúsculas, 62 para letras e dígitos).',
+    `function combinacoes(tamanho, alfabeto) {
+  // seu código aqui
+}`,
+    `function combinacoes(tamanho, alfabeto) {
+  return alfabeto ** tamanho;
+}`,
+    'combinacoes',
     [
-      ['Senha única por serviço', 'Reaproveitamento de senha vazada'],
-      ['Senha longa e aleatória', 'Força bruta'],
-      ['Verificação em duas etapas', 'Invasão com a senha já descoberta'],
-      ['Gerenciador de senhas', 'Senhas fracas e repetidas por esquecimento'],
+      { argumentos: [4, 10], esperado: 10000 },
+      { argumentos: [8, 26], esperado: 208827064576 },
+      { argumentos: [1, 62], esperado: 62 },
+      { argumentos: [0, 10], esperado: 1 },
+      { argumentos: [6, 62], esperado: 56800235584 },
     ],
-    'Cada defesa cobre um risco: unicidade contra vazamentos em cadeia, tamanho contra tentativas, 2FA contra senha roubada e gerenciador contra a tentação de repetir.',
+    [
+      'Cada posição pode ser qualquer um dos símbolos do alfabeto.',
+      'As escolhas se multiplicam: alfabeto × alfabeto × ... (tamanho vezes).',
+      'Em JavaScript, a potência é o operador **.',
+    ],
+    'Aumentar o tamanho multiplica as combinações de novo a cada posição, por isso o comprimento pesa mais que a troca de uma letra por símbolo.',
   ),
   rec: [
     mc(

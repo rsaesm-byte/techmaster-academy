@@ -1,4 +1,4 @@
-import { associar, mc, montar, prever } from './montar';
+import { mc, montar, prever, programaJs } from './montar';
 
 export const f02 = montar({
   id: 'fundamentos.m01.a02',
@@ -118,15 +118,28 @@ export const f02 = montar({
       1,
     ),
   ],
-  desafio: associar(
-    'Associe cada valor hexadecimal ao seu valor decimal.',
+  desafio: programaJs(
+    'Escreva corHex(r, g, b): recebe três inteiros de 0 a 255 e devolve a cor no formato "#RRGGBB", com letras maiúsculas e dois dígitos hexadecimais por canal (use zero à esquerda quando precisar).',
+    `function corHex(r, g, b) {
+  // seu código aqui
+}`,
+    `function corHex(r, g, b) {
+  const par = (v) => v.toString(16).toUpperCase().padStart(2, '0');
+  return '#' + par(r) + par(g) + par(b);
+}`,
+    'corHex',
     [
-      ['0x0A', '10'],
-      ['0x10', '16'],
-      ['0x41', '65'],
-      ['0xFF', '255'],
+      { argumentos: [255, 0, 128], esperado: '#FF0080' },
+      { argumentos: [0, 0, 0], esperado: '#000000' },
+      { argumentos: [10, 171, 15], esperado: '#0AAB0F' },
+      { argumentos: [255, 255, 255], esperado: '#FFFFFF' },
     ],
-    '0x0A = 10; 0x10 = 1 × 16 = 16; 0x41 = 4 × 16 + 1 = 65 (a letra "A"); 0xFF = 255.',
+    [
+      'Um byte (0 a 255) cabe em exatamente dois dígitos hexadecimais.',
+      'Number.prototype.toString(16) converte para hexadecimal; toUpperCase deixa em maiúsculas.',
+      'padStart(2, "0") completa com zero à esquerda, como em 10 → "0A".',
+    ],
+    'Cada canal é um byte, e dois dígitos hexadecimais (16 × 16 = 256 valores) representam um byte inteiro.',
   ),
   rec: [
     mc(

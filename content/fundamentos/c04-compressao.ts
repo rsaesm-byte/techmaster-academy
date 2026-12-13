@@ -1,4 +1,4 @@
-import { associar, mc, montar, prever } from './montar';
+import { associar, mc, montar, prever, programaJs } from './montar';
 
 export const f14 = montar({
   id: 'fundamentos.m03.a04',
@@ -125,17 +125,36 @@ export const f14 = montar({
       'Descartar detalhes permite economizar muito mais, ao custo de não voltar ao original.',
     ),
   ],
-  desafio: prever(
-    'O texto "ABCD" é comprimido com o nosso RLE. Quantos caracteres tem o resultado?',
-    'ABCD -> 1A1B1C1D',
-    ['8'],
-    'Cada letra aparece uma vez, então cada uma vira "1" + letra: 1A1B1C1D tem 8 caracteres, o dobro do original. Sem repetição, o RLE piora.',
+  desafio: programaJs(
+    'Escreva comprimir(texto): aplica a compressão por repetição (RLE) do nosso exemplo, em que cada sequência de letras iguais vira a quantidade seguida da letra ("AAABCC" vira "3A1B2C"). Texto vazio devolve texto vazio.',
+    `function comprimir(texto) {
+  // seu código aqui
+}`,
+    `function comprimir(texto) {
+  let saida = '';
+  let i = 0;
+  while (i < texto.length) {
+    let j = i;
+    while (j < texto.length && texto[j] === texto[i]) j++;
+    saida += (j - i) + texto[i];
+    i = j;
+  }
+  return saida;
+}`,
+    'comprimir',
     [
-      {
-        resposta: '4',
-        feedback: 'Cada grupo de uma letra também ganha a contagem 1, o que dobra o tamanho.',
-      },
+      { argumentos: ['AAABCC'], esperado: '3A1B2C' },
+      { argumentos: [''], esperado: '' },
+      { argumentos: ['ABCD'], esperado: '1A1B1C1D' },
+      { argumentos: ['aaaa'], esperado: '4a' },
+      { argumentos: ['aabaa'], esperado: '2a1b2a' },
     ],
+    [
+      'Percorra o texto e, em cada letra, conte quantas iguais vêm em seguida.',
+      'Guarde a quantidade e a letra e salte para depois do grupo.',
+      'Letras iguais separadas por outra letra formam grupos diferentes ("aabaa" tem três).',
+    ],
+    'RLE ganha com repetição e perde sem ela: "ABCD" dobra de tamanho, exatamente como a pergunta do desafio anterior mostrava.',
   ),
   rec: [
     associar(

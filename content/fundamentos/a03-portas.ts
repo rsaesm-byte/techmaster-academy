@@ -1,4 +1,4 @@
-import { associar, mc, montar, ordenar } from './montar';
+import { associar, mc, montar, programaJs } from './montar';
 
 export const f03 = montar({
   id: 'fundamentos.m01.a03',
@@ -116,15 +116,27 @@ export const f03 = montar({
       1,
     ),
   ],
-  desafio: ordenar(
-    'Coloque na ordem os passos para somar 1 + 1 com um meio-somador.',
+  desafio: programaJs(
+    'Escreva meioSomador(a, b): recebe dois bits (0 ou 1) e devolve [soma, vaiUm], como um meio-somador: a soma é o XOR dos bits e o vai-um é o AND.',
+    `function meioSomador(a, b) {
+  // seu código aqui
+}`,
+    `function meioSomador(a, b) {
+  return [a ^ b, a & b];
+}`,
+    'meioSomador',
     [
-      'Os bits A = 1 e B = 1 entram nas portas',
-      'O XOR compara as entradas: iguais, então o bit da soma é 0',
-      'O AND confere se as duas são 1: sim, então o vai-um é 1',
-      'O resultado é vai-um 1 e soma 0, ou seja, 10 em binário (2)',
+      { argumentos: [0, 0], esperado: [0, 0] },
+      { argumentos: [0, 1], esperado: [1, 0] },
+      { argumentos: [1, 0], esperado: [1, 0] },
+      { argumentos: [1, 1], esperado: [0, 1] },
     ],
-    'As duas portas trabalham sobre as mesmas entradas. Depois se juntam vai-um e soma para formar 10 (dois em binário).',
+    [
+      'Soma sem o vai-um: 1 + 1 dá 0 (XOR); em JavaScript, o XOR de bits é o operador ^.',
+      'O vai-um só existe quando os dois bits são 1 (AND), operador &.',
+      'Devolva uma lista com a soma primeiro e o vai-um depois.',
+    ],
+    'XOR e AND sobre as mesmas entradas formam a soma binária de um bit; ligando vários, nasce um somador de bytes.',
   ),
   rec: [
     mc(

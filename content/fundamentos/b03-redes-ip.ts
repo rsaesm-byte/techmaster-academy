@@ -1,4 +1,4 @@
-import { associar, mc, montar, prever } from './montar';
+import { mc, montar, prever, programaJs } from './montar';
 
 export const f08 = montar({
   id: 'fundamentos.m02.a03',
@@ -125,15 +125,29 @@ export const f08 = montar({
       2,
     ),
   ],
-  desafio: associar(
-    'Associe cada prefixo ao número de equipamentos utilizáveis.',
+  desafio: programaJs(
+    'Escreva hostsUteis(prefixo): recebe o tamanho do prefixo de uma rede IPv4 (de 0 a 32) e devolve quantos equipamentos podem receber endereço, descontando o endereço da rede e o de broadcast (2^(32 − prefixo) − 2). Nunca devolve negativo: prefixos muito longos dão 0.',
+    `function hostsUteis(prefixo) {
+  // seu código aqui
+}`,
+    `function hostsUteis(prefixo) {
+  return Math.max(0, 2 ** (32 - prefixo) - 2);
+}`,
+    'hostsUteis',
     [
-      ['/24', '254'],
-      ['/25', '126'],
-      ['/26', '62'],
-      ['/30', '2'],
+      { argumentos: [24], esperado: 254 },
+      { argumentos: [26], esperado: 62 },
+      { argumentos: [30], esperado: 2 },
+      { argumentos: [31], esperado: 0 },
+      { argumentos: [32], esperado: 0 },
+      { argumentos: [16], esperado: 65534 },
     ],
-    'Equipamentos = 2^(32−n) − 2. Para /24: 256 − 2 = 254; /25: 128 − 2 = 126; /26: 64 − 2 = 62; /30: 4 − 2 = 2.',
+    [
+      'Os bits que sobram para os equipamentos são 32 menos o prefixo.',
+      'Com b bits há 2 ** b endereços; tire os dois reservados.',
+      'Use Math.max(0, ...) para nunca devolver negativo.',
+    ],
+    'Quanto maior o prefixo, menos bits de equipamentos e menor a rede; /31 e /32 não têm equipamentos úteis nesta conta.',
   ),
   rec: [
     mc(

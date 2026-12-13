@@ -1,4 +1,4 @@
-import { associar, mc, montar, prever } from './montar';
+import { mc, montar, prever, programaJs } from './montar';
 
 export const f07 = montar({
   id: 'fundamentos.m02.a02',
@@ -119,15 +119,35 @@ export const f07 = montar({
       1,
     ),
   ],
-  desafio: associar(
-    'Associe cada permissão em octal ao que ela significa.',
+  desafio: programaJs(
+    'Escreva modoOctal(texto): recebe 9 caracteres de permissão como "rwxr-xr--" (dono, grupo e outros) e devolve o modo em octal com 3 dígitos, em que r vale 4, w vale 2 e x vale 1 (hífen vale 0).',
+    `function modoOctal(texto) {
+  // seu código aqui
+}`,
+    `function modoOctal(texto) {
+  const valor = { r: 4, w: 2, x: 1, '-': 0 };
+  let saida = '';
+  for (let g = 0; g < 3; g++) {
+    let soma = 0;
+    for (const c of texto.slice(g * 3, g * 3 + 3)) soma += valor[c];
+    saida += soma;
+  }
+  return saida;
+}`,
+    'modoOctal',
     [
-      ['600', 'Só o dono lê e altera'],
-      ['644', 'Dono lê e altera; os demais só leem'],
-      ['755', 'Dono faz tudo; os demais leem e executam'],
-      ['000', 'Ninguém tem permissão'],
+      { argumentos: ['rwxr-xr--'], esperado: '754' },
+      { argumentos: ['rw-r--r--'], esperado: '644' },
+      { argumentos: ['---------'], esperado: '000' },
+      { argumentos: ['rwxrwxrwx'], esperado: '777' },
+      { argumentos: ['rw-------'], esperado: '600' },
     ],
-    '6 = rw-, 4 = r--, 5 = r-x, 7 = rwx, 0 = ---: cada dígito descreve um grupo.',
+    [
+      'Trate o texto em três grupos de 3 caracteres.',
+      'Em cada grupo, some 4 para r, 2 para w e 1 para x.',
+      'Junte os três dígitos em um texto.',
+    ],
+    'Cada dígito octal é a soma dos pesos 4, 2 e 1 das permissões ligadas daquele grupo.',
   ),
   rec: [
     mc(

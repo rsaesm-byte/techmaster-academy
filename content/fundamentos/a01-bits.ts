@@ -1,4 +1,4 @@
-import { mc, montar, prever } from './montar';
+import { mc, montar, prever, programaJs } from './montar';
 
 export const f01 = montar({
   id: 'fundamentos.m01.a01',
@@ -114,15 +114,34 @@ export const f01 = montar({
       [{ resposta: '1100', feedback: 'Esse é o binário; a pergunta é o valor decimal.' }],
     ),
   ],
-  desafio: mc(
-    'Você precisa guardar a idade de uma pessoa (0 a 120). Qual é o MENOR número de bits que resolve?',
-    '7 bits',
+  desafio: programaJs(
+    'Escreva paraBinario(n): recebe um inteiro n maior ou igual a 0 e devolve o texto do número em binário, sem zeros à esquerda ("0" para o zero). Dica de método: divida por 2 repetidamente e junte os restos de trás para frente.',
+    `function paraBinario(n) {
+  // seu código aqui
+}`,
+    `function paraBinario(n) {
+  if (n === 0) return '0';
+  let texto = '';
+  while (n > 0) {
+    texto = (n % 2) + texto;
+    n = Math.floor(n / 2);
+  }
+  return texto;
+}`,
+    'paraBinario',
     [
-      ['6 bits', '6 bits vão só até 63 (2^6 − 1), pouco para 120.'],
-      ['8 bits', '8 bits resolvem, mas existe uma opção menor: 7 bits já chegam a 127.'],
+      { argumentos: [0], esperado: '0' },
+      { argumentos: [5], esperado: '101' },
+      { argumentos: [10], esperado: '1010' },
+      { argumentos: [255], esperado: '11111111' },
+      { argumentos: [128], esperado: '10000000' },
     ],
-    '2^7 = 128 combinações (0 a 127), suficiente para 120. Com 6 bits só chegaríamos a 63.',
-    2,
+    [
+      'Trate o zero à parte: o resultado é "0".',
+      'Em cada volta, o resto de n por 2 é o próximo bit (da direita para a esquerda).',
+      'Depois do resto, divida n por 2, descartando a parte decimal com Math.floor.',
+    ],
+    'Cada divisão por 2 revela um bit, do menos significativo ao mais significativo, o inverso dos pesos 1, 2, 4, 8.',
   ),
   rec: [
     mc(

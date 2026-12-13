@@ -1,4 +1,4 @@
-import { associar, completar, mc, montar, prever } from './montar';
+import { completar, mc, montar, prever, programaJs } from './montar';
 
 export const f05 = montar({
   id: 'fundamentos.m01.a05',
@@ -121,15 +121,34 @@ export const f05 = montar({
       [{ resposta: 'a.txt', feedback: 'O cat mostra o CONTEÚDO do arquivo, não o nome dele.' }],
     ),
   ],
-  desafio: associar(
-    'Associe cada comando ao que ele faz.',
+  desafio: programaJs(
+    'Escreva caminhoAbsoluto(base, relativo): base é um caminho absoluto como "/home/ana" e relativo é um caminho a partir dela, com partes como "..", "." e nomes de pasta separados por "/". Devolve o caminho absoluto resultante, sem barra no fim (exceto a raiz, que é "/"). Subir além da raiz continua na raiz.',
+    `function caminhoAbsoluto(base, relativo) {
+  // seu código aqui
+}`,
+    `function caminhoAbsoluto(base, relativo) {
+  const partes = base.split('/').filter((p) => p !== '');
+  for (const p of relativo.split('/')) {
+    if (p === '' || p === '.') continue;
+    if (p === '..') partes.pop();
+    else partes.push(p);
+  }
+  return '/' + partes.join('/');
+}`,
+    'caminhoAbsoluto',
     [
-      ['pwd', 'Mostra em qual pasta você está'],
-      ['ls', 'Lista o conteúdo da pasta'],
-      ['cat', 'Mostra o conteúdo de um arquivo'],
-      ['rm', 'Apaga um arquivo, sem lixeira'],
+      { argumentos: ['/home/ana', 'docs'], esperado: '/home/ana/docs' },
+      { argumentos: ['/home/ana', '../bia'], esperado: '/home/bia' },
+      { argumentos: ['/home/ana', './a/./b'], esperado: '/home/ana/a/b' },
+      { argumentos: ['/', '..'], esperado: '/' },
+      { argumentos: ['/a/b', '../../..'], esperado: '/' },
     ],
-    'pwd = onde estou; ls = o que há aqui; cat = ler arquivo; rm = apagar (definitivamente).',
+    [
+      'Quebre a base em pastas com split("/") e ignore os pedaços vazios.',
+      'Para cada parte do caminho relativo: ".." remove a última pasta, "." e vazio são ignorados, o resto entra.',
+      'No fim, junte com "/" e coloque uma "/" na frente; lista vazia vira "/".',
+    ],
+    '".." é como o comando cd .. : volta uma pasta, e na raiz não há mais para onde voltar.',
   ),
   rec: [
     mc(

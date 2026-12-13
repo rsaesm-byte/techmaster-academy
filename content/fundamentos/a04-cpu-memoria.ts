@@ -1,4 +1,4 @@
-import { mc, montar, ordenar, prever } from './montar';
+import { mc, montar, prever, programaJs } from './montar';
 
 export const f04 = montar({
   id: 'fundamentos.m01.a04',
@@ -124,15 +124,36 @@ export const f04 = montar({
       1,
     ),
   ],
-  desafio: ordenar(
-    'Coloque na ordem o ciclo de uma instrução.',
+  desafio: programaJs(
+    'Escreva executar(programa): simula uma CPU com um registrador acumulador que começa em 0. O programa é uma lista de instruções em texto: "LOAD n" coloca n no acumulador, "ADD n" soma n e "SUB n" subtrai n. Devolve o valor final do acumulador (0 para programa vazio).',
+    `function executar(programa) {
+  // seu código aqui
+}`,
+    `function executar(programa) {
+  let acumulador = 0;
+  for (const linha of programa) {
+    const [op, valor] = linha.split(' ');
+    const n = Number(valor);
+    if (op === 'LOAD') acumulador = n;
+    else if (op === 'ADD') acumulador += n;
+    else if (op === 'SUB') acumulador -= n;
+  }
+  return acumulador;
+}`,
+    'executar',
     [
-      'O PC aponta a próxima instrução',
-      'A CPU busca a instrução na memória',
-      'A CPU decodifica: entende o que ela pede',
-      'A CPU executa e atualiza registradores, memória e PC',
+      { argumentos: [['LOAD 5', 'ADD 3', 'SUB 2']], esperado: 6 },
+      { argumentos: [[]], esperado: 0 },
+      { argumentos: [['LOAD 10', 'SUB 4', 'SUB 1']], esperado: 5 },
+      { argumentos: [['ADD 7']], esperado: 7 },
+      { argumentos: [['LOAD 9', 'LOAD 2', 'ADD 1']], esperado: 3 },
     ],
-    'O PC indica onde está a instrução; a CPU a busca, a decodifica e a executa, e então o ciclo recomeça.',
+    [
+      'Percorra as instruções em ordem, como a CPU faz com o PC avançando.',
+      'Separe cada linha em operação e número com split(" ").',
+      'LOAD substitui o acumulador; ADD e SUB alteram o valor que já está lá.',
+    ],
+    'Buscar, decodificar e executar uma instrução por vez é o ciclo da CPU; aqui ele cabe em um laço com três operações.',
   ),
   rec: [
     mc(

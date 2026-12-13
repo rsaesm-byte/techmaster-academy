@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-13 · Fundamentos ganha desafios corrigidos por execução
+
+- 10 aulas de Fundamentos (bits, texto e hex, portas, CPU e memória, terminal, permissões, redes/IP, senhas, unidades, compressão) trocam o desafio de múltipla escolha ou associação por um programa em JavaScript corrigido por casos de teste: `paraBinario`, `corHex`, `meioSomador`, `executar`, `caminhoAbsoluto`, `modoOctal`, `hostsUteis`, `combinacoes`, `converterParaBytes`, `comprimir`.
+- Fundamentos passa a atender o critério "desafio corrigido por execução" do Padrão 2.0 (10 de 20 aulas).
+- Pendente: Python (0 de 20 aulas), pois não há como executar Python no navegador sem um interpretador próprio.
+
 ## 2026-12-13 · Laboratório de divisão e resto (C#)
 
 - Novo laboratório `/lab/divisao` ligado a C#: escolha dois inteiros e veja `/`, `%` e a divisão real, com truncamento em direção a zero, resto com o sinal do dividendo e divisão por zero; desafio de 3 situações.

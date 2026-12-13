@@ -1,4 +1,4 @@
-import { mc, montar, prever } from './montar';
+import { mc, montar, prever, programaJs } from './montar';
 
 export const f11 = montar({
   id: 'fundamentos.m03.a01',
@@ -119,12 +119,29 @@ export const f11 = montar({
       1,
     ),
   ],
-  desafio: prever(
-    'Um cartão de 64 GB (base 1000) guarda fotos de 4 MB (base 1000). Quantas fotos cabem?',
-    '64 GB = 64.000 MB\nfotos = 64.000 / 4',
-    ['16000', '16.000', '16 000'],
-    '64.000 MB ÷ 4 MB = 16.000 fotos.',
-    [{ resposta: '16', feedback: 'Converta GB em MB antes de dividir: 64 GB = 64.000 MB.' }],
+  desafio: programaJs(
+    'Escreva converterParaBytes(valor, unidade, base): unidade é "B", "KB", "MB" ou "GB" e base é 1000 (unidades decimais) ou 1024 (unidades binárias). Devolve a quantidade de bytes. "B" vale 1, "KB" vale base, "MB" vale base ao quadrado e "GB" vale base ao cubo.',
+    `function converterParaBytes(valor, unidade, base) {
+  // seu código aqui
+}`,
+    `function converterParaBytes(valor, unidade, base) {
+  const expoente = { B: 0, KB: 1, MB: 2, GB: 3 };
+  return valor * base ** expoente[unidade];
+}`,
+    'converterParaBytes',
+    [
+      { argumentos: [4, 'MB', 1000], esperado: 4000000 },
+      { argumentos: [1, 'KB', 1024], esperado: 1024 },
+      { argumentos: [64, 'GB', 1000], esperado: 64000000000 },
+      { argumentos: [2, 'B', 1024], esperado: 2 },
+      { argumentos: [1, 'GB', 1024], esperado: 1073741824 },
+    ],
+    [
+      'Cada degrau (B, KB, MB, GB) multiplica por base mais uma vez.',
+      'Guarde o expoente de cada unidade: B é 0, KB é 1, MB é 2 e GB é 3.',
+      'O resultado é valor × base ** expoente.',
+    ],
+    'Por isso um disco de "1 TB" mostra menos no sistema: o fabricante usa base 1000 e o sistema, base 1024.',
   ),
   rec: [
     mc(
