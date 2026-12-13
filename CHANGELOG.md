@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Gestos no celular
+
+- Três dedos na tela abrem a busca rápida.
+- Ao deslizar o carrossel das abas, zoom na aba central e vinheta nas bordas.
+
 ## Projeto integrador, holofote no carrossel e busca rápida
 
 - Nova matéria **Projeto Integrador** (5 aulas: escopo, histórias de usuário, construção, qualidade e LGPD, README e portfólio), com cena, glossário e jornada.

@@ -147,3 +147,52 @@ test('carrossel: a aba sob o mouse ganha holofote', async ({ page, isMobile }) =
   await page.waitForTimeout(1200);
   await faixa.screenshot({ path: 'docs/evidencias/webgl/holofote.png' });
 });
+
+test('celular: três dedos abrem a busca e o arrastar do carrossel ganha vinheta', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile !== true, 'gesto de toque');
+  const { expectSemErros } = vigiarErros(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('tm-nav3d', '1');
+    sessionStorage.setItem('tm-intro-visto', '1');
+    localStorage.setItem('tm:boasVindas', 'feita');
+  });
+  await page.goto('./');
+  const faixa = page.getByTestId('nav3d');
+  await expect(faixa).toBeVisible({ timeout: 15_000 });
+  // arrastar: a vinheta liga enquanto o dedo desliza e desliga ao soltar
+  const c = await faixa.boundingBox();
+  if (!c) throw new Error('sem caixa');
+  const cx = c.x + c.width / 2;
+  const cy = c.y + c.height / 2;
+  await page.mouse.move(cx, cy);
+  await page.mouse.down();
+  await page.mouse.move(cx - 40, cy, { steps: 4 });
+  await expect(page.locator('[data-nav3d]')).toHaveAttribute('data-arrastando', '1');
+  await page.waitForTimeout(500);
+  if (process.env['CAPTURAR_3D'] === '1') {
+    await page.screenshot({
+      path: 'docs/evidencias/webgl/vinheta-celular.png',
+      clip: { x: 0, y: 0, width: c.width, height: c.y + c.height + 20 },
+    });
+  }
+  await page.mouse.up();
+  await expect(page.locator('[data-nav3d]')).not.toHaveAttribute('data-arrastando', '1');
+  // três dedos tocando a tela ao mesmo tempo
+  await page.evaluate(() => {
+    const toque = (id: number, x: number) =>
+      new Touch({ identifier: id, target: document.body, clientX: x, clientY: 300 });
+    window.dispatchEvent(
+      new TouchEvent('touchstart', {
+        touches: [toque(1, 100), toque(2, 180), toque(3, 260)],
+        bubbles: true,
+      }),
+    );
+  });
+  await expect(page.getByRole('dialog', { name: 'Busca rápida' })).toBeVisible({ timeout: 10_000 });
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Busca rápida' })).toHaveCount(0);
+  expectSemErros();
+});

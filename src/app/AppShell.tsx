@@ -122,9 +122,12 @@ export function AppShell() {
               type="search"
               value={consulta}
               onChange={(e) => setConsulta(e.target.value)}
-              placeholder="Buscar… (Ctrl+K)"
+              placeholder="Buscar…"
               className="min-w-0 flex-1 bg-transparent text-text outline-offset-4"
             />
+            <kbd className="hidden rounded border border-border px-1.5 text-[11px] sm:inline">
+              Ctrl K
+            </kbd>
           </label>
         </form>
         <IndicadorSync />

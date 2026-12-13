@@ -13,10 +13,16 @@ export function Spotlight() {
       }
     };
     const aoPedir = () => setAberto(true);
+    // No celular: tocar a tela com 3 dedos ao mesmo tempo abre a busca.
+    const aoTocar = (e: TouchEvent) => {
+      if (e.touches.length === 3) setAberto(true);
+    };
     window.addEventListener('keydown', aoTecla);
+    window.addEventListener('touchstart', aoTocar, { passive: true });
     window.addEventListener('tm:spotlight', aoPedir);
     return () => {
       window.removeEventListener('keydown', aoTecla);
+      window.removeEventListener('touchstart', aoTocar);
       window.removeEventListener('tm:spotlight', aoPedir);
     };
   }, []);

@@ -398,3 +398,21 @@ main :not(pre) > code {
 .tm-spot {
   position: relative;
 }
+
+/* Vinheta do carrossel 3D enquanto o dedo desliza: bordas escuras, centro em foco. */
+.tm-nav3d-vinheta {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    ellipse 55% 120% at 50% 50%,
+    transparent 40%,
+    rgb(4 10 28 / 0.55) 100%
+  );
+}
+[data-nav3d][data-arrastando='1'] .tm-nav3d-vinheta {
+  opacity: 1;
+}

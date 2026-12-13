@@ -241,9 +241,10 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
         canvas.style.cursor = sobre >= 0 ? 'pointer' : '';
         return;
       }
-      sobre = -1;
+      sobre = indiceMaisProximo();
       const dx = e.clientX - x0;
       movido = Math.max(movido, Math.abs(dx));
+      if (movido >= 6) canvas.parentElement?.setAttribute('data-arrastando', '1');
       rot = rot0 + dx * 0.006;
       alvo = rot;
       pedir();
@@ -251,6 +252,8 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
     const aoSoltar = (e: PointerEvent) => {
       if (!arrastando) return;
       arrastando = false;
+      sobre = -1;
+      canvas.parentElement?.removeAttribute('data-arrastando');
       if (movido < 6) {
         const r = canvas.getBoundingClientRect();
         ponteiro.set(
