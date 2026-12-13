@@ -1925,6 +1925,75 @@ const sio: Cena = {
   ),
 };
 
+const projetos: Cena = {
+  matiz: 125,
+  desenhar: (c) => (
+    <g>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <line
+          key={i}
+          x1={62 + i * 20}
+          y1="12"
+          x2={62 + i * 20}
+          y2="76"
+          stroke={c.traco}
+          strokeOpacity="0.25"
+          strokeWidth="0.4"
+        />
+      ))}
+      {[
+        [62, 14, 36, false],
+        [86, 28, 40, true],
+        [112, 42, 34, true],
+        [62, 56, 50, false],
+        [118, 68, 28, false],
+      ].map(([x, y, w, crit], i) => (
+        <g key={i}>
+          <rect
+            x={Number(x)}
+            y={Number(y)}
+            width={Number(w)}
+            height="9"
+            rx="2"
+            fill={crit ? c.pop : c.traco}
+            fillOpacity={crit ? 0.7 : 0.35}
+            stroke={c.claro}
+            strokeOpacity="0.6"
+            strokeWidth="0.5"
+          />
+          <rect
+            x={Number(x)}
+            y={Number(y)}
+            width={Number(w) * 0.55}
+            height="9"
+            rx="2"
+            fill={c.claro}
+            fillOpacity="0.22"
+          />
+        </g>
+      ))}
+      <path
+        d="M98,23 q4,0 4,5 M126,37 q4,0 4,5"
+        fill="none"
+        stroke={c.pop}
+        strokeWidth="0.8"
+        className="r-fluxo"
+      />
+      <line
+        x1="112"
+        y1="8"
+        x2="112"
+        y2="80"
+        stroke={c.destaque}
+        strokeWidth="0.8"
+        className="r-flutua"
+      />
+      <polygon points="108,5 116,5 112,11" fill={c.destaque} />
+      <polygon points="146,16 152,16 152,22 149,20 146,22" fill={c.claro} fillOpacity="0.8" />
+    </g>
+  ),
+};
+
 /** Registro de cenas por id de disciplina. Disciplina nova sem cena usa a arte da escola. */
 export const CENAS: Readonly<Record<string, Cena>> = {
   fundamentos,
@@ -1953,4 +2022,5 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   ciberseguranca,
   matematica,
   sio,
+  projetos,
 };

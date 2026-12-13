@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-12 — Gestão de Projetos de TI
+
+- Nova disciplina `projetos` (escola F) com 5 aulas: escopo e EAP, cronograma e caminho crítico, estimativas PERT, valor agregado (IDP e IDC) e métodos ágeis (Scrum e Kanban), com desafios em JavaScript.
+- 11 termos novos no glossário, chunk próprio e cena de Gantt no seletor radial.
+
 ## 2026-12-12 — Sistemas de Informação nas Organizações
 
 - Nova disciplina `sio` (escola J) com 5 aulas: tipos de SI e níveis da empresa, ERP, CRM e funil de vendas, BI e ETL, processos e gargalos. Cada aula tem exercícios em JavaScript corrigidos por testes.

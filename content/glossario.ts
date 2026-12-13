@@ -2260,14 +2260,6 @@ export const glossario: TermoEntrada[] = [
     aulas: ['engsoft.m02.a03'],
   },
   {
-    id: 'sprint',
-    termo: 'Sprint',
-    simples: 'Ciclo curto de trabalho do Scrum que entrega um incremento.',
-    tecnico:
-      'Time-box de um a quatro semanas do Scrum, com planejamento, daily, revisão e retrospectiva.',
-    aulas: ['engsoft.m02.a04'],
-  },
-  {
     id: 'estimativa-pert',
     termo: 'Estimativa PERT',
     simples: 'Estimativa que usa o prazo otimista, o provável e o pessimista.',
@@ -3190,5 +3182,95 @@ export const glossario: TermoEntrada[] = [
     tecnico:
       'Notação gráfica padronizada (Business Process Model and Notation) para modelar processos com tarefas, eventos e decisões.',
     aulas: ['sio.m01.a05'],
+  },
+  {
+    id: 'triplice-restricao',
+    termo: 'Tríplice restrição',
+    simples: 'Escopo, prazo e custo: mexer em um afeta os outros dois.',
+    tecnico:
+      'Modelo que relaciona escopo, prazo e custo, com a qualidade como resultado do equilíbrio entre eles.',
+    aulas: ['projetos.m01.a01'],
+  },
+  {
+    id: 'eap',
+    termo: 'EAP (estrutura analítica do projeto)',
+    simples: 'Divisão do escopo em partes cada vez menores, até os pacotes de trabalho.',
+    tecnico:
+      'Decomposição hierárquica do trabalho do projeto, que segue a regra dos 100% do escopo.',
+    aulas: ['projetos.m01.a01'],
+  },
+  {
+    id: 'scope-creep',
+    termo: 'Scope creep',
+    simples: 'O escopo que vai crescendo sem controle durante o projeto.',
+    tecnico: 'Aumento não controlado do escopo sem ajuste de prazo, custo ou recursos.',
+    aulas: ['projetos.m01.a01'],
+  },
+  {
+    id: 'caminho-critico',
+    termo: 'Caminho crítico',
+    simples: 'A sequência mais longa de tarefas dependentes, que define o prazo do projeto.',
+    tecnico: 'Caminho de maior duração no diagrama de rede do cronograma, com folga zero.',
+    aulas: ['projetos.m01.a02'],
+  },
+  {
+    id: 'folga',
+    termo: 'Folga',
+    simples: 'Quanto uma tarefa pode atrasar sem atrasar o projeto.',
+    tecnico: 'Diferença entre o início mais tarde e o início mais cedo de uma atividade.',
+    aulas: ['projetos.m01.a02'],
+  },
+  {
+    id: 'pert',
+    termo: 'PERT',
+    simples: 'Estimar com três cenários e tirar uma média que pesa o mais provável.',
+    tecnico: 'Técnica de estimativa com média (O + 4M + P) ÷ 6 e desvio aproximado (P − O) ÷ 6.',
+    aulas: ['projetos.m01.a03'],
+  },
+  {
+    id: 'valor-agregado',
+    termo: 'Valor agregado (EVM)',
+    simples: 'Comparar o que foi entregue com o que foi planejado e com o que foi gasto.',
+    tecnico:
+      'Técnica de controle que usa VP, VA e CR para calcular desvios e índices de prazo e custo.',
+    aulas: ['projetos.m01.a04'],
+  },
+  {
+    id: 'idc-idp',
+    termo: 'IDC e IDP',
+    simples:
+      'Índices que dizem se o projeto está dentro do custo (IDC) e do prazo (IDP): abaixo de 1 é alerta.',
+    tecnico: 'IDC = VA ÷ CR (custo) e IDP = VA ÷ VP (prazo).',
+    aulas: ['projetos.m01.a04'],
+  },
+  {
+    id: 'sprint',
+    termo: 'Sprint',
+    simples: 'Ciclo curto de trabalho do Scrum que termina com uma entrega.',
+    tecnico: 'Intervalo fixo de 1 a 4 semanas em que o time entrega um incremento do produto.',
+    aulas: ['engsoft.m02.a04', 'projetos.m01.a05'],
+  },
+  {
+    id: 'backlog',
+    termo: 'Backlog',
+    simples: 'Lista priorizada de tudo o que falta fazer no produto.',
+    tecnico: 'Lista ordenada de itens de trabalho mantida pelo Product Owner.',
+    aulas: ['projetos.m01.a05'],
+  },
+  {
+    id: 'velocidade',
+    termo: 'Velocidade (velocity)',
+    simples: 'Quantos pontos o time entrega em média por sprint.',
+    tecnico: 'Média de pontos de histórias concluídas por sprint, usada para prever prazos.',
+    aulas: ['projetos.m01.a05'],
+  },
+  {
+    id: 'kanban',
+    termo: 'Kanban',
+    simples:
+      'Quadro de colunas com limite de itens em andamento, para o trabalho fluir sem sobrecarga.',
+    tecnico:
+      'Método de fluxo contínuo que visualiza o trabalho e limita o trabalho em progresso (WIP).',
+    aulas: ['projetos.m01.a05'],
   },
 ];

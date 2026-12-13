@@ -80,6 +80,12 @@ import { gv02 } from './governanca/a02-cobit-iso';
 import { gv03 } from './governanca/a03-lgpd';
 import { gv04 } from './governanca/a04-riscos';
 import { gv05 } from './governanca/a05-sla';
+import { projetos } from './projetos/disciplina';
+import { pj01 } from './projetos/a01-escopo';
+import { pj02 } from './projetos/a02-cronograma';
+import { pj03 } from './projetos/a03-estimativas';
+import { pj04 } from './projetos/a04-valor-agregado';
+import { pj05 } from './projetos/a05-agil';
 import { sio } from './sio/disciplina';
 import { sio01 } from './sio/a01-tipos';
 import { sio02 } from './sio/a02-erp';
@@ -377,6 +383,7 @@ export const disciplinas = [
   matematica,
   governanca,
   sio,
+  projetos,
   engsoft,
   infra,
   ia,
@@ -654,6 +661,11 @@ export const aulas = [
   sio03,
   sio04,
   sio05,
+  pj01,
+  pj02,
+  pj03,
+  pj04,
+  pj05,
   es01,
   es02,
   es03,
