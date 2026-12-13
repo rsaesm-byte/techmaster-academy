@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/34/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/35/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -694,5 +694,23 @@ test('lab de caminho crítico: prazo curto, B crítica e prazo longo concluem o 
   await dias('C', '9');
   await dias('A', '4');
   await page.getByRole('button', { name: 'Guardar como prazo de 14 dias ou mais' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de equilíbrio: 50 unidades, lucro e negócio inviável concluem o desafio', async ({
+  page,
+}) => {
+  await abrir(page, '/lab/equilibrio');
+  await expect(page.getByText(/Ponto de equilíbrio: 180 unidades/)).toBeVisible();
+  const campo = (n: RegExp) => page.getByLabel(n);
+  await campo(/Custo fixo/).fill('250');
+  await expect(page.getByText(/Ponto de equilíbrio: 50 unidades/)).toBeVisible();
+  await page.getByRole('button', { name: 'Guardar como equilíbrio em 50' }).click();
+  await campo(/Preço de venda/).fill('20');
+  await campo(/Custo fixo/).fill('400');
+  await page.getByRole('button', { name: 'Guardar como lucro de 500' }).click();
+  await campo(/Preço de venda/).fill('9');
+  await expect(page.getByText(/Sem ponto de equilíbrio/)).toBeVisible();
+  await page.getByRole('button', { name: 'Guardar como negócio inviável' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });

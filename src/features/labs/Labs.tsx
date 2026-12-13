@@ -35,6 +35,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/fatias': 'fatias',
   '/lab/marcos': 'marcos',
   '/lab/caminho': 'caminho',
+  '/lab/equilibrio': 'equilibrio',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
@@ -131,6 +132,12 @@ const LABS = [
     para: '/lab/temperatura',
     nome: 'Como o modelo escolhe a próxima palavra',
     descricao: 'Mexa na temperatura e no top-k e veja as probabilidades e o sorteio mudarem.',
+  },
+  {
+    para: '/lab/equilibrio',
+    nome: 'Ponto de equilíbrio',
+    descricao:
+      'Mude preço e custos e veja quantas unidades é preciso vender para não ter prejuízo.',
   },
   {
     para: '/lab/caminho',

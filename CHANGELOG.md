@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-13 · Laboratório de ponto de equilíbrio
+
+- Novo laboratório `/lab/equilibrio` ligado a Empreendedorismo e Carreira: edite preço, custo variável e custo fixo e veja margem, ponto de equilíbrio e lucro; desafio de 3 situações (equilíbrio de 50 unidades, lucro de 500, negócio inviável).
+- Teste de modelo e E2E; contagem de desafios de laboratório sobe para 35.
+
 ## 2026-12-13 · Laboratório de caminho crítico
 
 - Novo laboratório `/lab/caminho` ligado a Gestão de Projetos: edite a duração de 6 tarefas dependentes e veja prazo total, folgas e caminho crítico; desafio de 3 situações (prazo até 9 dias, B crítica, prazo de 14 dias ou mais).
