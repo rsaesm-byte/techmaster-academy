@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import './radial.css';
 import { usePrefereMenosMovimento } from '@/ui/usePrefereMenosMovimento';
 import type { SubjectPresentation } from './apresentacao';
 import { PASSO, reconciliar, wrap } from './motor';
@@ -50,6 +51,16 @@ export function RadialSubjectNavigator({ itens, idInicial }: Props) {
   const textoVelho = useRef<HTMLDivElement>(null);
   const textoNovo = useRef<HTMLDivElement>(null);
   const toque = useRef<{ x: number; y: number } | null>(null);
+  const [foraDaTela, setForaDaTela] = useState(false);
+
+  // Pausa as animações ambiente quando o seletor sai da tela.
+  useEffect(() => {
+    const el = raiz.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(([e]) => setForaDaTela(e ? !e.isIntersecting : false));
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [n]);
 
   const ativo = n > 0 ? itens[wrap(logico, n)] : undefined;
   const alvo = trans && n > 0 ? itens[wrap(trans.para, n)] : undefined;
@@ -242,6 +253,7 @@ export function RadialSubjectNavigator({ itens, idInicial }: Props) {
       ref={raiz}
       aria-label="Seletor de matérias"
       aria-roledescription="seletor rotativo"
+      data-fora-da-tela={foraDaTela}
       tabIndex={-1}
       onKeyDown={aoTeclar}
       onPointerDown={(e) => {

@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-12 — Cenas únicas por matéria no seletor radial
+
+- 25 ilustrações SVG originais (uma por disciplina) com paleta própria e animação ambiente (fluxo, pulso, flutuação, giro).
+- Animações pausam fora da tela e respeitam redução de movimento.
+- Teste garante cena para toda disciplina do catálogo; documentação em `docs/RADIAL.md`.
+
 ## Seletor radial cinematográfico de matérias
 
 - Tela inicial ganha uma roda de imagens que gira e revela cada matéria, com fundo, texto e botão sincronizados.

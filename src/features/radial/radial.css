@@ -1,0 +1,75 @@
+/* Animações ambiente das cenas do seletor radial. Só ligam no fundo principal (.r-vivo). */
+.r-vivo .r-fluxo {
+  stroke-dasharray: 3 4;
+  animation: r-fluxo 2.4s linear infinite;
+}
+.r-vivo .r-pulso {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: r-pulso 3.2s ease-in-out infinite;
+}
+.r-vivo .r-flutua {
+  animation: r-flutua 7s ease-in-out infinite;
+}
+.r-vivo .r-gira {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: r-gira 22s linear infinite;
+}
+.r-vivo .r-pisca {
+  animation: r-pisca 1.6s steps(2, end) infinite;
+}
+.r-vivo .r-varre {
+  animation: r-varre 4.6s ease-in-out infinite;
+}
+
+@keyframes r-fluxo {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+@keyframes r-pulso {
+  50% {
+    opacity: 0.4;
+    transform: scale(1.18);
+  }
+}
+@keyframes r-flutua {
+  50% {
+    transform: translateY(-2.4px);
+  }
+}
+@keyframes r-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes r-pisca {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes r-varre {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(46px);
+  }
+}
+
+/* Fora da tela: pausa o trabalho gráfico. */
+[data-fora-da-tela='true'] .r-vivo * {
+  animation-play-state: paused;
+}
+
+/* Reduzir movimento: arte estática. */
+@media (prefers-reduced-motion: reduce) {
+  .r-vivo * {
+    animation: none !important;
+  }
+}
+.reduzir-movimento .r-vivo * {
+  animation: none !important;
+}

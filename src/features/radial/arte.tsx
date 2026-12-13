@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
 import type { Motivo } from './apresentacao';
+import { CENAS, type Cores } from './cenas';
 import { gerador } from './gerador';
 
 const W = 160;
 const H = 90;
-
-type Cores = { traco: string; destaque: string; claro: string };
 
 function motivoCircuito(r: () => number, c: Cores, n: number): ReactNode[] {
   const el: ReactNode[] = [];
@@ -345,56 +344,70 @@ interface Props {
   matiz: number;
   /** Versão com menos elementos, para os segmentos da roda. */
   mini?: boolean;
+  /** Liga as animações ambiente (fundo principal; os segmentos da roda ficam estáticos). */
+  viva?: boolean;
   className?: string;
   posicao?: string;
 }
 
 /** Arte temática original, gerada por semente. Serve de fundo e de fallback quando não há imagem. */
-export function ArteTema({ motivo, semente, matiz, mini = false, className, posicao }: Props) {
+export function ArteTema({
+  motivo,
+  semente,
+  matiz,
+  mini = false,
+  viva = false,
+  className,
+  posicao,
+}: Props) {
   const r = gerador(`${motivo}:${semente}`);
   const c: Cores = {
     traco: `hsl(${matiz} 55% 62%)`,
     destaque: `hsl(${(matiz + 28) % 360} 65% 68%)`,
     claro: `hsl(${matiz} 40% 86%)`,
+    pop: `hsl(${(matiz + 165) % 360} 80% 66%)`,
   };
+  const cena = CENAS[semente];
   const id = `g-${semente.replace(/[^a-z0-9]/gi, '')}${mini ? 'm' : ''}`;
-  let desenho: ReactNode[];
-  switch (motivo) {
-    case 'circuito':
-      desenho = motivoCircuito(r, c, mini ? 5 : 11);
-      break;
-    case 'rede':
-      desenho = motivoRede(r, c, mini ? 8 : 16);
-      break;
-    case 'camadas':
-      desenho = motivoCamadas(r, c);
-      break;
-    case 'codigo':
-      desenho = motivoCodigo(r, c, mini ? 7 : 13);
-      break;
-    case 'dados':
-      desenho = motivoDados(r, c);
-      break;
-    case 'seguranca':
-      desenho = motivoSeguranca(r, c, mini ? 16 : 40);
-      break;
-    case 'ia':
-      desenho = motivoIa(r, c);
-      break;
-    case 'ux':
-      desenho = motivoUx(r, c);
-      break;
-    case 'web':
-      desenho = motivoWeb(r, c);
-      break;
-    default:
-      desenho = motivoInstitucional(r, c);
-  }
+  let desenho: ReactNode;
+  if (cena) desenho = cena.desenhar(c, r);
+  else
+    switch (motivo) {
+      case 'circuito':
+        desenho = motivoCircuito(r, c, mini ? 5 : 11);
+        break;
+      case 'rede':
+        desenho = motivoRede(r, c, mini ? 8 : 16);
+        break;
+      case 'camadas':
+        desenho = motivoCamadas(r, c);
+        break;
+      case 'codigo':
+        desenho = motivoCodigo(r, c, mini ? 7 : 13);
+        break;
+      case 'dados':
+        desenho = motivoDados(r, c);
+        break;
+      case 'seguranca':
+        desenho = motivoSeguranca(r, c, mini ? 16 : 40);
+        break;
+      case 'ia':
+        desenho = motivoIa(r, c);
+        break;
+      case 'ux':
+        desenho = motivoUx(r, c);
+        break;
+      case 'web':
+        desenho = motivoWeb(r, c);
+        break;
+      default:
+        desenho = motivoInstitucional(r, c);
+    }
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
       preserveAspectRatio={`${posicao ?? 'xMidYMid'} slice`}
-      className={className}
+      className={[className, viva ? 'r-vivo' : ''].filter(Boolean).join(' ')}
       aria-hidden="true"
       focusable="false"
     >

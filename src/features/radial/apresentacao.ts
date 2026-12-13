@@ -1,5 +1,6 @@
 import type { Disciplina } from '@/domain/conteudo';
 import { ESCOLAS, type Escola } from '@/content/escolas';
+import { CENAS } from './cenas';
 
 /**
  * Contrato de apresentação de uma matéria no seletor radial.
@@ -88,7 +89,7 @@ export function toPresentation(
       motivo: MOTIVO_POR_ESCOLA[d.escola] ?? 'institucional',
       semente: d.id,
     },
-    matiz: (indice * 31 + 205) % 360,
+    matiz: CENAS[d.id]?.matiz ?? (indice * 31 + 205) % 360,
     enabled: true,
   };
 }

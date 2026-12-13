@@ -38,6 +38,7 @@ export const SubjectBackground = forwardRef<HTMLDivElement, Props>(function Subj
           semente={item.hero.semente}
           matiz={item.matiz}
           className="size-full"
+          viva
         />
       )}
     </div>

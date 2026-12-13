@@ -67,3 +67,12 @@ catalogo.disciplinas → adaptar() → SubjectPresentation[] → RadialSubjectNa
 - Arraste radial com o mouse não foi implementado (só botões, teclado e swipe).
 - Não houve teste em celular físico nem medição de FPS; apenas emulação de celular no Chrome.
 - O seletor tem teto de orçamento próprio (`vitrine`, 30 KB gzip) em `scripts/orcamento.mjs`.
+
+
+## Cenas únicas por matéria
+
+Cada disciplina do catálogo tem uma ilustração SVG original em `src/features/radial/cenas.tsx` (registro `CENAS`, indexado pelo `id` da disciplina). O registro também define o `matiz` da matéria. Disciplina sem cena cai na arte genérica da escola (`arte.tsx`) e continua funcionando.
+
+Para uma matéria nova: adicione uma entrada em `CENAS` (viewBox 160×90, foco visual entre x≈55 e x≈150; a esquerda fica calma para o texto). O teste `apresentacao.test.ts` falha se algum id do catálogo ficar sem cena.
+
+Animações ambiente (`radial.css`): classes `r-fluxo`, `r-pulso`, `r-flutua`, `r-gira`, `r-pisca`, `r-varre`. Só rodam no fundo principal (`viva`), pausam fora da tela (`data-fora-da-tela`) e desligam com `prefers-reduced-motion`/`.reduzir-movimento`. Segmentos da roda ficam estáticos.
