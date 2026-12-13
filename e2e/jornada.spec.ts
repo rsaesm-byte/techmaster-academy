@@ -136,7 +136,9 @@ test('desafio de Python: o código roda no interpretador isolado e é corrigido'
   const campo = page.getByLabel(/Seu código \(\s*Python\s*\)/);
   await campo.fill('def somar_pares(numeros):\n    return sum(numeros)\n');
   await page.getByRole('button', { name: 'Rodar testes' }).click();
-  await expect(page.getByText('Ainda não')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText('Ainda não', { exact: true }).first()).toBeVisible({
+    timeout: 15_000,
+  });
   await page.getByRole('button', { name: 'Tentar de novo' }).click();
   await campo.fill(
     'def somar_pares(numeros):\n    total = 0\n    for n in numeros:\n        if n % 2 == 0:\n            total += n\n    return total\n',
