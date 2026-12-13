@@ -5,6 +5,7 @@ import { IndicadorSync } from '@/app/IndicadorSync';
 import { useVersaoDados } from '@/sync/sincronizador';
 import { usePreferencias } from '@/app/preferencias';
 import { Logo } from '@/ui/Logo';
+import { Nav3D } from '@/features/nav3d/Nav3D';
 
 const itens = [
   { para: '/', rotulo: 'Painel', fim: true, icone: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10' },
@@ -118,6 +119,7 @@ export function AppShell() {
         </form>
         <IndicadorSync />
       </header>
+      {!esconder && <Nav3D itens={itens} />}
       <div className="flex flex-1 flex-wrap content-start sm:content-stretch">
         <nav
           hidden={esconder}

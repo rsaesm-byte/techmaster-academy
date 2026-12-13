@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Abertura 3D e carrossel das abas
+
+- Abertura em WebGL (rede de dados, logo Camadas em 3D, anéis de servidores e glifos de tecnologia), uma vez por sessão, com botão para pular.
+- Faixa WebGL com as abas do menu em carrossel 3D (arrastar, roda do mouse, toque); o menu acessível continua igual.
+- Desligados com reduzir movimento, sem WebGL ou em automação. Detalhes em `docs/WEBGL.md`.
+
 ## 2026-12-13 — Percentual concluído e dominado
 
 - Cada matéria mostra o percentual **concluído** e o **dominado** (barra em duas camadas), na Trilha, nos cartões da jornada, por etapa (iniciante, intermediário, avançado) e na jornada completa.

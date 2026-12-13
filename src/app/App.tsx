@@ -2,6 +2,7 @@ import { LogoIcone } from '@/ui/Logo';
 import { lazy, Suspense, type ReactNode } from 'react';
 import { HashRouter, Route, Routes } from 'react-router';
 import { AppShell } from '@/app/AppShell';
+import { Abertura } from '@/features/intro/Abertura';
 import { ThemeProvider } from '@/app/ThemeProvider';
 import { Configuracoes } from '@/features/configuracoes/Configuracoes';
 import { PlayerAulaRota } from '@/features/aula/PlayerAula';
@@ -99,6 +100,7 @@ export function App({ repositorio }: { repositorio?: ProgressRepository }) {
   return (
     <RepositorioProvider repositorio={repositorio ?? obterRepositorioPadrao()}>
       <ThemeProvider>
+        <Abertura />
         <HashRouter>
           <Routes>
             <Route element={<AppShell />}>
