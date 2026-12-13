@@ -91,6 +91,14 @@ construído à mão em Python puro, corrigido pelo interpretador próprio; sciki
 navegador. Laboratórios vinculados: `/lab/regressao` (gradiente descendente e taxa de aprendizagem) e
 `/lab/outliers` (sensibilidade da regressão a pontos fora do padrão). Complementa a disciplina `ia` (k-NN, redes neurais, LLMs).
 
+## APIs com FastAPI (fase 2, desenvolvimento)
+
+Disciplina `fastapi-api` (escola C, 5 aulas): rotas e métodos, parâmetros de caminho e de consulta,
+validação com Pydantic, códigos de status e testes de API. O FastAPI não roda no navegador: cada
+aula mostra o código real do framework (somente leitura) e o desafio reimplementa a lógica
+(roteamento, extração de parâmetros, validação, escolha do status, comparação de respostas) em
+Python puro, corrigido pelo interpretador próprio. O laboratório vinculado é `/lab/http`.
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é

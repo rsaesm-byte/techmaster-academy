@@ -100,6 +100,12 @@ import { ml02 } from './ml-python/a02-gradiente';
 import { ml03 } from './ml-python/a03-treino-teste';
 import { ml04 } from './ml-python/a04-metricas';
 import { ml05 } from './ml-python/a05-kmeans';
+import { fastapiApi } from './fastapi-api/disciplina';
+import { ap01 } from './fastapi-api/a01-rotas';
+import { ap02 } from './fastapi-api/a02-parametros';
+import { ap03 } from './fastapi-api/a03-validacao';
+import { ap04 } from './fastapi-api/a04-status';
+import { ap05 } from './fastapi-api/a05-testes';
 import { ig01 } from './integrador/a01-escopo';
 import { ig02 } from './integrador/a02-historias';
 import { ig03 } from './integrador/a03-construcao';
@@ -419,6 +425,7 @@ export const disciplinas = [
   analiseDados,
   pythonDados,
   mlPython,
+  fastapiApi,
   engsoft,
   infra,
   ia,
@@ -726,6 +733,11 @@ export const aulas = [
   ml03,
   ml04,
   ml05,
+  ap01,
+  ap02,
+  ap03,
+  ap04,
+  ap05,
   es01,
   es02,
   es03,

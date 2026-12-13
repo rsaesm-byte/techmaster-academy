@@ -173,3 +173,15 @@ test('Machine Learning com Python: desafio de divisão treino/teste', async ({ p
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
   expectSemErros();
 });
+
+test('APIs com FastAPI: desafio de roteamento corrigido pelo interpretador', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/fastapi-api.m01.a01?etapa=desafio');
+  const campo = page.getByLabel(/Seu código \(\s*Python\s*\)/);
+  await campo.fill(
+    'def rotear(rotas, metodo, caminho):\n    existe = False\n    for m, c, nome in rotas:\n        if c == caminho:\n            existe = True\n            if m == metodo:\n                return [200, nome]\n    if existe:\n        return [405, None]\n    return [404, None]\n',
+  );
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
+  expectSemErros();
+});

@@ -464,7 +464,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'HTTP e HTTPS',
     simples: 'O "idioma" dos pedidos e respostas na web; HTTPS é a versão criptografada.',
     tecnico: 'Protocolo de pedido e resposta da web; HTTPS o transporta sobre TLS.',
-    aulas: ['fundamentos.m02.a04'],
+    aulas: ['fundamentos.m02.a04', 'fastapi-api.m01.a04'],
   },
   {
     id: 'entropia',
@@ -691,7 +691,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Endereço que recebe pedidos e devolve dados para outros programas.',
     tecnico:
       'Interface de comunicação entre sistemas; em web, normalmente HTTP com respostas em JSON.',
-    aulas: ['javascript.m03.a04'],
+    aulas: ['javascript.m03.a04', 'fastapi-api.m01.a01'],
   },
   {
     id: 'teste-automatizado',
@@ -699,7 +699,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Código que confere sozinho se outra parte do código dá o resultado esperado.',
     tecnico:
       'Verificação repetível de entradas e saídas, executada localmente e na integração contínua.',
-    aulas: ['javascript.m03.a05', 'engsoft.m01.a03'],
+    aulas: ['javascript.m03.a05', 'engsoft.m01.a03', 'fastapi-api.m01.a05'],
   },
   {
     id: 'select',
@@ -1530,7 +1530,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'FastAPI',
     simples: 'Framework para criar APIs rápidas em Python.',
     tecnico: 'Framework ASGI com validação via Pydantic e documentação automática em /docs.',
-    aulas: ['python.m04.a04'],
+    aulas: ['python.m04.a04', 'fastapi-api.m01.a01'],
   },
   {
     id: 'especificidade',
@@ -2567,7 +2567,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Endereço de uma API que executa uma operação.',
     tecnico:
       'Combinação de método HTTP e caminho (GET /chamados/1) que expõe um recurso do servidor.',
-    aulas: ['java.m04.a05', 'csharp.m04.a05'],
+    aulas: ['java.m04.a05', 'csharp.m04.a05', 'fastapi-api.m01.a01'],
   },
   {
     id: 'var-csharp',
@@ -3627,5 +3627,43 @@ export const glossario: TermoEntrada[] = [
     tecnico:
       'Alterna atribuição ao centroide mais próximo e recálculo dos centroides pela média, minimizando a inércia.',
     aulas: ['ml-python.m01.a05'],
+  },
+  {
+    id: 'rota',
+    termo: 'Rota',
+    simples: 'A combinação de verbo (GET, POST) e endereço que uma API reconhece.',
+    tecnico: 'Par método HTTP e caminho ligado a uma função; o roteador casa o pedido com a rota.',
+    aulas: ['fastapi-api.m01.a01'],
+  },
+  {
+    id: 'parametro-de-caminho',
+    termo: 'Parâmetro de caminho',
+    simples: 'Parte do endereço que identifica qual item você quer, como o 42 em /itens/42.',
+    tecnico: 'Segmento variável da rota ({item_id}) extraído e convertido pelo tipo anotado.',
+    aulas: ['fastapi-api.m01.a02'],
+  },
+  {
+    id: 'pydantic',
+    termo: 'Pydantic',
+    simples: 'Biblioteca que confere se os dados têm o formato certo.',
+    tecnico:
+      'Biblioteca de validação por modelos tipados, usada pelo FastAPI para corpo, consulta e respostas.',
+    aulas: ['fastapi-api.m01.a03'],
+  },
+  {
+    id: 'codigo-de-status',
+    termo: 'Código de status HTTP',
+    simples: 'Número que resume o resultado do pedido: 200 deu certo, 404 não achou.',
+    tecnico:
+      'Classes 2xx (sucesso), 4xx (erro do cliente) e 5xx (erro do servidor) na resposta HTTP.',
+    aulas: ['fastapi-api.m01.a04'],
+  },
+  {
+    id: 'validacao-de-entrada',
+    termo: 'Validação de entrada',
+    simples: 'Conferir os dados recebidos antes de usá-los.',
+    tecnico:
+      'Verificação de presença, tipo e limites no servidor; nunca confie só na validação do cliente.',
+    aulas: ['fastapi-api.m01.a03', 'fastapi-api.m01.a02'],
   },
 ];

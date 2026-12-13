@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## APIs com FastAPI (fase 2)
+
+- Nova disciplina `fastapi-api` (escola C, 5 aulas × 14 etapas): rotas e métodos, parâmetros, validação (Pydantic), códigos de status e testes.
+- Cinco desafios de Python corrigidos por execução (`rotear`, `extrair_parametros`, `validar`, `criar_item`, `diferencas`).
+- 5 termos novos no glossário e 5 estendidos, cena radial própria, bloco de carregamento separado e vaga na jornada.
+- Limite: o FastAPI não roda no navegador; os exemplos do framework são só de leitura e o exercício reimplementa a lógica em Python puro.
+
 ## Laboratório "Treinar uma reta" (ML)
 
 - Novo `/lab/regressao`: gradiente descendente passo a passo sobre pontos fictícios, comparação com a reta exata e desafio de fazer o treino convergir e explodir com a taxa de aprendizagem.

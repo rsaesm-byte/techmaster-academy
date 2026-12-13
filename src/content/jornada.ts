@@ -41,6 +41,7 @@ export const JORNADA: Etapa[] = [
       'governanca',
       'analise-dados',
       'python-dados',
+      'fastapi-api',
     ],
   },
   {
