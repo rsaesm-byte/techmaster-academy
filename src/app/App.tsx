@@ -31,6 +31,7 @@ const LabTemperaturaPagina = lazy(() => import('@/features/labs/temperatura/LabT
 const LabRiscosPagina = lazy(() => import('@/features/labs/riscos/LabRiscosPagina'));
 const LabFatiasPagina = lazy(() => import('@/features/labs/fatias/LabFatiasPagina'));
 const LabMarcosPagina = lazy(() => import('@/features/labs/marcos/LabMarcosPagina'));
+const LabCaminhoPagina = lazy(() => import('@/features/labs/caminho/LabCaminhoPagina'));
 const LabOutliersPagina = lazy(() => import('@/features/labs/outliers/LabOutliersPagina'));
 const LabCossenoPagina = lazy(() => import('@/features/labs/cosseno/LabCossenoPagina'));
 const LabContrastePagina = lazy(() => import('@/features/labs/contraste/LabContrastePagina'));
@@ -126,6 +127,7 @@ export function App({ repositorio }: { repositorio?: ProgressRepository }) {
               <Route path="lab/riscos" element={preguicoso(<LabRiscosPagina />)} />
               <Route path="lab/fatias" element={preguicoso(<LabFatiasPagina />)} />
               <Route path="lab/marcos" element={preguicoso(<LabMarcosPagina />)} />
+              <Route path="lab/caminho" element={preguicoso(<LabCaminhoPagina />)} />
               <Route path="lab/outliers" element={preguicoso(<LabOutliersPagina />)} />
               <Route path="lab/cosseno" element={preguicoso(<LabCossenoPagina />)} />
               <Route path="lab/contraste" element={preguicoso(<LabContrastePagina />)} />

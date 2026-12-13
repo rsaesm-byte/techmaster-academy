@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-13 · Laboratório de caminho crítico
+
+- Novo laboratório `/lab/caminho` ligado a Gestão de Projetos: edite a duração de 6 tarefas dependentes e veja prazo total, folgas e caminho crítico; desafio de 3 situações (prazo até 9 dias, B crítica, prazo de 14 dias ou mais).
+- Teste de modelo e E2E; contagem de desafios de laboratório sobe para 34.
+
 ## 2026-12-13 · Laboratório de progresso ponderado
 
 - Novo laboratório `/lab/marcos` ligado ao Projeto Integrador: marque marcos com pesos e compare o progresso ponderado com a contagem simples; desafio de 3 situações (50%, 60% com no máximo 2 marcos, 100%).

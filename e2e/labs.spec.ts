@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/33/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/34/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -675,5 +675,24 @@ test('lab de marcos: 50%, 60% com poucos marcos e 100% concluem o desafio', asyn
   for (const n of [/Estrutura mínima/, /Relatório mensal/, /Testes automáticos/, /Publicação/])
     await page.getByLabel(n).check();
   await page.getByRole('button', { name: 'Guardar como 100%' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de caminho crítico: prazo curto, B crítica e prazo longo concluem o desafio', async ({
+  page,
+}) => {
+  await abrir(page, '/lab/caminho');
+  await expect(page.getByText(/Prazo total: 11 dias/)).toBeVisible();
+  const dias = async (id: string, v: string) => page.getByLabel(`Duração de ${id} em dias`).fill(v);
+  await dias('A', '1');
+  await dias('C', '2');
+  await dias('E', '2');
+  await expect(page.getByText(/Prazo total: 6 dias/)).toBeVisible();
+  await page.getByRole('button', { name: 'Guardar como prazo até 9 dias' }).click();
+  await dias('B', '6');
+  await page.getByRole('button', { name: 'Guardar como B crítica' }).click();
+  await dias('C', '9');
+  await dias('A', '4');
+  await page.getByRole('button', { name: 'Guardar como prazo de 14 dias ou mais' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });
