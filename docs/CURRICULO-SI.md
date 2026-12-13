@@ -99,6 +99,17 @@ aula mostra o código real do framework (somente leitura) e o desafio reimplemen
 (roteamento, extração de parâmetros, validação, escolha do status, comparação de respostas) em
 Python puro, corrigido pelo interpretador próprio. O laboratório vinculado é `/lab/http`.
 
+## GitHub (matéria completa)
+
+Disciplina `github` (escola F, 8 aulas em 2 módulos). Módulo 1, colaborar: Git por dentro
+(commits, branches, ancestrais), remotos/clone/push/fork, pull requests e revisão, issues e
+conflitos de merge. Módulo 2, automatizar e publicar: GitHub Actions e CI, segurança
+(segredos, tokens, 2FA, Dependabot), releases e versionamento semântico, Pages, README e
+portfólio. O GitHub real não roda no navegador: os exemplos de comandos e YAML são de leitura e
+cada desafio reimplementa a lógica em Python puro (grafo de commits, comparação local/remoto,
+regras de proteção de PR, merge de três vias, ordem dos jobs, busca de segredos, SemVer,
+checagem de README). Laboratório vinculado: `/lab/git`.
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é

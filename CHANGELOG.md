@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Matéria de GitHub
+
+- Nova disciplina `github` (escola F, 8 aulas × 14 etapas, 2 módulos): Git por dentro, remotos e forks, pull requests e revisão, issues e conflitos, Actions e CI, segurança, releases (SemVer), Pages e portfólio.
+- Oito desafios de Python corrigidos por execução (`ancestrais`, `comparar_remoto`, `pode_mesclar`, `detectar_conflitos`, `ordem_dos_jobs`, `achar_segredos`, `proxima_versao`, `checar_readme`).
+- 8 termos novos no glossário e 7 estendidos, cena radial própria, bloco de carregamento separado e vaga na jornada (depois de Engenharia de Software).
+- Limite: o GitHub real não roda no navegador; os comandos e workflows são de leitura e o exercício reimplementa a lógica em Python puro.
+
 ## APIs com FastAPI (fase 2)
 
 - Nova disciplina `fastapi-api` (escola C, 5 aulas × 14 etapas): rotas e métodos, parâmetros, validação (Pydantic), códigos de status e testes.

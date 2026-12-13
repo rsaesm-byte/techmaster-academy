@@ -106,6 +106,15 @@ import { ap02 } from './fastapi-api/a02-parametros';
 import { ap03 } from './fastapi-api/a03-validacao';
 import { ap04 } from './fastapi-api/a04-status';
 import { ap05 } from './fastapi-api/a05-testes';
+import { github } from './github/disciplina';
+import { gh01 } from './github/a01-git-por-dentro';
+import { gh02 } from './github/a02-remoto';
+import { gh03 } from './github/a03-pull-requests';
+import { gh04 } from './github/a04-issues-conflitos';
+import { gh05 } from './github/b01-actions';
+import { gh06 } from './github/b02-seguranca';
+import { gh07 } from './github/b03-releases';
+import { gh08 } from './github/b04-pages-portfolio';
 import { ig01 } from './integrador/a01-escopo';
 import { ig02 } from './integrador/a02-historias';
 import { ig03 } from './integrador/a03-construcao';
@@ -426,6 +435,7 @@ export const disciplinas = [
   pythonDados,
   mlPython,
   fastapiApi,
+  github,
   engsoft,
   infra,
   ia,
@@ -738,6 +748,14 @@ export const aulas = [
   ap03,
   ap04,
   ap05,
+  gh01,
+  gh02,
+  gh03,
+  gh04,
+  gh05,
+  gh06,
+  gh07,
+  gh08,
   es01,
   es02,
   es03,

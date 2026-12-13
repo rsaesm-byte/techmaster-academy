@@ -185,3 +185,17 @@ test('APIs com FastAPI: desafio de roteamento corrigido pelo interpretador', asy
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
   expectSemErros();
 });
+
+test('GitHub: desafio de versionamento semântico corrigido pelo interpretador', async ({
+  page,
+}) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/github.m02.a03?etapa=desafio');
+  const campo = page.getByLabel(/Seu código \(\s*Python\s*\)/);
+  await campo.fill(
+    'def proxima_versao(versao, mudanca):\n    partes = versao.split(".")\n    a = int(partes[0])\n    b = int(partes[1])\n    c = int(partes[2])\n    if mudanca == "major":\n        return f"{a + 1}.0.0"\n    if mudanca == "minor":\n        return f"{a}.{b + 1}.0"\n    return f"{a}.{b}.{c + 1}"\n',
+  );
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
+  expectSemErros();
+});

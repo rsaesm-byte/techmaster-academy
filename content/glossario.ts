@@ -478,7 +478,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'Verificação em duas etapas (2FA)',
     simples: 'Uma segunda barreira, além da senha, para entrar numa conta.',
     tecnico: 'Autenticação que exige dois fatores distintos (algo que se sabe, se tem ou se é).',
-    aulas: ['fundamentos.m02.a05'],
+    aulas: ['fundamentos.m02.a05', 'github.m02.a02'],
   },
   {
     id: 'unidades-dados',
@@ -624,7 +624,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'Commit',
     simples: 'Um ponto salvo do histórico do projeto, com uma mensagem.',
     tecnico: 'Registro identificado por hash que guarda o estado dos arquivos no repositório Git.',
-    aulas: ['fundamentos.m04.a04'],
+    aulas: ['fundamentos.m04.a04', 'github.m01.a01'],
   },
   {
     id: 'sql',
@@ -1010,7 +1010,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'GitHub Pages',
     simples: 'Serviço gratuito que publica páginas estáticas direto de um repositório.',
     tecnico: 'Serve por HTTPS; cada push gera uma nova publicação.',
-    aulas: ['web.m01.a05'],
+    aulas: ['web.m01.a05', 'github.m02.a04'],
   },
   {
     id: 'entidade-relacionamento',
@@ -1104,7 +1104,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Sistema que guarda a história do código e deixa várias pessoas trabalharem juntas.',
     tecnico:
       'Commits formam um grafo; branches são ponteiros; merge junta ramos; pull request organiza a revisão.',
-    aulas: ['engsoft.m01.a02'],
+    aulas: ['engsoft.m01.a02', 'github.m01.a01', 'github.m01.a02'],
   },
   {
     id: 'historia-de-usuario',
@@ -1119,7 +1119,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Esteira que testa e publica o código automaticamente.',
     tecnico:
       'CI compila e roda testes a cada push; CD entrega ou implanta; se uma etapa falha, a pipeline para.',
-    aulas: ['engsoft.m01.a05'],
+    aulas: ['engsoft.m01.a05', 'github.m02.a01'],
   },
   {
     id: 'sla-disponibilidade',
@@ -1232,7 +1232,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Pedaço de texto que o modelo lê e escreve; custo e limites são medidos em tokens.',
     tecnico:
       'Unidade de texto (palavra ou parte de palavra) usada pelo modelo; define o tamanho do contexto e a cobrança.',
-    aulas: ['prompt.m01.a01', 'prompt.m03.a04'],
+    aulas: ['prompt.m01.a01', 'prompt.m03.a04', 'github.m02.a02'],
   },
   {
     id: 'janela-de-contexto',
@@ -3383,7 +3383,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Texto de entrada do projeto: o que é, como rodar e o que foi decidido.',
     tecnico:
       'Arquivo (geralmente README.md) na raiz do repositório que apresenta e documenta o projeto.',
-    aulas: ['integrador.m01.a05'],
+    aulas: ['integrador.m01.a05', 'github.m02.a04'],
   },
   {
     id: 'moscow',
@@ -3665,5 +3665,68 @@ export const glossario: TermoEntrada[] = [
     tecnico:
       'Verificação de presença, tipo e limites no servidor; nunca confie só na validação do cliente.',
     aulas: ['fastapi-api.m01.a03', 'fastapi-api.m01.a02'],
+  },
+  {
+    id: 'github',
+    termo: 'GitHub',
+    simples: 'Site que hospeda repositórios Git e ajuda equipes a colaborar.',
+    tecnico:
+      'Plataforma de hospedagem de repositórios Git com pull requests, issues, Actions, Pages e recursos de segurança.',
+    aulas: ['github.m01.a02'],
+  },
+  {
+    id: 'branch',
+    termo: 'Branch',
+    simples: 'Uma linha de trabalho separada, para mexer sem atrapalhar o resto.',
+    tecnico: 'Ponteiro móvel com nome para um commit; criar uma branch não copia arquivos.',
+    aulas: ['github.m01.a01'],
+  },
+  {
+    id: 'pull-request',
+    termo: 'Pull request',
+    simples: 'Pedido para juntar suas mudanças ao projeto, com revisão de outras pessoas.',
+    tecnico:
+      'Proposta de mesclagem entre branches com discussão, revisão e verificações automáticas.',
+    aulas: ['github.m01.a03'],
+  },
+  {
+    id: 'fork',
+    termo: 'Fork',
+    simples: 'Sua própria cópia de um repositório de outra pessoa.',
+    tecnico:
+      'Cópia de um repositório na sua conta, usada para propor mudanças sem permissão de escrita no original.',
+    aulas: ['github.m01.a02'],
+  },
+  {
+    id: 'conflito-de-merge',
+    termo: 'Conflito de merge',
+    simples: 'Quando duas pessoas mudaram o mesmo trecho e o Git não sabe qual escolher.',
+    tecnico:
+      'Situação do merge de três vias em que ambos os lados alteraram o mesmo trecho para valores diferentes.',
+    aulas: ['github.m01.a04'],
+  },
+  {
+    id: 'issue',
+    termo: 'Issue',
+    simples: 'Registro de uma tarefa, bug ou ideia no repositório.',
+    tecnico:
+      'Item de acompanhamento com etiquetas, responsáveis e marcos, que pode ser fechado por um pull request.',
+    aulas: ['github.m01.a04'],
+  },
+  {
+    id: 'github-actions',
+    termo: 'GitHub Actions',
+    simples: 'Robô do GitHub que roda tarefas automáticas, como testes, a cada mudança.',
+    tecnico:
+      'Sistema de automação baseado em workflows YAML com gatilhos, jobs e steps executados em runners.',
+    aulas: ['github.m02.a01'],
+  },
+  {
+    id: 'versionamento-semantico',
+    termo: 'Versionamento semântico',
+    simples: 'Jeito de numerar versões (1.4.2) em que cada número conta o tipo de mudança.',
+    tecnico:
+      'Esquema MAJOR.MINOR.PATCH: quebra de compatibilidade, funcionalidade nova compatível e correção.',
+    aulas: ['github.m02.a03'],
   },
 ];
