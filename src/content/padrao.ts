@@ -71,6 +71,10 @@ export const LABS_POR_DISCIPLINA: Record<string, { rota: string; nome: string }[
   integrador: [{ rota: '/lab/marcos', nome: 'Progresso ponderado' }],
   python: [{ rota: '/lab/fatias', nome: 'Fatiamento de listas' }],
   'analise-dados': [{ rota: '/lab/outliers', nome: 'Média, mediana e outliers' }],
+  'python-dados': [
+    { rota: '/lab/fatias', nome: 'Fatiamento de listas' },
+    { rota: '/lab/outliers', nome: 'Média, mediana e outliers' },
+  ],
   matematica: [
     { rota: '/lab/cosseno', nome: 'Vetores e cosseno' },
     { rota: '/lab/temperatura', nome: 'Temperatura e top-k (probabilidade)' },

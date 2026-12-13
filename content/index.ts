@@ -88,6 +88,12 @@ import { ad02 } from './analise-dados/a02-limpeza';
 import { ad03 } from './analise-dados/a03-estatistica';
 import { ad04 } from './analise-dados/a04-agrupar';
 import { ad05 } from './analise-dados/a05-visualizar';
+import { pythonDados } from './python-dados/disciplina';
+import { pd01 } from './python-dados/a01-tabelas';
+import { pd02 } from './python-dados/a02-numpy';
+import { pd03 } from './python-dados/a03-pandas';
+import { pd04 } from './python-dados/a04-groupby-merge';
+import { pd05 } from './python-dados/a05-limpeza';
 import { ig01 } from './integrador/a01-escopo';
 import { ig02 } from './integrador/a02-historias';
 import { ig03 } from './integrador/a03-construcao';
@@ -405,6 +411,7 @@ export const disciplinas = [
   carreira,
   integrador,
   analiseDados,
+  pythonDados,
   engsoft,
   infra,
   ia,
@@ -702,6 +709,11 @@ export const aulas = [
   ad03,
   ad04,
   ad05,
+  pd01,
+  pd02,
+  pd03,
+  pd04,
+  pd05,
   es01,
   es02,
   es03,

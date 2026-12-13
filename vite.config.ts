@@ -110,6 +110,7 @@ export default defineConfig(({ command }) => ({
             { name: 'aulas-governanca', test: /[\\/]content[\\/]governanca[\\/]/ },
             { name: 'aulas-glossario', test: /[\\/]content[\\/]glossario\.ts$/ },
             { name: 'aulas-carreira', test: /[\\/]content[\\/]carreira[\\/]/ },
+            { name: 'aulas-python-dados', test: /[\\/]content[\\/]python-dados[\\/]/ },
             { name: 'aulas-analise-dados', test: /[\\/]content[\\/]analise-dados[\\/]/ },
             { name: 'aulas-integrador', test: /[\\/]content[\\/]integrador[\\/]/ },
             { name: 'aulas-projetos', test: /[\\/]content[\\/]projetos[\\/]/ },

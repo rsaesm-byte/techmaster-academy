@@ -145,3 +145,17 @@ test('desafio de Python: o código roda no interpretador isolado e é corrigido'
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
   expectSemErros();
 });
+
+test('Python para Dados: desafio de normalização corrigido pelo interpretador', async ({
+  page,
+}) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/python-dados.m01.a02?etapa=desafio');
+  const campo = page.getByLabel(/Seu código \(\s*Python\s*\)/);
+  await campo.fill(
+    'def normalizar(valores):\n    if len(valores) == 0:\n        return []\n    menor = min(valores)\n    maior = max(valores)\n    if maior == menor:\n        return [0 for v in valores]\n    return [round((v - menor) / (maior - menor), 2) for v in valores]\n',
+  );
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
+  expectSemErros();
+});

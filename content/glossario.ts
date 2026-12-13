@@ -720,14 +720,14 @@ export const glossario: TermoEntrada[] = [
     termo: 'GROUP BY',
     simples: 'Agrupa linhas iguais para resumi-las, como contar ou somar por grupo.',
     tecnico: 'Cláusula usada com funções de agregação (COUNT, SUM, AVG, MIN, MAX).',
-    aulas: ['sql.m01.a04', 'analise-dados.m01.a04'],
+    aulas: ['sql.m01.a04', 'analise-dados.m01.a04', 'python-dados.m01.a04'],
   },
   {
     id: 'join',
     termo: 'JOIN',
     simples: 'Combina linhas de duas tabelas que se relacionam.',
     tecnico: 'Junção por condição ON, geralmente entre chave estrangeira e chave primária.',
-    aulas: ['sql.m01.a05'],
+    aulas: ['sql.m01.a05', 'python-dados.m01.a04'],
   },
   {
     id: 'chave-estrangeira',
@@ -1523,7 +1523,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'DataFrame',
     simples: 'Tabela de dados do pandas.',
     tecnico: 'Estrutura bidimensional rotulada do pandas, com operações vetorizadas.',
-    aulas: ['python.m04.a04'],
+    aulas: ['python.m04.a04', 'python-dados.m01.a03'],
   },
   {
     id: 'fastapi',
@@ -3491,7 +3491,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'Valor ausente',
     simples: 'Campo sem informação em um registro.',
     tecnico: 'Valor faltante (null, vazio, NaN) que exige decisão: remover, preencher ou marcar.',
-    aulas: ['analise-dados.m01.a02'],
+    aulas: ['analise-dados.m01.a02', 'python-dados.m01.a01', 'python-dados.m01.a05'],
   },
   {
     id: 'imputacao',
@@ -3546,5 +3546,45 @@ export const glossario: TermoEntrada[] = [
     tecnico:
       'Variável que influencia tanto a causa suposta quanto o efeito e cria correlações sem causa direta.',
     aulas: ['analise-dados.m01.a05'],
+  },
+  {
+    id: 'numpy',
+    termo: 'NumPy',
+    simples: 'Biblioteca do Python para fazer contas com muitos números de uma vez.',
+    tecnico:
+      'Biblioteca de arrays n-dimensionais homogêneos (ndarray) com operações vetorizadas em C.',
+    aulas: ['python-dados.m01.a02'],
+  },
+  {
+    id: 'vetorizacao',
+    termo: 'Vetorização',
+    simples: 'Aplicar uma conta a todos os elementos de uma vez, sem escrever o laço.',
+    tecnico:
+      'Expressar operações sobre arrays inteiros, executadas em laços otimizados, em vez de iterar elemento a elemento em Python.',
+    aulas: ['python-dados.m01.a02'],
+  },
+  {
+    id: 'mascara-booleana',
+    termo: 'Máscara booleana',
+    simples: 'Lista de verdadeiro e falso usada para escolher linhas ou elementos.',
+    tecnico:
+      'Array de booleanos com o mesmo tamanho do alvo, resultante de uma condição, usado para filtrar: a[a > 10].',
+    aulas: ['python-dados.m01.a02', 'python-dados.m01.a03'],
+  },
+  {
+    id: 'series-pandas',
+    termo: 'Series',
+    simples: 'Uma coluna do pandas, com rótulos nas linhas.',
+    tecnico:
+      'Vetor unidimensional rotulado do pandas; um DataFrame é um conjunto de Series com o mesmo índice.',
+    aulas: ['python-dados.m01.a03'],
+  },
+  {
+    id: 'merge-pandas',
+    termo: 'merge (pandas)',
+    simples: 'Junta duas tabelas pela coluna em comum.',
+    tecnico:
+      'Junção de DataFrames por chave, com how = inner, left, right ou outer; equivale ao JOIN do SQL.',
+    aulas: ['python-dados.m01.a04'],
   },
 ];

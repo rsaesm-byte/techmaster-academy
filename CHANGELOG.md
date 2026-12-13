@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Python para Dados (fase 2)
+
+- Nova disciplina `python-dados` (escola F, 5 aulas × 14 etapas): tabelas em Python puro, NumPy e vetorização, pandas (Series, DataFrame, filtros), groupby e merge, limpeza e ausentes.
+- Cinco desafios de Python corrigidos por execução (`media_coluna`, `normalizar`, `filtrar_minimo`, `juntar`, `preencher_media`).
+- 5 termos novos no glossário e 5 estendidos, cena radial própria, bloco de carregamento separado e vaga na jornada.
+- Limite: NumPy e pandas não rodam no navegador; os exemplos ensinam a biblioteca e o exercício usa Python puro.
+
 ## Desafios de Python corrigidos por execução
 
 - Novo interpretador de um subconjunto de Python (`src/engines/python`), que roda no Web Worker isolado, sem `eval`: def, lambda, if/elif/else, for/while, compreensões, f-strings, fatias, listas, dicionários, conjuntos e as funções embutidas mais comuns.

@@ -75,6 +75,14 @@ ciclo da análise e tipos de dados, limpeza, média/mediana/outliers (IQR), agru
 visualização com correlação. Exercícios em JavaScript com dados sintéticos. Pendente para uma versão futura:
 NumPy/pandas de verdade, histogramas interativos e um projeto de análise ponta a ponta (fase 2).
 
+## Python para Dados (fase 2, primeira disciplina)
+
+Disciplina `python-dados` (escola F, 5 aulas): tabela como lista de dicionários, NumPy e vetorização,
+pandas (Series, DataFrame, filtros), groupby e merge, limpeza e valores ausentes. NumPy e pandas
+não rodam no navegador (Pyodide foi descartado por tamanho e CSP): cada aula ensina a função da
+biblioteca e o aluno resolve o mesmo problema em Python puro, corrigido pelo interpretador próprio
+(`src/engines/python`). O laboratório vinculado reaproveita `/lab/fatias` e `/lab/outliers`.
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é

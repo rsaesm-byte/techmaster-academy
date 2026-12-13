@@ -2206,6 +2206,61 @@ const analiseDados: Cena = {
   ),
 };
 
+const pythonDados: Cena = {
+  matiz: 175,
+  desenhar: (c) => (
+    <g>
+      <rect
+        x="62"
+        y="16"
+        width="86"
+        height="52"
+        rx="3"
+        fill="none"
+        stroke={c.claro}
+        strokeOpacity="0.6"
+        strokeWidth="0.9"
+      />
+      {[0, 1, 2].map((i) => (
+        <line
+          key={`h${i}`}
+          x1="62"
+          y1={29 + i * 13}
+          x2="148"
+          y2={29 + i * 13}
+          stroke={c.claro}
+          strokeOpacity="0.45"
+          strokeWidth="0.6"
+        />
+      ))}
+      {[0, 1].map((i) => (
+        <line
+          key={`v${i}`}
+          x1={90 + i * 29}
+          y1="16"
+          x2={90 + i * 29}
+          y2="68"
+          stroke={c.claro}
+          strokeOpacity="0.45"
+          strokeWidth="0.6"
+        />
+      ))}
+      <rect x="62" y="16" width="86" height="13" rx="3" fill={c.traco} fillOpacity="0.35" />
+      {[0, 1, 2, 3].map((i) => (
+        <circle
+          key={i}
+          cx={76 + (i % 2) * 29}
+          cy={48 + Math.floor(i / 2) * 13 - 6}
+          r="2.2"
+          fill={i === 2 ? c.pop : c.destaque}
+          fillOpacity="0.85"
+          className={i === 2 ? 'r-pulso' : 'r-pisca'}
+        />
+      ))}
+    </g>
+  ),
+};
+
 /** Registro de cenas por id de disciplina. Disciplina nova sem cena usa a arte da escola. */
 export const CENAS: Readonly<Record<string, Cena>> = {
   fundamentos,
@@ -2238,4 +2293,5 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   carreira,
   integrador,
   'analise-dados': analiseDados,
+  'python-dados': pythonDados,
 };
