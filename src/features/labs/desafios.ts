@@ -33,6 +33,7 @@ export const NOMES_DESAFIO: Record<string, string> = {
   equilibrio: 'Ponto de equilíbrio',
   integracao: 'ERP integrado contra planilhas',
   divisao: 'Divisão e resto (C#)',
+  conflito: 'Conflito de merge',
   regressao: 'Treinar uma reta (ML)',
   phishing: 'Phishing',
   ponteiros: 'Ponteiros em C++',

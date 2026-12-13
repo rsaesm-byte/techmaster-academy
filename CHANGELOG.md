@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de conflito de merge
+
+- Novo `/lab/conflito`: merge de três vias sobre um arquivo fictício, com marcadores `<<<<<<<`, resolução (manter a nossa, aceitar a deles ou manter as duas) e desafio de guardar as duas resoluções válidas. Vinculado à matéria de GitHub.
+
 ## Matéria de GitHub
 
 - Nova disciplina `github` (escola F, 8 aulas × 14 etapas, 2 módulos): Git por dentro, remotos e forks, pull requests e revisão, issues e conflitos, Actions e CI, segurança, releases (SemVer), Pages e portfólio.

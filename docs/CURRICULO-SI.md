@@ -108,7 +108,7 @@ conflitos de merge. Módulo 2, automatizar e publicar: GitHub Actions e CI, segu
 portfólio. O GitHub real não roda no navegador: os exemplos de comandos e YAML são de leitura e
 cada desafio reimplementa a lógica em Python puro (grafo de commits, comparação local/remoto,
 regras de proteção de PR, merge de três vias, ordem dos jobs, busca de segredos, SemVer,
-checagem de README). Laboratório vinculado: `/lab/git`.
+checagem de README). Laboratórios vinculados: `/lab/git` e `/lab/conflito` (merge de três vias com marcadores e resolução).
 
 ## Padrão TechMaster 2.0 (evidência no app)
 

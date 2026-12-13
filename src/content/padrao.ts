@@ -71,7 +71,10 @@ export const LABS_POR_DISCIPLINA: Record<string, { rota: string; nome: string }[
   integrador: [{ rota: '/lab/marcos', nome: 'Progresso ponderado' }],
   python: [{ rota: '/lab/fatias', nome: 'Fatiamento de listas' }],
   'analise-dados': [{ rota: '/lab/outliers', nome: 'Média, mediana e outliers' }],
-  github: [{ rota: '/lab/git', nome: 'Git' }],
+  github: [
+    { rota: '/lab/git', nome: 'Git' },
+    { rota: '/lab/conflito', nome: 'Conflito de merge' },
+  ],
   'fastapi-api': [{ rota: '/lab/http', nome: 'HTTP' }],
   'ml-python': [
     { rota: '/lab/regressao', nome: 'Treinar uma reta' },

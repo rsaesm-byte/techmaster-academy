@@ -38,6 +38,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/equilibrio': 'equilibrio',
   '/lab/integracao': 'integracao',
   '/lab/divisao': 'divisao',
+  '/lab/conflito': 'conflito',
   '/lab/regressao': 'regressao',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
@@ -124,6 +125,12 @@ const LABS = [
     nome: 'Git: commits e ramos',
     descricao:
       'Do staging ao merge: veja o grafo de commits, os ramos e a diferença entre fast-forward e merge.',
+  },
+  {
+    para: '/lab/conflito',
+    nome: 'Resolver um conflito de merge',
+    descricao:
+      'Veja o que o Git aceita sozinho, o que vira conflito com marcadores e resolva mantendo a sua versão ou a deles.',
   },
   {
     para: '/lab/injecao-sql',

@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/38/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/39/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -747,6 +747,21 @@ test('lab de divisão: exata, quociente negativo e divisão por zero concluem o 
   await b.fill('0');
   await expect(page.getByText(/DivideByZeroException/).first()).toBeVisible();
   await page.getByRole('button', { name: 'Guardar como divisão por zero' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de conflito: resolver mantendo a nossa e aceitando a deles conclui o desafio', async ({
+  page,
+}) => {
+  await abrir(page, '/lab/conflito');
+  await expect(page.getByText('<<<<<<< main').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Manter as duas' }).click();
+  await page.getByRole('button', { name: 'Guardar como manteve a nossa' }).click();
+  await expect(page.getByText(/não mantém a versão/)).toBeVisible();
+  await page.getByRole('button', { name: 'Manter a nossa' }).click();
+  await page.getByRole('button', { name: 'Guardar como manteve a nossa' }).click();
+  await page.getByRole('button', { name: 'Aceitar a deles' }).click();
+  await page.getByRole('button', { name: 'Guardar como aceitou a deles' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });
 
