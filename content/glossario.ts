@@ -3273,4 +3273,108 @@ export const glossario: TermoEntrada[] = [
       'Método de fluxo contínuo que visualiza o trabalho e limita o trabalho em progresso (WIP).',
     aulas: ['projetos.m01.a05'],
   },
+  {
+    id: 'proposta-de-valor',
+    termo: 'Proposta de valor',
+    simples: 'O problema do cliente que você resolve e o benefício que ele recebe.',
+    tecnico:
+      'Declaração do valor que o produto entrega a um segmento de clientes e que o diferencia das alternativas.',
+    aulas: ['carreira.m01.a01'],
+  },
+  {
+    id: 'business-model-canvas',
+    termo: 'Business Model Canvas',
+    simples: 'Quadro de nove blocos que descreve como um negócio funciona.',
+    tecnico:
+      'Ferramenta que resume segmentos, proposta de valor, canais, relacionamento, receitas, recursos, atividades, parcerias e custos.',
+    aulas: ['carreira.m01.a01'],
+  },
+  {
+    id: 'custo-fixo-variavel',
+    termo: 'Custo fixo e variável',
+    simples: 'Fixo não muda com as vendas; variável cresce a cada venda.',
+    tecnico:
+      'Custos fixos independem do volume de produção; custos variáveis são proporcionais a ele.',
+    aulas: ['carreira.m01.a02'],
+  },
+  {
+    id: 'margem-contribuicao',
+    termo: 'Margem de contribuição',
+    simples: 'O que sobra de cada venda depois dos custos variáveis.',
+    tecnico:
+      'Preço de venda menos custo variável unitário; contribui para cobrir os custos fixos e gerar lucro.',
+    aulas: ['carreira.m01.a02'],
+  },
+  {
+    id: 'ponto-de-equilibrio',
+    termo: 'Ponto de equilíbrio',
+    simples: 'A quantidade de vendas em que o negócio não tem lucro nem prejuízo.',
+    tecnico:
+      'Volume em que a margem de contribuição total iguala o custo fixo: custo fixo ÷ margem unitária.',
+    aulas: ['carreira.m01.a02'],
+  },
+  {
+    id: 'mvp',
+    termo: 'MVP (produto mínimo viável)',
+    simples: 'A menor versão do produto que permite testar uma ideia com clientes reais.',
+    tecnico:
+      'Versão com o mínimo de funcionalidades necessário para validar uma hipótese e aprender.',
+    aulas: ['carreira.m01.a03'],
+  },
+  {
+    id: 'pivo',
+    termo: 'Pivô',
+    simples: 'Mudar a estratégia do negócio depois de aprender com os testes.',
+    tecnico:
+      'Mudança estruturada de uma parte da estratégia com base em evidências, mantendo o aprendizado acumulado.',
+    aulas: ['carreira.m01.a03'],
+  },
+  {
+    id: 'metrica-de-vaidade',
+    termo: 'Métrica de vaidade',
+    simples: 'Número que parece bom mas não mostra resultado real, como curtidas.',
+    tecnico:
+      'Indicador que não se relaciona a comportamento ou resultado do negócio e não orienta decisões.',
+    aulas: ['carreira.m01.a03'],
+  },
+  {
+    id: 'licenca-software',
+    termo: 'Licença de software',
+    simples: 'As regras que dizem o que se pode fazer com um programa ou código.',
+    tecnico:
+      'Instrumento pelo qual o titular dos direitos autorais autoriza ou restringe uso, modificação e distribuição.',
+    aulas: ['carreira.m01.a04'],
+  },
+  {
+    id: 'copyleft',
+    termo: 'Copyleft',
+    simples: 'Licença que exige que obras derivadas também sejam abertas, como a GPL.',
+    tecnico:
+      'Mecanismo de licenciamento que condiciona a distribuição de derivados à mesma licença livre.',
+    aulas: ['carreira.m01.a04'],
+  },
+  {
+    id: 'minimizacao-dados',
+    termo: 'Minimização de dados',
+    simples: 'Coletar e guardar só os dados necessários para a finalidade.',
+    tecnico:
+      'Princípio da LGPD de limitar o tratamento ao mínimo necessário para atingir a finalidade.',
+    aulas: ['carreira.m01.a04'],
+  },
+  {
+    id: 'portfolio',
+    termo: 'Portfólio',
+    simples: 'Conjunto de projetos que mostram o que você sabe fazer.',
+    tecnico:
+      'Coleção de trabalhos (repositórios, sites, estudos de caso) usada para demonstrar competências.',
+    aulas: ['carreira.m01.a05'],
+  },
+  {
+    id: 'horas-produtivas',
+    termo: 'Horas produtivas',
+    simples: 'As horas do mês que realmente podem ser cobradas do cliente.',
+    tecnico:
+      'Parcela do tempo de trabalho efetivamente faturável, descontadas reuniões, administração e estudo.',
+    aulas: ['carreira.m01.a05'],
+  },
 ];

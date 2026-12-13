@@ -80,6 +80,12 @@ import { gv02 } from './governanca/a02-cobit-iso';
 import { gv03 } from './governanca/a03-lgpd';
 import { gv04 } from './governanca/a04-riscos';
 import { gv05 } from './governanca/a05-sla';
+import { carreira } from './carreira/disciplina';
+import { cr01 } from './carreira/a01-modelo';
+import { cr02 } from './carreira/a02-equilibrio';
+import { cr03 } from './carreira/a03-mvp';
+import { cr04 } from './carreira/a04-etica';
+import { cr05 } from './carreira/a05-carreira';
 import { projetos } from './projetos/disciplina';
 import { pj01 } from './projetos/a01-escopo';
 import { pj02 } from './projetos/a02-cronograma';
@@ -384,6 +390,7 @@ export const disciplinas = [
   governanca,
   sio,
   projetos,
+  carreira,
   engsoft,
   infra,
   ia,
@@ -666,6 +673,11 @@ export const aulas = [
   pj03,
   pj04,
   pj05,
+  cr01,
+  cr02,
+  cr03,
+  cr04,
+  cr05,
   es01,
   es02,
   es03,

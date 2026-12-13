@@ -33,6 +33,7 @@ Legenda: ✅ coberto (≥ 15 aulas) · 🟡 parcial (5–14 aulas) · ❌ sem co
 | Governança de TI (ITIL, COBIT, ISO 27001), LGPD        | `governanca` (5: ITIL, ISO 27001, LGPD, riscos, SLA)  | 🟡       |
 | Sistemas de Informação nas organizações (ERP, CRM, BI) | `sio` (5: tipos de SI, ERP, CRM, BI, processos)       | 🟡       |
 | Gestão de projetos                                     | `projetos` (5: EAP, caminho crítico, PERT, EVM, ágil) | 🟡       |
+| Empreendedorismo, ética e carreira                     | `carreira` (5: Canvas, equilíbrio, MVP, ética, preço) | 🟡       |
 | Sistemas de informação nas organizações (ERP, CRM, BI) | —                                                     | ❌       |
 | Matemática: discreta, cálculo, álgebra linear          | `matematica` (5: vetores, matrizes, derivada)         | 🟡       |
 | Estatística e probabilidade                            | `matematica` (5: estatística, Bayes)                  | 🟡       |
@@ -48,7 +49,7 @@ Legenda: ✅ coberto (≥ 15 aulas) · 🟡 parcial (5–14 aulas) · ❌ sem co
    (O Rick está estudando exatamente isso agora.)
 4. ~~Sistemas operacionais~~ (feito: processos, escalonamento, memória virtual, deadlock, arquivos; faltam E/S, segurança do SO e sistemas distribuídos).
 5. ~~Matemática e estatística para IA~~ (feito o módulo 1: estatística, probabilidade, vetores, matrizes e gradiente; faltam matemática discreta, lógica proposicional e combinatória).
-6. ~~Governança, riscos e LGPD~~ (feito); **SI nas organizações (ERP, CRM, BI)** também está feito; **gestão de projetos** também está feita.
+6. ~~Governança, riscos e LGPD~~ (feito); **SI nas organizações (ERP, CRM, BI)** também está feito; **gestão de projetos** e **empreendedorismo, ética e carreira** também estão feitos; falta o **projeto integrador**.
 7. **Empreendedorismo, ética e projeto integrador**.
 
 Cada item entra como disciplina (ou módulos novos) seguindo `docs/CONTEUDO.md`, com

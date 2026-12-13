@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-12 — Empreendedorismo, Ética e Carreira em TI
+
+- Nova disciplina `carreira` (escola F) com 5 aulas: proposta de valor e Canvas, custos e ponto de equilíbrio, MVP e validação, ética, licenças e dados, carreira e precificação, com desafios em JavaScript.
+- 13 termos novos no glossário, chunk próprio e cena no seletor radial.
+
 ## 2026-12-12 — Gestão de Projetos de TI
 
 - Nova disciplina `projetos` (escola F) com 5 aulas: escopo e EAP, cronograma e caminho crítico, estimativas PERT, valor agregado (IDP e IDC) e métodos ágeis (Scrum e Kanban), com desafios em JavaScript.

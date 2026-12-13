@@ -1994,6 +1994,74 @@ const projetos: Cena = {
   ),
 };
 
+const carreira: Cena = {
+  matiz: 35,
+  desenhar: (c) => (
+    <g>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect
+          key={i}
+          x={58 + i * 16}
+          y={68 - i * 11}
+          width="16"
+          height={14 + i * 11}
+          fill={c.traco}
+          fillOpacity={0.18 + i * 0.07}
+          stroke={c.claro}
+          strokeOpacity="0.6"
+          strokeWidth="0.6"
+        />
+      ))}
+      <polyline
+        points="64,62 80,54 96,43 112,32 128,21"
+        fill="none"
+        stroke={c.pop}
+        strokeWidth="1"
+        strokeDasharray="2 2"
+        className="r-fluxo"
+      />
+      <line x1="136" y1="13" x2="136" y2="26" stroke={c.claro} strokeWidth="0.8" />
+      <polygon points="136,13 148,17 136,21" fill={c.pop} />
+      <g className="r-flutua">
+        <circle
+          cx="100"
+          cy="14"
+          r="6"
+          fill={c.destaque}
+          fillOpacity="0.35"
+          stroke={c.claro}
+          strokeWidth="0.7"
+        />
+        <path d="M98,19 h4 M98.6,21 h2.8" stroke={c.claro} strokeWidth="0.7" />
+        <path d="M100,10.5 v3.5 M97.5,12.5 h5" stroke={c.claro} strokeWidth="0.5" />
+      </g>
+      {[0, 1, 2].map((i) => (
+        <g key={i} className={i === 1 ? 'r-pulso' : undefined}>
+          <circle
+            cx={60 + i * 7}
+            cy={30 - i * 4}
+            r="3.4"
+            fill={c.pop}
+            fillOpacity="0.55"
+            stroke={c.claro}
+            strokeWidth="0.5"
+          />
+          <text
+            x={60 + i * 7}
+            y={31.4 - i * 4}
+            fontSize="3.6"
+            fill="#000"
+            textAnchor="middle"
+            fontWeight="700"
+          >
+            $
+          </text>
+        </g>
+      ))}
+    </g>
+  ),
+};
+
 /** Registro de cenas por id de disciplina. Disciplina nova sem cena usa a arte da escola. */
 export const CENAS: Readonly<Record<string, Cena>> = {
   fundamentos,
@@ -2023,4 +2091,5 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   matematica,
   sio,
   projetos,
+  carreira,
 };
