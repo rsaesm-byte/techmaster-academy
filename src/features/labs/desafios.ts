@@ -31,6 +31,7 @@ export const NOMES_DESAFIO: Record<string, string> = {
   marcos: 'Progresso ponderado',
   caminho: 'Caminho crítico',
   equilibrio: 'Ponto de equilíbrio',
+  integracao: 'ERP integrado contra planilhas',
   phishing: 'Phishing',
   ponteiros: 'Ponteiros em C++',
   heapcpp: 'Memória dinâmica (C++)',

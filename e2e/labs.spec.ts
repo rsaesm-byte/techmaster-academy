@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/35/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/36/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -712,5 +712,21 @@ test('lab de equilíbrio: 50 unidades, lucro e negócio inviável concluem o des
   await campo(/Preço de venda/).fill('9');
   await expect(page.getByText(/Sem ponto de equilíbrio/)).toBeVisible();
   await page.getByRole('button', { name: 'Guardar como negócio inviável' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de integração: reposição, recusa e divergência concluem o desafio', async ({ page }) => {
+  await abrir(page, '/lab/integracao');
+  const qtd = page.getByLabel(/Unidades vendidas/);
+  await qtd.fill('45');
+  await expect(page.getByText(/Alerta: estoque no mínimo/)).toBeVisible();
+  await page.getByRole('button', { name: 'Guardar como alerta de reposição' }).click();
+  await qtd.fill('60');
+  await expect(page.getByText(/Venda recusada: estoque insuficiente/)).toBeVisible();
+  await page.getByRole('button', { name: 'Guardar como venda recusada' }).click();
+  await page.getByLabel(/Sistema integrado/).uncheck();
+  await qtd.fill('30');
+  await expect(page.getByText(/Divergência de 30 unidades/)).toBeVisible();
+  await page.getByRole('button', { name: 'Guardar como divergência' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });

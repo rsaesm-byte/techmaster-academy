@@ -64,6 +64,7 @@ export const LABS_POR_DISCIPLINA: Record<string, { rota: string; nome: string }[
   infra: [{ rota: '/lab/dados', nome: 'Armazenamento: RAID, cache e backup' }],
   sql: [{ rota: '/lab/app-banco', nome: 'Da tela ao banco (SQL)' }],
   governanca: [{ rota: '/lab/riscos', nome: 'Matriz de riscos' }],
+  sio: [{ rota: '/lab/integracao', nome: 'ERP integrado contra planilhas' }],
   carreira: [{ rota: '/lab/equilibrio', nome: 'Ponto de equilíbrio' }],
   projetos: [{ rota: '/lab/caminho', nome: 'Caminho crítico' }],
   integrador: [{ rota: '/lab/marcos', nome: 'Progresso ponderado' }],

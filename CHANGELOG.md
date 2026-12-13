@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-13 · Laboratório de ERP integrado contra planilhas
+
+- Novo laboratório `/lab/integracao` ligado a Sistemas de Informação: registre uma venda com sistema integrado ou com planilhas separadas e veja estoque, contas a receber, alerta de reposição, recusa e divergência; desafio de 3 situações.
+- Teste de modelo e E2E; contagem de desafios de laboratório sobe para 36.
+
 ## 2026-12-13 · Laboratório de ponto de equilíbrio
 
 - Novo laboratório `/lab/equilibrio` ligado a Empreendedorismo e Carreira: edite preço, custo variável e custo fixo e veja margem, ponto de equilíbrio e lucro; desafio de 3 situações (equilíbrio de 50 unidades, lucro de 500, negócio inviável).
