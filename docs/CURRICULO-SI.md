@@ -68,6 +68,23 @@ Só começa depois do núcleo. Rascunho do que vem:
   arquitetura limpa, mensageria, containers, CI/CD, nuvem, observabilidade.
 - Projeto final integrando os dois (aplicação com modelo de IA publicada).
 
+## Pedido anotado: análise de dados
+
+O Rick pediu (2026-12-13) que **análise de dados** entre no projeto. Hoje só existem pedaços
+(estatística descritiva em `matematica`, SQL em `sql`, dicionários em `python`, avaliação de
+modelos em `ia`). Falta uma matéria própria, a entrar logo após o núcleo ou no começo da fase 2:
+
+- Ciclo da análise (pergunta, coleta, limpeza, exploração, comunicação).
+- Python para dados: listas de registros, agrupamento e agregação, depois NumPy e pandas.
+- Limpeza: valores ausentes, duplicados, tipos e outliers.
+- Exploração e visualização: distribuições, correlação, gráficos que não enganam.
+- SQL analítico: GROUP BY, janelas, junções para métricas.
+- Comunicação: contar a história dos dados (dashboard, relatório).
+- Projeto: analisar um conjunto de dados sintético do começo ao fim.
+
+Segue o padrão de sempre: aulas com 14 etapas, desafios corrigidos por testes, cena no seletor,
+glossário e posição na jornada (Intermediário, depois de SQL e Matemática).
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é
