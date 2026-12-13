@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-13 · Laboratório de fatiamento de listas
+
+- Novo laboratório `/lab/fatias` ligado a Python: início, fim e passo (inclusive negativos) mostram quais posições entram na fatia, com a regra do Python; desafio de 3 fatias (inversa, posições pares, três últimos).
+- Teste de modelo (5) e E2E; contagem de desafios de laboratório sobe para 32.
+
 ## 2026-12-13 · Laboratório de outliers
 
 - Novo laboratório `/lab/outliers` ligado a Análise de Dados: edite a lista e veja média, mediana, quartis, limites do IQR e atípicos em barras; desafio de 3 listas (sem atípicos, um atípico, média que engana).

@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/31/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/32/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -645,5 +645,20 @@ test('lab de outliers: sem atípicos, um atípico e média que engana concluem o
   await expect(page.getByText('Atípicos: 95.')).toBeVisible();
   await page.getByRole('button', { name: 'Guardar como um atípico' }).click();
   await page.getByRole('button', { name: 'Guardar como média engana' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de fatias: inversa, posições pares e três últimos concluem o desafio', async ({
+  page,
+}) => {
+  await abrir(page, '/lab/fatias');
+  await page.getByLabel('Passo').fill('-1');
+  await expect(page.getByText(/Resultado: \['F', 'E', 'D', 'C', 'B', 'A'\]/)).toBeVisible();
+  await page.getByRole('button', { name: 'Guardar como inversa' }).click();
+  await page.getByLabel('Passo').fill('2');
+  await page.getByRole('button', { name: 'Guardar como posições pares' }).click();
+  await page.getByLabel('Passo').fill('');
+  await page.getByLabel('Início').fill('-3');
+  await page.getByRole('button', { name: 'Guardar como três últimos' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });

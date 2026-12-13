@@ -27,6 +27,7 @@ export const NOMES_DESAFIO: Record<string, string> = {
   cosseno: 'Vetores e cosseno',
   riscos: 'Matriz de riscos',
   outliers: 'Média, mediana e outliers',
+  fatias: 'Fatiamento de listas (Python)',
   phishing: 'Phishing',
   ponteiros: 'Ponteiros em C++',
   heapcpp: 'Memória dinâmica (C++)',
