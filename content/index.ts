@@ -94,6 +94,12 @@ import { pd02 } from './python-dados/a02-numpy';
 import { pd03 } from './python-dados/a03-pandas';
 import { pd04 } from './python-dados/a04-groupby-merge';
 import { pd05 } from './python-dados/a05-limpeza';
+import { mlPython } from './ml-python/disciplina';
+import { ml01 } from './ml-python/a01-regressao';
+import { ml02 } from './ml-python/a02-gradiente';
+import { ml03 } from './ml-python/a03-treino-teste';
+import { ml04 } from './ml-python/a04-metricas';
+import { ml05 } from './ml-python/a05-kmeans';
 import { ig01 } from './integrador/a01-escopo';
 import { ig02 } from './integrador/a02-historias';
 import { ig03 } from './integrador/a03-construcao';
@@ -412,6 +418,7 @@ export const disciplinas = [
   integrador,
   analiseDados,
   pythonDados,
+  mlPython,
   engsoft,
   infra,
   ia,
@@ -714,6 +721,11 @@ export const aulas = [
   pd03,
   pd04,
   pd05,
+  ml01,
+  ml02,
+  ml03,
+  ml04,
+  ml05,
   es01,
   es02,
   es03,

@@ -55,6 +55,7 @@ export const JORNADA: Etapa[] = [
       'redescorp',
       'ciberseguranca',
       'ia',
+      'ml-python',
       'prompt',
       'carreira',
       'integrador',

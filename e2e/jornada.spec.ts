@@ -161,3 +161,15 @@ test('Python para Dados: desafio de normalização corrigido pelo interpretador'
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
   expectSemErros();
 });
+
+test('Machine Learning com Python: desafio de divisão treino/teste', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/ml-python.m01.a03?etapa=desafio');
+  const campo = page.getByLabel(/Seu código \(\s*Python\s*\)/);
+  await campo.fill(
+    'def dividir(dados, proporcao):\n    n = int(len(dados) * proporcao)\n    return [dados[:n], dados[n:]]\n',
+  );
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
+  expectSemErros();
+});

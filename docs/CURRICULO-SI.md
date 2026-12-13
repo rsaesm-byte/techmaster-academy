@@ -83,6 +83,14 @@ não rodam no navegador (Pyodide foi descartado por tamanho e CSP): cada aula en
 biblioteca e o aluno resolve o mesmo problema em Python puro, corrigido pelo interpretador próprio
 (`src/engines/python`). O laboratório vinculado reaproveita `/lab/fatias` e `/lab/outliers`.
 
+## Machine Learning com Python (fase 2, IA)
+
+Disciplina `ml-python` (escola K, 5 aulas): regressão linear por mínimos quadrados, gradiente
+descendente, treino/teste e overfitting, métricas (precisão e revocação) e k-means. Tudo é
+construído à mão em Python puro, corrigido pelo interpretador próprio; scikit-learn não roda no
+navegador. O laboratório vinculado reaproveita `/lab/outliers` (sensibilidade da regressão a
+pontos fora do padrão). Complementa a disciplina `ia` (k-NN, redes neurais, LLMs).
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é

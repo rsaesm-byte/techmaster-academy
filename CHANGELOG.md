@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Machine Learning com Python (fase 2)
+
+- Nova disciplina `ml-python` (escola K, 5 aulas × 14 etapas): regressão linear, gradiente descendente, treino e teste, precisão e revocação, k-means.
+- Cinco desafios de Python corrigidos por execução (`ajustar_reta`, `descer`, `dividir`, `metricas`, `atualizar_centros`).
+- 5 termos novos no glossário e 3 estendidos, cena radial própria, bloco de carregamento separado e vaga na jornada (depois de IA).
+- Limite: sem scikit-learn no navegador; os modelos são escritos à mão em Python puro.
+
 ## Python para Dados (fase 2)
 
 - Nova disciplina `python-dados` (escola F, 5 aulas × 14 etapas): tabelas em Python puro, NumPy e vetorização, pandas (Series, DataFrame, filtros), groupby e merge, limpeza e ausentes.

@@ -2261,6 +2261,44 @@ const pythonDados: Cena = {
   ),
 };
 
+const mlPython: Cena = {
+  matiz: 300,
+  desenhar: (c) => (
+    <g>
+      <line
+        x1="64"
+        y1="62"
+        x2="150"
+        y2="62"
+        stroke={c.claro}
+        strokeOpacity="0.5"
+        strokeWidth="0.8"
+      />
+      <line
+        x1="64"
+        y1="62"
+        x2="64"
+        y2="14"
+        stroke={c.claro}
+        strokeOpacity="0.5"
+        strokeWidth="0.8"
+      />
+      <line x1="68" y1="56" x2="146" y2="22" stroke={c.pop} strokeWidth="1.2" className="r-pulso" />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <circle
+          key={i}
+          cx={74 + i * 13}
+          cy={52 - i * 5.6 + (i % 2 === 0 ? 5 : -5)}
+          r="2.4"
+          fill={c.destaque}
+          fillOpacity="0.85"
+          className="r-pisca"
+        />
+      ))}
+    </g>
+  ),
+};
+
 /** Registro de cenas por id de disciplina. Disciplina nova sem cena usa a arte da escola. */
 export const CENAS: Readonly<Record<string, Cena>> = {
   fundamentos,
@@ -2294,4 +2332,5 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   integrador,
   'analise-dados': analiseDados,
   'python-dados': pythonDados,
+  'ml-python': mlPython,
 };

@@ -1164,7 +1164,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Quando o modelo decora o treino e vai mal em dados novos.',
     tecnico:
       'Detecta-se comparando o desempenho no treino e no teste; combate-se com mais dados, regularização e validação cruzada.',
-    aulas: ['ia.m01.a03'],
+    aulas: ['ia.m01.a03', 'ml-python.m01.a03'],
   },
   {
     id: 'rede-neural',
@@ -2925,14 +2925,14 @@ export const glossario: TermoEntrada[] = [
     simples: 'Método que desce a ladeira do erro em passos pequenos.',
     tecnico:
       'Algoritmo iterativo que atualiza parâmetros no sentido oposto ao gradiente da função de perda.',
-    aulas: ['matematica.m01.a05'],
+    aulas: ['matematica.m01.a05', 'ml-python.m01.a02'],
   },
   {
     id: 'taxa-de-aprendizagem',
     termo: 'Taxa de aprendizagem',
     simples: 'O tamanho do passo ao treinar um modelo.',
     tecnico: 'Hiperparâmetro que escala a atualização dos pesos a cada iteração.',
-    aulas: ['matematica.m01.a05'],
+    aulas: ['matematica.m01.a05', 'ml-python.m01.a02'],
   },
   {
     id: 'itil',
@@ -3586,5 +3586,46 @@ export const glossario: TermoEntrada[] = [
     tecnico:
       'Junção de DataFrames por chave, com how = inner, left, right ou outer; equivale ao JOIN do SQL.',
     aulas: ['python-dados.m01.a04'],
+  },
+  {
+    id: 'regressao-linear',
+    termo: 'Regressão linear',
+    simples: 'Encontrar a reta que melhor resume a relação entre duas coisas.',
+    tecnico:
+      'Modelo y = a·x + b ajustado por mínimos quadrados, que minimiza a soma dos erros ao quadrado.',
+    aulas: ['ml-python.m01.a01'],
+  },
+  {
+    id: 'conjunto-de-teste',
+    termo: 'Conjunto de teste',
+    simples: 'Dados guardados para avaliar o modelo em exemplos que ele nunca viu.',
+    tecnico:
+      'Subconjunto isolado do treino usado uma vez no final para estimar o erro de generalização.',
+    aulas: ['ml-python.m01.a03'],
+  },
+  {
+    id: 'matriz-de-confusao',
+    termo: 'Matriz de confusão',
+    simples: 'Tabela que conta acertos e erros de um classificador.',
+    tecnico:
+      'Contagem de verdadeiros e falsos positivos e negativos, base de precisão, revocação e F1.',
+    aulas: ['ml-python.m01.a04'],
+  },
+  {
+    id: 'precisao-e-revocacao',
+    termo: 'Precisão e revocação',
+    simples:
+      'Precisão: dos marcados, quantos eram certos. Revocação: dos certos, quantos foram achados.',
+    tecnico:
+      'Precisão = VP/(VP+FP); revocação = VP/(VP+FN). O limiar de decisão troca uma pela outra.',
+    aulas: ['ml-python.m01.a04'],
+  },
+  {
+    id: 'k-means',
+    termo: 'k-means',
+    simples: 'Algoritmo que separa os dados em k grupos sozinho, sem rótulos.',
+    tecnico:
+      'Alterna atribuição ao centroide mais próximo e recálculo dos centroides pela média, minimizando a inércia.',
+    aulas: ['ml-python.m01.a05'],
   },
 ];
