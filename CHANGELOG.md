@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-12 — Gestos no seletor radial
+
+- Deslizar (touch) troca a matéria assim que o gesto passa do limite, sem precisar soltar o dedo.
+- Roda do mouse/trackpad sobre o seletor troca a matéria (uma troca por gesto; a página não rola junto).
+
 ## 2026-12-12 — Cenas únicas por matéria no seletor radial
 
 - 25 ilustrações SVG originais (uma por disciplina) com paleta própria e animação ambiente (fluxo, pulso, flutuação, giro).

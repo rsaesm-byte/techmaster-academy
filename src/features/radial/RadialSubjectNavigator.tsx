@@ -99,6 +99,38 @@ export function RadialSubjectNavigator({ itens, idInicial }: Props) {
     [n, trans, logico],
   );
 
+  // Roda do mouse / trackpad com o cursor sobre o seletor troca de matéria.
+  // Listener nativo não passivo: precisa de preventDefault para a página não rolar junto.
+  const irRef = useRef(ir);
+  useEffect(() => {
+    irRef.current = ir;
+  });
+  useEffect(() => {
+    const el = raiz.current;
+    if (!el || n < 2) return;
+    let acumulado = 0;
+    let travadoAte = 0;
+    const aoRolar = (e: WheelEvent) => {
+      if (e.ctrlKey) return; // pinça/zoom
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (d === 0) return;
+      e.preventDefault();
+      const agora = performance.now();
+      if (agora < travadoAte) {
+        // Inércia do trackpad: um gesto longo vira uma única troca.
+        travadoAte = Math.max(travadoAte, agora + 160);
+        return;
+      }
+      acumulado += e.deltaMode === 1 ? d * 16 : d;
+      if (Math.abs(acumulado) < 40) return;
+      irRef.current(acumulado > 0 ? 1 : -1);
+      acumulado = 0;
+      travadoAte = agora + 900;
+    };
+    el.addEventListener('wheel', aoRolar, { passive: false });
+    return () => el.removeEventListener('wheel', aoRolar);
+  }, [n]);
+
   // Timeline única: giro, máscara de revelação e textos partem do mesmo instante.
   useLayoutEffect(() => {
     if (!trans) return;
@@ -260,13 +292,22 @@ export function RadialSubjectNavigator({ itens, idInicial }: Props) {
         if (e.pointerType === 'mouse') return;
         toque.current = { x: e.clientX, y: e.clientY };
       }}
-      onPointerUp={(e) => {
+      onPointerMove={(e) => {
+        // Troca assim que o gesto passa do limite, sem esperar o dedo soltar.
         const ini = toque.current;
-        toque.current = null;
         if (!ini) return;
         const dx = e.clientX - ini.x;
         const dy = e.clientY - ini.y;
-        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) ir(dx < 0 ? 1 : -1);
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          toque.current = null;
+          ir(dx < 0 ? 1 : -1);
+        }
+      }}
+      onPointerUp={() => {
+        toque.current = null;
+      }}
+      onPointerCancel={() => {
+        toque.current = null;
       }}
       className="relative isolate h-[36rem] touch-pan-y overflow-hidden rounded-3xl bg-slate-950 text-white select-none sm:aspect-video sm:h-auto"
     >

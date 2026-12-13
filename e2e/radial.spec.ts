@@ -153,12 +153,13 @@ test('swipe horizontal troca a matéria e não captura a rolagem vertical', asyn
           new PointerEvent('pointerdown', { ...base, clientX: r.left + 200, clientY: r.top + 200 }),
         );
         el.dispatchEvent(
-          new PointerEvent('pointerup', {
+          new PointerEvent('pointermove', {
             ...base,
             clientX: r.left + 200 + (x ?? 0),
             clientY: r.top + 200 + (y ?? 0),
           }),
         );
+        el.dispatchEvent(new PointerEvent('pointerup', { ...base }));
       },
       [dx, dy],
     );
@@ -169,6 +170,24 @@ test('swipe horizontal troca a matéria e não captura a rolagem vertical', asyn
   await estabilizar(page);
   expect(await titulo(page).textContent()).not.toBe(primeiro);
   await mover(120, 0);
+  await estabilizar(page);
+  expect(await titulo(page).textContent()).toBe(primeiro);
+});
+
+test('roda do mouse sobre o seletor troca a matéria sem rolar a página', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await aberto(page);
+  const primeiro = await titulo(page).textContent();
+  const caixa = await secao(page).boundingBox();
+  if (!caixa) throw new Error('seletor sem caixa');
+  await page.mouse.move(caixa.x + caixa.width / 2, caixa.y + caixa.height / 2);
+  const y0 = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, 120);
+  await estabilizar(page);
+  expect(await titulo(page).textContent()).not.toBe(primeiro);
+  expect(await page.evaluate(() => window.scrollY)).toBe(y0);
+  await page.waitForTimeout(1100); // fim da trava anti-inércia
+  await page.mouse.wheel(0, -120);
   await estabilizar(page);
   expect(await titulo(page).textContent()).toBe(primeiro);
 });
