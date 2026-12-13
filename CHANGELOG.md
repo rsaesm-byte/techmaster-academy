@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Governança de TI, Riscos e LGPD
+
+- Disciplina nova com 5 aulas: ITIL, COBIT e ISO 27001, LGPD, gestão de riscos e SLA com indicadores.
+- Desafios por execução (prioridade, controles faltantes, mascarar CPF, nível de risco, percentual de SLA) e 18 termos novos no glossário.
+- Laboratório novo: matriz de riscos 5×5 com tratamento sugerido.
+
 ## Laboratório de vetores e cosseno
 
 - Laboratório novo: duas setas com ângulo e comprimento ajustáveis, produto escalar e cosseno em tempo real, com desafio de três configurações.

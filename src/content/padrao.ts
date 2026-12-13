@@ -63,6 +63,7 @@ export const LABS_POR_DISCIPLINA: Record<string, { rota: string; nome: string }[
   so: [{ rota: '/lab/sistemas', nome: 'Sistemas: escalonador e permissões' }],
   infra: [{ rota: '/lab/dados', nome: 'Armazenamento: RAID, cache e backup' }],
   sql: [{ rota: '/lab/app-banco', nome: 'Da tela ao banco (SQL)' }],
+  governanca: [{ rota: '/lab/riscos', nome: 'Matriz de riscos' }],
   matematica: [
     { rota: '/lab/cosseno', nome: 'Vetores e cosseno' },
     { rota: '/lab/temperatura', nome: 'Temperatura e top-k (probabilidade)' },

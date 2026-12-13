@@ -25,6 +25,7 @@ export const NOMES_DESAFIO: Record<string, string> = {
   temperatura: 'Temperatura e top-k',
   contraste: 'Contraste de cores (WCAG)',
   cosseno: 'Vetores e cosseno',
+  riscos: 'Matriz de riscos',
   phishing: 'Phishing',
   ponteiros: 'Ponteiros em C++',
   heapcpp: 'Memória dinâmica (C++)',

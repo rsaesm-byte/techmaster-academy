@@ -74,6 +74,12 @@ import { so02 } from './so/a02-escalonamento';
 import { so03 } from './so/a03-memoria-virtual';
 import { so04 } from './so/a04-deadlock';
 import { so05 } from './so/a05-sistema-arquivos';
+import { governanca } from './governanca/disciplina';
+import { gv01 } from './governanca/a01-itil';
+import { gv02 } from './governanca/a02-cobit-iso';
+import { gv03 } from './governanca/a03-lgpd';
+import { gv04 } from './governanca/a04-riscos';
+import { gv05 } from './governanca/a05-sla';
 import { matematica } from './matematica/disciplina';
 import { mt01 } from './matematica/a01-estatistica';
 import { mt02 } from './matematica/a02-probabilidade';
@@ -363,6 +369,7 @@ export const disciplinas = [
   so,
   estruturas,
   matematica,
+  governanca,
   engsoft,
   infra,
   ia,
@@ -630,6 +637,11 @@ export const aulas = [
   mt03,
   mt04,
   mt05,
+  gv01,
+  gv02,
+  gv03,
+  gv04,
+  gv05,
   es01,
   es02,
   es03,

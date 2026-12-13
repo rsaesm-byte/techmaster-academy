@@ -30,6 +30,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/temperatura': 'temperatura',
   '/lab/contraste': 'contraste',
   '/lab/cosseno': 'cosseno',
+  '/lab/riscos': 'riscos',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
@@ -126,6 +127,11 @@ const LABS = [
     para: '/lab/temperatura',
     nome: 'Como o modelo escolhe a próxima palavra',
     descricao: 'Mexa na temperatura e no top-k e veja as probabilidades e o sorteio mudarem.',
+  },
+  {
+    para: '/lab/riscos',
+    nome: 'Matriz de riscos',
+    descricao: 'Escolha probabilidade e impacto e veja o nível do risco e o tratamento.',
   },
   {
     para: '/lab/cosseno',

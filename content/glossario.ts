@@ -916,7 +916,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'Tríade CIA',
     simples: 'Os três pilares da segurança: confidencialidade, integridade e disponibilidade.',
     tecnico: 'Base para analisar ameaças, vulnerabilidades e riscos e escolher defesas.',
-    aulas: ['ciberseguranca.m01.a01'],
+    aulas: ['ciberseguranca.m01.a01', 'governanca.m01.a02'],
   },
   {
     id: 'hash-senha',
@@ -1452,7 +1452,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Lei brasileira que protege dados pessoais.',
     tecnico:
       'Lei Geral de Proteção de Dados (13.709/2018): finalidade, necessidade, base legal e direitos do titular.',
-    aulas: ['ia.m04.a03'],
+    aulas: ['ia.m04.a03', 'governanca.m01.a03'],
   },
   {
     id: 'vies-algoritmico',
@@ -1840,7 +1840,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'SLA',
     simples: 'Prazo combinado para atender ou resolver um chamado.',
     tecnico: 'Acordo de nível de serviço que define metas de resposta e resolução.',
-    aulas: ['suporte.m01.a01'],
+    aulas: ['suporte.m01.a01', 'governanca.m01.a05'],
   },
   {
     id: 'triagem',
@@ -2941,5 +2941,141 @@ export const glossario: TermoEntrada[] = [
     simples: 'O tamanho do passo ao treinar um modelo.',
     tecnico: 'Hiperparâmetro que escala a atualização dos pesos a cada iteração.',
     aulas: ['matematica.m01.a05'],
+  },
+  {
+    id: 'itil',
+    termo: 'ITIL',
+    simples: 'Boas práticas para gerir serviços de TI.',
+    tecnico:
+      'Conjunto de práticas de gestão de serviços de TI voltado à entrega de valor; o ITIL 4 usa um sistema de valor de serviço.',
+    aulas: ['governanca.m01.a01'],
+  },
+  {
+    id: 'incidente-ti',
+    termo: 'Incidente (gestão de serviços)',
+    simples: 'Algo parou ou piorou e precisa voltar o mais rápido possível.',
+    tecnico:
+      'Interrupção não planejada ou redução de qualidade de um serviço; a meta é restabelecer a operação.',
+    aulas: ['governanca.m01.a01'],
+  },
+  {
+    id: 'problema-ti',
+    termo: 'Problema (gestão de serviços)',
+    simples: 'A causa raiz de incidentes que se repetem.',
+    tecnico:
+      'Causa de um ou mais incidentes; trata-se para eliminar a origem e evitar recorrência.',
+    aulas: ['governanca.m01.a01'],
+  },
+  {
+    id: 'gestao-de-mudancas',
+    termo: 'Gestão de mudanças',
+    simples: 'Controle de alterações planejadas no ambiente de TI.',
+    tecnico: 'Prática que avalia risco, autoriza e coordena mudanças, com plano de retorno.',
+    aulas: ['governanca.m01.a01'],
+  },
+  {
+    id: 'governanca-de-ti',
+    termo: 'Governança de TI',
+    simples: 'A direção que define objetivos e cobra resultados da TI.',
+    tecnico:
+      'Conjunto de estruturas e processos que alinham a TI à estratégia do negócio e monitoram desempenho e riscos.',
+    aulas: ['governanca.m01.a02'],
+  },
+  {
+    id: 'cobit',
+    termo: 'COBIT',
+    simples: 'Modelo que liga os objetivos do negócio aos da TI.',
+    tecnico: 'Framework de governança e gestão de TI com objetivos, processos e indicadores.',
+    aulas: ['governanca.m01.a02'],
+  },
+  {
+    id: 'iso-27001',
+    termo: 'ISO 27001',
+    simples: 'Norma internacional de gestão de segurança da informação.',
+    tecnico:
+      'Norma de requisitos para um SGSI, certificável por auditoria; os controles são detalhados na ISO 27002.',
+    aulas: ['governanca.m01.a02'],
+  },
+  {
+    id: 'sgsi',
+    termo: 'SGSI',
+    simples: 'Sistema de gestão de segurança da informação.',
+    tecnico:
+      'Conjunto de políticas, processos e controles, com melhoria contínua, para proteger a informação.',
+    aulas: ['governanca.m01.a02'],
+  },
+  {
+    id: 'pdca',
+    termo: 'PDCA',
+    simples: 'Ciclo de melhoria: planejar, fazer, verificar e agir.',
+    tecnico: 'Método iterativo de melhoria contínua (Plan, Do, Check, Act).',
+    aulas: ['governanca.m01.a02'],
+  },
+  {
+    id: 'dado-pessoal',
+    termo: 'Dado pessoal',
+    simples: 'Informação que identifica ou pode identificar uma pessoa.',
+    tecnico:
+      'Informação relacionada a pessoa natural identificada ou identificável, conforme a LGPD.',
+    aulas: ['governanca.m01.a03'],
+  },
+  {
+    id: 'titular-de-dados',
+    termo: 'Titular de dados',
+    simples: 'A pessoa a quem os dados se referem.',
+    tecnico: 'Pessoa natural a quem se referem os dados pessoais tratados.',
+    aulas: ['governanca.m01.a03'],
+  },
+  {
+    id: 'base-legal',
+    termo: 'Base legal',
+    simples: 'Justificativa prevista em lei para tratar dados pessoais.',
+    tecnico:
+      'Hipótese legal que autoriza o tratamento, como consentimento, obrigação legal ou execução de contrato.',
+    aulas: ['governanca.m01.a03'],
+  },
+  {
+    id: 'anpd',
+    termo: 'ANPD',
+    simples: 'Autoridade que fiscaliza a LGPD no Brasil.',
+    tecnico:
+      'Autoridade Nacional de Proteção de Dados, responsável por orientar, fiscalizar e aplicar sanções.',
+    aulas: ['governanca.m01.a03'],
+  },
+  {
+    id: 'risco-ti',
+    termo: 'Risco',
+    simples: 'Chance de um evento ruim acontecer vezes o dano que causaria.',
+    tecnico: 'Combinação de probabilidade e impacto de um evento incerto sobre os objetivos.',
+    aulas: ['governanca.m01.a04'],
+  },
+  {
+    id: 'matriz-de-riscos',
+    termo: 'Matriz de riscos',
+    simples: 'Tabela que classifica riscos por probabilidade e impacto.',
+    tecnico: 'Ferramenta qualitativa que cruza probabilidade e impacto para priorizar tratamento.',
+    aulas: ['governanca.m01.a04'],
+  },
+  {
+    id: 'risco-residual',
+    termo: 'Risco residual',
+    simples: 'O risco que sobra depois dos controles.',
+    tecnico: 'Risco remanescente após a aplicação das medidas de tratamento.',
+    aulas: ['governanca.m01.a04'],
+  },
+  {
+    id: 'kpi',
+    termo: 'KPI',
+    simples: 'Número que mostra se uma meta está sendo cumprida.',
+    tecnico: 'Indicador-chave de desempenho, medido de forma regular e comparado a uma meta.',
+    aulas: ['governanca.m01.a05'],
+  },
+  {
+    id: 'disponibilidade-noves',
+    termo: 'Disponibilidade em noves',
+    simples: 'Percentual de tempo em que o serviço funciona, contado em noves.',
+    tecnico:
+      'Métrica de disponibilidade: 99,9% (três noves) permite cerca de 43 minutos de indisponibilidade por mês.',
+    aulas: ['governanca.m01.a05'],
   },
 ];

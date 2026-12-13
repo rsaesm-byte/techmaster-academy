@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/29/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/30/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -620,5 +620,16 @@ test('lab de cosseno: três configurações concluem o desafio', async ({ page }
   await page.getByRole('button', { name: 'Guardar como ângulo reto' }).click();
   await ajustar('Ângulo da seta B (graus)', '210');
   await page.getByRole('button', { name: 'Guardar como direções opostas' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de riscos: baixo, alto e crítico concluem o desafio', async ({ page }) => {
+  await abrir(page, '/lab/riscos');
+  await page.getByRole('button', { name: /Probabilidade 1, impacto 2/ }).click();
+  await page.getByRole('button', { name: 'Guardar como risco baixo' }).click();
+  await page.getByRole('button', { name: /Probabilidade 3, impacto 4/ }).click();
+  await page.getByRole('button', { name: 'Guardar como risco alto' }).click();
+  await page.getByRole('button', { name: /Probabilidade 5, impacto 4/ }).click();
+  await page.getByRole('button', { name: 'Guardar como risco crítico' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });
