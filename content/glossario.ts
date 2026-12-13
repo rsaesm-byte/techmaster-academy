@@ -3078,4 +3078,117 @@ export const glossario: TermoEntrada[] = [
       'Métrica de disponibilidade: 99,9% (três noves) permite cerca de 43 minutos de indisponibilidade por mês.',
     aulas: ['governanca.m01.a05'],
   },
+  {
+    id: 'tps',
+    termo: 'TPS (sistema de processamento de transações)',
+    simples: 'Sistema que registra cada venda, pedido ou pagamento no momento em que acontece.',
+    tecnico:
+      'Sistema que captura e processa as transações da operação diária, com foco em rapidez e integridade dos dados.',
+    aulas: ['sio.m01.a01'],
+  },
+  {
+    id: 'mis',
+    termo: 'MIS (sistema de informação gerencial)',
+    simples: 'Sistema que resume os dados em relatórios para a gerência acompanhar o negócio.',
+    tecnico:
+      'Sistema que agrega dados transacionais em relatórios periódicos de apoio ao nível tático.',
+    aulas: ['sio.m01.a01'],
+  },
+  {
+    id: 'dss',
+    termo: 'DSS (sistema de apoio à decisão)',
+    simples: 'Sistema que ajuda a decidir comparando cenários e simulando resultados.',
+    tecnico:
+      'Sistema interativo que combina dados, modelos e análise para apoiar decisões semiestruturadas.',
+    aulas: ['sio.m01.a01'],
+  },
+  {
+    id: 'erp',
+    termo: 'ERP',
+    simples: 'Sistema único que reúne vendas, estoque, financeiro e outros setores da empresa.',
+    tecnico:
+      'Sistema integrado de gestão em módulos que compartilham um banco de dados comum (Enterprise Resource Planning).',
+    aulas: ['sio.m01.a02'],
+  },
+  {
+    id: 'cadastro-mestre',
+    termo: 'Cadastro mestre',
+    simples: 'O registro único de um cliente, produto ou fornecedor usado por todos os setores.',
+    tecnico:
+      'Conjunto de dados de referência mantido em um só lugar para evitar duplicidade e divergência.',
+    aulas: ['sio.m01.a02'],
+  },
+  {
+    id: 'crm',
+    termo: 'CRM',
+    simples: 'Sistema que guarda todo o relacionamento da empresa com cada cliente.',
+    tecnico:
+      'Sistema de gestão do relacionamento com clientes, integrando marketing, vendas e atendimento.',
+    aulas: ['sio.m01.a03'],
+  },
+  {
+    id: 'funil-de-vendas',
+    termo: 'Funil de vendas',
+    simples:
+      'As etapas pelas quais um contato passa até virar cliente, e onde parte das pessoas desiste.',
+    tecnico:
+      'Modelo que representa o pipeline comercial em etapas sucessivas com taxas de conversão entre elas.',
+    aulas: ['sio.m01.a03'],
+  },
+  {
+    id: 'churn',
+    termo: 'Churn',
+    simples: 'Percentual de clientes que cancelam em um período.',
+    tecnico: 'Taxa de cancelamento ou perda de clientes em determinado intervalo de tempo.',
+    aulas: ['sio.m01.a03'],
+  },
+  {
+    id: 'bi',
+    termo: 'BI (Business Intelligence)',
+    simples: 'Reunir dados da empresa e mostrá-los em painéis para decidir melhor.',
+    tecnico:
+      'Conjunto de processos, tecnologias e práticas que transformam dados em informação para a tomada de decisão.',
+    aulas: ['sio.m01.a04'],
+  },
+  {
+    id: 'etl',
+    termo: 'ETL',
+    simples:
+      'Extrair os dados das fontes, limpar e padronizar, e carregar em um repositório de análise.',
+    tecnico:
+      'Processo de extração, transformação e carga de dados em um destino analítico (Extract, Transform, Load).',
+    aulas: ['sio.m01.a04'],
+  },
+  {
+    id: 'data-warehouse',
+    termo: 'Data warehouse',
+    simples: 'Repositório com dados históricos de várias fontes, organizado para análises.',
+    tecnico:
+      'Banco de dados analítico, integrado e histórico, geralmente em modelo dimensional (estrela).',
+    aulas: ['sio.m01.a04'],
+  },
+  {
+    id: 'dashboard',
+    termo: 'Dashboard',
+    simples: 'Painel visual com os principais indicadores da empresa.',
+    tecnico:
+      'Interface que apresenta indicadores e gráficos de forma consolidada para acompanhamento e decisão.',
+    aulas: ['sio.m01.a04'],
+  },
+  {
+    id: 'gargalo',
+    termo: 'Gargalo',
+    simples: 'A etapa mais lenta de um processo, que limita quanto ele entrega.',
+    tecnico:
+      'Etapa com menor capacidade em um fluxo em série, que determina a vazão do processo inteiro.',
+    aulas: ['sio.m01.a05'],
+  },
+  {
+    id: 'bpmn',
+    termo: 'BPMN',
+    simples: 'Jeito padrão de desenhar processos de negócio em diagramas.',
+    tecnico:
+      'Notação gráfica padronizada (Business Process Model and Notation) para modelar processos com tarefas, eventos e decisões.',
+    aulas: ['sio.m01.a05'],
+  },
 ];

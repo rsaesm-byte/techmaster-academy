@@ -108,6 +108,7 @@ export default defineConfig(({ command }) => ({
             { name: 'aulas-poo', test: /[\\/]content[\\/]poo[\\/]/ },
             { name: 'aulas-so', test: /[\\/]content[\\/]so[\\/]/ },
             { name: 'aulas-governanca', test: /[\\/]content[\\/]governanca[\\/]/ },
+            { name: 'aulas-sio', test: /[\\/]content[\\/]sio[\\/]/ },
             { name: 'aulas-matematica', test: /[\\/]content[\\/]matematica[\\/]/ },
             { name: 'aulas-estruturas', test: /[\\/]content[\\/]estruturas[\\/]/ },
             { name: 'aulas-bancos', test: /[\\/]content[\\/]bancos[\\/]/ },

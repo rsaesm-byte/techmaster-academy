@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-12 — Sistemas de Informação nas Organizações
+
+- Nova disciplina `sio` (escola J) com 5 aulas: tipos de SI e níveis da empresa, ERP, CRM e funil de vendas, BI e ETL, processos e gargalos. Cada aula tem exercícios em JavaScript corrigidos por testes.
+- 14 termos novos no glossário, chunk próprio e cena ilustrada no seletor radial.
+
 ## 2026-12-12 — Gestos no seletor radial
 
 - Deslizar (touch) troca a matéria assim que o gesto passa do limite, sem precisar soltar o dedo.

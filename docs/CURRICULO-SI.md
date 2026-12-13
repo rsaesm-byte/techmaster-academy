@@ -31,6 +31,7 @@ Legenda: ✅ coberto (≥ 15 aulas) · 🟡 parcial (5–14 aulas) · ❌ sem co
 | Servidores e infraestrutura                            | `servcorp` (20) + `infra` (5)                        | ✅       |
 | Segurança da informação                                | `ciberseguranca` (5) + `servcorp`                    | 🟡       |
 | Governança de TI (ITIL, COBIT, ISO 27001), LGPD        | `governanca` (5: ITIL, ISO 27001, LGPD, riscos, SLA) | 🟡       |
+| Sistemas de Informação nas organizações (ERP, CRM, BI) | `sio` (5: tipos de SI, ERP, CRM, BI, processos)      | 🟡       |
 | Sistemas de informação nas organizações (ERP, CRM, BI) | —                                                    | ❌       |
 | Matemática: discreta, cálculo, álgebra linear          | `matematica` (5: vetores, matrizes, derivada)        | 🟡       |
 | Estatística e probabilidade                            | `matematica` (5: estatística, Bayes)                 | 🟡       |
@@ -46,7 +47,7 @@ Legenda: ✅ coberto (≥ 15 aulas) · 🟡 parcial (5–14 aulas) · ❌ sem co
    (O Rick está estudando exatamente isso agora.)
 4. ~~Sistemas operacionais~~ (feito: processos, escalonamento, memória virtual, deadlock, arquivos; faltam E/S, segurança do SO e sistemas distribuídos).
 5. ~~Matemática e estatística para IA~~ (feito o módulo 1: estatística, probabilidade, vetores, matrizes e gradiente; faltam matemática discreta, lógica proposicional e combinatória).
-6. ~~Governança, riscos e LGPD~~ (feito); faltam **SI nas organizações (ERP, CRM, BI)** e **gestão de projetos**.
+6. ~~Governança, riscos e LGPD~~ (feito); **SI nas organizações (ERP, CRM, BI)** também está feito; falta **gestão de projetos**.
 7. **Empreendedorismo, ética e projeto integrador**.
 
 Cada item entra como disciplina (ou módulos novos) seguindo `docs/CONTEUDO.md`, com

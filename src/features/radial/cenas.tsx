@@ -1851,6 +1851,80 @@ const matematica: Cena = {
   },
 };
 
+const sio: Cena = {
+  matiz: 175,
+  desenhar: (c) => (
+    <g>
+      <g className="r-gira">
+        <circle
+          cx="104"
+          cy="45"
+          r="36"
+          fill="none"
+          stroke={c.traco}
+          strokeOpacity="0.45"
+          strokeWidth="0.6"
+          strokeDasharray="2 3"
+        />
+      </g>
+      {[
+        [104, 10, 'CRM'],
+        [146, 45, 'BI'],
+        [104, 80, 'RH'],
+        [62, 45, '$'],
+      ].map(([x, y, rot], i) => (
+        <g key={i}>
+          <line
+            x1="104"
+            y1="45"
+            x2={Number(x)}
+            y2={Number(y)}
+            stroke={c.destaque}
+            strokeWidth="0.8"
+            className="r-fluxo"
+          />
+          <circle
+            cx={Number(x)}
+            cy={Number(y)}
+            r="7.4"
+            fill="hsl(0 0% 0% / 0.5)"
+            stroke={i === 0 ? c.pop : c.claro}
+            strokeWidth="0.9"
+          />
+          <text x={Number(x)} y={Number(y) + 2} fontSize="5" fill={c.claro} textAnchor="middle">
+            {String(rot)}
+          </text>
+        </g>
+      ))}
+      <rect
+        x="86"
+        y="30"
+        width="36"
+        height="30"
+        rx="3"
+        fill="hsl(0 0% 0% / 0.45)"
+        stroke={c.claro}
+        strokeWidth="0.9"
+      />
+      <text x="104" y="49" fontSize="9" fill={c.claro} textAnchor="middle" fontWeight="700">
+        ERP
+      </text>
+      {[0, 1, 2, 3].map((i) => (
+        <rect
+          key={i}
+          x={124 + i * 6}
+          y={70 - i * 4 - 4}
+          width="4.4"
+          height={4 + i * 4}
+          fill={c.pop}
+          fillOpacity={0.4 + i * 0.15}
+        />
+      ))}
+      <circle cx="104" cy="45" r="20" fill={c.pop} fillOpacity="0.12" className="r-pulso" />
+    </g>
+  ),
+};
+
 /** Registro de cenas por id de disciplina. Disciplina nova sem cena usa a arte da escola. */
 export const CENAS: Readonly<Record<string, Cena>> = {
   fundamentos,
@@ -1878,4 +1952,5 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   prompt,
   ciberseguranca,
   matematica,
+  sio,
 };
