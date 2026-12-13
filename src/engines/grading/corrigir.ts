@@ -142,12 +142,20 @@ export async function corrigirQuestao(
     codigo: string,
     funcao: string,
     casos: { argumentos: unknown[]; esperado: unknown }[],
+    limiteMs?: number,
+    linguagem?: 'javascript' | 'python',
   ) => Promise<ResultadoJs>,
 ): Promise<Correcao> {
   if (questao.tipo !== 'programa-js' || resposta.tipo !== 'programa-js')
     return corrigir(questao, resposta);
   const executor = rodar ?? (await import('@/engines/sandbox/rodarJs')).rodarJs;
-  const r = await executor(resposta.codigo, questao.funcao, questao.casos);
+  const r = await executor(
+    resposta.codigo,
+    questao.funcao,
+    questao.casos,
+    undefined,
+    questao.linguagem,
+  );
   return resultadoJsParaCorrecao(r, questao.explicacao);
 }
 

@@ -8,6 +8,7 @@ export function rodarJs(
   funcao: string,
   casos: CasoJs[],
   limiteMs = TEMPO_LIMITE_MS,
+  linguagem: 'javascript' | 'python' = 'javascript',
 ): Promise<ResultadoJs> {
   return new Promise((resolver) => {
     let worker: Worker;
@@ -39,6 +40,6 @@ export function rodarJs(
       worker.terminate();
       resolver({ erroGeral: `Erro: ${e.message}`, casos: [], logs: [] });
     };
-    worker.postMessage({ codigo, funcao, casos });
+    worker.postMessage({ codigo, funcao, casos, linguagem });
   });
 }

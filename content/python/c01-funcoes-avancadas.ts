@@ -1,4 +1,4 @@
-import { associar, completar, mc, montar, ordenar, prever } from '../fundamentos/montar';
+import { associar, completar, mc, montar, prever, programaPy } from '../fundamentos/montar';
 
 export const py11 = montar({
   id: 'python.m03.a01',
@@ -125,15 +125,21 @@ export const py11 = montar({
       1,
     ),
   ],
-  desafio: ordenar(
-    'Ordene os passos para criar e chamar uma função que soma qualquer quantidade de números.',
+  desafio: programaPy(
+    'Escreva a função ordenar_por_tamanho(palavras) que devolve a lista de palavras ordenada da menor para a maior (use sorted com key e lambda).',
+    'def ordenar_por_tamanho(palavras):\n    pass\n',
+    'def ordenar_por_tamanho(palavras):\n    return sorted(palavras, key=lambda p: len(p))\n',
+    'ordenar_por_tamanho',
     [
-      'Escrever def somar(*nums):',
-      'Usar sum(nums) e devolver com return',
-      'Chamar somar(1, 2, 3)',
-      'Mostrar o resultado com print',
+      { argumentos: [['ccc', 'a', 'bb']], esperado: ['a', 'bb', 'ccc'] },
+      { argumentos: [[]], esperado: [] },
+      { argumentos: [['xx', 'yy', 'z']], esperado: ['z', 'xx', 'yy'] },
     ],
-    'Defina, calcule, chame e mostre.',
+    [
+      'key recebe uma função que diz o que comparar.',
+      'lambda p: len(p) devolve o tamanho de cada palavra.',
+    ],
+    'A lambda é uma função curta passada em key; em empates, sorted mantém a ordem original (ordenação estável).',
   ),
   rec: [
     associar(

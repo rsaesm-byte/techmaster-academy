@@ -305,7 +305,8 @@ function QuestaoFechada({
                 <div className="mt-2">
                   <BlocoCodigo
                     codigo={{
-                      linguagem: questao.tipo === 'programa-js' ? 'javascript' : 'pseudocodigo',
+                      linguagem:
+                        questao.tipo === 'programa-js' ? questao.linguagem : 'pseudocodigo',
                       fonte: questao.solucao,
                     }}
                   />

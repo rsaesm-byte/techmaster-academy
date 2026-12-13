@@ -312,7 +312,13 @@ export function EntradaPrograma({
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="font-medium">
-        Seu código ({questao.tipo === 'programa-js' ? 'JavaScript' : 'Portugol'})
+        Seu código (
+        {questao.tipo === 'programa-js'
+          ? questao.linguagem === 'python'
+            ? 'Python'
+            : 'JavaScript'
+          : 'Portugol'}
+        )
       </label>
       <textarea
         id={id}
@@ -326,14 +332,14 @@ export function EntradaPrograma({
             e.preventDefault();
             const el = e.currentTarget;
             const { selectionStart: a, selectionEnd: b } = el;
-            aoMudar({ tipo: questao.tipo, codigo: codigo.slice(0, a) + '  ' + codigo.slice(b) });
-            requestAnimationFrame(() => el.setSelectionRange(a + 2, a + 2));
+            aoMudar({ tipo: questao.tipo, codigo: codigo.slice(0, a) + '    ' + codigo.slice(b) });
+            requestAnimationFrame(() => el.setSelectionRange(a + 4, a + 4));
           }
         }}
         className="w-full resize-y rounded-xl border border-border bg-bg p-3 font-mono text-[14px] leading-7 [font-variant-ligatures:none] disabled:opacity-80"
       />
       <p className="m-0 text-xs text-muted">
-        Tab insere espaços. O código é testado com {questao.casos.length}{' '}
+        Tab insere 4 espaços. O código é testado com {questao.casos.length}{' '}
         {questao.casos.length === 1 ? 'caso' : 'casos'}
         {questao.tipo === 'programa-js'
           ? ', isolado do resto da página e com limite de 2 segundos.'

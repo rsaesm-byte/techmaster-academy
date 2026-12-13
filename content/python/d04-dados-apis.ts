@@ -1,4 +1,4 @@
-import { associar, completar, mc, montar, ordenar, prever } from '../fundamentos/montar';
+import { associar, completar, mc, montar, prever, programaPy } from '../fundamentos/montar';
 
 export const py19 = montar({
   id: 'python.m04.a04',
@@ -117,15 +117,30 @@ export const py19 = montar({
       2,
     ),
   ],
-  desafio: ordenar(
-    'Ordene os passos para transformar um CSV em um endpoint de resumo.',
+  desafio: programaPy(
+    'Escreva a função total_por_categoria(vendas) que recebe uma lista de pares [categoria, valor] e devolve um dicionário com o total de cada categoria (a lógica por trás de um groupby).',
+    'def total_por_categoria(vendas):\n    totais = {}\n    # percorra as vendas\n    return totais\n',
+    'def total_por_categoria(vendas):\n    totais = {}\n    for categoria, valor in vendas:\n        totais[categoria] = totais.get(categoria, 0) + valor\n    return totais\n',
+    'total_por_categoria',
     [
-      'Ler o CSV com pd.read_csv',
-      'Agrupar e somar com groupby',
-      'Criar a rota @app.get("/resumo")',
-      'Devolver o resultado como JSON',
+      {
+        argumentos: [
+          [
+            ['a', 10],
+            ['b', 5],
+            ['a', 7],
+          ],
+        ],
+        esperado: { a: 17, b: 5 },
+      },
+      { argumentos: [[]], esperado: {} },
+      { argumentos: [[['x', 1]]], esperado: { x: 1 } },
     ],
-    'Leia, calcule, exponha e devolva.',
+    [
+      'for categoria, valor in vendas desempacota cada par.',
+      'Acumule com totais.get(categoria, 0) + valor.',
+    ],
+    'É o que groupby + sum faz em pandas: agrupar por chave e acumular, aqui feito à mão com um dicionário.',
   ),
   rec: [
     associar(

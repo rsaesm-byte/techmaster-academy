@@ -1,4 +1,4 @@
-import { completar, mc, montar, prever } from '../fundamentos/montar';
+import { completar, mc, montar, prever, programaPy } from '../fundamentos/montar';
 
 export const p04 = montar({
   id: 'python.m01.a04',
@@ -111,14 +111,19 @@ export const p04 = montar({
       'python',
     ),
   ],
-  desafio: prever(
-    'O que o código mostra?',
-    'def f(a, b=1):\n    return a * b\nprint(f(4), f(4, 3))',
-    ['4 12'],
-    'f(4) usa b = 1 e dá 4; f(4, 3) dá 12.',
-    [{ resposta: '4 4', feedback: 'O segundo valor substitui o padrão de b.' }],
-    ['O padrão vale só quando o argumento é omitido.'],
-    'python',
+  desafio: programaPy(
+    'Escreva a função aplicar_desconto(preco, percentual=10) que devolve o preço depois de descontar o percentual (se o percentual for omitido, use 10).',
+    'def aplicar_desconto(preco, percentual=10):\n    pass\n',
+    'def aplicar_desconto(preco, percentual=10):\n    return preco - preco * percentual / 100\n',
+    'aplicar_desconto',
+    [
+      { argumentos: [200], esperado: 180 },
+      { argumentos: [200, 50], esperado: 100 },
+      { argumentos: [80, 25], esperado: 60 },
+      { argumentos: [100, 0], esperado: 100 },
+    ],
+    ['O valor padrão já vem na assinatura: percentual=10.', 'Desconto = preco * percentual / 100.'],
+    'O parâmetro com valor padrão torna o argumento opcional: se for omitido, vale 10.',
   ),
   rec: [
     mc(

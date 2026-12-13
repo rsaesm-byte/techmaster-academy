@@ -1,4 +1,4 @@
-import { associar, completar, mc, montar, prever } from '../fundamentos/montar';
+import { completar, mc, montar, prever, programaPy } from '../fundamentos/montar';
 
 export const p05 = montar({
   id: 'python.m01.a05',
@@ -111,15 +111,22 @@ export const p05 = montar({
       'python',
     ),
   ],
-  desafio: associar(
-    'Associe cada trecho Python ao que ele faz.',
+  desafio: programaPy(
+    'Escreva a função contar_palavras(texto) que devolve um dicionário com quantas vezes cada palavra aparece (palavras separadas por espaço).',
+    'def contar_palavras(texto):\n    contagem = {}\n    # percorra texto.split()\n    return contagem\n',
+    'def contar_palavras(texto):\n    contagem = {}\n    for p in texto.split():\n        contagem[p] = contagem.get(p, 0) + 1\n    return contagem\n',
+    'contar_palavras',
     [
-      ['d["a"]', 'Lê o valor da chave "a"'],
-      ['d.get("a", 0)', 'Lê a chave "a" ou devolve 0 se não existir'],
-      ['[n * 2 for n in lista]', 'Cria uma lista com o dobro de cada elemento'],
-      ['"a" in d', 'Verifica se a chave existe'],
+      { argumentos: ['a b a'], esperado: { a: 2, b: 1 } },
+      { argumentos: ['sol sol sol'], esperado: { sol: 3 } },
+      { argumentos: [''], esperado: {} },
+      { argumentos: ['x y z'], esperado: { x: 1, y: 1, z: 1 } },
     ],
-    'Essas quatro formas cobrem boa parte do uso de dicionários e compreensões.',
+    [
+      'texto.split() devolve a lista de palavras.',
+      'contagem.get(p, 0) devolve 0 se a palavra ainda não existe.',
+    ],
+    'get com valor padrão evita erro de chave inexistente: é o padrão clássico de contagem com dicionário.',
   ),
   rec: [
     mc(

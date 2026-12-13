@@ -1,4 +1,4 @@
-import { completar, mc, montar, prever } from '../fundamentos/montar';
+import { completar, mc, montar, prever, programaPy } from '../fundamentos/montar';
 
 export const p03 = montar({
   id: 'python.m01.a03',
@@ -110,14 +110,19 @@ export const p03 = montar({
       'python',
     ),
   ],
-  desafio: prever(
-    'O que o código mostra?',
-    'print(sum(range(1, 5)))',
-    ['10'],
-    'range(1, 5) gera 1, 2, 3, 4; a soma é 10.',
-    [{ resposta: '15', feedback: 'range não inclui o 5.' }],
-    ['range(1, 5) termina antes do 5.'],
-    'python',
+  desafio: programaPy(
+    'Escreva a função somar_pares(numeros) que recebe uma lista e devolve a soma apenas dos números pares.',
+    'def somar_pares(numeros):\n    total = 0\n    # percorra a lista com for\n    return total\n',
+    'def somar_pares(numeros):\n    total = 0\n    for n in numeros:\n        if n % 2 == 0:\n            total += n\n    return total\n',
+    'somar_pares',
+    [
+      { argumentos: [[1, 2, 3, 4]], esperado: 6 },
+      { argumentos: [[]], esperado: 0 },
+      { argumentos: [[7, 9]], esperado: 0 },
+      { argumentos: [[10, 20, 5]], esperado: 30 },
+    ],
+    ['Um número é par quando n % 2 == 0.', 'Acumule em total com +=.'],
+    'O for percorre a lista, o if filtra os pares e o acumulador total soma só o que passou no filtro.',
   ),
   rec: [
     mc(

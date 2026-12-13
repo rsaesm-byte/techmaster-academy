@@ -125,6 +125,22 @@ export function programaJs(
   } as Q;
 }
 
+/** Desafio de Python: o código roda num interpretador de subconjunto de Python no navegador. */
+export function programaPy(
+  enunciado: string,
+  codigoInicial: string,
+  solucao: string,
+  funcao: string,
+  casos: { argumentos: unknown[]; esperado: unknown }[],
+  pistas: string[],
+  explicacao: string,
+): Q {
+  return {
+    ...(programaJs(enunciado, codigoInicial, solucao, funcao, casos, pistas, explicacao) as object),
+    linguagem: 'python',
+  } as unknown as Q;
+}
+
 /** Exercício de SQL, corrigido comparando o resultado com o da solução. */
 export function consultaSql(
   enunciado: string,

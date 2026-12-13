@@ -1,4 +1,4 @@
-import { completar, mc, montar, prever } from '../fundamentos/montar';
+import { completar, mc, montar, prever, programaPy } from '../fundamentos/montar';
 
 export const p02 = montar({
   id: 'python.m01.a02',
@@ -115,14 +115,24 @@ export const p02 = montar({
       'python',
     ),
   ],
-  desafio: prever(
-    'O que o código mostra?',
-    'n = 0\nif n:\n    print("verdadeiro")\nelse:\n    print("falso")',
-    ['falso'],
-    'O número 0 é considerado falso em Python.',
-    [{ resposta: 'verdadeiro', feedback: '0 é um valor "falsy".' }],
-    ['Pense em quais valores contam como falso.'],
-    'python',
+  desafio: programaPy(
+    'Escreva a função faixa(idade) que devolve "crianca" (menos de 12), "adolescente" (12 a 17), "adulto" (18 a 59) ou "idoso" (60 ou mais).',
+    'def faixa(idade):\n    # use if, elif e else\n    pass\n',
+    'def faixa(idade):\n    if idade < 12:\n        return "crianca"\n    elif idade < 18:\n        return "adolescente"\n    elif idade < 60:\n        return "adulto"\n    else:\n        return "idoso"\n',
+    'faixa',
+    [
+      { argumentos: [5], esperado: 'crianca' },
+      { argumentos: [12], esperado: 'adolescente' },
+      { argumentos: [17], esperado: 'adolescente' },
+      { argumentos: [18], esperado: 'adulto' },
+      { argumentos: [59], esperado: 'adulto' },
+      { argumentos: [60], esperado: 'idoso' },
+    ],
+    [
+      'As condições são testadas de cima para baixo: a primeira verdadeira vence.',
+      'Cuide dos limites: 12 já é adolescente.',
+    ],
+    'O elif encadeia faixas em ordem; como cada if já exclui as anteriores, basta comparar com o limite superior.',
   ),
   rec: [
     mc(

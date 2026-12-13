@@ -1,4 +1,4 @@
-import { associar, completar, mc, montar, prever } from '../fundamentos/montar';
+import { completar, mc, montar, prever, programaPy } from '../fundamentos/montar';
 
 export const p06 = montar({
   id: 'python.m02.a01',
@@ -108,15 +108,19 @@ export const p06 = montar({
       'python',
     ),
   ],
-  desafio: associar(
-    'Associe cada método ao que ele faz.',
+  desafio: programaPy(
+    'Escreva a função e_palindromo(texto) que devolve True se o texto lido de trás para frente é igual ao original, ignorando maiúsculas e espaços.',
+    'def e_palindromo(texto):\n    pass\n',
+    'def e_palindromo(texto):\n    limpo = texto.lower().replace(" ", "")\n    return limpo == limpo[::-1]\n',
+    'e_palindromo',
     [
-      ['strip()', 'Remove espaços das pontas'],
-      ['split(",")', 'Separa o texto em uma lista'],
-      ['replace("a", "o")', 'Troca trechos por outros'],
-      ['lower()', 'Converte para minúsculas'],
+      { argumentos: ['Arara'], esperado: true },
+      { argumentos: ['A sacada da casa'], esperado: true },
+      { argumentos: ['python'], esperado: false },
+      { argumentos: [''], esperado: true },
     ],
-    'Esses quatro cobrem a maior parte da limpeza de textos.',
+    ['Normalize antes: lower() e replace(" ", "").', 'limpo[::-1] é o texto invertido.'],
+    'Normalizar primeiro e comparar com a versão invertida (fatia [::-1]) resolve o problema em duas linhas.',
   ),
   rec: [
     mc(

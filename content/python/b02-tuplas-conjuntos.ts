@@ -1,4 +1,4 @@
-import { associar, completar, mc, montar, prever } from '../fundamentos/montar';
+import { completar, mc, montar, prever, programaPy } from '../fundamentos/montar';
 
 export const p07 = montar({
   id: 'python.m02.a02',
@@ -107,15 +107,19 @@ export const p07 = montar({
       'python',
     ),
   ],
-  desafio: associar(
-    'Associe a estrutura à característica.',
+  desafio: programaPy(
+    'Escreva a função unicos_ordenados(itens) que remove os repetidos de uma lista e devolve os valores restantes em ordem crescente.',
+    'def unicos_ordenados(itens):\n    pass\n',
+    'def unicos_ordenados(itens):\n    return sorted(set(itens))\n',
+    'unicos_ordenados',
     [
-      ['Lista', 'Ordenada e pode mudar'],
-      ['Tupla', 'Ordenada e imutável'],
-      ['Conjunto', 'Valores únicos, sem posição'],
-      ['Dicionário', 'Pares chave-valor'],
+      { argumentos: [[3, 1, 3, 2, 1]], esperado: [1, 2, 3] },
+      { argumentos: [['b', 'a', 'b']], esperado: ['a', 'b'] },
+      { argumentos: [[]], esperado: [] },
+      { argumentos: [[5]], esperado: [5] },
     ],
-    'Escolher a estrutura certa simplifica o código.',
+    ['Um conjunto (set) descarta repetidos.', 'sorted() devolve uma lista ordenada.'],
+    'set elimina duplicatas e sorted devolve uma lista ordenada: o conjunto sozinho não tem posição.',
   ),
   rec: [
     mc(

@@ -127,3 +127,21 @@ test('exercício de SQL: escrever a consulta e ser corrigido pelo resultado', as
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
   expectSemErros();
 });
+
+test('desafio de Python: o código roda no interpretador isolado e é corrigido', async ({
+  page,
+}) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/python.m01.a03?etapa=desafio');
+  const campo = page.getByLabel(/Seu código \(\s*Python\s*\)/);
+  await campo.fill('def somar_pares(numeros):\n    return sum(numeros)\n');
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Ainda não')).toBeVisible({ timeout: 15_000 });
+  await page.getByRole('button', { name: 'Tentar de novo' }).click();
+  await campo.fill(
+    'def somar_pares(numeros):\n    total = 0\n    for n in numeros:\n        if n % 2 == 0:\n            total += n\n    return total\n',
+  );
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
+  expectSemErros();
+});

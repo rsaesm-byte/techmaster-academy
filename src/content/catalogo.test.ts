@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { aulas, disciplinas, glossario } from '@content/index';
 import { consultar } from '@/engines/computacao/sql';
 import { executarCasos } from '@/engines/sandbox/casos';
+import { executarCasosPython } from '@/engines/python';
 import { aula01 } from '@content/logica/m01/a01-o-que-e-algoritmo';
 import { ConteudoInvalidoError, montarCatalogo } from '@/content/catalogo';
 
@@ -121,7 +122,14 @@ describe('soluções de referência', () => {
             if (!r.correta) falhas.push(`${aula.id} ${q.id}: ${r.feedback}`);
           }
           if (q.tipo === 'programa-js') {
-            const r = resultadoJsParaCorrecao(executarCasos(q.solucao, q.funcao, q.casos), '');
+            const r = resultadoJsParaCorrecao(
+              (q.linguagem === 'python' ? executarCasosPython : executarCasos)(
+                q.solucao,
+                q.funcao,
+                q.casos,
+              ),
+              '',
+            );
             if (!r.correta) falhas.push(`${aula.id} ${q.id}: ${r.feedback}`);
           }
         }

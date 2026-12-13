@@ -1,4 +1,4 @@
-import { completar, mc, montar, prever } from '../fundamentos/montar';
+import { completar, mc, montar, prever, programaPy } from '../fundamentos/montar';
 
 export const p01 = montar({
   id: 'python.m01.a01',
@@ -113,14 +113,19 @@ export const p01 = montar({
       'python',
     ),
   ],
-  desafio: prever(
-    'O que o código mostra?',
-    'a = "5"\nb = int(a) + 3\nprint(b)',
-    ['8'],
-    'int("5") converte o texto em 5; 5 + 3 = 8.',
-    [{ resposta: '53', feedback: 'Como a foi convertido com int(), a soma é numérica.' }],
-    ['Observe a conversão com int().'],
-    'python',
+  desafio: programaPy(
+    'Escreva a função celsius_para_fahrenheit(c) que converte uma temperatura de Celsius para Fahrenheit (F = C × 9 / 5 + 32).',
+    'def celsius_para_fahrenheit(c):\n    # calcule e devolva o valor\n    pass\n',
+    'def celsius_para_fahrenheit(c):\n    return c * 9 / 5 + 32\n',
+    'celsius_para_fahrenheit',
+    [
+      { argumentos: [0], esperado: 32 },
+      { argumentos: [100], esperado: 212 },
+      { argumentos: [-40], esperado: -40 },
+      { argumentos: [10], esperado: 50 },
+    ],
+    ['Use return com a fórmula, na ordem: multiplica, divide, soma.', 'c * 9 / 5 + 32'],
+    'Variáveis e operadores aritméticos combinados em uma expressão; return devolve o resultado.',
   ),
   rec: [
     mc(

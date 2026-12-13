@@ -202,6 +202,8 @@ export const ProgramaJsSchema = z.object({
   solucao: z.string().min(1),
   /** Nome da função que o aluno deve escrever. */
   funcao: z.string().regex(/^[A-Za-z_$][\w$]*$/),
+  /** Linguagem do código do aluno; Python roda num interpretador próprio (subconjunto). */
+  linguagem: z.enum(['javascript', 'python']).default('javascript'),
   casos: z.array(z.object({ argumentos: z.array(z.unknown()), esperado: z.unknown() })).min(1),
 });
 

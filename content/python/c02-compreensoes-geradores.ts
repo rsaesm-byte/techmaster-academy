@@ -1,4 +1,4 @@
-import { associar, completar, mc, montar, ordenar, prever } from '../fundamentos/montar';
+import { associar, completar, mc, montar, prever, programaPy } from '../fundamentos/montar';
 
 export const py12 = montar({
   id: 'python.m03.a02',
@@ -118,15 +118,19 @@ export const py12 = montar({
       1,
     ),
   ],
-  desafio: ordenar(
-    'Ordene os passos para escrever um gerador que entrega os números pares até um limite.',
+  desafio: programaPy(
+    'Escreva a função quadrados_impares(limite) que devolve, em uma lista, o quadrado de cada número ímpar de 0 até limite - 1 (use uma compreensão de lista).',
+    'def quadrados_impares(limite):\n    pass\n',
+    'def quadrados_impares(limite):\n    return [n * n for n in range(limite) if n % 2 == 1]\n',
+    'quadrados_impares',
     [
-      'Definir def pares(ate):',
-      'Percorrer range(ate) com for',
-      'Testar n % 2 == 0',
-      'Entregar o valor com yield n',
+      { argumentos: [10], esperado: [1, 9, 25, 49, 81] },
+      { argumentos: [1], esperado: [] },
+      { argumentos: [6], esperado: [1, 9, 25] },
+      { argumentos: [0], esperado: [] },
     ],
-    'Defina, percorra, filtre e entregue.',
+    ['Estrutura: [expressão for n in range(...) if condição].', 'Ímpar: n % 2 == 1.'],
+    'A compreensão junta laço, filtro e transformação em uma única expressão legível.',
   ),
   rec: [
     associar(

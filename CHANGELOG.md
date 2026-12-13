@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Desafios de Python corrigidos por execução
+
+- Novo interpretador de um subconjunto de Python (`src/engines/python`), que roda no Web Worker isolado, sem `eval`: def, lambda, if/elif/else, for/while, compreensões, f-strings, fatias, listas, dicionários, conjuntos e as funções embutidas mais comuns.
+- Fora do subconjunto (mensagem clara ao aluno): classes, try/except, import, geradores (`yield`), `*args`/`**kwargs` na definição. Números são decimais do JavaScript: `5.0` aparece como `5`.
+- `programa-js` ganhou `linguagem: 'python'`; 10 aulas de Python trocaram o desafio por programação com testes. Python passa a cumprir os 5 critérios do Padrão 2.0.
+
 ## 2026-12-13 · Fundamentos ganha desafios corrigidos por execução
 
 - 10 aulas de Fundamentos (bits, texto e hex, portas, CPU e memória, terminal, permissões, redes/IP, senhas, unidades, compressão) trocam o desafio de múltipla escolha ou associação por um programa em JavaScript corrigido por casos de teste: `paraBinario`, `corHex`, `meioSomador`, `executar`, `caminhoAbsoluto`, `modoOctal`, `hostsUteis`, `combinacoes`, `converterParaBytes`, `comprimir`.
