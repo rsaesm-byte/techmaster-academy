@@ -633,3 +633,17 @@ test('lab de riscos: baixo, alto e crítico concluem o desafio', async ({ page }
   await page.getByRole('button', { name: 'Guardar como risco crítico' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });
+
+test('lab de outliers: sem atípicos, um atípico e média que engana concluem o desafio', async ({
+  page,
+}) => {
+  await abrir(page, '/lab/outliers');
+  const campo = page.getByLabel(/Valores \(separe/);
+  await campo.fill('10, 12, 11, 13, 12, 14');
+  await page.getByRole('button', { name: 'Guardar como sem atípicos' }).click();
+  await campo.fill('10, 12, 11, 13, 12, 95');
+  await expect(page.getByText('Atípicos: 95.')).toBeVisible();
+  await page.getByRole('button', { name: 'Guardar como um atípico' }).click();
+  await page.getByRole('button', { name: 'Guardar como média engana' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});

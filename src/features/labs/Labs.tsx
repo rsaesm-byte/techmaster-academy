@@ -31,6 +31,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/contraste': 'contraste',
   '/lab/cosseno': 'cosseno',
   '/lab/riscos': 'riscos',
+  '/lab/outliers': 'outliers',
   '/lab/phishing': 'phishing',
   '/lab/ponteiros': 'ponteiros',
   '/lab/heap-cpp': 'heapcpp',
@@ -127,6 +128,11 @@ const LABS = [
     para: '/lab/temperatura',
     nome: 'Como o modelo escolhe a próxima palavra',
     descricao: 'Mexa na temperatura e no top-k e veja as probabilidades e o sorteio mudarem.',
+  },
+  {
+    para: '/lab/outliers',
+    nome: 'Média, mediana e outliers',
+    descricao: 'Edite uma lista de valores e veja média, mediana, quartis e atípicos mudarem.',
   },
   {
     para: '/lab/riscos',

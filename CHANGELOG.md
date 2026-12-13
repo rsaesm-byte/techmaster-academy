@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-13 · Laboratório de outliers
+
+- Novo laboratório `/lab/outliers` ligado a Análise de Dados: edite a lista e veja média, mediana, quartis, limites do IQR e atípicos em barras; desafio de 3 listas (sem atípicos, um atípico, média que engana).
+- Teste de modelo (3) e E2E (desktop e celular simulado).
+
 ## 2026-12-13 · Matéria Análise de Dados
 
 - Nova disciplina `analise-dados` (5 aulas, 14 etapas cada): ciclo da análise, limpeza de dados, média/mediana e outliers por IQR, agrupar e agregar, visualização e correlação.
