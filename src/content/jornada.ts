@@ -39,6 +39,7 @@ export const JORNADA: Etapa[] = [
       'suporte',
       'projetos',
       'governanca',
+      'analise-dados',
     ],
   },
   {

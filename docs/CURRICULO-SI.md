@@ -68,22 +68,12 @@ Só começa depois do núcleo. Rascunho do que vem:
   arquitetura limpa, mensageria, containers, CI/CD, nuvem, observabilidade.
 - Projeto final integrando os dois (aplicação com modelo de IA publicada).
 
-## Pedido anotado: análise de dados
+## Análise de dados (feito)
 
-O Rick pediu (2026-12-13) que **análise de dados** entre no projeto. Hoje só existem pedaços
-(estatística descritiva em `matematica`, SQL em `sql`, dicionários em `python`, avaliação de
-modelos em `ia`). Falta uma matéria própria, a entrar logo após o núcleo ou no começo da fase 2:
-
-- Ciclo da análise (pergunta, coleta, limpeza, exploração, comunicação).
-- Python para dados: listas de registros, agrupamento e agregação, depois NumPy e pandas.
-- Limpeza: valores ausentes, duplicados, tipos e outliers.
-- Exploração e visualização: distribuições, correlação, gráficos que não enganam.
-- SQL analítico: GROUP BY, janelas, junções para métricas.
-- Comunicação: contar a história dos dados (dashboard, relatório).
-- Projeto: analisar um conjunto de dados sintético do começo ao fim.
-
-Segue o padrão de sempre: aulas com 14 etapas, desafios corrigidos por testes, cena no seletor,
-glossário e posição na jornada (Intermediário, depois de SQL e Matemática).
+Pedido do Rick em 2026-12-13, entregue como a disciplina `analise-dados` (escola F, nível Intermediário, 5 aulas):
+ciclo da análise e tipos de dados, limpeza, média/mediana/outliers (IQR), agrupar e agregar (GROUP BY) e
+visualização com correlação. Exercícios em JavaScript com dados sintéticos. Pendente para uma versão futura:
+NumPy/pandas de verdade, histogramas interativos e um projeto de análise ponta a ponta (fase 2).
 
 ## Padrão TechMaster 2.0 (evidência no app)
 

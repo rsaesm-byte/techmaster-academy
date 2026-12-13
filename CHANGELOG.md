@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-13 · Matéria Análise de Dados
+
+- Nova disciplina `analise-dados` (5 aulas, 14 etapas cada): ciclo da análise, limpeza de dados, média/mediana e outliers por IQR, agrupar e agregar, visualização e correlação.
+- Desafios em JavaScript corrigidos por testes: `tipoDaColuna`, `limpar`, `outliers`, `mediaPorGrupo`, `correlacao`.
+- 11 termos novos no glossário e 5 existentes ligados às aulas; cena no seletor radial; posição no nível Intermediário da jornada.
+- Limitação: aulas ainda não revisadas por um aluno; sem NumPy/pandas executáveis no navegador.
+
 ## Faixa do carrossel que cresce ao tocar
 
 - Compacta em repouso; ao passar o mouse ou tocar, cresce sobre o conteúdo com cartões e emblemas maiores, e recolhe depois. Facilita acertar a aba, principalmente no celular.

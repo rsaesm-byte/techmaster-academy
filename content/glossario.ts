@@ -720,7 +720,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'GROUP BY',
     simples: 'Agrupa linhas iguais para resumi-las, como contar ou somar por grupo.',
     tecnico: 'Cláusula usada com funções de agregação (COUNT, SUM, AVG, MIN, MAX).',
-    aulas: ['sql.m01.a04'],
+    aulas: ['sql.m01.a04', 'analise-dados.m01.a04'],
   },
   {
     id: 'join',
@@ -748,7 +748,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'HAVING',
     simples: 'Filtra grupos depois do GROUP BY, usando COUNT, SUM ou AVG.',
     tecnico: 'Executa depois do agrupamento; o WHERE age antes, sobre linhas individuais.',
-    aulas: ['sql.m02.a02'],
+    aulas: ['sql.m02.a02', 'analise-dados.m01.a04'],
   },
   {
     id: 'left-join',
@@ -2853,14 +2853,14 @@ export const glossario: TermoEntrada[] = [
     termo: 'Média',
     simples: 'Soma dos valores dividida pela quantidade deles.',
     tecnico: 'Medida de tendência central, sensível a valores extremos.',
-    aulas: ['matematica.m01.a01'],
+    aulas: ['matematica.m01.a01', 'analise-dados.m01.a03'],
   },
   {
     id: 'mediana',
     termo: 'Mediana',
     simples: 'O valor do meio de uma lista ordenada.',
     tecnico: 'Medida de tendência central robusta a outliers; o percentil 50.',
-    aulas: ['matematica.m01.a01'],
+    aulas: ['matematica.m01.a01', 'analise-dados.m01.a03'],
   },
   {
     id: 'desvio-padrao',
@@ -2875,7 +2875,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'Outlier',
     simples: 'Um valor muito afastado do resto.',
     tecnico: 'Observação atípica que pode ser erro de medição ou evento raro relevante.',
-    aulas: ['matematica.m01.a01'],
+    aulas: ['matematica.m01.a01', 'analise-dados.m01.a03'],
   },
   {
     id: 'probabilidade',
@@ -3462,5 +3462,89 @@ export const glossario: TermoEntrada[] = [
     simples: 'Mapa dos próximos passos planejados para o projeto.',
     tecnico: 'Plano de alto nível das evoluções futuras de um produto, ordenadas por prioridade.',
     aulas: ['integrador.m01.a05'],
+  },
+  {
+    id: 'dicionario-de-dados',
+    termo: 'Dicionário de dados',
+    simples: 'Descrição de cada coluna: nome, tipo e significado.',
+    tecnico:
+      'Documento que registra nome, tipo, unidade e significado de cada campo de um conjunto de dados.',
+    aulas: ['analise-dados.m01.a01'],
+  },
+  {
+    id: 'variavel-categorica',
+    termo: 'Variável categórica',
+    simples: 'Coluna com rótulos que separam os registros em grupos.',
+    tecnico: 'Variável cujos valores são categorias, nominais ou ordinais, em vez de quantidades.',
+    aulas: ['analise-dados.m01.a01'],
+  },
+  {
+    id: 'variavel-numerica',
+    termo: 'Variável numérica',
+    simples: 'Coluna com valores medidos ou contados.',
+    tecnico:
+      'Variável quantitativa, discreta ou contínua, sobre a qual fazem sentido somas e médias.',
+    aulas: ['analise-dados.m01.a01'],
+  },
+  {
+    id: 'valor-ausente',
+    termo: 'Valor ausente',
+    simples: 'Campo sem informação em um registro.',
+    tecnico: 'Valor faltante (null, vazio, NaN) que exige decisão: remover, preencher ou marcar.',
+    aulas: ['analise-dados.m01.a02'],
+  },
+  {
+    id: 'imputacao',
+    termo: 'Imputação',
+    simples: 'Preencher valores ausentes com uma estimativa.',
+    tecnico:
+      'Substituição de valores ausentes por média, mediana, moda ou regra de negócio, com efeitos sobre a variabilidade.',
+    aulas: ['analise-dados.m01.a02'],
+  },
+  {
+    id: 'deduplicacao',
+    termo: 'Deduplicação',
+    simples: 'Remover registros repetidos.',
+    tecnico: 'Eliminação de registros duplicados com base em uma chave bem definida.',
+    aulas: ['analise-dados.m01.a02'],
+  },
+  {
+    id: 'iqr',
+    termo: 'Intervalo interquartil (IQR)',
+    simples: 'Diferença entre o terceiro e o primeiro quartil.',
+    tecnico:
+      'IQR = Q3 − Q1; valores fora de Q1 − 1,5·IQR e Q3 + 1,5·IQR são tratados como atípicos.',
+    aulas: ['analise-dados.m01.a03'],
+  },
+  {
+    id: 'agregacao',
+    termo: 'Agregação',
+    simples: 'Resumir vários valores em um só.',
+    tecnico:
+      'Operação como contagem, soma, média, mínimo ou máximo aplicada a um conjunto de registros ou a cada grupo.',
+    aulas: ['analise-dados.m01.a04'],
+  },
+  {
+    id: 'correlacao',
+    termo: 'Correlação',
+    simples: 'Medida de quanto duas variáveis andam juntas.',
+    tecnico: 'Coeficiente de Pearson, de −1 a 1, que mede relação linear; não prova causalidade.',
+    aulas: ['analise-dados.m01.a05'],
+  },
+  {
+    id: 'causalidade',
+    termo: 'Causalidade',
+    simples: 'Quando uma variável provoca mudança em outra.',
+    tecnico:
+      'Relação de causa e efeito, que exige experimento ou método de inferência causal e não decorre apenas de correlação.',
+    aulas: ['analise-dados.m01.a05'],
+  },
+  {
+    id: 'confundidor',
+    termo: 'Variável confundidora',
+    simples: 'Terceira variável que afeta as outras duas.',
+    tecnico:
+      'Variável que influencia tanto a causa suposta quanto o efeito e cria correlações sem causa direta.',
+    aulas: ['analise-dados.m01.a05'],
   },
 ];

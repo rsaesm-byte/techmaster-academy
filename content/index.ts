@@ -82,6 +82,12 @@ import { gv04 } from './governanca/a04-riscos';
 import { gv05 } from './governanca/a05-sla';
 import { carreira } from './carreira/disciplina';
 import { integrador } from './integrador/disciplina';
+import { analiseDados } from './analise-dados/disciplina';
+import { ad01 } from './analise-dados/a01-ciclo';
+import { ad02 } from './analise-dados/a02-limpeza';
+import { ad03 } from './analise-dados/a03-estatistica';
+import { ad04 } from './analise-dados/a04-agrupar';
+import { ad05 } from './analise-dados/a05-visualizar';
 import { ig01 } from './integrador/a01-escopo';
 import { ig02 } from './integrador/a02-historias';
 import { ig03 } from './integrador/a03-construcao';
@@ -398,6 +404,7 @@ export const disciplinas = [
   projetos,
   carreira,
   integrador,
+  analiseDados,
   engsoft,
   infra,
   ia,
@@ -690,6 +697,11 @@ export const aulas = [
   ig03,
   ig04,
   ig05,
+  ad01,
+  ad02,
+  ad03,
+  ad04,
+  ad05,
   es01,
   es02,
   es03,
