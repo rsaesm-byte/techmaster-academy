@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## 2026-12-13 — Percentual concluído e dominado
+
+- Cada matéria mostra o percentual **concluído** e o **dominado** (barra em duas camadas), na Trilha, nos cartões da jornada, por etapa (iniciante, intermediário, avançado) e na jornada completa.
+- "Concluído" inclui as aulas já dominadas. Cálculo em `src/features/trilha/resumo.ts`, com testes.
+
 ## 2026-12-13 — Jornada de estudo e referências de revisão
 
 - Página Trilhas ganhou a "Sua jornada de estudo": 3 etapas (iniciante, intermediário, avançado), todas as matérias em ordem, progresso e "próxima parada". O seletor radial segue a mesma ordem.

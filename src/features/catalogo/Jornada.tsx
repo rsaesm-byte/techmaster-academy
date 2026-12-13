@@ -1,6 +1,8 @@
 import { Link } from 'react-router';
 import { catalogo } from '@/content';
 import { JORNADA, posicaoNaJornada, type Nivel } from '@/content/jornada';
+import { BarraProgresso } from '@/features/trilha/BarraProgresso';
+import { resumir } from '@/features/trilha/resumo';
 import { useProgressoGeral } from '@/features/trilha/useProgressoGeral';
 
 const COR: Record<Nivel, string> = {
@@ -12,17 +14,19 @@ const COR: Record<Nivel, string> = {
 /** A jornada de estudo: três etapas, da base ao final, com o progresso real em cada disciplina. */
 export function Jornada() {
   const dados = useProgressoGeral();
-  const resumo = (id: string) => {
-    const d = catalogo.disciplinas.find((x) => x.id === id);
-    const aulas = d?.modulos.flatMap((m) => m.aulas) ?? [];
-    const feitas = aulas.filter((a) => {
-      const s = dados?.progressos.get(a)?.status;
-      return s === 'concluida' || s === 'dominada';
-    }).length;
-    return { d, total: aulas.length, feitas };
-  };
+  const progressos = dados?.progressos ?? new Map();
+  const aulasDe = (id: string) =>
+    catalogo.disciplinas.find((x) => x.id === id)?.modulos.flatMap((m) => m.aulas) ?? [];
+  const resumo = (id: string) => ({
+    d: catalogo.disciplinas.find((x) => x.id === id),
+    ...resumir(aulasDe(id), progressos),
+  });
+  const geral = resumir(
+    JORNADA.flatMap((e) => e.disciplinas.flatMap(aulasDe)),
+    progressos,
+  );
   const ordem = JORNADA.flatMap((e) => e.disciplinas);
-  const proxima = dados ? ordem.find((id) => resumo(id).feitas < resumo(id).total) : undefined;
+  const proxima = dados ? ordem.find((id) => resumo(id).concluidas < resumo(id).total) : undefined;
 
   return (
     <section aria-labelledby="jornada-titulo" className="flex flex-col gap-6">
@@ -34,6 +38,10 @@ export function Jornada() {
           Do começo ao fim: siga a ordem para que cada matéria use o que a anterior ensinou. Você
           pode abrir qualquer uma quando quiser; se travar, cada exercício aponta onde rever a base.
         </p>
+        <div className="mt-3 max-w-xl rounded-2xl border border-border bg-surface p-4">
+          <p className="m-0 mb-2 text-sm font-semibold">Jornada completa</p>
+          <BarraProgresso rotulo="Progresso na jornada completa" r={geral} grande />
+        </div>
       </div>
       {JORNADA.map((etapa) => (
         <div key={etapa.nivel} className="flex flex-col gap-3">
@@ -51,10 +59,16 @@ export function Jornada() {
               {etapa.titulo}
             </h3>
             <p className="mt-1 mb-0 max-w-[70ch] text-sm text-muted">{etapa.resumo}</p>
+            <div className="mt-2 max-w-md">
+              <BarraProgresso
+                rotulo={`Progresso na etapa ${etapa.titulo}`}
+                r={resumir(etapa.disciplinas.flatMap(aulasDe), progressos)}
+              />
+            </div>
           </div>
           <ol className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {etapa.disciplinas.map((id) => {
-              const { d, total, feitas } = resumo(id);
+              const { d, ...r } = resumo(id);
               if (!d) return null;
               const eProxima = id === proxima;
               return (
@@ -70,21 +84,8 @@ export function Jornada() {
                       {eProxima ? 'PRÓXIMA PARADA' : `ESCOLA ${d.escola}`}
                     </span>
                     <span className="font-semibold text-text">{d.titulo}</span>
-                    <span className="mt-auto flex items-center gap-2 text-sm text-muted">
-                      <span
-                        role="progressbar"
-                        aria-label={`Progresso em ${d.titulo}`}
-                        aria-valuemin={0}
-                        aria-valuemax={total}
-                        aria-valuenow={feitas}
-                        className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2"
-                      >
-                        <span
-                          className="block h-full rounded-full bg-accent"
-                          style={{ width: `${total ? (feitas / total) * 100 : 0}%` }}
-                        />
-                      </span>
-                      {feitas}/{total} aulas
+                    <span className="mt-auto">
+                      <BarraProgresso rotulo={`Progresso em ${d.titulo}`} r={r} />
                     </span>
                   </Link>
                 </li>
