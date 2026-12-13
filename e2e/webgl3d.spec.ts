@@ -47,5 +47,21 @@ test('carrossel 3D das abas navega ao tocar num cartão e acompanha o menu', asy
   // o menu lateral continua funcionando e a faixa acompanha
   await page.getByRole('link', { name: 'Laboratórios' }).click();
   await expect(page).toHaveURL(/#\/labs$/);
+  if (CAPTURAR) {
+    const nomes = [
+      'Painel',
+      'Trilhas',
+      'Revisão',
+      'Meu progresso',
+      'Laboratórios',
+      'Glossário',
+      'Configurações',
+    ];
+    for (const [i, nome] of nomes.entries()) {
+      await page.getByRole('link', { name: nome, exact: true }).click();
+      await page.waitForTimeout(1100);
+      await faixa.screenshot({ path: `docs/evidencias/webgl/aba-${i + 1}.png` });
+    }
+  }
   expectSemErros();
 });

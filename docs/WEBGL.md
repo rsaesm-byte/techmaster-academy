@@ -10,8 +10,10 @@
 ## Carrossel das abas (`src/features/nav3d/`)
 
 - Faixa WebGL acima do conteúdo (telas largas) com as abas do menu num anel 3D: arraste, gire a roda do mouse ou toque num cartão para trocar de aba; ela também acompanha o menu lateral.
+- Cada aba tem o seu **emblema 3D animado** (`emblemas.ts`): Painel = barras que pulsam; Trilhas = camadas com o ponto de dados descendo; Revisão = setas em ciclo; Meu progresso = degraus que sobem em laço; Laboratórios = frasco com bolhas; Glossário = livro que abre e vira a página; Configurações = engrenagens encaixadas. A aba aberta anima mais rápido e cresce um pouco.
+- Anima só enquanto a faixa está visível e a aba do navegador está em primeiro plano.
 - É decorativa e `aria-hidden`: o menu `<nav>` continua sendo a navegação acessível (teclado e leitor de tela).
-- Desenha sob demanda (para de renderizar quando o anel assenta) e refaz as texturas ao trocar claro/escuro.
+- Refaz as texturas ao trocar claro/escuro.
 - Mesmas regras de desativação da abertura.
 
 ## Testes e limites

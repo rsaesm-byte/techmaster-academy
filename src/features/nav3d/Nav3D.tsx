@@ -1,11 +1,12 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { usePreferencias } from '@/app/preferencias';
 import type { ItemCarrossel } from './NavCarrossel3D';
 
 const NavCarrossel3D = lazy(() => import('./NavCarrossel3D'));
 
-interface ItemRota extends ItemCarrossel {
+interface ItemRota {
+  rotulo: string;
   para: string;
   fim: boolean;
 }
@@ -27,13 +28,17 @@ export function Nav3D({ itens }: { itens: readonly ItemRota[] }) {
   const { prefs } = usePreferencias();
   const { pathname } = useLocation();
   const navegar = useNavigate();
+  const cartoes = useMemo<ItemCarrossel[]>(
+    () => itens.map((i) => ({ chave: i.para, rotulo: i.rotulo })),
+    [itens],
+  );
   if (!permitido(prefs.reduzirMovimento)) return null;
   const ativo = itens.findIndex((i) => (i.fim ? pathname === i.para : pathname.startsWith(i.para)));
   return (
     <div className="hidden border-b border-border bg-surface sm:block" data-nav3d>
       <Suspense fallback={<div className="h-28" />}>
         <NavCarrossel3D
-          itens={itens}
+          itens={cartoes}
           ativo={ativo}
           aoEscolher={(i) => {
             const alvo = itens[i];

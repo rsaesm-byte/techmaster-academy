@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { criarEmblema, type Emblema } from './emblemas';
 import {
   CanvasTexture,
   Color,
@@ -14,8 +15,9 @@ import {
 } from 'three';
 
 export interface ItemCarrossel {
+  /** Identifica o emblema 3D da aba (a rota). */
+  chave: string;
   rotulo: string;
-  icone: string;
 }
 
 interface Props {
@@ -50,20 +52,11 @@ function desenharCartao(item: ItemCarrossel, ativa: boolean): CanvasTexture {
     g.lineWidth = ativa ? 8 : 3;
     g.strokeStyle = ativa ? primaria : variavel('--tm-border', '#94a3b8');
     g.stroke();
-    g.save();
-    g.translate(46, 44);
-    g.scale(5.4, 5.4);
-    g.strokeStyle = ativa ? primaria : suave;
-    g.lineWidth = 1.9;
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
-    g.stroke(new Path2D(item.icone));
-    g.restore();
     g.fillStyle = ativa ? texto : suave;
     g.font = '700 56px system-ui, sans-serif';
     g.textAlign = 'left';
     g.textBaseline = 'middle';
-    g.fillText(item.rotulo, 184, 112, 310);
+    g.fillText(item.rotulo, 196, 112, 296);
   }
   const tx = new CanvasTexture(c);
   tx.colorSpace = SRGBColorSpace;
@@ -112,6 +105,15 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
       texAtiva = itens.map((i) => desenharCartao(i, true));
     };
     refazerTexturas();
+    const emblemas: Emblema[] = itens.map((it, i) => {
+      const e = criarEmblema(it.chave);
+      e.grupo.position.set(-1.02, 0, 0.12);
+      e.grupo.scale.setScalar(0.74);
+      malhas[i]?.add(e.grupo);
+      return e;
+    });
+    const energias = itens.map(() => 0);
+    const inicioT = performance.now();
 
     let rot = 0;
     let alvo = 0;
@@ -120,9 +122,11 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
     let quadro = 0;
     let arrastando = false;
     let quadroPendente = false;
+    let visivel = true;
 
     const desenhar = () => {
       quadroPendente = false;
+      const tempo = (performance.now() - inicioT) / 1000;
       malhas.forEach((m, i) => {
         const th = i * passo + rot;
         const prof = (Math.cos(th) + 1) / 2; // 1 = de frente, 0 = atrás
@@ -135,6 +139,15 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
         mat.color.setScalar(0.45 + 0.55 * prof);
         mat.needsUpdate = true;
         m.renderOrder = Math.round(prof * 100);
+        const em = emblemas[i];
+        if (em) {
+          const alvoE = i === ativoRef.current ? 1 : 0;
+          energias[i] = (energias[i] ?? 0) + (alvoE - (energias[i] ?? 0)) * 0.08;
+          em.animar(tempo, energias[i] ?? 0);
+          const f = 0.3 + 0.7 * prof;
+          em.materiais.forEach((x) => (x.mat.opacity = x.base * f));
+          em.grupo.scale.setScalar(0.74 * (1 + 0.18 * (energias[i] ?? 0)));
+        }
       });
       renderer.render(scene, camera);
     };
@@ -148,7 +161,7 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
       if (Math.abs(d) < 0.0005) rot = alvo;
       else rot += d * 0.18;
       desenhar();
-      if (rot !== alvo) pedir();
+      if (visivel) pedir();
     };
 
     const aplicarAtivo = () => {
@@ -176,6 +189,16 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
       pedir();
     };
     medir();
+    const io = new IntersectionObserver((es) => {
+      visivel = es.some((x) => x.isIntersecting) && !document.hidden;
+      if (visivel) pedir();
+    });
+    io.observe(canvas);
+    const aoVisibilidade = () => {
+      visivel = !document.hidden;
+      if (visivel) pedir();
+    };
+    document.addEventListener('visibilitychange', aoVisibilidade);
     const ro = new ResizeObserver(medir);
     ro.observe(canvas);
     aplicarAtivo();
@@ -253,6 +276,9 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
       sincronizarRef.current = null;
       cancelAnimationFrame(quadro);
       ro.disconnect();
+      io.disconnect();
+      document.removeEventListener('visibilitychange', aoVisibilidade);
+      emblemas.forEach((e) => e.descartar());
       mo.disconnect();
       canvas.removeEventListener('pointerdown', aoBaixar);
       canvas.removeEventListener('pointermove', aoMover);

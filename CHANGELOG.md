@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Emblemas 3D animados por aba
+
+- Cada aba do carrossel 3D ganhou um emblema WebGL próprio e animado (painel, camadas, ciclo de revisão, degraus de progresso, frasco de laboratório, livro, engrenagens). Capturas em `docs/evidencias/webgl/aba-*.png`.
+
 ## Abertura 3D e carrossel das abas
 
 - Abertura em WebGL (rede de dados, logo Camadas em 3D, anéis de servidores e glifos de tecnologia), uma vez por sessão, com botão para pular.
