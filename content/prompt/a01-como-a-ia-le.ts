@@ -5,7 +5,7 @@ export const pe01 = montar({
   titulo: 'Como a IA lê o seu prompt',
   objetivo:
     'Entender o que é um prompt, como o modelo o recebe (tokens e contexto) e por que a mesma ideia vale para Claude, ChatGPT e outros assistentes.',
-  pre: [],
+  pre: ['ia.m01.a05'],
   min: 25,
   diag: mc(
     'Qual é a melhor definição de prompt?',

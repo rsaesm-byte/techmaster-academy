@@ -5,7 +5,7 @@ export const sd01 = montar({
   titulo: 'O service desk e o ciclo de vida do chamado',
   objetivo:
     'Entender o papel do service desk, os tipos de chamado (incidente, requisição, problema e mudança), os níveis de atendimento e o SLA.',
-  pre: [],
+  pre: ['fundamentos.m02.a01'],
   min: 30,
   diag: mc(
     'Qual tipo de chamado descreve algo que parou de funcionar e precisa ser restaurado?',

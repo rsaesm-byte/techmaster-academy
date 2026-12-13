@@ -5,7 +5,7 @@ export const cx01 = montar({
   titulo: 'C++: o primeiro programa, compilação e tipos',
   objetivo:
     'Entender como o C++ é compilado, escrever um Hello World e conhecer os tipos fundamentais.',
-  pre: [],
+  pre: ['logica.m01.a02', 'fundamentos.m01.a04'],
   min: 30,
   diag: mc(
     'Qual comando compila um programa C++ com o GCC?',

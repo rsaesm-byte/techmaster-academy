@@ -4,7 +4,7 @@ export const sv01 = montar({
   id: 'servcorp.m01.a01',
   titulo: 'Windows Server: funções e administração',
   objetivo: 'Entender funções e recursos do Windows Server e as ferramentas de administração.',
-  pre: [],
+  pre: ['fundamentos.m02.a01', 'redes.m01.a01'],
   min: 30,
   diag: mc(
     'O que é uma função (role) no Windows Server?',

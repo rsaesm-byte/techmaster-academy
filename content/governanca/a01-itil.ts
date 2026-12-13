@@ -5,7 +5,7 @@ export const gv01 = montar({
   titulo: 'ITIL e gestão de serviços de TI',
   objetivo:
     'Entender TI como serviço e diferenciar incidente, problema e mudança, definindo prioridade por impacto e urgência.',
-  pre: [],
+  pre: ['sio.m01.a01'],
   min: 30,
   diag: mc(
     'A internet de um setor caiu. Restabelecer o acesso rápido é...',

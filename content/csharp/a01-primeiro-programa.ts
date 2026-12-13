@@ -5,7 +5,7 @@ export const cz01 = montar({
   titulo: 'C#: o primeiro programa, .NET e tipos',
   objetivo:
     'Entender o que é o .NET, criar e executar um programa com a CLI dotnet e conhecer os tipos básicos do C#.',
-  pre: [],
+  pre: ['logica.m01.a02', 'logica.m01.a05'],
   min: 30,
   diag: mc(
     'Qual comando cria e executa um projeto de console no .NET?',

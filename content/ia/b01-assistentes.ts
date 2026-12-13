@@ -5,7 +5,7 @@ export const ia06 = montar({
   titulo: 'Conhecendo os assistentes: Claude e ChatGPT',
   objetivo:
     'Entender o que são os assistentes de IA, o que Claude e ChatGPT têm em comum e como comparar recursos sem depender de marca.',
-  pre: [],
+  pre: ['ia.m01.a05'],
   min: 25,
   diag: mc(
     'O que Claude e ChatGPT têm em comum?',

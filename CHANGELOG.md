@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Pré-requisitos revisados
+
+- 13 primeiras aulas de matérias que ainda não tinham base declarada (Java, C#, C++, Suporte, Redes corporativas, Servidores, Estruturas, Matemática, Governança, Projetos, Carreira, IA com assistentes, Prompt) agora apontam as aulas anteriores que dão a base; os links "Não lembro…" dos exercícios ficam mais precisos. Só as aulas de entrada (Lógica, Fundamentos, SI) seguem sem pré-requisito.
+
 ## Gestos no celular
 
 - Dois dedos deslizando de baixo para cima abrem a busca rápida.

@@ -5,7 +5,7 @@ export const rc01 = montar({
   titulo: 'Cabeamento de par trançado: categorias e padrões',
   objetivo:
     'Distinguir categorias de cabo, padrões T568A/B, limites de distância e problemas físicos comuns.',
-  pre: [],
+  pre: ['fundamentos.m02.a03'],
   min: 30,
   diag: mc(
     'Qual o comprimento máximo de um lance de cabo de par trançado em Ethernet?',

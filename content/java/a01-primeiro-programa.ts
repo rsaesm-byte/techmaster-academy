@@ -5,7 +5,7 @@ export const jv01 = montar({
   titulo: 'Java: o primeiro programa, JDK e tipos',
   objetivo:
     'Entender como o Java compila e executa, escrever um Hello World e conhecer os tipos primitivos.',
-  pre: [],
+  pre: ['logica.m01.a02', 'logica.m01.a05'],
   min: 30,
   diag: mc(
     'O que o comando javac faz?',

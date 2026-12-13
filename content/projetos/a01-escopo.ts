@@ -5,7 +5,7 @@ export const pj01 = montar({
   titulo: 'Projeto, escopo e EAP',
   objetivo:
     'Definir o que é projeto, a tríplice restrição e quebrar o escopo em pacotes de trabalho (EAP).',
-  pre: [],
+  pre: ['sio.m01.a01'],
   min: 30,
   diag: mc(
     'Qual característica define um projeto, diferente de uma atividade rotineira?',

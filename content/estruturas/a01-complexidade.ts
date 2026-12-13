@@ -4,7 +4,7 @@ export const ed01 = montar({
   id: 'estruturas.m01.a01',
   titulo: 'Quanto custa um algoritmo? (Big-O)',
   objetivo: 'Comparar algoritmos pelo jeito como o trabalho cresce quando os dados crescem.',
-  pre: [],
+  pre: ['logica.m02.a03'],
   min: 30,
   diag: mc(
     'Achar um nome numa lista de 1.000 nomes leva 1.000 passos no pior caso. Com 2.000 nomes, quantos passos no pior caso?',

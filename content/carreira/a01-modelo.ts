@@ -5,7 +5,7 @@ export const cr01 = montar({
   titulo: 'Proposta de valor e modelo de negócio',
   objetivo:
     'Descrever um negócio com o Canvas e testar se a proposta de valor resolve um problema real.',
-  pre: [],
+  pre: ['projetos.m01.a01'],
   min: 30,
   diag: mc(
     'O que é uma proposta de valor?',

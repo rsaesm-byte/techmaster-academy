@@ -5,7 +5,7 @@ export const mt01 = montar({
   titulo: 'Estatística descritiva: média, mediana e desvio',
   objetivo:
     'Resumir uma lista de números com média, mediana e desvio padrão e saber quando cada um engana.',
-  pre: [],
+  pre: ['logica.m01.a03'],
   min: 30,
   diag: mc(
     'Cinco pessoas ganham 2, 2, 3, 3 e 90 mil. Qual medida descreve melhor o salário "típico"?',
