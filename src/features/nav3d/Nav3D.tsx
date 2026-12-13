@@ -35,8 +35,8 @@ export function Nav3D({ itens }: { itens: readonly ItemRota[] }) {
   if (!permitido(prefs.reduzirMovimento)) return null;
   const ativo = itens.findIndex((i) => (i.fim ? pathname === i.para : pathname.startsWith(i.para)));
   return (
-    <div className="hidden border-b border-border bg-surface sm:block" data-nav3d>
-      <Suspense fallback={<div className="h-28" />}>
+    <div className="border-b border-border bg-surface" data-nav3d>
+      <Suspense fallback={<div className="h-20 sm:h-28" />}>
         <NavCarrossel3D
           itens={cartoes}
           ativo={ativo}

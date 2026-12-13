@@ -1,8 +1,9 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { usePreferencias } from '@/app/preferencias';
 
 const Intro3D = lazy(() => import('./Intro3D'));
 
+const EVENTO_REPETIR = 'tm:abertura';
 const CHAVE_VISTO = 'tm-intro-visto';
 const CHAVE_FORCAR = 'tm-intro-forcar';
 
@@ -29,6 +30,17 @@ function deveAbrir(reduzirPref: boolean): boolean {
 export function Abertura() {
   const { prefs } = usePreferencias();
   const [aberta, setAberta] = useState(() => deveAbrir(prefs.reduzirMovimento));
+  const [rodada, setRodada] = useState(0);
+  // Clicar na marca (no cabeçalho) toca a abertura de novo, mesmo com "reduzir movimento":
+  // quem pede para ver a animação a quer ver.
+  useEffect(() => {
+    const repetir = () => {
+      setRodada((r) => r + 1);
+      setAberta(true);
+    };
+    window.addEventListener(EVENTO_REPETIR, repetir);
+    return () => window.removeEventListener(EVENTO_REPETIR, repetir);
+  }, []);
   if (!aberta) return null;
   const terminar = () => {
     try {
@@ -40,7 +52,7 @@ export function Abertura() {
   };
   return (
     <Suspense fallback={null}>
-      <Intro3D aoTerminar={terminar} />
+      <Intro3D key={rodada} aoTerminar={terminar} />
     </Suspense>
   );
 }

@@ -27,7 +27,6 @@ test('carrossel 3D das abas navega ao tocar num cartão e acompanha o menu', asy
   page,
   isMobile,
 }) => {
-  test.skip(isMobile === true, 'a faixa 3D aparece só em telas largas');
   const { expectSemErros } = vigiarErros(page);
   await page.addInitScript(() => {
     localStorage.setItem('tm-nav3d', '1');
@@ -39,8 +38,21 @@ test('carrossel 3D das abas navega ao tocar num cartão e acompanha o menu', asy
   await page.waitForTimeout(600);
   if (CAPTURAR) await page.screenshot({ path: 'docs/evidencias/webgl/carrossel-1.png' });
   // roda do mouse sobre a faixa: avança para a próxima aba (Painel → Trilhas)
-  await faixa.hover();
-  await page.mouse.wheel(0, 120);
+  const caixa = await faixa.boundingBox();
+  if (!caixa) throw new Error('faixa sem caixa');
+  const cx = caixa.x + caixa.width / 2;
+  const cy = caixa.y + caixa.height / 2;
+  if (isMobile) {
+    // arrastar para a esquerda leva o anel à aba seguinte
+    await page.mouse.move(cx, cy);
+    await page.mouse.down();
+    await page.mouse.move(cx - 60, cy, { steps: 4 });
+    await page.mouse.move(cx - 130, cy, { steps: 4 });
+    await page.mouse.up();
+  } else {
+    await faixa.hover();
+    await page.mouse.wheel(0, 120);
+  }
   await expect(page).toHaveURL(/#\/escolas$/);
   await page.waitForTimeout(500);
   if (CAPTURAR) await page.screenshot({ path: 'docs/evidencias/webgl/carrossel-2.png' });
@@ -63,5 +75,25 @@ test('carrossel 3D das abas navega ao tocar num cartão e acompanha o menu', asy
       await faixa.screenshot({ path: `docs/evidencias/webgl/aba-${i + 1}.png` });
     }
   }
+  expectSemErros();
+});
+
+test('clicar na marca do cabeçalho toca a abertura de novo', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await page.addInitScript(() => sessionStorage.setItem('tm-intro-visto', '1'));
+  await page.goto('./');
+  await page.evaluate(() => localStorage.setItem('tm:boasVindas', 'feita'));
+  await page.reload();
+  await expect(page.getByTestId('abertura')).toHaveCount(0);
+  await page.getByRole('link', { name: /TechMaster Academy — ir para o painel/ }).click();
+  await expect(page.getByTestId('abertura')).toBeVisible({ timeout: 10_000 });
+  if (process.env['CAPTURAR_3D'] === '1') {
+    await page.waitForTimeout(5400);
+    await page.screenshot({ path: 'docs/evidencias/webgl/abertura-final.png' });
+  }
+  if (process.env['CAPTURAR_3D'] !== '1') {
+    await page.getByRole('button', { name: 'Pular abertura' }).click();
+  }
+  await expect(page.getByTestId('abertura')).toHaveCount(0, { timeout: 5_000 });
   expectSemErros();
 });

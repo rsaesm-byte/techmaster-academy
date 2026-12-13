@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Abertura fecha com o logo, repete ao clicar na marca; carrossel no celular
+
+- A abertura termina formando o logo completo.
+- Clicar na marca do cabeçalho toca a abertura de novo.
+- O carrossel 3D das abas agora também aparece no celular (arrastar para os lados).
+
 ## Emblemas 3D animados por aba
 
 - Cada aba do carrossel 3D ganhou um emblema WebGL próprio e animado (painel, camadas, ciclo de revisão, degraus de progresso, frasco de laboratório, livro, engrenagens). Capturas em `docs/evidencias/webgl/aba-*.png`.

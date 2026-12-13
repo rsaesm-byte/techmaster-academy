@@ -297,7 +297,7 @@ export default function NavCarrossel3D({ itens, ativo, aoEscolher }: Props) {
       ref={ref}
       aria-hidden="true"
       data-testid="nav3d"
-      className="block h-28 w-full cursor-grab touch-pan-y bg-transparent active:cursor-grabbing"
+      className="block h-20 w-full sm:h-28 cursor-grab touch-pan-y bg-transparent active:cursor-grabbing"
     />
   );
 }

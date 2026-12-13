@@ -20,6 +20,7 @@ import {
   ShapeGeometry,
   Shape,
   SphereGeometry,
+  SRGBColorSpace,
   Sprite,
   SpriteMaterial,
   TorusGeometry,
@@ -28,7 +29,7 @@ import {
 } from 'three';
 
 const v = (a: ArrayLike<number>, i: number) => a[i] ?? 0;
-const DURACAO = 5.2;
+const DURACAO = 6.8;
 const SAIDA = 0.6;
 
 /** Aleatório determinístico: a abertura é sempre a mesma. */
@@ -315,6 +316,39 @@ export default function Intro3D({ aoTerminar }: Props) {
     });
     scene.add(glifos);
 
+    // ── A placa do logo, que fecha a abertura ─────────────────────────
+    const cp = document.createElement('canvas');
+    cp.width = 512;
+    cp.height = 512;
+    const gp = cp.getContext('2d');
+    if (gp) {
+      gp.beginPath();
+      gp.roundRect(16, 16, 480, 480, 110);
+      gp.fillStyle = '#08112a';
+      gp.fill();
+      const grad = gp.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, '#22d3ee');
+      grad.addColorStop(0.55, '#6366f1');
+      grad.addColorStop(1, '#c026d3');
+      gp.lineWidth = 10;
+      gp.strokeStyle = grad;
+      gp.stroke();
+    }
+    const texPlaca = new CanvasTexture(cp);
+    texPlaca.colorSpace = SRGBColorSpace;
+    const placa = new Sprite(
+      new SpriteMaterial({
+        map: texPlaca,
+        transparent: true,
+        opacity: 0,
+        depthTest: false,
+        depthWrite: false,
+      }),
+    );
+    placa.scale.set(9, 9, 1);
+    placa.renderOrder = -5;
+    scene.add(placa);
+
     // ── Laço de animação ─────────────────────────────────────────────
     const redimensionar = () => {
       const w = canvas.clientWidth || window.innerWidth;
@@ -347,36 +381,43 @@ export default function Intro3D({ aoTerminar }: Props) {
         posLinhas[p * 3 + 2] = v(atual, i * 3 + 2);
       }
       geoLinhas.getAttribute('position').needsUpdate = true;
-      matPontos.opacity = faixa(t, 0, 0.8) * (1 - 0.45 * faixa(t, 2.0, 3.2));
-      matLinhas.opacity = (0.32 - 0.16 * faixa(t, 2.0, 3.2)) * faixa(t, 1.0, 2.4);
+      const fim = faixa(t, 3.9, 5.3);
+      // em tela estreita (celular em pé) a câmera final recua para o logo caber
+      const enquadra = 1.25 * Math.max(1, 0.5 / camera.aspect);
+      matPontos.opacity = faixa(t, 0, 0.8) * (1 - 0.45 * faixa(t, 2.0, 3.2)) * (1 - fim);
+      matLinhas.opacity = (0.32 - 0.16 * faixa(t, 2.0, 3.2)) * faixa(t, 1.0, 2.4) * (1 - fim);
       rede.rotation.y = t * 0.32 + (1 - montar) * 2.4;
       rede.rotation.x = Math.sin(t * 0.4) * 0.12;
 
       const apareceLogo = faixa(t, 1.5, 2.6);
-      logo.scale.setScalar(0.6 + 1.0 * apareceLogo);
-      logo.rotation.y = -t * 0.45 + (1 - apareceLogo) * 1.4;
+      logo.scale.setScalar(0.6 + 1.0 * apareceLogo - 0.45 * fim);
+      logo.rotation.y =
+        (-t * 0.45 + (1 - apareceLogo) * 1.4) * (1 - fim) + Math.sin(t * 0.8) * 0.05 * fim;
       preench.material.opacity = 0.28 * apareceLogo;
       (topo.material as LineBasicMaterial).opacity = apareceLogo;
       (meio.material as LineBasicMaterial).opacity = faixa(t, 1.8, 2.8);
       (base.material as LineBasicMaterial).opacity = faixa(t, 2.1, 3.0);
       meio.position.y = -0.2 * (1 - faixa(t, 1.8, 2.8));
       // o ponto de dados desce pelas três camadas
-      const queda = faixa(t, 2.6, 4.2);
-      dado.position.set(0, 0.2 - queda * 2.1, 0);
+      const queda = faixa(t, 2.6, 4.0);
+      dado.position.set(0, 0.2 - queda * 2.1 + faixa(t, 4.3, 5.3) * 2.1, 0);
       (dado.material as MeshBasicMaterial).opacity = faixa(t, 2.5, 2.9);
       halo.material.opacity = 0.9 * faixa(t, 2.5, 2.9) * (0.75 + 0.25 * Math.sin(t * 9));
       dado.scale.setScalar(1 + 0.18 * Math.sin(t * 9));
 
       aneis.rotation.y = t * 0.12;
       const aAneis = faixa(t, 0.6, 1.8);
-      aneis.scale.setScalar(0.6 + 0.4 * aAneis);
+      aneis.scale.setScalar((0.6 + 0.4 * aAneis) * (1 + 0.6 * fim));
       aneis.children.forEach((g, k) => {
         const m = (g.children[0] as Mesh).material as MeshBasicMaterial;
-        m.opacity = 0.4 * aAneis;
+        m.opacity = 0.4 * aAneis * (1 - fim);
         void k;
       });
       itensAnel.forEach((it) => {
         it.g.rotation.z = t * it.vel;
+        it.g.children.forEach((caixa) => {
+          ((caixa as Mesh).material as MeshBasicMaterial).opacity = 0.9 * aAneis * (1 - fim);
+        });
       });
       sprites.forEach((sp) => {
         const a = sp.a + t * sp.v;
@@ -385,15 +426,26 @@ export default function Intro3D({ aoTerminar }: Props) {
           sp.y + Math.sin(t * 0.7 + sp.a) * 0.4,
           Math.sin(a) * sp.r,
         );
-        sp.s.material.opacity = 0.85 * faixa(t, 1.2 + sp.a * 0.15, 2.6 + sp.a * 0.15);
+        sp.s.material.opacity = 0.85 * faixa(t, 1.2 + sp.a * 0.15, 2.6 + sp.a * 0.15) * (1 - fim);
       });
 
       // câmera: aproxima, faz uma pequena órbita e acomoda
       const dolly = suave(t / 3.4);
       const dist = 21 - dolly * 8.5;
       const ang = 0.9 * (1 - dolly) + Math.sin(t * 0.3) * 0.08;
-      camera.position.set(Math.sin(ang) * dist, 4.2 - dolly * 0.6, Math.cos(ang) * dist);
-      camera.lookAt(0, 0, 0);
+      camera.position.set(
+        Math.sin(ang) * dist * (1 - fim),
+        (4.2 - dolly * 0.6) * (1 - fim) + 7.2 * enquadra * fim,
+        Math.cos(ang) * dist * (1 - fim) + 9.6 * enquadra * fim,
+      );
+      camera.lookAt(0, (camera.aspect > 1 ? -1.0 : -0.1) * fim, 0);
+      // a placa dos três lados fica logo atrás do logo, de frente para a câmera
+      const dirX = -camera.position.x;
+      const dirY = -camera.position.y;
+      const dirZ = -camera.position.z;
+      const norma = Math.hypot(dirX, dirY, dirZ) || 1;
+      placa.position.set((dirX / norma) * 1.4, (dirY / norma) * 1.4, (dirZ / norma) * 1.4);
+      placa.material.opacity = faixa(t, 4.2, 5.3);
 
       renderer.render(scene, camera);
       if (t >= DURACAO) {

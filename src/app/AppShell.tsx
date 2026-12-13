@@ -83,7 +83,12 @@ export function AppShell() {
         </div>
       )}
       <header className="flex items-center gap-4 border-b border-border bg-surface px-4 py-3 sm:px-6">
-        <NavLink to="/" aria-label="TechMaster Academy — ir para o painel" className="rounded-lg">
+        <NavLink
+          to="/"
+          aria-label="TechMaster Academy — ir para o painel"
+          className="rounded-lg"
+          onClick={() => window.dispatchEvent(new Event('tm:abertura'))}
+        >
           <Logo />
         </NavLink>
         <form
