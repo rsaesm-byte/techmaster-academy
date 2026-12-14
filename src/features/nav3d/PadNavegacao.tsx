@@ -92,11 +92,15 @@ export function PadNavegacao({ abas }: { abas: readonly Aba[] }) {
     cima: destinoDaSeta('cima', pathname, abas),
     baixo: destinoDaSeta('baixo', pathname, abas),
   };
-  const ir = (dir: Dir) => {
+  /** `limitar`: roda do mouse e gestos esperam o giro anterior acabar; cliques e toques não. */
+  const ir = (dir: Dir, limitar = false) => {
     const d = destinos[dir];
-    if (!d || travado.current) return;
-    travado.current = true;
-    window.setTimeout(() => (travado.current = false), TRAVA_MS);
+    if (!d) return;
+    if (limitar) {
+      if (travado.current) return;
+      travado.current = true;
+      window.setTimeout(() => (travado.current = false), TRAVA_MS);
+    }
     setPrevia(null);
     navegarComCubo(navegar, d.para, CUBO[dir]);
   };
@@ -118,7 +122,7 @@ export function PadNavegacao({ abas }: { abas: readonly Aba[] }) {
       if (Math.abs(d) < 4) return;
       const dir: Dir =
         eixoAtual === 'h' ? (d > 0 ? 'direita' : 'esquerda') : d > 0 ? 'baixo' : 'cima';
-      if (destinosRef.current[dir]) irRef.current(dir);
+      if (destinosRef.current[dir]) irRef.current(dir, true);
     };
     el?.addEventListener('wheel', aoRodar, { passive: false });
 
@@ -152,7 +156,7 @@ export function PadNavegacao({ abas }: { abas: readonly Aba[] }) {
         Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'direita' : 'esquerda') : dy > 0 ? 'baixo' : 'cima';
       disparou = true;
       if (e.cancelable) e.preventDefault();
-      if (destinosRef.current[dir]) irRef.current(dir);
+      if (destinosRef.current[dir]) irRef.current(dir, true);
     };
     const aoSoltar = (e: TouchEvent) => {
       if (e.touches.length === 0) {
