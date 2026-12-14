@@ -76,6 +76,10 @@ export const LABS_POR_DISCIPLINA: Record<string, { rota: string; nome: string }[
     { rota: '/lab/conflito', nome: 'Conflito de merge' },
   ],
   'fastapi-api': [{ rota: '/lab/http', nome: 'HTTP' }],
+  'engenharia-dados': [
+    { rota: '/lab/chunking', nome: 'Dividir o texto (chunking)' },
+    { rota: '/lab/outliers', nome: 'Média, mediana e outliers' },
+  ],
   'llm-rag': [
     { rota: '/lab/chunking', nome: 'Dividir o texto (chunking)' },
     { rota: '/lab/rag', nome: 'Recuperar trechos (RAG)' },

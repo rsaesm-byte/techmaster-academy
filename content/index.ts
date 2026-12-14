@@ -94,6 +94,12 @@ import { pd02 } from './python-dados/a02-numpy';
 import { pd03 } from './python-dados/a03-pandas';
 import { pd04 } from './python-dados/a04-groupby-merge';
 import { pd05 } from './python-dados/a05-limpeza';
+import { engenhariaDados } from './engenharia-dados/disciplina';
+import { en01 } from './engenharia-dados/a01-etl';
+import { en02 } from './engenharia-dados/a02-qualidade';
+import { en03 } from './engenharia-dados/a03-particionamento';
+import { en04 } from './engenharia-dados/a04-incremental';
+import { en05 } from './engenharia-dados/a05-orquestracao';
 import { llmRag } from './llm-rag/disciplina';
 import { lr01 } from './llm-rag/a01-tokens-contexto';
 import { lr02 } from './llm-rag/a02-embeddings';
@@ -441,6 +447,7 @@ export const disciplinas = [
   pythonDados,
   mlPython,
   llmRag,
+  engenhariaDados,
   fastapiApi,
   github,
   engsoft,
@@ -751,6 +758,11 @@ export const aulas = [
   lr03,
   lr04,
   lr05,
+  en01,
+  en02,
+  en03,
+  en04,
+  en05,
   ml02,
   ml03,
   ml04,

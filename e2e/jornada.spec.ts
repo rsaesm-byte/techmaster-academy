@@ -224,3 +224,17 @@ test('LLMs e RAG: desafio de recuperação corrigido pelo interpretador', async 
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
   expectSemErros();
 });
+
+test('Engenharia de Dados: desafio de carga incremental corrigido pelo interpretador', async ({
+  page,
+}) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/engenharia-dados.m01.a04?etapa=desafio');
+  const campo = page.getByLabel(/Seu código \(\s*Python\s*\)/);
+  await campo.fill(
+    'def carga_incremental(destino, novos):\n    mapa = {}\n    for r in destino:\n        mapa[r["id"]] = r["valor"]\n    for r in novos:\n        mapa[r["id"]] = r["valor"]\n    saida = []\n    for i in sorted(mapa.keys()):\n        saida.append({"id": i, "valor": mapa[i]})\n    return saida\n',
+  );
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
+  expectSemErros();
+});

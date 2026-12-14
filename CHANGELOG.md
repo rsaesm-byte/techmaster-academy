@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Engenharia de Dados
+
+- Nova disciplina com 5 aulas (ETL, qualidade, particionamento, carga incremental, orquestração), desafios de Python, glossário (+5 termos), cena radial e lugar na jornada.
+
 ## Laboratório de chunking
 
 - Novo `/lab/chunking`: tamanho e sobreposição dos pedaços, com desafio de manter o fato inteiro ou cortá-lo. Contador de desafios: 41.

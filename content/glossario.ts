@@ -3149,7 +3149,7 @@ export const glossario: TermoEntrada[] = [
       'Extrair os dados das fontes, limpar e padronizar, e carregar em um repositório de análise.',
     tecnico:
       'Processo de extração, transformação e carga de dados em um destino analítico (Extract, Transform, Load).',
-    aulas: ['sio.m01.a04'],
+    aulas: ['sio.m01.a04', 'engenharia-dados.m01.a01'],
   },
   {
     id: 'data-warehouse',
@@ -3760,5 +3760,45 @@ export const glossario: TermoEntrada[] = [
     tecnico:
       'Prompt composto por instrução, contexto numerado e pergunta, que fundamenta a resposta e permite citações e recusa.',
     aulas: ['llm-rag.m01.a05'],
+  },
+  {
+    id: 'qualidade-de-dados',
+    termo: 'Qualidade de dados',
+    simples: 'Conferir se o dado está completo, válido e sem repetições antes de usá-lo.',
+    tecnico:
+      'Conjunto de regras (completude, validade, unicidade, consistência) aplicadas a cada execução de um pipeline, com contagem de falhas e limites de parada.',
+    aulas: ['engenharia-dados.m01.a02'],
+  },
+  {
+    id: 'particionamento',
+    termo: 'Particionamento',
+    simples: 'Separar os dados em pastas por uma chave, como o mês, para ler só o necessário.',
+    tecnico:
+      'Divisão física de um conjunto de dados por valores de uma chave, permitindo podar leituras em consultas que filtram por ela.',
+    aulas: ['engenharia-dados.m01.a03'],
+  },
+  {
+    id: 'upsert',
+    termo: 'Upsert',
+    simples: 'Atualizar o registro se o id já existe e inserir se não existe.',
+    tecnico:
+      'Operação de escrita por chave que combina update e insert, base de cargas incrementais idempotentes (MERGE, ON CONFLICT).',
+    aulas: ['engenharia-dados.m01.a04'],
+  },
+  {
+    id: 'idempotencia',
+    termo: 'Idempotência',
+    simples: 'Rodar a mesma operação de novo dá o mesmo resultado, sem bagunçar nada.',
+    tecnico:
+      'Propriedade de uma operação ou pipeline cuja reexecução com a mesma entrada produz o mesmo estado final.',
+    aulas: ['engenharia-dados.m01.a04'],
+  },
+  {
+    id: 'dag',
+    termo: 'DAG',
+    simples: 'Desenho de tarefas e dependências em que as setas nunca voltam para trás.',
+    tecnico:
+      'Grafo dirigido acíclico usado por orquestradores para definir a ordem de execução de tarefas; a ordenação topológica fornece uma ordem válida.',
+    aulas: ['engenharia-dados.m01.a05'],
   },
 ];

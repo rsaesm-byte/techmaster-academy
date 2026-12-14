@@ -119,6 +119,11 @@ lógica em Python puro (`truncar_contexto`, `mais_parecido`, `dividir`, `recuper
 `montar_prompt`) e é corrigido por execução. Laboratórios vinculados: `/lab/cosseno` e
 `/lab/temperatura`.
 
+Disciplina `engenharia-dados` (escola K, 5 aulas em 1 módulo): ETL, qualidade de dados, formatos e
+particionamento, carga incremental idempotente (upsert) e orquestração por DAG. Desafios em Python
+corrigidos pelo interpretador: `transformar`, `validar`, `particionar`, `carga_incremental`,
+`ordem_execucao`. Conteúdo próprio com dados fictícios; não é a grade oficial da Impacta.
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é

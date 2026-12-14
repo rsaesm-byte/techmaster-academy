@@ -112,6 +112,7 @@ export default defineConfig(({ command }) => ({
             { name: 'aulas-carreira', test: /[\\/]content[\\/]carreira[\\/]/ },
             { name: 'aulas-github', test: /[\\/]content[\\/]github[\\/]/ },
             { name: 'aulas-fastapi-api', test: /[\\/]content[\\/]fastapi-api[\\/]/ },
+            { name: 'aulas-engenharia-dados', test: /[\\/]content[\\/]engenharia-dados[\\/]/ },
             { name: 'aulas-llm-rag', test: /[\\/]content[\\/]llm-rag[\\/]/ },
             { name: 'aulas-ml-python', test: /[\\/]content[\\/]ml-python[\\/]/ },
             { name: 'aulas-python-dados', test: /[\\/]content[\\/]python-dados[\\/]/ },
