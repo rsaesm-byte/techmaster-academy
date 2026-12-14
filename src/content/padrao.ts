@@ -77,6 +77,7 @@ export const LABS_POR_DISCIPLINA: Record<string, { rota: string; nome: string }[
   ],
   'fastapi-api': [{ rota: '/lab/http', nome: 'HTTP' }],
   'engenharia-dados': [
+    { rota: '/lab/pipeline', nome: 'Carga de dados e upsert' },
     { rota: '/lab/chunking', nome: 'Dividir o texto (chunking)' },
     { rota: '/lab/outliers', nome: 'Média, mediana e outliers' },
   ],

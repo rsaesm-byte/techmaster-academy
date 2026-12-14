@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de carga de dados
+
+- Novo `/lab/pipeline`: rode a carga de um lote fictício várias vezes, com ou sem upsert por id, e veja o destino duplicar ou não. Ligado à disciplina Engenharia de Dados. Contador de desafios: 42.
+
 ## Setas do teclado no cubo
 
 - Com o mouse parado sobre a bússola do cubo, as teclas direcionais giram o cubo (esquerda, direita, cima, baixo). Não atuam quando o foco está em um campo de texto, nem com Ctrl, Alt, Shift ou Cmd. A ajuda da bússola menciona o teclado.

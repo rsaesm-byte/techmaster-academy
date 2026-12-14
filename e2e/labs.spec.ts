@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/41/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/42/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -762,6 +762,22 @@ test('lab de conflito: resolver mantendo a nossa e aceitando a deles conclui o d
   await page.getByRole('button', { name: 'Guardar como manteve a nossa' }).click();
   await page.getByRole('button', { name: 'Aceitar a deles' }).click();
   await page.getByRole('button', { name: 'Guardar como aceitou a deles' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de pipeline: sem duplicar e duplicou concluem o desafio', async ({ page }) => {
+  await abrir(page, '/lab/pipeline');
+  const rodar = page.getByRole('button', { name: 'Rodar carga' });
+  await rodar.click();
+  await rodar.click();
+  await expect(page.getByTestId('total-destino')).toHaveText('3');
+  await page.getByRole('button', { name: 'Guardar como sem duplicar' }).click();
+  await page.getByRole('button', { name: 'Limpar destino' }).click();
+  await page.getByLabel('Upsert por id').uncheck();
+  await rodar.click();
+  await rodar.click();
+  await expect(page.getByTestId('total-destino')).toHaveText('6');
+  await page.getByRole('button', { name: 'Guardar como duplicou' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });
 

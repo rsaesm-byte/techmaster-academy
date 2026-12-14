@@ -38,6 +38,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/equilibrio': 'equilibrio',
   '/lab/integracao': 'integracao',
   '/lab/divisao': 'divisao',
+  '/lab/pipeline': 'pipeline',
   '/lab/chunking': 'chunking',
   '/lab/rag': 'rag',
   '/lab/conflito': 'conflito',
@@ -127,6 +128,12 @@ const LABS = [
     nome: 'Git: commits e ramos',
     descricao:
       'Do staging ao merge: veja o grafo de commits, os ramos e a diferença entre fast-forward e merge.',
+  },
+  {
+    para: '/lab/pipeline',
+    nome: 'Carga de dados e upsert',
+    descricao:
+      'Rode a carga de um lote mais de uma vez e veja o destino duplicar ou não, com e sem upsert.',
   },
   {
     para: '/lab/chunking',
