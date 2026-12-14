@@ -113,25 +113,86 @@ test('deslizar sobre as setas para a esquerda volta uma aba', async ({ page }) =
   expectSemErros();
 });
 
-test('celular: dois dedos deslizando para cima abrem a busca', async ({ page, isMobile }) => {
+test('desktop: a roda do mouse sobre a seta gira o cubo na direção certa', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile === true, 'a roda do mouse não existe no celular');
+  const { expectSemErros } = vigiarErros(page);
+  await page.addInitScript(() => {
+    sessionStorage.setItem('tm-intro-visto', '1');
+    localStorage.setItem('tm:boasVindas', 'feita');
+  });
+  await page.goto('./#/escolas');
+  await page.getByRole('button', { name: /^Próxima aba: Revisão/ }).hover();
+  await page.mouse.wheel(0, 120);
+  await expect(page).toHaveURL(/#\/revisao$/);
+  await page.waitForTimeout(1100);
+  await page.getByRole('button', { name: /^Face de cima: Configurações/ }).hover();
+  await page.mouse.wheel(0, -120);
+  await expect(page).toHaveURL(/#\/configuracoes$/);
+  expectSemErros();
+});
+
+test('celular: dois dedos deslizando giram o cubo para os quatro lados', async ({
+  page,
+  isMobile,
+}) => {
   test.skip(isMobile !== true, 'gesto de toque');
   const { expectSemErros } = vigiarErros(page);
   await page.addInitScript(() => {
     sessionStorage.setItem('tm-intro-visto', '1');
     localStorage.setItem('tm:boasVindas', 'feita');
   });
-  await page.goto('./');
-  await page.evaluate(() => {
-    const toque = (id: number, x: number, y: number) =>
-      new Touch({ identifier: id, target: document.body, clientX: x, clientY: y });
-    const enviar = (tipo: string, ts: Touch[]) =>
-      window.dispatchEvent(new TouchEvent(tipo, { touches: ts, bubbles: true }));
-    enviar('touchstart', [toque(1, 120, 600), toque(2, 220, 600)]);
-    enviar('touchmove', [toque(1, 120, 540), toque(2, 220, 540)]);
-    enviar('touchmove', [toque(1, 122, 450), toque(2, 222, 450)]);
+  await page.goto('./#/revisao');
+  const deslizar = (dx: number, dy: number) =>
+    page.evaluate(
+      ([ddx, ddy]) => {
+        const t = (id: number, x: number, y: number) =>
+          new Touch({ identifier: id, target: document.body, clientX: x, clientY: y });
+        const enviar = (tipo: string, ts: Touch[]) =>
+          window.dispatchEvent(
+            new TouchEvent(tipo, { touches: ts, bubbles: true, cancelable: true }),
+          );
+        enviar('touchstart', [t(1, 150, 400), t(2, 230, 400)]);
+        enviar('touchmove', [
+          t(1, 150 + ddx / 2, 400 + ddy / 2),
+          t(2, 230 + ddx / 2, 400 + ddy / 2),
+        ]);
+        enviar('touchmove', [t(1, 150 + ddx, 400 + ddy), t(2, 230 + ddx, 400 + ddy)]);
+        window.dispatchEvent(new TouchEvent('touchend', { touches: [], bubbles: true }));
+      },
+      [dx, dy],
+    );
+  await deslizar(-120, 0); // esquerda: aba anterior
+  await expect(page).toHaveURL(/#\/escolas$/);
+  await page.waitForTimeout(1100);
+  await deslizar(0, -120); // cima: Configurações
+  await expect(page).toHaveURL(/#\/configuracoes$/);
+  await page.waitForTimeout(1100);
+  await deslizar(0, 120); // baixo: volta para a aba de onde veio
+  await expect(page).toHaveURL(/#\/escolas$/);
+  expectSemErros();
+});
+
+test('passar o mouse na bússola mostra as instruções translúcidas', async ({ page, isMobile }) => {
+  test.skip(isMobile === true, 'no celular a ajuda aparece ao tocar');
+  const { expectSemErros } = vigiarErros(page);
+  await page.addInitScript(() => {
+    sessionStorage.setItem('tm-intro-visto', '1');
+    localStorage.setItem('tm:boasVindas', 'feita');
   });
-  await expect(page.getByRole('dialog', { name: 'Busca rápida' })).toBeVisible({ timeout: 10_000 });
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog', { name: 'Busca rápida' })).toHaveCount(0);
+  await page.goto('./#/escolas');
+  await expect(page.getByTestId('ajuda-cubo')).toHaveCount(0);
+  const pad = await page.getByTestId('pad-navegacao').boundingBox();
+  if (!pad) throw new Error('sem pad');
+  await page.mouse.move(pad.x + pad.width / 2, pad.y + pad.height / 2);
+  const ajuda = page.getByTestId('ajuda-cubo');
+  await expect(ajuda).toBeVisible();
+  await expect(ajuda).toContainText('Girar o cubo');
+  await expect(ajuda).toContainText('roda do mouse');
+  await expect(ajuda).toContainText('Configurações');
+  await page.mouse.move(100, 100);
+  await expect(ajuda).toHaveCount(0);
   expectSemErros();
 });

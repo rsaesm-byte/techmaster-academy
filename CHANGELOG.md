@@ -2,6 +2,14 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Bússola do cubo: roda do mouse e dois dedos
+
+- As quatro setas viraram uma bússola translúcida em volta de um mini-cubo que gira no eixo da seta sob o mouse.
+- Desktop: parado sobre uma seta, a roda do mouse gira o cubo (esquerda/direita ou cima/baixo conforme a seta).
+- Celular: dois dedos deslizando para a esquerda, direita, cima ou baixo giram o cubo (o gesto de dois dedos para abrir a busca saiu; a busca fica no campo do topo e no Ctrl+K).
+- Passar o mouse (ou tocar) na bússola mostra um cartão translúcido com as instruções: o que cada seta faz, para qual tela leva e como girar com a roda do mouse ou com dois dedos.
+- Troca de telas com fundo estrelado e brilho nas bordas das faces.
+
 ## Setas do cubo no lugar da faixa 3D
 
 - A faixa 3D do topo saiu. Entram quatro setas translúcidas (esquerda, direita, cima, baixo): passar o mouse ou deslizar o dedo mostra o emblema 3D animado do destino e soltar gira o cubo até lá. Cima = Configurações, baixo = Onde parei (novo emblema de bandeira). Configurações e Onde parei ficam só no menu escondido da esquerda e nas faces do cubo. O menu escondido agora vale também no celular (alça na borda).
