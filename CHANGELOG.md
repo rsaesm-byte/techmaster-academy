@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Menu lateral escondido e aba "Onde parei"
+
+- No computador o menu lateral fica recolhido na borda esquerda e aparece ao passar o mouse (ou ao navegar por teclado). No celular nada muda.
+- Nova aba `/onde-parei`: aulas em andamento (etapa atual e botão Continuar) e disciplinas começadas (progresso e próxima aula).
+
 ## Laboratório de conflito de merge
 
 - Novo `/lab/conflito`: merge de três vias sobre um arquivo fictício, com marcadores `<<<<<<<`, resolução (manter a nossa, aceitar a deles ou manter as duas) e desafio de guardar as duas resoluções válidas. Vinculado à matéria de GitHub.

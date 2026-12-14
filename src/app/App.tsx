@@ -20,6 +20,7 @@ const BoasVindas = lazy(() => import('@/features/boasvindas/BoasVindas'));
 const Glossario = lazy(() => import('@/features/glossario/Glossario'));
 const Busca = lazy(() => import('@/features/busca/Busca'));
 const MeuProgresso = lazy(() => import('@/features/progresso/MeuProgresso'));
+const OndeParei = lazy(() => import('@/features/progresso/OndeParei'));
 const Revisao = lazy(() => import('@/features/revisao/Revisao'));
 const Labs = lazy(() => import('@/features/labs/Labs'));
 const LabWeb = lazy(() => import('@/features/labs/web/LabWeb'));
@@ -123,6 +124,7 @@ export function App({ repositorio }: { repositorio?: ProgressRepository }) {
               <Route path="glossario" element={preguicoso(<Glossario />)} />
               <Route path="busca" element={preguicoso(<Busca />)} />
               <Route path="progresso" element={preguicoso(<MeuProgresso />)} />
+              <Route path="onde-parei" element={preguicoso(<OndeParei />)} />
               <Route path="revisao" element={preguicoso(<Revisao />)} />
               <Route path="labs" element={preguicoso(<Labs />)} />
               <Route path="lab/event-loop" element={preguicoso(<LabEventLoopPagina />)} />

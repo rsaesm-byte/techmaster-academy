@@ -10,6 +10,11 @@ const ROTULO = { aula: 'Aula', termo: 'Glossário', laboratorio: 'Laboratório' 
 const ATALHOS = [
   { rota: '/', titulo: 'Painel', trecho: 'Sua visão geral' },
   { rota: '/escolas', titulo: 'Trilhas', trecho: 'A jornada do iniciante ao avançado' },
+  {
+    rota: '/onde-parei',
+    titulo: 'Onde parei',
+    trecho: 'Continue as aulas e disciplinas já começadas',
+  },
   { rota: '/revisao', titulo: 'Revisão', trecho: 'Reveja o que está para esquecer' },
   { rota: '/progresso', titulo: 'Meu progresso', trecho: 'XP, nível e desafios' },
   { rota: '/labs', titulo: 'Laboratórios', trecho: 'Simulações para experimentar' },

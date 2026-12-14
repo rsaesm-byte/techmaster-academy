@@ -199,3 +199,16 @@ test('GitHub: desafio de versionamento semântico corrigido pelo interpretador',
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
   expectSemErros();
 });
+
+test('Onde parei: lista a aula começada e permite continuar', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/logica.m01.a01');
+  await page
+    .getByRole('button', { name: /Próxima|Continuar|Avançar/ })
+    .first()
+    .click();
+  await abrir(page, '/onde-parei');
+  await expect(page.getByRole('heading', { name: 'Onde parei' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Continuar' }).first()).toBeVisible();
+  expectSemErros();
+});

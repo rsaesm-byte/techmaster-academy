@@ -18,6 +18,12 @@ const itens = [
     icone: 'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',
   },
   {
+    para: '/onde-parei',
+    rotulo: 'Onde parei',
+    fim: false,
+    icone: 'M5 3v18M5 4h11l-2 4 2 4H5',
+  },
+  {
     para: '/revisao',
     rotulo: 'Revisão',
     fim: false,
@@ -137,10 +143,14 @@ export function AppShell() {
         <nav
           hidden={esconder}
           aria-label="Principal"
-          className={`flex w-full gap-1 overflow-x-auto border-b border-border bg-surface p-3 text-sm font-medium whitespace-nowrap sm:w-56 sm:flex-col sm:overflow-visible sm:border-r sm:border-b-0${
+          className={`relative flex w-full gap-1 overflow-x-auto border-b border-border bg-surface p-3 text-sm font-medium whitespace-nowrap sm:fixed sm:top-16 sm:bottom-0 sm:left-0 sm:z-30 sm:w-56 sm:flex-col sm:overflow-visible sm:border-r sm:border-b-0 sm:shadow-xl sm:transition-transform sm:duration-200 sm:-translate-x-[calc(100%-14px)] sm:hover:translate-x-0 sm:focus-within:translate-x-0 motion-reduce:sm:transition-none${
             carrossel ? ' max-sm:sr-only max-sm:focus-within:not-sr-only' : ''
           }`}
         >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 right-[3px] hidden h-12 w-1 -translate-y-1/2 rounded-full bg-primary/60 sm:block"
+          />
           {itens.map((item) => (
             <NavLink
               key={item.para}
