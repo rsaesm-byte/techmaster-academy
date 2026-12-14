@@ -5,10 +5,9 @@ import { IndicadorSync } from '@/app/IndicadorSync';
 import { useVersaoDados } from '@/sync/sincronizador';
 import { usePreferencias } from '@/app/preferencias';
 import { Logo } from '@/ui/Logo';
-import { Nav3D } from '@/features/nav3d/Nav3D';
+import { PadNavegacao } from '@/features/nav3d/PadNavegacao';
 import { Spotlight } from '@/features/spotlight/Spotlight';
-import { carrosselPermitido } from '@/features/nav3d/permitido';
-import { navegarComCubo, notificarRota } from '@/features/nav3d/cubo';
+import { direcaoEntre, navegarComCubo, notificarRota, ultimaAba } from '@/features/nav3d/cubo';
 
 const itens = [
   { para: '/', rotulo: 'Painel', fim: true, icone: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10' },
@@ -57,6 +56,10 @@ const itens = [
   },
 ] as const;
 
+/** Configurações e Onde parei ficam só no menu escondido (e nas faces de cima/baixo do cubo). */
+const itensCarrossel = itens.filter((i) => i.para !== '/configuracoes' && i.para !== '/onde-parei');
+const ordemDasAbas: readonly string[] = itens.map((i) => i.para);
+
 /** Moldura comum a todas as páginas: cabeçalho, navegação e área principal. */
 export function AppShell() {
   const versaoDados = useVersaoDados();
@@ -64,14 +67,17 @@ export function AppShell() {
   const { prefs } = usePreferencias();
   // Modo foco: dentro de uma aula, o menu some para reduzir distrações.
   const esconder = prefs.modoFoco && pathname.startsWith('/aula/');
-  // No celular o carrossel 3D substitui o menu horizontal; o <nav> segue no DOM para teclado e leitor de tela.
-  const carrossel = !esconder && carrosselPermitido(prefs.reduzirMovimento);
   const [consulta, setConsulta] = useState('');
   const [temAtualizacao, setTemAtualizacao] = useState(false);
   useEffect(() => aoTerAtualizacao(() => setTemAtualizacao(true)), []);
   const navegar = useNavigate();
   useEffect(() => notificarRota(), [pathname]);
-  const ativo = itens.findIndex((i) => (i.fim ? pathname === i.para : pathname.startsWith(i.para)));
+  useEffect(() => {
+    const aba = itensCarrossel.find((i) =>
+      i.fim ? pathname === i.para : pathname.startsWith(i.para),
+    );
+    if (aba) ultimaAba.para = aba.para;
+  }, [pathname]);
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -141,18 +147,16 @@ export function AppShell() {
         </form>
         <IndicadorSync />
       </header>
-      {!esconder && <Nav3D itens={itens} />}
+      {!esconder && <PadNavegacao abas={itensCarrossel} />}
       <div className="flex flex-1 flex-wrap content-start sm:content-stretch">
         <nav
           hidden={esconder}
           aria-label="Principal"
-          className={`relative flex w-full gap-1 overflow-x-auto border-b border-border bg-surface p-3 text-sm font-medium whitespace-nowrap sm:fixed sm:top-16 sm:bottom-0 sm:left-0 sm:z-30 sm:w-56 sm:flex-col sm:overflow-visible sm:border-r sm:border-b-0 sm:shadow-xl sm:transition-transform sm:duration-200 sm:-translate-x-[calc(100%-14px)] sm:hover:translate-x-0 sm:focus-within:translate-x-0 motion-reduce:sm:transition-none${
-            carrossel ? ' max-sm:sr-only max-sm:focus-within:not-sr-only' : ''
-          }`}
+          className="fixed top-16 bottom-0 left-0 z-30 flex w-56 -translate-x-[calc(100%-18px)] flex-col gap-1 border-r border-border bg-surface p-3 text-sm font-medium whitespace-nowrap shadow-xl transition-transform duration-200 focus-within:translate-x-0 hover:translate-x-0 motion-reduce:transition-none"
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-[3px] hidden h-12 w-1 -translate-y-1/2 rounded-full bg-primary/60 sm:block"
+            className="pointer-events-none absolute top-1/2 right-[3px] h-12 w-1 -translate-y-1/2 rounded-full bg-primary/60"
           />
           {itens.map((item) => (
             <NavLink
@@ -164,8 +168,14 @@ export function AppShell() {
                   return;
                 if (item.para === pathname) return;
                 e.preventDefault();
-                const alvo = itens.findIndex((i) => i.para === item.para);
-                navegarComCubo(navegar, item.para, alvo >= ativo ? 1 : -1);
+                const atual = itens.find((i) =>
+                  i.fim ? pathname === i.para : pathname.startsWith(i.para),
+                );
+                navegarComCubo(
+                  navegar,
+                  item.para,
+                  direcaoEntre(atual?.para ?? '/', item.para, ordemDasAbas),
+                );
               }}
               className={({ isActive }) =>
                 `flex min-h-11 items-center rounded-lg px-3 ${

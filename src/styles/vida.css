@@ -563,3 +563,81 @@ html[data-cubo='voltar']::view-transition-new(root) {
     filter: brightness(1);
   }
 }
+
+/* Faces de cima (Configurações) e de baixo (Onde parei): o cubo gira no eixo horizontal. */
+html[data-cubo='topo']::view-transition-old(root) {
+  animation-name: tm-cubo-sai-baixo;
+}
+html[data-cubo='topo']::view-transition-new(root) {
+  animation-name: tm-cubo-entra-topo;
+}
+html[data-cubo='base']::view-transition-old(root) {
+  animation-name: tm-cubo-sai-cima;
+}
+html[data-cubo='base']::view-transition-new(root) {
+  animation-name: tm-cubo-entra-base;
+}
+html[data-cubo='topo']::view-transition-old(root),
+html[data-cubo='topo']::view-transition-new(root),
+html[data-cubo='base']::view-transition-old(root),
+html[data-cubo='base']::view-transition-new(root) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: clip;
+}
+@keyframes tm-cubo-sai-baixo {
+  0% {
+    transform: translateZ(-50vh) rotateX(0) translateZ(50vh);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translateZ(-66vh) rotateX(-45deg) translateZ(50vh);
+  }
+  100% {
+    transform: translateZ(-50vh) rotateX(-90deg) translateZ(50vh);
+    filter: brightness(0.35);
+  }
+}
+@keyframes tm-cubo-entra-topo {
+  0% {
+    transform: translateZ(-50vh) rotateX(90deg) translateZ(50vh);
+    filter: brightness(0.35);
+  }
+  50% {
+    transform: translateZ(-66vh) rotateX(45deg) translateZ(50vh);
+  }
+  100% {
+    transform: translateZ(-50vh) rotateX(0) translateZ(50vh);
+    filter: brightness(1);
+  }
+}
+@keyframes tm-cubo-sai-cima {
+  0% {
+    transform: translateZ(-50vh) rotateX(0) translateZ(50vh);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translateZ(-66vh) rotateX(45deg) translateZ(50vh);
+  }
+  100% {
+    transform: translateZ(-50vh) rotateX(90deg) translateZ(50vh);
+    filter: brightness(0.35);
+  }
+}
+@keyframes tm-cubo-entra-base {
+  0% {
+    transform: translateZ(-50vh) rotateX(-90deg) translateZ(50vh);
+    filter: brightness(0.35);
+  }
+  50% {
+    transform: translateZ(-66vh) rotateX(-45deg) translateZ(50vh);
+  }
+  100% {
+    transform: translateZ(-50vh) rotateX(0) translateZ(50vh);
+    filter: brightness(1);
+  }
+}

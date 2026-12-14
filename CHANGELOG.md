@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Setas do cubo no lugar da faixa 3D
+
+- A faixa 3D do topo saiu. Entram quatro setas translúcidas (esquerda, direita, cima, baixo): passar o mouse ou deslizar o dedo mostra o emblema 3D animado do destino e soltar gira o cubo até lá. Cima = Configurações, baixo = Onde parei (novo emblema de bandeira). Configurações e Onde parei ficam só no menu escondido da esquerda e nas faces do cubo. O menu escondido agora vale também no celular (alça na borda).
+
 ## Troca de abas em cubo 3D
 
 - Ao trocar de aba (menu lateral ou carrossel 3D) a tela gira como o desktop cube do Compiz/GNOME, para a esquerda ao avançar e para a direita ao voltar. Usa a View Transitions API; sem suporte ou com movimento reduzido, a troca é direta.

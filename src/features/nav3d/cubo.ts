@@ -3,6 +3,21 @@
  * um cubo que gira. Usa a View Transitions API (o navegador guarda a foto da tela antiga);
  * sem suporte, ou com movimento reduzido, a navegação é a de sempre.
  */
+/** avancar/voltar: faces da esquerda e da direita; topo: face de cima; base: face de baixo. */
+export type DirecaoCubo = 'avancar' | 'voltar' | 'topo' | 'base';
+
+/** Configurações é a face de cima do cubo e "Onde parei" a de baixo; as demais abas giram de lado. */
+export function direcaoEntre(de: string, para: string, ordem: readonly string[]): DirecaoCubo {
+  if (para === '/configuracoes') return 'topo';
+  if (para === '/onde-parei') return 'base';
+  if (de === '/configuracoes') return 'base';
+  if (de === '/onde-parei') return 'topo';
+  return ordem.indexOf(para) >= ordem.indexOf(de) ? 'avancar' : 'voltar';
+}
+
+/** Última aba "do meio" visitada: é para onde a face de cima/baixo devolve. */
+export const ultimaAba = { para: '/' };
+
 type Navegar = (para: string) => void | Promise<void>;
 
 let aguardando: (() => void) | null = null;
@@ -20,7 +35,7 @@ function movimentoReduzido(): boolean {
   );
 }
 
-export function navegarComCubo(navegar: Navegar, para: string, direcao: 1 | -1): void {
+export function navegarComCubo(navegar: Navegar, para: string, direcao: DirecaoCubo): void {
   const doc = document as Document & {
     startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void> };
   };
@@ -29,7 +44,7 @@ export function navegarComCubo(navegar: Navegar, para: string, direcao: 1 | -1):
     return;
   }
   const raiz = document.documentElement;
-  raiz.dataset.cubo = direcao === 1 ? 'avancar' : 'voltar';
+  raiz.dataset.cubo = direcao;
   const t = doc.startViewTransition(
     () =>
       new Promise<void>((resolver) => {

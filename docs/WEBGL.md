@@ -9,23 +9,19 @@
 - Não toca (sozinha) com "reduzir movimento" (preferência do app ou do sistema), em automação (`navigator.webdriver`) ou se o WebGL falhar; nesses casos o app abre direto.
 - Carregada sob demanda (chunk próprio), fora do pacote de entrada.
 
-## Carrossel das abas (`src/features/nav3d/`)
+## Navegação em cubo (`src/features/nav3d/`)
 
-- Faixa WebGL acima do conteúdo (desktop e celular) com as abas do menu num anel 3D: arraste, gire a roda do mouse ou toque num cartão para trocar de aba; ela também acompanha o menu lateral.
-- Cada aba tem o seu **emblema 3D animado** (`emblemas.ts`): Painel = barras que pulsam; Trilhas = camadas com o ponto de dados descendo; Revisão = setas em ciclo; Meu progresso = degraus que sobem em laço; Laboratórios = frasco com bolhas; Glossário = livro que abre e vira a página; Configurações = engrenagens encaixadas. A aba aberta anima mais rápido e cresce um pouco.
-- Anima só enquanto a faixa está visível e a aba do navegador está em primeiro plano.
-- É decorativa e `aria-hidden`: o menu `<nav>` continua sendo a navegação acessível (teclado e leitor de tela).
-- Refaz as texturas ao trocar claro/escuro.
-- Mesmas regras de desativação da abertura.
+- A faixa 3D do topo foi substituída por **quatro setas translúcidas** (canto inferior direito): esquerda/direita = aba anterior/próxima, **cima = Configurações**, **baixo = Onde parei**. Passar o mouse numa seta (ou deslizar o dedo/mouse sobre o conjunto naquela direção) mostra o **emblema 3D animado** do destino (`PreviaEmblema.tsx`); clicar, tocar ou soltar o gesto troca de aba com o efeito **cubo 3D** (`cubo.ts`, View Transitions API, como o desktop cube do Compiz/GNOME). A face de cima gira no eixo horizontal; as laterais, no vertical.
+- Configurações e Onde parei ficam só no **menu lateral escondido** (aparece ao passar o mouse na borda esquerda ou tocar na alça; também abre por teclado) e nessas faces.
+- Cada aba tem o seu emblema (`emblemas.ts`): Painel = barras que pulsam; Trilhas = camadas; Revisão = setas em ciclo; Meu progresso = degraus; Laboratórios = frasco; Glossário = livro; Configurações = engrenagens; Onde parei = bandeira.
+- Sem suporte a View Transitions, com movimento reduzido ou em automação, a troca é direta; a prévia 3D segue as mesmas regras de desativação da abertura. As setas e o menu continuam acessíveis por teclado (`aria-label` com o destino).
 
 ## Testes e limites
 
-- `e2e/webgl3d.spec.ts` força a abertura (`sessionStorage tm-intro-forcar`) e a faixa (`localStorage tm-nav3d`). `CAPTURAR_3D=1` regera `docs/evidencias/webgl/`.
+- `e2e/webgl3d.spec.ts` força a abertura (`sessionStorage tm-intro-forcar`) e a prévia 3D das setas (`localStorage tm-nav3d`). `CAPTURAR_3D=1` regera `docs/evidencias/webgl/`.
 - Não verificado: FPS em aparelhos reais, celular real, vídeo da animação. A renderização foi conferida em Chromium com renderização por software.
 
-## Holofote e busca rápida
+## Busca rápida
 
-- No carrossel, a aba sob o mouse cresce e fica mais clara; as demais escurecem (`NavCarrossel3D.tsx`). Captura: `docs/evidencias/webgl/holofote.png`.
 - **Ctrl+K / ⌘K** abre a busca rápida (`src/features/spotlight/`): aulas, termos, laboratórios e atalhos para as abas; setas, Enter e Esc. Carregada só no primeiro uso.
-- No celular: **dois dedos deslizando de baixo para cima** abrem a busca rápida (o campo de busca do topo continua disponível). Ao deslizar o carrossel, a aba do centro ganha zoom e brilho e as bordas escurecem em vinheta.
-- A faixa é compacta em repouso e **cresce por cima do conteúdo** (sem empurrá-lo) quando o mouse entra ou o dedo toca; recolhe sozinha depois. No toque, o primeiro contato só abre a faixa e o toque seguinte escolhe a aba, para não errar o alvo enquanto ela cresce. Capturas: `faixa-recolhida.png` e `faixa-aberta.png`.
+- No celular: **dois dedos deslizando de baixo para cima** abrem a busca rápida (o campo de busca do topo continua disponível).

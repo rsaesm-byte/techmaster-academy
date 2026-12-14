@@ -262,6 +262,24 @@ function config(): Emblema {
   });
 }
 
+/** Onde parei: uma bandeira que tremula num mastro. */
+function ondeParei(): Emblema {
+  const c = novo();
+  const mastro = solido(c, c.grupo, new CylinderGeometry(0.04, 0.04, 1.1, 8), '#22d3ee');
+  mastro.position.set(-0.3, 0, 0);
+  const bandeira = solido(c, c.grupo, new ConeGeometry(0.3, 0.7, 3), '#e879f9');
+  bandeira.rotation.z = -Math.PI / 2;
+  bandeira.position.set(0.05, 0.28, 0);
+  const base = solido(c, c.grupo, new CylinderGeometry(0.28, 0.32, 0.06, 12), '#818cf8');
+  base.position.set(-0.3, -0.58, 0);
+  return fechar(c, (t, e) => {
+    c.grupo.rotation.y = Math.sin(t * (0.8 + e)) * 0.9;
+    c.grupo.rotation.x = 0.2;
+    bandeira.scale.y = 1 + 0.12 * Math.sin(t * 5);
+    bandeira.position.y = 0.28 + 0.03 * Math.sin(t * 3);
+  });
+}
+
 /** Emblema genérico, usado se uma aba nova ainda não tiver o seu. */
 function generico(): Emblema {
   const c = novo();
@@ -276,6 +294,7 @@ const FABRICAS: Record<string, () => Emblema> = {
   '/': painel,
   '/escolas': trilhas,
   '/revisao': revisao,
+  '/onde-parei': ondeParei,
   '/progresso': progresso,
   '/labs': labs,
   '/glossario': glossario,
