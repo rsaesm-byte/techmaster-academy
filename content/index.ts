@@ -94,6 +94,12 @@ import { pd02 } from './python-dados/a02-numpy';
 import { pd03 } from './python-dados/a03-pandas';
 import { pd04 } from './python-dados/a04-groupby-merge';
 import { pd05 } from './python-dados/a05-limpeza';
+import { llmRag } from './llm-rag/disciplina';
+import { lr01 } from './llm-rag/a01-tokens-contexto';
+import { lr02 } from './llm-rag/a02-embeddings';
+import { lr03 } from './llm-rag/a03-chunking';
+import { lr04 } from './llm-rag/a04-recuperacao';
+import { lr05 } from './llm-rag/a05-prompt-fontes';
 import { mlPython } from './ml-python/disciplina';
 import { ml01 } from './ml-python/a01-regressao';
 import { ml02 } from './ml-python/a02-gradiente';
@@ -434,6 +440,7 @@ export const disciplinas = [
   analiseDados,
   pythonDados,
   mlPython,
+  llmRag,
   fastapiApi,
   github,
   engsoft,
@@ -739,6 +746,11 @@ export const aulas = [
   pd04,
   pd05,
   ml01,
+  lr01,
+  lr02,
+  lr03,
+  lr04,
+  lr05,
   ml02,
   ml03,
   ml04,

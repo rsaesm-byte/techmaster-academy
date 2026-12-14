@@ -212,3 +212,15 @@ test('Onde parei: lista a aula começada e permite continuar', async ({ page }) 
   await expect(page.getByRole('link', { name: 'Continuar' }).first()).toBeVisible();
   expectSemErros();
 });
+
+test('LLMs e RAG: desafio de recuperação corrigido pelo interpretador', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/llm-rag.m01.a04?etapa=desafio');
+  const campo = page.getByLabel(/Seu código \(\s*Python\s*\)/);
+  await campo.fill(
+    'def recuperar(pergunta, docs, k):\n    q = set(pergunta.lower().split())\n    notas = []\n    for i in range(len(docs)):\n        palavras = set(docs[i].lower().split())\n        n = 0\n        for w in q:\n            if w in palavras:\n                n = n + 1\n        if n > 0:\n            notas.append([-n, i])\n    notas = sorted(notas)\n    saida = []\n    for par in notas[:k]:\n        saida.append(par[1])\n    return saida\n',
+  );
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
+  expectSemErros();
+});

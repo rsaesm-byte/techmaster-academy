@@ -76,6 +76,10 @@ export const LABS_POR_DISCIPLINA: Record<string, { rota: string; nome: string }[
     { rota: '/lab/conflito', nome: 'Conflito de merge' },
   ],
   'fastapi-api': [{ rota: '/lab/http', nome: 'HTTP' }],
+  'llm-rag': [
+    { rota: '/lab/cosseno', nome: 'Vetores e cosseno' },
+    { rota: '/lab/temperatura', nome: 'Temperatura e top-k' },
+  ],
   'ml-python': [
     { rota: '/lab/regressao', nome: 'Treinar uma reta' },
     { rota: '/lab/outliers', nome: 'Média, mediana e outliers' },

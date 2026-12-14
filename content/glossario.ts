@@ -195,7 +195,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Uma variável que guarda vários valores do mesmo tipo, um em cada posição numerada.',
     tecnico:
       'Estrutura homogênea de tamanho fixo cujos elementos são acessados por índice em tempo constante (array unidimensional).',
-    aulas: ['logica.m02.a01', 'matematica.m01.a03'],
+    aulas: ['logica.m02.a01', 'matematica.m01.a03', 'llm-rag.m01.a02'],
   },
   {
     id: 'indice',
@@ -1232,7 +1232,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Pedaço de texto que o modelo lê e escreve; custo e limites são medidos em tokens.',
     tecnico:
       'Unidade de texto (palavra ou parte de palavra) usada pelo modelo; define o tamanho do contexto e a cobrança.',
-    aulas: ['prompt.m01.a01', 'prompt.m03.a04', 'github.m02.a02'],
+    aulas: ['prompt.m01.a01', 'prompt.m03.a04', 'github.m02.a02', 'llm-rag.m01.a01'],
   },
   {
     id: 'janela-de-contexto',
@@ -1241,7 +1241,7 @@ export const glossario: TermoEntrada[] = [
       'Quanto texto o modelo consegue considerar de uma vez, somando o que você envia e o que ele responde.',
     tecnico:
       'Limite máximo de tokens (entrada mais saída) que o modelo processa em uma única interação.',
-    aulas: ['prompt.m01.a01', 'prompt.m03.a04'],
+    aulas: ['prompt.m01.a01', 'prompt.m03.a04', 'llm-rag.m01.a01'],
   },
   {
     id: 'zero-shot',
@@ -1307,7 +1307,7 @@ export const glossario: TermoEntrada[] = [
       'Técnica que busca trechos de documentos e os coloca no prompt para o modelo responder com base neles.',
     tecnico:
       'Retrieval-Augmented Generation: recupera trechos relevantes de uma base (por similaridade de embeddings) e os injeta no prompt antes da geração.',
-    aulas: ['prompt.m03.a02'],
+    aulas: ['prompt.m03.a02', 'llm-rag.m01.a04', 'llm-rag.m01.a05'],
   },
   {
     id: 'grounding',
@@ -1316,7 +1316,7 @@ export const glossario: TermoEntrada[] = [
       'Fazer o modelo responder com base em uma fonte fornecida, e não só no que ele "lembra".',
     tecnico:
       'Ancoragem da resposta em material de referência, com citação do trecho usado e permissão para responder "não encontrei".',
-    aulas: ['prompt.m03.a02', 'prompt.m04.a03'],
+    aulas: ['prompt.m03.a02', 'prompt.m04.a03', 'llm-rag.m01.a05'],
   },
   {
     id: 'chamada-de-ferramenta',
@@ -1350,7 +1350,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Ataque em que um texto de entrada tenta mudar as instruções do modelo.',
     tecnico:
       'Ataque em que instruções maliciosas, diretas ou embutidas em conteúdo externo, sobrepõem as instruções originais do sistema.',
-    aulas: ['prompt.m04.a02'],
+    aulas: ['prompt.m04.a02', 'llm-rag.m01.a05'],
   },
   {
     id: 'alucinacao',
@@ -1358,7 +1358,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Resposta plausível e confiante, mas falsa ou inventada.',
     tecnico:
       'Geração de conteúdo não fundamentado nos dados ou na realidade, consequência de o modelo prever texto provável, e não necessariamente verdadeiro.',
-    aulas: ['prompt.m04.a03'],
+    aulas: ['prompt.m04.a03', 'llm-rag.m01.a05'],
   },
   {
     id: 'llm-como-juiz',
@@ -1429,7 +1429,7 @@ export const glossario: TermoEntrada[] = [
     simples: 'Lista de números que representa o significado de um texto.',
     tecnico:
       'Vetor denso que coloca textos semelhantes próximos, base da busca semântica e do RAG.',
-    aulas: ['ia.m04.a01', 'matematica.m01.a03'],
+    aulas: ['ia.m04.a01', 'matematica.m01.a03', 'llm-rag.m01.a02'],
   },
   {
     id: 'atencao',
@@ -2903,7 +2903,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'Similaridade do cosseno',
     simples: 'Mede o quanto dois vetores apontam para o mesmo lado.',
     tecnico: 'Produto escalar dividido pelo produto das normas; varia de −1 a 1.',
-    aulas: ['matematica.m01.a03'],
+    aulas: ['matematica.m01.a03', 'llm-rag.m01.a02'],
   },
   {
     id: 'matriz',
@@ -3728,5 +3728,37 @@ export const glossario: TermoEntrada[] = [
     tecnico:
       'Esquema MAJOR.MINOR.PATCH: quebra de compatibilidade, funcionalidade nova compatível e correção.',
     aulas: ['github.m02.a03'],
+  },
+  {
+    id: 'chunking',
+    termo: 'Chunking',
+    simples: 'Dividir um documento longo em pedaços menores para poder buscar só o que importa.',
+    tecnico:
+      'Segmentação de documentos em trechos (chunks), geralmente com sobreposição, que serão indexados e recuperados individualmente.',
+    aulas: ['llm-rag.m01.a03'],
+  },
+  {
+    id: 'busca-semantica',
+    termo: 'Busca semântica',
+    simples: 'Busca que acha textos pelo significado, não só pelas mesmas palavras.',
+    tecnico:
+      'Recuperação baseada na proximidade entre embeddings da consulta e dos documentos, tipicamente por similaridade de cosseno.',
+    aulas: ['llm-rag.m01.a02'],
+  },
+  {
+    id: 'recuperacao-top-k',
+    termo: 'Recuperação top-k',
+    simples: 'Escolher os k trechos mais parecidos com a pergunta para entregar ao modelo.',
+    tecnico:
+      'Etapa do RAG que pontua os candidatos e devolve os k de maior relevância; avaliada por métricas como recall@k.',
+    aulas: ['llm-rag.m01.a04'],
+  },
+  {
+    id: 'prompt-com-contexto',
+    termo: 'Prompt com contexto',
+    simples: 'Pergunta enviada ao modelo junto com os trechos de apoio e a instrução de usá-los.',
+    tecnico:
+      'Prompt composto por instrução, contexto numerado e pergunta, que fundamenta a resposta e permite citações e recusa.',
+    aulas: ['llm-rag.m01.a05'],
   },
 ];

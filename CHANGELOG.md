@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Matéria LLMs e RAG na prática
+
+- Nova disciplina `llm-rag` (escola K, 5 aulas × 14 etapas): tokens e janela de contexto, embeddings e cosseno, chunking, recuperação top-k e prompt com fontes.
+- Cinco desafios de Python corrigidos por execução (`truncar_contexto`, `mais_parecido`, `dividir`, `recuperar`, `montar_prompt`).
+- 4 termos novos no glossário e vários estendidos, cena radial própria, bloco de carregamento separado e vaga na jornada (depois de Machine Learning com Python).
+- Limite: nenhum LLM real roda no navegador; os desafios reimplementam a lógica em Python puro.
+
 ## Bússola do cubo: roda do mouse e dois dedos
 
 - As quatro setas viraram uma bússola translúcida em volta de um mini-cubo que gira no eixo da seta sob o mouse.

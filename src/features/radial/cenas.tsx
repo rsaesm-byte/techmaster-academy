@@ -2373,6 +2373,49 @@ const github: Cena = {
   ),
 };
 
+const llmRag: Cena = {
+  matiz: 330,
+  desenhar: (c) => (
+    <g>
+      {[0, 1, 2].map((i) => (
+        <rect
+          key={i}
+          x={46 + i * 22}
+          y={50 - i * 9}
+          width="38"
+          height="14"
+          rx="3"
+          fill="none"
+          stroke={c.claro}
+          strokeOpacity="0.7"
+          strokeWidth="1"
+        />
+      ))}
+      <line
+        x1="112"
+        y1="43"
+        x2="140"
+        y2="28"
+        stroke={c.destaque}
+        strokeOpacity="0.8"
+        strokeWidth="1"
+      />
+      <line
+        x1="112"
+        y1="43"
+        x2="140"
+        y2="58"
+        stroke={c.destaque}
+        strokeOpacity="0.5"
+        strokeWidth="1"
+      />
+      <circle cx="112" cy="43" r="4" fill={c.pop} className="r-pulso" />
+      <circle cx="140" cy="28" r="3" fill={c.destaque} className="r-pisca" />
+      <circle cx="140" cy="58" r="3" fill={c.destaque} className="r-pisca" />
+    </g>
+  ),
+};
+
 /** Registro de cenas por id de disciplina. Disciplina nova sem cena usa a arte da escola. */
 export const CENAS: Readonly<Record<string, Cena>> = {
   fundamentos,
@@ -2407,6 +2450,7 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   'analise-dados': analiseDados,
   'python-dados': pythonDados,
   'ml-python': mlPython,
+  'llm-rag': llmRag,
   'fastapi-api': fastapiApi,
   github,
 };

@@ -110,6 +110,15 @@ cada desafio reimplementa a lógica em Python puro (grafo de commits, comparaç�
 regras de proteção de PR, merge de três vias, ordem dos jobs, busca de segredos, SemVer,
 checagem de README). Laboratórios vinculados: `/lab/git` e `/lab/conflito` (merge de três vias com marcadores e resolução).
 
+## LLMs e RAG na prática (especialização em IA)
+
+Disciplina `llm-rag` (escola K, 5 aulas em 1 módulo): tokens e janela de contexto, embeddings e
+similaridade de cosseno, chunking com sobreposição, recuperação top-k e montagem do prompt com
+fontes numeradas e recusa. Nenhum modelo real roda no navegador: cada desafio reimplementa a
+lógica em Python puro (`truncar_contexto`, `mais_parecido`, `dividir`, `recuperar`,
+`montar_prompt`) e é corrigido por execução. Laboratórios vinculados: `/lab/cosseno` e
+`/lab/temperatura`.
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é
