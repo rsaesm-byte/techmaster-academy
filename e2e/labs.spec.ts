@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/40/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/41/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -762,6 +762,16 @@ test('lab de conflito: resolver mantendo a nossa e aceitando a deles conclui o d
   await page.getByRole('button', { name: 'Guardar como manteve a nossa' }).click();
   await page.getByRole('button', { name: 'Aceitar a deles' }).click();
   await page.getByRole('button', { name: 'Guardar como aceitou a deles' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de chunking: fato inteiro e fato cortado concluem o desafio', async ({ page }) => {
+  await abrir(page, '/lab/chunking');
+  await page.getByLabel('Tamanho do pedaço (palavras)').selectOption('6');
+  await page.getByRole('button', { name: 'Guardar como fato cortado' }).click();
+  await page.getByLabel('Tamanho do pedaço (palavras)').selectOption('14');
+  await page.getByLabel('Sobreposição (palavras)').selectOption('2');
+  await page.getByRole('button', { name: 'Guardar como fato inteiro' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });
 

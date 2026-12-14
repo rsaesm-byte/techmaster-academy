@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de chunking
+
+- Novo `/lab/chunking`: tamanho e sobreposição dos pedaços, com desafio de manter o fato inteiro ou cortá-lo. Contador de desafios: 41.
+
 ## Laboratório de RAG
 
 - Novo `/lab/rag`: pergunta sobre uma base fictícia, escolha do k, notas por trecho, prompt montado e desafio das duas situações (trecho certo recuperado / de fora com k pequeno).

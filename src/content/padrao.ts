@@ -77,6 +77,7 @@ export const LABS_POR_DISCIPLINA: Record<string, { rota: string; nome: string }[
   ],
   'fastapi-api': [{ rota: '/lab/http', nome: 'HTTP' }],
   'llm-rag': [
+    { rota: '/lab/chunking', nome: 'Dividir o texto (chunking)' },
     { rota: '/lab/rag', nome: 'Recuperar trechos (RAG)' },
     { rota: '/lab/cosseno', nome: 'Vetores e cosseno' },
     { rota: '/lab/temperatura', nome: 'Temperatura e top-k' },
