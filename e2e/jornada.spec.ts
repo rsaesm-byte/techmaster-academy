@@ -253,3 +253,13 @@ test('Service Desk: pergunta de resposta curta não pede código', async ({ page
   await expect(page.getByText(/Correto|Certo|Acertou/i).first()).toBeVisible();
   expectSemErros();
 });
+
+test('Atualizar app fica na barra de cima, ao lado da busca', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/');
+  const botao = page.getByRole('banner').getByRole('button', { name: 'Atualizar app' });
+  await expect(botao).toBeVisible();
+  await botao.click();
+  await expect(page.getByText(/versão mais recente|Atualizando|Sem conexão/)).toBeVisible();
+  expectSemErros();
+});

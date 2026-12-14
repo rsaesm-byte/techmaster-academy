@@ -9,4 +9,12 @@ describe('BotaoAtualizar', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Atualizar app' }));
     expect(await screen.findByText('Você já está na versão mais recente.')).toBeInTheDocument();
   });
+
+  it('na versão compacta mostra só o ícone, mas mantém o nome acessível e o aviso', async () => {
+    render(<BotaoAtualizar compacto />);
+    const botao = screen.getByRole('button', { name: 'Atualizar app' });
+    expect(botao).toHaveTextContent('');
+    await userEvent.click(botao);
+    expect(await screen.findByText('Você já está na versão mais recente.')).toBeInTheDocument();
+  });
 });

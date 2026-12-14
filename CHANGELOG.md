@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Atualizar app na barra de cima
+
+- O botão de atualizar o app (só o ícone) agora fica na barra de cima, ao lado da busca, em todas as telas; saiu da tela inicial.
+
 ## Perguntas de resposta curta
 
 - Perguntas que só pedem uma resposta curta (ex.: tipo de chamado no Service Desk) não pedem mais para "ler o código": mostram "Situação", "Sua resposta" e uma orientação sem código. Pseudocódigo de verdade continua igual.

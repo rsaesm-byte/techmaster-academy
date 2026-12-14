@@ -1,3 +1,4 @@
+import { BotaoAtualizar } from '@/app/BotaoAtualizar';
 import { useEffect, useState } from 'react';
 import { aoTerAtualizacao, aplicarAtualizacao } from '@/app/offline';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
@@ -145,6 +146,7 @@ export function AppShell() {
             </kbd>
           </label>
         </form>
+        <BotaoAtualizar compacto />
         <IndicadorSync />
       </header>
       {!esconder && <PadNavegacao abas={itensCarrossel} />}

@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react';
 import { Link, Navigate } from 'react-router';
-import { BotaoAtualizar } from '@/app/BotaoAtualizar';
 import { usePreferencias } from '@/app/preferencias';
 import { catalogo } from '@/content';
 import { dataLocal } from '@/engines/srs/sm2';
@@ -72,7 +71,6 @@ export function Painel() {
         <h1 className="m-0 text-3xl font-bold tracking-tight">
           {saudacao()}! {emAndamento ? 'Continue de onde parou' : 'Pronto para o próximo passo?'}
         </h1>
-        <BotaoAtualizar />
       </div>
 
       <Suspense
