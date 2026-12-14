@@ -84,6 +84,7 @@ export function PadNavegacao({ abas }: { abas: readonly Aba[] }) {
   const arrastou = useRef(false);
   const suprimir = useRef(false);
   const travado = useRef(false);
+  const mousePos = useRef<{ x: number; y: number } | null>(null);
   const eixoRef = useRef<'h' | 'v' | null>(null);
   const em3d = carrosselPermitido(prefs.reduzirMovimento);
   const destinos: Record<Dir, Aba | null> = {
@@ -110,6 +111,45 @@ export function PadNavegacao({ abas }: { abas: readonly Aba[] }) {
     irRef.current = ir;
     destinosRef.current = destinos;
   });
+
+  // Com o mouse sobre a bússola, as setas do teclado também giram o cubo.
+  useEffect(() => {
+    const TECLAS: Record<string, Dir> = {
+      ArrowLeft: 'esquerda',
+      ArrowRight: 'direita',
+      ArrowUp: 'cima',
+      ArrowDown: 'baixo',
+    };
+    // Guarda a última posição do mouse: durante a transição do cubo o navegador pode disparar
+    // "pointerleave" mesmo com o mouse parado, então a posição é mais confiável que o evento.
+    const aoMover = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') mousePos.current = { x: e.clientX, y: e.clientY };
+    };
+    const mouseSobreAPad = () => {
+      const p = mousePos.current;
+      const r = raiz.current?.getBoundingClientRect();
+      return !!p && !!r && p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom;
+    };
+    const aoTecla = (e: KeyboardEvent) => {
+      const dir = TECLAS[e.key];
+      if (!dir || e.repeat || !mouseSobreAPad()) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const foco = document.activeElement;
+      if (
+        foco instanceof HTMLElement &&
+        (foco.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(foco.tagName))
+      )
+        return;
+      e.preventDefault();
+      if (destinosRef.current[dir]) irRef.current(dir);
+    };
+    window.addEventListener('pointermove', aoMover, { passive: true });
+    window.addEventListener('keydown', aoTecla);
+    return () => {
+      window.removeEventListener('pointermove', aoMover);
+      window.removeEventListener('keydown', aoTecla);
+    };
+  }, []);
 
   // Roda do mouse sobre uma seta e dois dedos na tela giram o cubo.
   useEffect(() => {
@@ -279,7 +319,7 @@ export function PadNavegacao({ abas }: { abas: readonly Aba[] }) {
           <p className="m-0 text-muted">
             {toque
               ? 'Deslize com dois dedos para o lado, para cima ou para baixo, ou toque numa seta.'
-              : 'Pare o mouse sobre uma seta e role a roda do mouse, ou clique nela.'}
+              : 'Com o mouse aqui, use as setas do teclado; ou pare sobre uma seta e role a roda, ou clique nela.'}
           </p>
         </div>
       )}

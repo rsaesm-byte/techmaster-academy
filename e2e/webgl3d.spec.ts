@@ -190,9 +190,34 @@ test('passar o mouse na bússola mostra as instruções translúcidas', async ({
   const ajuda = page.getByTestId('ajuda-cubo');
   await expect(ajuda).toBeVisible();
   await expect(ajuda).toContainText('Girar o cubo');
-  await expect(ajuda).toContainText('roda do mouse');
+  await expect(ajuda).toContainText('setas do teclado');
   await expect(ajuda).toContainText('Configurações');
   await page.mouse.move(100, 100);
   await expect(ajuda).toHaveCount(0);
+  expectSemErros();
+});
+
+test('desktop: com o mouse sobre a bússola, as setas do teclado giram o cubo', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile === true, 'teclado direcional é do desktop');
+  const { expectSemErros } = vigiarErros(page);
+  await page.addInitScript(() => {
+    sessionStorage.setItem('tm-intro-visto', '1');
+    localStorage.setItem('tm:boasVindas', 'feita');
+  });
+  await page.goto('./#/escolas');
+  // Sem o mouse sobre a bússola, a seta do teclado não navega.
+  await page.mouse.move(5, 300);
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/#\/escolas$/);
+  await page.getByTestId('pad-navegacao').hover();
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(/#\/revisao$/);
+  await page.waitForTimeout(800);
+  await page.keyboard.press('ArrowUp');
+  await expect(page).toHaveURL(/#\/configuracoes$/);
   expectSemErros();
 });

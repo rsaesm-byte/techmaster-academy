@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Setas do teclado no cubo
+
+- Com o mouse parado sobre a bússola do cubo, as teclas direcionais giram o cubo (esquerda, direita, cima, baixo). Não atuam quando o foco está em um campo de texto, nem com Ctrl, Alt, Shift ou Cmd. A ajuda da bússola menciona o teclado.
+
 ## Atualizar app na barra de cima
 
 - O botão de atualizar o app (só o ícone) agora fica na barra de cima, ao lado da busca, em todas as telas; saiu da tela inicial.
