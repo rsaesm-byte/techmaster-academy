@@ -47,7 +47,7 @@ export function BotaoAtualizar({ compacto = false }: { compacto?: boolean }) {
           </svg>
         </button>
         <p
-          role="status"
+          aria-live="polite"
           className={
             resultado
               ? 'absolute top-12 right-0 z-40 m-0 w-56 rounded-lg border border-border bg-surface p-2 text-sm shadow-xl'
