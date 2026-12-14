@@ -23,4 +23,10 @@ describe('ComoResponder', () => {
     expect(screen.getByText('Não sei por onde começar')).toBeInTheDocument();
     expect(screen.getAllByRole('listitem', { hidden: true }).length).toBeGreaterThanOrEqual(3);
   });
+
+  it('em resposta curta não pede para ler código', () => {
+    render(<ComoResponder tipo="prever-saida" respostaCurta />);
+    expect(screen.getByText(/Não é para escrever código/)).toBeInTheDocument();
+    expect(screen.queryByText(/Leia o código/)).not.toBeInTheDocument();
+  });
 });

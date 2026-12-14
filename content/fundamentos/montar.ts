@@ -49,6 +49,10 @@ export function mc(
   } as Q;
 }
 
+/** Sinais de que o trecho é código ou pseudocódigo de verdade (e não uma situação em texto). */
+const SINAIS_DE_CODIGO =
+  /<-|escreva\(|print\(|\bentao\b|\bfaca\b|\bfuncao\b|\bretorne\b|^\s*(LDI|ADD|SUB|JNZ|HALT)\b|^\$ |\binicio\b|\bvar\b|;|\bdef\b|\bfor\b|\bwhile\b/im;
+
 export function prever(
   enunciado: string,
   fonte: string,
@@ -62,6 +66,9 @@ export function prever(
     tipo: 'prever-saida',
     enunciado,
     codigo: { linguagem, fonte },
+    ...(linguagem === 'pseudocodigo' && !SINAIS_DE_CODIGO.test(fonte)
+      ? { formato: 'resposta-curta' as const }
+      : {}),
     respostasAceitas: aceitas,
     errosComuns: erros,
     pistas,

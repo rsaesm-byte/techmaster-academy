@@ -94,6 +94,8 @@ export const PreverSaidaSchema = z.object({
   ...questaoBase,
   tipo: z.literal('prever-saida'),
   codigo: CodigoSchema,
+  /** 'resposta-curta': a pergunta não é sobre código; o campo `codigo` mostra a situação em texto. */
+  formato: z.enum(['resposta-curta']).optional(),
   /** Respostas aceitas; a comparação ignora maiúsculas, espaços extras e aspas. */
   respostasAceitas: z.array(z.string().min(1)).min(1),
   errosComuns: z

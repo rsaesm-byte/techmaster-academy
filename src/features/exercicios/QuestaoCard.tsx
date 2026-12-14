@@ -105,6 +105,7 @@ function QuestaoFechada({
     inicio.current = Date.now();
   }, []);
   const tituloId = useId();
+  const curta = questao.tipo === 'prever-saida' && questao.formato === 'resposta-curta';
 
   const resolvida = correcao?.correta === true || revelada;
   const travada = resolvida || correcao !== null || verificando;
@@ -250,9 +251,17 @@ function QuestaoFechada({
 
       {questao.codigo &&
         questao.tipo !== 'completar-codigo' &&
-        questao.tipo !== 'identificar-erro' && <BlocoCodigo codigo={questao.codigo} />}
+        questao.tipo !== 'identificar-erro' &&
+        (curta ? (
+          <div className="rounded-xl border border-border bg-surface p-4">
+            <p className="m-0 mb-1 text-xs font-semibold text-muted">Situação</p>
+            <p className="m-0 whitespace-pre-line">{questao.codigo.fonte}</p>
+          </div>
+        ) : (
+          <BlocoCodigo codigo={questao.codigo} />
+        ))}
 
-      <ComoResponder tipo={questao.tipo} />
+      <ComoResponder tipo={questao.tipo} respostaCurta={curta} />
 
       <form
         onSubmit={(e) => {

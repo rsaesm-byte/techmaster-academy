@@ -238,3 +238,18 @@ test('Engenharia de Dados: desafio de carga incremental corrigido pelo interpret
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
   expectSemErros();
 });
+
+test('Service Desk: pergunta de resposta curta não pede código', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/suporte.m01.a01?etapa=ex-guiado');
+  await expect(page.getByRole('heading', { name: 'Exercício guiado' })).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(page.getByText('Situação', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Leia o código/)).toHaveCount(0);
+  const resposta = page.getByRole('textbox', { name: 'Sua resposta' });
+  await resposta.fill('requisição');
+  await page.getByRole('button', { name: 'Verificar' }).first().click();
+  await expect(page.getByText(/Correto|Certo|Acertou/i).first()).toBeVisible();
+  expectSemErros();
+});

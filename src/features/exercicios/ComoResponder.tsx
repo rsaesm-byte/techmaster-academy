@@ -7,6 +7,16 @@ interface Guia {
   passos: readonly string[];
 }
 
+const GUIA_RESPOSTA_CURTA: Guia = {
+  oQueFazer:
+    'Leia a situação e digite a resposta curta, em poucas palavras ou um valor. Não é para escrever código.',
+  passos: [
+    'Leia a situação com calma e descubra o que o enunciado pergunta.',
+    'Responda só o essencial: uma palavra, um termo ou um número.',
+    'Errou? O feedback explica o porquê, e as respostas aceitas ignoram maiúsculas e acentos extras.',
+  ],
+};
+
 const GUIAS: Record<Questao['tipo'], Guia> = {
   'multipla-escolha': {
     oQueFazer: 'Escolha UMA alternativa: a que responde exatamente ao que o enunciado pergunta.',
@@ -98,8 +108,14 @@ const GUIAS: Record<Questao['tipo'], Guia> = {
  * Explica, em linguagem simples, o que a pergunta pede e como começar a resolver.
  * Um resumo sempre visível + passos recolhidos, para não poluir quem já domina.
  */
-export function ComoResponder({ tipo }: { tipo: Questao['tipo'] }) {
-  const guia = GUIAS[tipo];
+export function ComoResponder({
+  tipo,
+  respostaCurta = false,
+}: {
+  tipo: Questao['tipo'];
+  respostaCurta?: boolean;
+}) {
+  const guia = tipo === 'prever-saida' && respostaCurta ? GUIA_RESPOSTA_CURTA : GUIAS[tipo];
   return (
     <div className="rounded-xl bg-primary-soft px-4 py-3 text-[15px]">
       <p className="m-0">

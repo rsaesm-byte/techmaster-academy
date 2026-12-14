@@ -80,7 +80,7 @@ export function EntradaPreverSaida({
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="font-medium">
-        O que aparece na tela?
+        {questao.formato === 'resposta-curta' ? 'Sua resposta' : 'O que aparece na tela?'}
       </label>
       <input
         id={id}
@@ -90,7 +90,7 @@ export function EntradaPreverSaida({
         value={resposta?.texto ?? ''}
         disabled={travada}
         onChange={(e) => aoMudar({ tipo: 'prever-saida', texto: e.target.value })}
-        className="min-h-12 rounded-xl border border-border bg-surface px-4 font-mono text-base [font-variant-ligatures:none] disabled:opacity-70"
+        className={`min-h-12 rounded-xl border border-border bg-surface px-4 text-base disabled:opacity-70 ${questao.formato === 'resposta-curta' ? '' : 'font-mono [font-variant-ligatures:none]'}`}
       />
     </div>
   );

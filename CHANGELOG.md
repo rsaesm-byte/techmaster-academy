@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Perguntas de resposta curta
+
+- Perguntas que só pedem uma resposta curta (ex.: tipo de chamado no Service Desk) não pedem mais para "ler o código": mostram "Situação", "Sua resposta" e uma orientação sem código. Pseudocódigo de verdade continua igual.
+
 ## Engenharia de Dados
 
 - Nova disciplina com 5 aulas (ETL, qualidade, particionamento, carga incremental, orquestração), desafios de Python, glossário (+5 termos), cena radial e lugar na jornada.
