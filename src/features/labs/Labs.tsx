@@ -38,6 +38,7 @@ const ID_DESAFIO: Record<string, string> = {
   '/lab/equilibrio': 'equilibrio',
   '/lab/integracao': 'integracao',
   '/lab/divisao': 'divisao',
+  '/lab/rag': 'rag',
   '/lab/conflito': 'conflito',
   '/lab/regressao': 'regressao',
   '/lab/phishing': 'phishing',
@@ -125,6 +126,12 @@ const LABS = [
     nome: 'Git: commits e ramos',
     descricao:
       'Do staging ao merge: veja o grafo de commits, os ramos e a diferença entre fast-forward e merge.',
+  },
+  {
+    para: '/lab/rag',
+    nome: 'Recuperar trechos (RAG)',
+    descricao:
+      'Pergunte a uma base fictícia, escolha o k e veja o prompt montado e quando o trecho certo fica de fora.',
   },
   {
     para: '/lab/conflito',

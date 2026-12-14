@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Laboratório de RAG
+
+- Novo `/lab/rag`: pergunta sobre uma base fictícia, escolha do k, notas por trecho, prompt montado e desafio das duas situações (trecho certo recuperado / de fora com k pequeno).
+- Ligado à disciplina LLMs e RAG e ao contador de desafios (40).
+
 ## Matéria LLMs e RAG na prática
 
 - Nova disciplina `llm-rag` (escola K, 5 aulas × 14 etapas): tokens e janela de contexto, embeddings e cosseno, chunking, recuperação top-k e prompt com fontes.

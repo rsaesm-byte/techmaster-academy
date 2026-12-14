@@ -307,7 +307,7 @@ test('Meu progresso mostra os desafios de laboratório concluídos', async ({ pa
   await expect(page.getByText(/Correto/)).toBeVisible();
   await abrir(page, '/progresso');
   await expect(
-    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/39/ }),
+    page.getByRole('heading', { name: /Desafios dos laboratórios · 1\/40/ }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: /Nível 2 · 100 XP/ })).toBeVisible();
 });
@@ -762,6 +762,20 @@ test('lab de conflito: resolver mantendo a nossa e aceitando a deles conclui o d
   await page.getByRole('button', { name: 'Guardar como manteve a nossa' }).click();
   await page.getByRole('button', { name: 'Aceitar a deles' }).click();
   await page.getByRole('button', { name: 'Guardar como aceitou a deles' }).click();
+  await expect(page.getByText('✓ concluído')).toBeVisible();
+});
+
+test('lab de RAG: trecho certo recuperado e de fora concluem o desafio', async ({ page }) => {
+  await abrir(page, '/lab/rag');
+  await page
+    .getByLabel('Pergunta')
+    .selectOption({ label: 'O que fazer em caso de problema urgente na rede?' });
+  await page.getByLabel('Trechos enviados (k)').selectOption('1');
+  await page.getByRole('button', { name: 'Guardar como trecho certo recuperado' }).click();
+  await expect(page.getByText(/ainda ficou de fora/)).toBeVisible();
+  await page.getByRole('button', { name: 'Guardar como trecho certo de fora' }).click();
+  await page.getByLabel('Trechos enviados (k)').selectOption('3');
+  await page.getByRole('button', { name: 'Guardar como trecho certo recuperado' }).click();
   await expect(page.getByText('✓ concluído')).toBeVisible();
 });
 
