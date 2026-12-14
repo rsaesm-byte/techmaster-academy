@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { usePreferencias } from '@/app/preferencias';
 import type { ItemCarrossel } from './NavCarrossel3D';
 import { carrosselPermitido } from './permitido';
+import { navegarComCubo } from './cubo';
 
 const NavCarrossel3D = lazy(() => import('./NavCarrossel3D'));
 
@@ -72,7 +73,7 @@ export function Nav3D({ itens }: { itens: readonly ItemRota[] }) {
             ativo={ativo}
             aoEscolher={(i) => {
               const alvo = itens[i];
-              if (alvo) void navegar(alvo.para);
+              if (alvo) navegarComCubo(navegar, alvo.para, i >= ativo ? 1 : -1);
             }}
           />
         </Suspense>

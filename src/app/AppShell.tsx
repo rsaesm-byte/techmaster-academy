@@ -8,6 +8,7 @@ import { Logo } from '@/ui/Logo';
 import { Nav3D } from '@/features/nav3d/Nav3D';
 import { Spotlight } from '@/features/spotlight/Spotlight';
 import { carrosselPermitido } from '@/features/nav3d/permitido';
+import { navegarComCubo, notificarRota } from '@/features/nav3d/cubo';
 
 const itens = [
   { para: '/', rotulo: 'Painel', fim: true, icone: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10' },
@@ -69,6 +70,8 @@ export function AppShell() {
   const [temAtualizacao, setTemAtualizacao] = useState(false);
   useEffect(() => aoTerAtualizacao(() => setTemAtualizacao(true)), []);
   const navegar = useNavigate();
+  useEffect(() => notificarRota(), [pathname]);
+  const ativo = itens.findIndex((i) => (i.fim ? pathname === i.para : pathname.startsWith(i.para)));
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -156,6 +159,14 @@ export function AppShell() {
               key={item.para}
               to={item.para}
               end={item.fim}
+              onClick={(e) => {
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey)
+                  return;
+                if (item.para === pathname) return;
+                e.preventDefault();
+                const alvo = itens.findIndex((i) => i.para === item.para);
+                navegarComCubo(navegar, item.para, alvo >= ativo ? 1 : -1);
+              }}
               className={({ isActive }) =>
                 `flex min-h-11 items-center rounded-lg px-3 ${
                   isActive

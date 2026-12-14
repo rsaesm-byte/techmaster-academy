@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Troca de abas em cubo 3D
+
+- Ao trocar de aba (menu lateral ou carrossel 3D) a tela gira como o desktop cube do Compiz/GNOME, para a esquerda ao avançar e para a direita ao voltar. Usa a View Transitions API; sem suporte ou com movimento reduzido, a troca é direta.
+
 ## Menu lateral escondido e aba "Onde parei"
 
 - No computador o menu lateral fica recolhido na borda esquerda e aparece ao passar o mouse (ou ao navegar por teclado). No celular nada muda.

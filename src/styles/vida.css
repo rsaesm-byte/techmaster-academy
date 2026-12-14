@@ -471,3 +471,95 @@ html.reduzir-movimento .tm-lab-pulso {
 html.reduzir-movimento .tm-lab-pacote {
   transition: none;
 }
+
+/* ───────── Troca de aba em cubo 3D (desktop cube) ───────── */
+::view-transition {
+  background: radial-gradient(ellipse at 50% 120%, #1e2a5a 0%, #05060f 70%);
+}
+html[data-cubo] .tm-pagina,
+html[data-cubo] .tm-pagina * {
+  animation: none !important;
+}
+html[data-cubo]::view-transition-group(root) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+html[data-cubo]::view-transition-image-pair(root) {
+  perspective: 1800px;
+  transform-style: preserve-3d;
+  isolation: auto;
+}
+html[data-cubo]::view-transition-old(root),
+html[data-cubo]::view-transition-new(root) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: clip;
+}
+html[data-cubo='avancar']::view-transition-old(root) {
+  animation-name: tm-cubo-sai-esq;
+}
+html[data-cubo='avancar']::view-transition-new(root) {
+  animation-name: tm-cubo-entra-dir;
+}
+html[data-cubo='voltar']::view-transition-old(root) {
+  animation-name: tm-cubo-sai-dir;
+}
+html[data-cubo='voltar']::view-transition-new(root) {
+  animation-name: tm-cubo-entra-esq;
+}
+@keyframes tm-cubo-sai-esq {
+  0% {
+    transform: translateZ(-50vw) rotateY(0) translateZ(50vw);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translateZ(-66vw) rotateY(-45deg) translateZ(50vw);
+  }
+  100% {
+    transform: translateZ(-50vw) rotateY(-90deg) translateZ(50vw);
+    filter: brightness(0.35);
+  }
+}
+@keyframes tm-cubo-entra-dir {
+  0% {
+    transform: translateZ(-50vw) rotateY(90deg) translateZ(50vw);
+    filter: brightness(0.35);
+  }
+  50% {
+    transform: translateZ(-66vw) rotateY(45deg) translateZ(50vw);
+  }
+  100% {
+    transform: translateZ(-50vw) rotateY(0) translateZ(50vw);
+    filter: brightness(1);
+  }
+}
+@keyframes tm-cubo-sai-dir {
+  0% {
+    transform: translateZ(-50vw) rotateY(0) translateZ(50vw);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translateZ(-66vw) rotateY(45deg) translateZ(50vw);
+  }
+  100% {
+    transform: translateZ(-50vw) rotateY(90deg) translateZ(50vw);
+    filter: brightness(0.35);
+  }
+}
+@keyframes tm-cubo-entra-esq {
+  0% {
+    transform: translateZ(-50vw) rotateY(-90deg) translateZ(50vw);
+    filter: brightness(0.35);
+  }
+  50% {
+    transform: translateZ(-66vw) rotateY(-45deg) translateZ(50vw);
+  }
+  100% {
+    transform: translateZ(-50vw) rotateY(0) translateZ(50vw);
+    filter: brightness(1);
+  }
+}
