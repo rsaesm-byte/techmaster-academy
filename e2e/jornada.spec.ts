@@ -314,3 +314,18 @@ test('Configurações: seção Aplicativo mostra a versão e o botão de atualiz
   await expect(secao.getByText(/Versão instalada/)).toBeVisible();
   await expect(secao.getByRole('button', { name: 'Atualizar app' })).toBeVisible();
 });
+
+test('Celular: o conteúdo não fica sob a aba escondida do menu', async ({ page }) => {
+  for (const rota of [
+    '/escolas',
+    '/',
+    '/configuracoes',
+    '/grupo/stack-dev-empresa',
+    '/trilha/csharp',
+  ]) {
+    await abrir(page, rota);
+    const caixa = await page.locator('#conteudo h1').first().boundingBox();
+    // A aba escondida do menu ocupa os 18 px da esquerda: o texto precisa começar depois dela.
+    expect(caixa?.x ?? 0, rota).toBeGreaterThanOrEqual(20);
+  }
+});

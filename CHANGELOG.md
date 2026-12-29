@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## ASP.NET legado
+
+- Nova disciplina `aspnet-legado` (5 aulas): Web Forms, MVC clássico, estado e configuração, ADO.NET e migração. Glossário (+5 termos), cena radial e lugar na jornada. Sai de "Em construção" no grupo da stack da empresa.
+
 ## Atualização do app no estilo do Órbita Kanban
 
 - O app confere sozinho se há versão nova (ao abrir, a cada 5 minutos, ao voltar para ele e ao reconectar) comparando o `versao.json` publicado com a versão instalada.

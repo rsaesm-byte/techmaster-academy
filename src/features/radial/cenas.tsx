@@ -2517,6 +2517,34 @@ const sqlServerCena: Cena = {
   ),
 };
 
+const aspnetLegadoCena: Cena = {
+  matiz: 255,
+  desenhar: (c) => (
+    <g>
+      <rect
+        x="44"
+        y="34"
+        width="126"
+        height="84"
+        rx="8"
+        fill="none"
+        stroke={c.claro}
+        strokeOpacity="0.75"
+        strokeWidth="1.4"
+      />
+      <path d="M44 54 H170" stroke={c.claro} strokeOpacity="0.6" strokeWidth="1.2" />
+      <path
+        d="M60 76 H110 M60 92 H140 M60 108 H96"
+        stroke={c.destaque}
+        strokeOpacity="0.8"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <circle cx="56" cy="44" r="3" fill={c.pop} className="r-pulso" />
+    </g>
+  ),
+};
+
 /** Registro de cenas por id de disciplina. Disciplina nova sem cena usa a arte da escola. */
 export const CENAS: Readonly<Record<string, Cena>> = {
   fundamentos,
@@ -2555,6 +2583,7 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   'engenharia-dados': engenhariaDados,
   vue: vueCena,
   'sql-server': sqlServerCena,
+  'aspnet-legado': aspnetLegadoCena,
   'fastapi-api': fastapiApi,
   github,
 };

@@ -135,6 +135,11 @@ isolamento, views, procedures e triggers, e índices com filtros SARGable. Os de
 (LEFT JOIN, GROUP BY/HAVING) e lógica em JavaScript; recursos exclusivos do T-SQL são ensinados por
 questões, pois o simulador do app não executa T-SQL.
 
+Disciplina `aspnet-legado` (escola D, 5 aulas em 1 módulo), parte do grupo "Stack de desenvolvimento da empresa":
+Web Forms (postback, ciclo de vida, ViewState), MVC clássico e rotas, estado e Web.config com transformações,
+ADO.NET com parâmetros e migração gradual (strangler) para o .NET moderno. Os desafios reimplementam a
+lógica em JavaScript; o .NET Framework não roda no navegador do app.
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é

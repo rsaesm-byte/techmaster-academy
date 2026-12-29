@@ -96,6 +96,12 @@ import { pd04 } from './python-dados/a04-groupby-merge';
 import { pd05 } from './python-dados/a05-limpeza';
 import { vue } from './vue/disciplina';
 import { sqlServer } from './sql-server/disciplina';
+import { aspnetLegado } from './aspnet-legado/disciplina';
+import { an01 } from './aspnet-legado/a01-web-forms';
+import { an02 } from './aspnet-legado/a02-mvc-rotas';
+import { an03 } from './aspnet-legado/a03-estado-config';
+import { an04 } from './aspnet-legado/a04-dados-ado';
+import { an05 } from './aspnet-legado/a05-migracao';
 import { ss01 } from './sql-server/a01-visao-geral-tipos';
 import { ss02 } from './sql-server/a02-consultas-tsql';
 import { ss03 } from './sql-server/a03-transacoes-isolamento';
@@ -462,6 +468,7 @@ export const disciplinas = [
   engenhariaDados,
   vue,
   sqlServer,
+  aspnetLegado,
   fastapiApi,
   github,
   engsoft,
@@ -787,6 +794,11 @@ export const aulas = [
   ss03,
   ss04,
   ss05,
+  an01,
+  an02,
+  an03,
+  an04,
+  an05,
   ml02,
   ml03,
   ml04,

@@ -73,7 +73,6 @@ export const GRUPOS: Grupo[] = [
         disciplina: 'aspnet-legado',
         papel: 'citada',
         porque: 'Ainda existe ASP.NET legado (Web Forms e MVC clássico) para manter e migrar.',
-        planejada: true,
       },
       {
         disciplina: 'nodejs',

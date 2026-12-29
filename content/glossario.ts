@@ -3890,4 +3890,53 @@ export const glossario: TermoEntrada[] = [
       'Predicado que o otimizador consegue resolver por seek em um índice; funções aplicadas à coluna e curingas no início do LIKE o inviabilizam.',
     aulas: ['sql-server.m01.a05'],
   },
+  {
+    id: 'web-forms',
+    termo: 'Web Forms',
+    simples: 'Modelo antigo do ASP.NET em que a página tem controles e eventos, como no desktop.',
+    tecnico:
+      'Modelo de páginas .aspx com controles de servidor, code-behind, ciclo de vida e ViewState, executado no .NET Framework sob o IIS.',
+    aulas: ['aspnet-legado.m01.a01'],
+  },
+  {
+    id: 'postback-viewstate',
+    termo: 'Postback e ViewState',
+    simples:
+      'Postback é a página voltar ao servidor; ViewState é o estado guardado na própria página.',
+    tecnico:
+      'Ciclo em que a página envia a si mesma ao servidor, restaurando o estado dos controles de um campo oculto (ViewState).',
+    aulas: ['aspnet-legado.m01.a01'],
+  },
+  {
+    id: 'asp-net-mvc',
+    termo: 'ASP.NET MVC e Razor',
+    simples: 'Padrão que separa dados, tela e controle; o Razor mistura HTML e C# nas telas.',
+    tecnico:
+      'Framework que divide a aplicação em model, view e controller, com rotas que mapeiam URLs a actions e views Razor (.cshtml).',
+    aulas: ['aspnet-legado.m01.a02'],
+  },
+  {
+    id: 'web-config',
+    termo: 'Web.config',
+    simples: 'Arquivo XML com a configuração do sistema, como conexões e opções.',
+    tecnico:
+      'Arquivo de configuração do ASP.NET (.NET Framework) com appSettings e connectionStrings; transformações por ambiente sobrescrevem valores.',
+    aulas: ['aspnet-legado.m01.a03'],
+  },
+  {
+    id: 'ado-net',
+    termo: 'ADO.NET',
+    simples: 'Jeito clássico do .NET de falar com o banco usando conexão, comando e leitor.',
+    tecnico:
+      'API de acesso a dados do .NET (SqlConnection, SqlCommand, SqlDataReader) que usa parâmetros tipados para evitar SQL injection.',
+    aulas: ['aspnet-legado.m01.a04'],
+  },
+  {
+    id: 'strangler',
+    termo: 'Padrão strangler',
+    simples: 'Modernizar um sistema aos poucos, trocando uma parte de cada vez.',
+    tecnico:
+      'Estratégia de migração incremental em que um proxy direciona funcionalidades ao sistema novo até o legado poder ser desligado.',
+    aulas: ['aspnet-legado.m01.a05'],
+  },
 ];
