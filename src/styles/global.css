@@ -398,3 +398,319 @@ main :not(pre) > code {
 .tm-spot {
   position: relative;
 }
+
+/* ===== Aviso de versão nova (cartão animado, mesmo estilo do Órbita Kanban) ===== */
+.upd-card {
+  position: fixed;
+  z-index: 3100;
+  left: 50%;
+  top: calc(14px + env(safe-area-inset-top));
+  width: min(440px, calc(100% - 20px));
+  transform: translate(-50%, -140%) scale(0.92);
+  opacity: 0;
+  padding: 14px 14px 12px;
+  border-radius: 20px;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  gap: 10px;
+  background: linear-gradient(135deg, rgb(37 48 92 / 0.94), rgb(76 41 120 / 0.94));
+  backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  box-shadow:
+    0 28px 60px -20px rgb(20 10 60 / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.3);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 1.3, 0.3, 1),
+    opacity 0.35s ease;
+}
+.upd-card.in {
+  transform: translate(-50%, 0) scale(1);
+  opacity: 1;
+}
+.upd-card.done {
+  box-shadow:
+    0 28px 60px -20px rgb(20 10 60 / 0.7),
+    0 0 0 3px rgb(52 211 153 / 0.5);
+}
+.uc-glow {
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgb(124 204 255 / 0.25),
+    transparent 30%,
+    rgb(244 114 182 / 0.22),
+    transparent 60%
+  );
+  animation: ucSpin 8s linear infinite;
+}
+.uc-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.uc-ic {
+  font-size: 34px;
+  line-height: 1;
+  animation: ucRk 1.6s ease-in-out infinite;
+}
+.uc-t {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.uc-t > b {
+  font-size: 15.5px;
+}
+.uc-t small {
+  font-size: 12px;
+  opacity: 0.88;
+  line-height: 1.35;
+}
+.uc-x {
+  align-self: flex-start;
+  background: rgb(255 255 255 / 0.12);
+  border: 0;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.uc-x:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+.uc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+}
+.uc-list li {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: ucIn 0.4s ease forwards;
+}
+.uc-list li:nth-child(1) {
+  animation-delay: 0.25s;
+}
+.uc-list li:nth-child(2) {
+  animation-delay: 0.35s;
+}
+.uc-list li:nth-child(3) {
+  animation-delay: 0.45s;
+}
+.uc-act {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.uc-go {
+  position: relative;
+  overflow: hidden;
+  flex: 1 1 160px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  color: #2a1b5e;
+  background: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.5);
+  transition: transform 0.15s;
+}
+.uc-go:hover {
+  transform: translateY(-1px);
+}
+.uc-go:active {
+  transform: scale(0.97);
+}
+.uc-go::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  left: -60%;
+  background: linear-gradient(100deg, transparent, rgb(124 92 255 / 0.25), transparent);
+  animation: ucShine 2.6s ease-in-out infinite;
+}
+.uc-later {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+}
+.uc-later button {
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  min-height: 32px;
+  background: rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.uc-later button:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+.uc-steps {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.uc-st {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+.uc-st i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 0.5);
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 900;
+}
+.uc-st.rodando {
+  opacity: 1;
+}
+.uc-st.rodando i {
+  border-color: #fff;
+  border-top-color: transparent;
+  animation: ucSpin 0.7s linear infinite;
+  color: transparent;
+}
+.uc-st.ok {
+  opacity: 1;
+}
+.uc-st.ok i {
+  background: #34d399;
+  border-color: #34d399;
+  color: #053;
+}
+.uc-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.uc-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7cf, #a78bfa, #f472b6);
+  transition: width 0.4s ease;
+}
+@keyframes ucSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ucRk {
+  50% {
+    transform: translateY(-3px) rotate(4deg);
+  }
+}
+@keyframes ucShine {
+  0%,
+  55% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+@keyframes ucIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 720px) {
+  .upd-card {
+    top: auto;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 140%) scale(0.92);
+  }
+  .upd-card.in {
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+html.reduzir-movimento .uc-glow,
+html.reduzir-movimento .uc-go::after {
+  animation: none;
+}
+
+/* Botão "Atualizar app": bolinha quando há versão nova; puxar para atualizar no celular. */
+.tem-versao-nova {
+  position: relative;
+}
+.tem-versao-nova::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f472b6;
+  box-shadow: 0 0 0 2px var(--color-surface, #fff);
+  animation: ucPing 1.6s ease-in-out infinite;
+}
+@keyframes ucPing {
+  50% {
+    transform: scale(1.35);
+  }
+}
+.ptr {
+  position: fixed;
+  z-index: 3000;
+  left: 50%;
+  top: 0;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  background: linear-gradient(135deg, #4c5fd1, #8b5cf6);
+  box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transform: translateY(-40px);
+  pointer-events: none;
+}
+.ptr.on {
+  opacity: 1;
+}
+.ptr.pronto {
+  background: linear-gradient(135deg, #10b981, #34d399);
+}
+.ptr.gira i {
+  display: inline-block;
+  animation: ucSpin 0.8s linear infinite;
+}
+.ptr i {
+  font-style: normal;
+  transition: transform 0.15s;
+}

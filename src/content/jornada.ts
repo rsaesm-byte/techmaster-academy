@@ -31,6 +31,7 @@ export const JORNADA: Etapa[] = [
       'ux',
       'estruturas',
       'bancos',
+      'sql-server',
       'poo',
       'so',
       'redes',

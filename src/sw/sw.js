@@ -35,6 +35,8 @@ self.addEventListener('message', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // versao.json é a pergunta "há versão nova?": nunca passa pelo cache.
+  if (new URL(req.url).pathname.endsWith('/versao.json')) return;
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)

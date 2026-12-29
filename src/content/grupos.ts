@@ -63,7 +63,6 @@ export const GRUPOS: Grupo[] = [
         disciplina: 'sql-server',
         papel: 'citada',
         porque: 'O banco de dados da empresa é SQL Server (T-SQL).',
-        planejada: true,
       },
       {
         disciplina: 'vue',

@@ -129,6 +129,12 @@ empresa": interpolação e componentes, diretivas, reatividade (ref, computed, w
 API com os quatro estados de tela e rotas. Os desafios reimplementam a lógica em JavaScript puro; o Vue em si não roda
 no navegador do app.
 
+Disciplina `sql-server` (escola H, 5 aulas em 1 módulo), parte do grupo "Stack de desenvolvimento da empresa":
+tipos e visão geral do T-SQL, consultas (TOP, ISNULL, CASE, anti-join), transações com TRY...CATCH e
+isolamento, views, procedures e triggers, e índices com filtros SARGable. Os desafios usam SQL portátil
+(LEFT JOIN, GROUP BY/HAVING) e lógica em JavaScript; recursos exclusivos do T-SQL são ensinados por
+questões, pois o simulador do app não executa T-SQL.
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é

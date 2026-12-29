@@ -3850,4 +3850,44 @@ export const glossario: TermoEntrada[] = [
       'Modelagem explícita do ciclo de uma chamada assíncrona na interface, tratando de forma distinta pendente, falha, sucesso sem dados e sucesso com dados.',
     aulas: ['vue.m01.a05'],
   },
+  {
+    id: 'sql-server',
+    termo: 'SQL Server',
+    simples: 'O banco de dados relacional da Microsoft, muito usado em sistemas .NET.',
+    tecnico:
+      'Sistema gerenciador de banco de dados relacional da Microsoft, que usa o dialeto T-SQL e se integra ao ecossistema .NET.',
+    aulas: ['sql-server.m01.a01'],
+  },
+  {
+    id: 't-sql',
+    termo: 'T-SQL (Transact-SQL)',
+    simples: 'O SQL do SQL Server, com variáveis, condições e procedures a mais.',
+    tecnico:
+      'Extensão procedural do SQL com variáveis, controle de fluxo, tratamento de erro e objetos programáveis; usa TOP em vez de LIMIT.',
+    aulas: ['sql-server.m01.a01', 'sql-server.m01.a02'],
+  },
+  {
+    id: 'rollback',
+    termo: 'ROLLBACK',
+    simples: 'Comando que desfaz tudo o que uma transação alterou.',
+    tecnico:
+      'Reverte as modificações de uma transação ao estado anterior ao BEGIN TRANSACTION, preservando a atomicidade em caso de erro.',
+    aulas: ['sql-server.m01.a03'],
+  },
+  {
+    id: 'stored-procedure',
+    termo: 'Stored procedure',
+    simples: 'Rotina com nome guardada no banco e chamada com EXEC.',
+    tecnico:
+      'Bloco de T-SQL parametrizado, armazenado e executado no servidor; centraliza regras, reduz tráfego e permite controle de permissões.',
+    aulas: ['sql-server.m01.a04'],
+  },
+  {
+    id: 'sargable',
+    termo: 'SARGable',
+    simples: 'Filtro escrito de um jeito que permite usar o índice.',
+    tecnico:
+      'Predicado que o otimizador consegue resolver por seek em um índice; funções aplicadas à coluna e curingas no início do LIKE o inviabilizam.',
+    aulas: ['sql-server.m01.a05'],
+  },
 ];

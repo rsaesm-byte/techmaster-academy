@@ -2,6 +2,16 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Atualização do app no estilo do Órbita Kanban
+
+- O app confere sozinho se há versão nova (ao abrir, a cada 5 minutos, ao voltar para ele e ao reconectar) comparando o `versao.json` publicado com a versão instalada.
+- Aviso em cartão animado "Nova versão pronta": **Atualizar agora** (com etapas e barra de progresso) ou **Lembrar em 1 h, 4 h ou amanhã**. O botão ↻ do topo ganha uma bolinha enquanto houver versão nova, e parar o mouse 2 s sobre ele mostra a versão instalada.
+- Celular: **puxar para atualizar** (deslize para baixo com a tela no topo). Substitui a faixa simples anterior.
+
+## SQL Server e T-SQL
+
+- Nova disciplina `sql-server` (5 aulas): tipos, consultas T-SQL, transações e isolamento, views e procedures, índices. Glossário (+5 termos), cena radial e lugar na jornada. Sai de "Em construção" no grupo da stack da empresa.
+
 ## Grupo de estudo da stack da empresa e Vue.js
 
 - Novo recurso: **grupos de estudo** (`/grupo/<id>`), conjuntos de disciplinas de escolas diferentes. O primeiro é "Stack de desenvolvimento da empresa" (C#, Vue.js, SQL Server, ASP.NET legado, Node.js, Flutter e a base necessária). Disciplinas ainda não escritas aparecem como "Em construção".

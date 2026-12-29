@@ -2484,6 +2484,39 @@ const vueCena: Cena = {
   ),
 };
 
+const sqlServerCena: Cena = {
+  matiz: 12,
+  desenhar: (c) => (
+    <g>
+      <ellipse
+        cx="107"
+        cy="42"
+        rx="48"
+        ry="14"
+        fill="none"
+        stroke={c.claro}
+        strokeOpacity="0.75"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M59 42 V100 C59 108 80 114 107 114 C134 114 155 108 155 100 V42"
+        fill="none"
+        stroke={c.claro}
+        strokeOpacity="0.7"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M59 71 C59 79 80 85 107 85 C134 85 155 79 155 71"
+        fill="none"
+        stroke={c.destaque}
+        strokeOpacity="0.8"
+        strokeWidth="1.2"
+      />
+      <circle cx="107" cy="42" r="4" fill={c.pop} className="r-pulso" />
+    </g>
+  ),
+};
+
 /** Registro de cenas por id de disciplina. Disciplina nova sem cena usa a arte da escola. */
 export const CENAS: Readonly<Record<string, Cena>> = {
   fundamentos,
@@ -2521,6 +2554,7 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   'llm-rag': llmRag,
   'engenharia-dados': engenhariaDados,
   vue: vueCena,
+  'sql-server': sqlServerCena,
   'fastapi-api': fastapiApi,
   github,
 };

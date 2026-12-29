@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { lerPendente, ouvirPendente } from '@/app/avisoStore';
+import { APP_BUILD, formatarVersao, versaoPublicada, haVersaoNova } from '@/app/versao';
 import { verificarAtualizacao, type ResultadoAtualizacao } from '@/app/offline';
 
 const MENSAGENS: Record<ResultadoAtualizacao, string> = {
@@ -11,6 +13,32 @@ const MENSAGENS: Record<ResultadoAtualizacao, string> = {
 export function BotaoAtualizar({ compacto = false }: { compacto?: boolean }) {
   const [buscando, setBuscando] = useState(false);
   const [resultado, setResultado] = useState<ResultadoAtualizacao | null>(null);
+  const pendente = useSyncExternalStore(ouvirPendente, lerPendente, () => null);
+  const [dica, setDica] = useState<string | null>(null);
+  const temporizador = useRef(0);
+  useEffect(() => () => window.clearTimeout(temporizador.current), []);
+
+  /** Parar o mouse 2 s sobre o botão mostra a versão instalada e se há uma nova. */
+  function aoEntrar(e: React.PointerEvent) {
+    if (e.pointerType !== 'mouse') return;
+    window.clearTimeout(temporizador.current);
+    temporizador.current = window.setTimeout(() => {
+      setDica('Procurando atualização…');
+      void versaoPublicada().then((v) =>
+        setDica(
+          v === null
+            ? 'Não consegui verificar agora.'
+            : haVersaoNova(v)
+              ? `⬆ Nova versão disponível (${formatarVersao(v)}). Clique para atualizar.`
+              : '✓ Você está na versão mais recente.',
+        ),
+      );
+    }, 2000);
+  }
+  function aoSair() {
+    window.clearTimeout(temporizador.current);
+    setDica(null);
+  }
 
   async function clicar() {
     setBuscando(true);
@@ -24,11 +52,15 @@ export function BotaoAtualizar({ compacto = false }: { compacto?: boolean }) {
       <div className="relative">
         <button
           type="button"
-          onClick={() => void clicar()}
+          onClick={() => {
+            aoSair();
+            void clicar();
+          }}
+          onPointerEnter={aoEntrar}
+          onPointerLeave={aoSair}
           disabled={buscando}
           aria-label="Atualizar app"
-          title="Atualizar app"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-bg text-muted hover:bg-surface-2 hover:text-text disabled:opacity-60"
+          className={`${pendente ? 'tem-versao-nova ' : ''}inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-bg text-muted hover:bg-surface-2 hover:text-text disabled:opacity-60`}
         >
           <svg
             width="16"
@@ -46,6 +78,14 @@ export function BotaoAtualizar({ compacto = false }: { compacto?: boolean }) {
             <path d="M21 3v6h-6" />
           </svg>
         </button>
+        {dica && !resultado && (
+          <p className="absolute top-12 right-0 z-40 m-0 w-60 rounded-lg border border-border bg-surface p-2 text-xs shadow-xl">
+            <b>Versão instalada:</b>{' '}
+            {APP_BUILD === 'dev' ? 'desenvolvimento' : formatarVersao(APP_BUILD, true)}
+            <br />
+            {dica}
+          </p>
+        )}
         <p
           aria-live="polite"
           className={

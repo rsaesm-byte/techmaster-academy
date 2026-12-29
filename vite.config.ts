@@ -59,6 +59,27 @@ function serviceWorkerPlugin(): Plugin {
   };
 }
 
+/** Identificador do build (AAAAMMDD.HHMM, UTC): o app o compara com o versao.json publicado. */
+function identificarBuild(): string {
+  const d = new Date().toISOString();
+  return `${d.slice(0, 10).replaceAll('-', '')}.${d.slice(11, 16).replace(':', '')}`;
+}
+const BUILD = identificarBuild();
+
+function versaoPlugin(): Plugin {
+  return {
+    name: 'techmaster-versao',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'versao.json',
+        source: JSON.stringify({ versao: BUILD }),
+      });
+    },
+  };
+}
+
 function cspPlugin(): Plugin {
   return {
     name: 'techmaster-csp',
@@ -73,7 +94,8 @@ function cspPlugin(): Plugin {
 
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? REPO_BASE : '/',
-  plugins: [react(), tailwindcss(), cspPlugin(), serviceWorkerPlugin()],
+  define: { __APP_BUILD__: JSON.stringify(command === 'build' ? BUILD : 'dev') },
+  plugins: [react(), tailwindcss(), cspPlugin(), serviceWorkerPlugin(), versaoPlugin()],
   resolve: {
     alias: {
       '@content': fileURLToPath(new URL('./content', import.meta.url)),
@@ -113,6 +135,7 @@ export default defineConfig(({ command }) => ({
             { name: 'aulas-github', test: /[\\/]content[\\/]github[\\/]/ },
             { name: 'aulas-fastapi-api', test: /[\\/]content[\\/]fastapi-api[\\/]/ },
             { name: 'aulas-vue', test: /[\\/]content[\\/]vue[\\/]/ },
+            { name: 'aulas-sql-server', test: /[\\/]content[\\/]sql-server[\\/]/ },
             { name: 'aulas-engenharia-dados', test: /[\\/]content[\\/]engenharia-dados[\\/]/ },
             { name: 'aulas-llm-rag', test: /[\\/]content[\\/]llm-rag[\\/]/ },
             { name: 'aulas-ml-python', test: /[\\/]content[\\/]ml-python[\\/]/ },

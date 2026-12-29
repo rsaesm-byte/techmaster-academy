@@ -292,3 +292,18 @@ test('Vue.js: desafio de interpolação corrigido pelo interpretador', async ({ 
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
   expectSemErros();
 });
+
+test('Versão nova: cartão animado aparece e "Lembrar em 1 h" o esconde', async ({ page }) => {
+  await page.route('**/versao.json*', (rota) =>
+    rota.fulfill({ contentType: 'application/json', body: '{"versao":"29991231.2359"}' }),
+  );
+  await abrir(page, '/');
+  const cartao = page.getByRole('alertdialog', { name: 'Nova versão disponível' });
+  await expect(cartao).toBeVisible({ timeout: 10_000 });
+  await expect(cartao.getByRole('button', { name: 'Atualizar agora' })).toBeVisible();
+  await expect(page.getByRole('banner').getByRole('button', { name: 'Atualizar app' })).toHaveClass(
+    /tem-versao-nova/,
+  );
+  await cartao.getByRole('button', { name: '1 h' }).click();
+  await expect(cartao).toBeHidden();
+});

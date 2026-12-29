@@ -95,6 +95,12 @@ import { pd03 } from './python-dados/a03-pandas';
 import { pd04 } from './python-dados/a04-groupby-merge';
 import { pd05 } from './python-dados/a05-limpeza';
 import { vue } from './vue/disciplina';
+import { sqlServer } from './sql-server/disciplina';
+import { ss01 } from './sql-server/a01-visao-geral-tipos';
+import { ss02 } from './sql-server/a02-consultas-tsql';
+import { ss03 } from './sql-server/a03-transacoes-isolamento';
+import { ss04 } from './sql-server/a04-views-procedures';
+import { ss05 } from './sql-server/a05-indices-desempenho';
 import { vu01 } from './vue/a01-o-que-e-vue';
 import { vu02 } from './vue/a02-diretivas';
 import { vu03 } from './vue/a03-reatividade';
@@ -455,6 +461,7 @@ export const disciplinas = [
   llmRag,
   engenhariaDados,
   vue,
+  sqlServer,
   fastapiApi,
   github,
   engsoft,
@@ -775,6 +782,11 @@ export const aulas = [
   vu03,
   vu04,
   vu05,
+  ss01,
+  ss02,
+  ss03,
+  ss04,
+  ss05,
   ml02,
   ml03,
   ml04,
