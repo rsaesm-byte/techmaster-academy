@@ -70,6 +70,8 @@
 
 html {
   color-scheme: light;
+  /* O seletor do cubo fica fixo no canto: itens focados não podem parar embaixo dele. */
+  scroll-padding-bottom: 7rem;
 }
 html.dark {
   color-scheme: dark;

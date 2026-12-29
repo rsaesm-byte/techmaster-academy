@@ -193,7 +193,7 @@ export function AppShell() {
         <main
           id="conteudo"
           tabIndex={-1}
-          className="min-w-0 flex-[999_1_560px] py-8 pr-4 pl-7 sm:px-10"
+          className="min-w-0 flex-[999_1_560px] pt-8 pr-4 pb-28 pl-7 sm:px-10 sm:py-8"
         >
           <div className="mx-auto max-w-4xl">
             {/* Quando chega progresso de outro aparelho, a tela é remontada e relê os dados. */}
