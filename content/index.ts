@@ -94,6 +94,12 @@ import { pd02 } from './python-dados/a02-numpy';
 import { pd03 } from './python-dados/a03-pandas';
 import { pd04 } from './python-dados/a04-groupby-merge';
 import { pd05 } from './python-dados/a05-limpeza';
+import { vue } from './vue/disciplina';
+import { vu01 } from './vue/a01-o-que-e-vue';
+import { vu02 } from './vue/a02-diretivas';
+import { vu03 } from './vue/a03-reatividade';
+import { vu04 } from './vue/a04-componentes';
+import { vu05 } from './vue/a05-api-rotas';
 import { engenhariaDados } from './engenharia-dados/disciplina';
 import { en01 } from './engenharia-dados/a01-etl';
 import { en02 } from './engenharia-dados/a02-qualidade';
@@ -448,6 +454,7 @@ export const disciplinas = [
   mlPython,
   llmRag,
   engenhariaDados,
+  vue,
   fastapiApi,
   github,
   engsoft,
@@ -763,6 +770,11 @@ export const aulas = [
   en03,
   en04,
   en05,
+  vu01,
+  vu02,
+  vu03,
+  vu04,
+  vu05,
   ml02,
   ml03,
   ml04,

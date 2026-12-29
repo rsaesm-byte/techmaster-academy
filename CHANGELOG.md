@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Grupo de estudo da stack da empresa e Vue.js
+
+- Novo recurso: **grupos de estudo** (`/grupo/<id>`), conjuntos de disciplinas de escolas diferentes. O primeiro é "Stack de desenvolvimento da empresa" (C#, Vue.js, SQL Server, ASP.NET legado, Node.js, Flutter e a base necessária). Disciplinas ainda não escritas aparecem como "Em construção".
+- Nova disciplina Vue.js (5 aulas, desafios em JavaScript), glossário (+6 termos), cena radial e lugar na jornada.
+
 ## Laboratório de carga de dados
 
 - Novo `/lab/pipeline`: rode a carga de um lote fictício várias vezes, com ou sem upsert por id, e veja o destino duplicar ou não. Ligado à disciplina Engenharia de Dados. Contador de desafios: 42.

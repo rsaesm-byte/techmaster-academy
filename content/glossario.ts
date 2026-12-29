@@ -653,7 +653,7 @@ export const glossario: TermoEntrada[] = [
     termo: 'DOM',
     simples: 'A árvore de elementos da página que o JavaScript pode alterar.',
     tecnico: 'Representação em objetos do documento HTML, criada pelo navegador.',
-    aulas: ['javascript.m02.a03'],
+    aulas: ['javascript.m02.a03', 'vue.m01.a01'],
   },
   {
     id: 'f-string',
@@ -3800,5 +3800,54 @@ export const glossario: TermoEntrada[] = [
     tecnico:
       'Grafo dirigido acíclico usado por orquestradores para definir a ordem de execução de tarefas; a ordenação topológica fornece uma ordem válida.',
     aulas: ['engenharia-dados.m01.a05'],
+  },
+  {
+    id: 'vue-js',
+    termo: 'Vue.js',
+    simples: 'Framework JavaScript que atualiza a tela sozinho quando os dados mudam.',
+    tecnico:
+      'Framework de interfaces progressivo baseado em componentes e reatividade; compila templates em funções de renderização sobre um DOM virtual.',
+    aulas: ['vue.m01.a01'],
+  },
+  {
+    id: 'reatividade',
+    termo: 'Reatividade',
+    simples: 'A tela acompanha os dados: mudou o dado, a tela se atualiza.',
+    tecnico:
+      'Mecanismo que rastreia as dependências de cada trecho da interface e o recalcula quando os dados de que depende mudam (no Vue 3, baseado em Proxy).',
+    aulas: ['vue.m01.a01', 'vue.m01.a03'],
+  },
+  {
+    id: 'diretiva',
+    termo: 'Diretiva',
+    simples: 'Atributo especial do Vue, como v-if ou v-for, que manda no HTML.',
+    tecnico:
+      'Atributo com prefixo v- que aplica comportamento reativo a um elemento (v-if, v-for, v-bind, v-on, v-model).',
+    aulas: ['vue.m01.a02'],
+  },
+  {
+    id: 'computed',
+    termo: 'Propriedade computed',
+    simples: 'Valor calculado a partir de outros dados, recalculado só quando eles mudam.',
+    tecnico:
+      'Valor derivado e em cache, avaliado de forma preguiçosa e invalidado quando suas dependências reativas mudam; deve ser puro.',
+    aulas: ['vue.m01.a03'],
+  },
+  {
+    id: 'props-e-eventos',
+    termo: 'Props e eventos',
+    simples: 'Props levam dados do pai ao filho; eventos levam avisos do filho ao pai.',
+    tecnico:
+      'Contrato de comunicação entre componentes: props somente leitura descem, eventos (emit) sobem, preservando uma única fonte da verdade.',
+    aulas: ['vue.m01.a04'],
+  },
+  {
+    id: 'estados-de-tela',
+    termo: 'Estados de tela (carregando, erro, vazio, lista)',
+    simples:
+      'Os quatro jeitos que uma tela de dados pode estar: carregando, com erro, vazia ou com a lista.',
+    tecnico:
+      'Modelagem explícita do ciclo de uma chamada assíncrona na interface, tratando de forma distinta pendente, falha, sucesso sem dados e sucesso com dados.',
+    aulas: ['vue.m01.a05'],
   },
 ];

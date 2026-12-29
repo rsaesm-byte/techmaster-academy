@@ -27,6 +27,7 @@ export const JORNADA: Etapa[] = [
       'Construir de verdade: web, design, estruturas de dados, bancos, objetos, redes, sistemas e a forma profissional de organizar o trabalho.',
     disciplinas: [
       'web',
+      'vue',
       'ux',
       'estruturas',
       'bancos',

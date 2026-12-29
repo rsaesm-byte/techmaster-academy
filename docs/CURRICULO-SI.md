@@ -124,6 +124,11 @@ particionamento, carga incremental idempotente (upsert) e orquestração por DAG
 corrigidos pelo interpretador: `transformar`, `validar`, `particionar`, `carga_incremental`,
 `ordem_execucao`. Conteúdo próprio com dados fictícios; não é a grade oficial da Impacta.
 
+Disciplina `vue` (escola D, 5 aulas em 1 módulo), parte do grupo de estudo "Stack de desenvolvimento da
+empresa": interpolação e componentes, diretivas, reatividade (ref, computed, watch), props e eventos, consumo de
+API com os quatro estados de tela e rotas. Os desafios reimplementam a lógica em JavaScript puro; o Vue em si não roda
+no navegador do app.
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é

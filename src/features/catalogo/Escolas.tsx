@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { catalogo } from '@/content';
 import { avaliarPadrao } from '@/content/padrao';
 import { ESCOLAS } from '@/content/escolas';
+import { GRUPOS } from '@/content/grupos';
 import { Jornada } from './Jornada';
 
 const PADRAO = new Map(avaliarPadrao(catalogo).map((p) => [p.disciplinaId, p]));
@@ -23,6 +24,24 @@ export default function Escolas() {
         </p>
       </div>
       <Jornada />
+      <h2 className="m-0 text-2xl font-bold tracking-tight">Grupos de estudo</h2>
+      <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
+        {GRUPOS.map((g) => (
+          <li key={g.id}>
+            <Link
+              to={`/grupo/${g.id}`}
+              className="flex h-full flex-col gap-2 rounded-2xl border-2 border-primary bg-surface p-5 no-underline"
+            >
+              <span className="text-xs font-semibold text-muted">
+                GRUPO · {g.itens.length} DISCIPLINAS
+              </span>
+              <span className="font-semibold text-text">{g.titulo}</span>
+              <span className="text-sm text-muted">{g.resumo}</span>
+              <span className="mt-auto text-sm font-semibold text-primary">Abrir o grupo →</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
       <h2 className="m-0 text-2xl font-bold tracking-tight">Por escola</h2>
       <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {ESCOLAS.map((e) => {

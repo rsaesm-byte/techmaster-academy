@@ -76,6 +76,10 @@ export const LABS_POR_DISCIPLINA: Record<string, { rota: string; nome: string }[
     { rota: '/lab/conflito', nome: 'Conflito de merge' },
   ],
   'fastapi-api': [{ rota: '/lab/http', nome: 'HTTP' }],
+  vue: [
+    { rota: '/lab/event-loop', nome: 'Event loop' },
+    { rota: '/lab/http', nome: 'Requisição HTTP' },
+  ],
   'engenharia-dados': [
     { rota: '/lab/pipeline', nome: 'Carga de dados e upsert' },
     { rota: '/lab/chunking', nome: 'Dividir o texto (chunking)' },

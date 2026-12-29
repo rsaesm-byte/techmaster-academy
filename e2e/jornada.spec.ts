@@ -263,3 +263,32 @@ test('Atualizar app fica na barra de cima, ao lado da busca', async ({ page }) =
   await expect(page.getByText(/versão mais recente|Atualizando|Sem conexão/)).toBeVisible();
   expectSemErros();
 });
+
+test('Grupo de estudo: stack da empresa reúne disciplinas existentes e as em construção', async ({
+  page,
+}) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/escolas');
+  await page.getByRole('link', { name: /Stack de desenvolvimento da empresa/ }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Stack de desenvolvimento da empresa' }),
+  ).toBeVisible();
+  const lista = page.getByRole('list', { name: 'Disciplinas do grupo' });
+  await expect(lista.getByText('C#', { exact: true })).toBeVisible();
+  await expect(lista.getByText('Em construção').first()).toBeVisible();
+  await lista.getByRole('link', { name: /Abrir C#/ }).click();
+  await expect(page).toHaveURL(/#\/trilha\/csharp$/);
+  expectSemErros();
+});
+
+test('Vue.js: desafio de interpolação corrigido pelo interpretador', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/vue.m01.a01?etapa=desafio');
+  const campo = page.getByLabel(/Seu código \(\s*JavaScript\s*\)/);
+  await campo.fill(
+    'function renderizar(template, dados) {\n  return template.replace(/\\{\\{\\s*(\\w+)\\s*\\}\\}/g, (_, k) => (k in dados ? String(dados[k]) : ""));\n}\n',
+  );
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
+  expectSemErros();
+});

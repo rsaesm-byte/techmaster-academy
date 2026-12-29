@@ -2459,6 +2459,31 @@ const engenhariaDados: Cena = {
   ),
 };
 
+const vueCena: Cena = {
+  matiz: 150,
+  desenhar: (c) => (
+    <g>
+      <path
+        d="M34 30 L80 30 L107 76 L134 30 L180 30 L107 106 Z"
+        fill="none"
+        stroke={c.claro}
+        strokeOpacity="0.7"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M62 30 L107 76 L152 30"
+        fill="none"
+        stroke={c.destaque}
+        strokeOpacity="0.85"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <circle cx="107" cy="76" r="4" fill={c.pop} className="r-pulso" />
+    </g>
+  ),
+};
+
 /** Registro de cenas por id de disciplina. Disciplina nova sem cena usa a arte da escola. */
 export const CENAS: Readonly<Record<string, Cena>> = {
   fundamentos,
@@ -2495,6 +2520,7 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   'ml-python': mlPython,
   'llm-rag': llmRag,
   'engenharia-dados': engenhariaDados,
+  vue: vueCena,
   'fastapi-api': fastapiApi,
   github,
 };

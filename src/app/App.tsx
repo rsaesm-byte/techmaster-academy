@@ -15,6 +15,7 @@ import { comSincronizacao, iniciarSincronizacao } from '@/sync/sincronizador';
 
 const Escolas = lazy(() => import('@/features/catalogo/Escolas'));
 const StatusPadrao = lazy(() => import('@/features/padrao/StatusPadrao'));
+const Grupo = lazy(() => import('@/features/grupos/Grupo'));
 const Trilha = lazy(() => import('@/features/trilha/Trilha'));
 const BoasVindas = lazy(() => import('@/features/boasvindas/BoasVindas'));
 const Glossario = lazy(() => import('@/features/glossario/Glossario'));
@@ -123,6 +124,7 @@ export function App({ repositorio }: { repositorio?: ProgressRepository }) {
               <Route path="boas-vindas" element={preguicoso(<BoasVindas />)} />
               <Route path="escolas" element={preguicoso(<Escolas />)} />
               <Route path="padrao" element={preguicoso(<StatusPadrao />)} />
+              <Route path="grupo/:grupoId" element={preguicoso(<Grupo />)} />
               <Route path="trilha/:disciplinaId" element={preguicoso(<Trilha />)} />
               <Route path="glossario" element={preguicoso(<Glossario />)} />
               <Route path="busca" element={preguicoso(<Busca />)} />
