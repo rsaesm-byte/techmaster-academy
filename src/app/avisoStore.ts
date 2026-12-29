@@ -1,3 +1,4 @@
+import { notificarVersaoNova } from '@/app/notificacao';
 import { aoTerAtualizacao } from '@/app/offline';
 import { avisoAdiado, haVersaoNova, versaoPublicada } from '@/app/versao';
 
@@ -34,6 +35,7 @@ export async function checarVersao(forcar = false): Promise<void> {
   if (!haVersaoNova(v)) return mudar(null);
   if (!forcar && avisoAdiado(v)) return;
   mudar(v);
+  void notificarVersaoNova(v);
 }
 
 /** Liga as checagens: ao abrir, a cada 5 minutos, ao voltar para o app e ao reconectar. */

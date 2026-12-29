@@ -1,5 +1,6 @@
 import { useTema } from '@/app/ThemeProvider';
 import type { PreferenciaTema } from '@/app/theme';
+import { Aplicativo } from '@/features/configuracoes/Aplicativo';
 import { Leitura } from '@/features/configuracoes/Leitura';
 import { SeusDados } from '@/features/configuracoes/SeusDados';
 import { Sincronizacao } from '@/features/configuracoes/Sincronizacao';
@@ -46,6 +47,7 @@ export function Configuracoes() {
         </div>
       </fieldset>
       <Leitura />
+      <Aplicativo />
       <Sincronizacao />
       <SeusDados />
       <p className="text-sm text-muted">

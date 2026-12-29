@@ -6,6 +6,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
 - O app confere sozinho se há versão nova (ao abrir, a cada 5 minutos, ao voltar para ele e ao reconectar) comparando o `versao.json` publicado com a versão instalada.
 - Aviso em cartão animado "Nova versão pronta": **Atualizar agora** (com etapas e barra de progresso) ou **Lembrar em 1 h, 4 h ou amanhã**. O botão ↻ do topo ganha uma bolinha enquanto houver versão nova, e parar o mouse 2 s sobre ele mostra a versão instalada.
+- Avisos do navegador (opcional, em Configurações → Aplicativo): com a permissão dada, o app notifica uma vez por versão quando está em segundo plano.
 - Celular: **puxar para atualizar** (deslize para baixo com a tela no topo). Substitui a faixa simples anterior.
 
 ## SQL Server e T-SQL

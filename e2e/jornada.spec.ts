@@ -307,3 +307,10 @@ test('Versão nova: cartão animado aparece e "Lembrar em 1 h" o esconde', async
   await cartao.getByRole('button', { name: '1 h' }).click();
   await expect(cartao).toBeHidden();
 });
+
+test('Configurações: seção Aplicativo mostra a versão e o botão de atualizar', async ({ page }) => {
+  await abrir(page, '/configuracoes');
+  const secao = page.getByRole('region', { name: 'Aplicativo' });
+  await expect(secao.getByText(/Versão instalada/)).toBeVisible();
+  await expect(secao.getByRole('button', { name: 'Atualizar app' })).toBeVisible();
+});
