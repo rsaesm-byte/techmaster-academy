@@ -312,6 +312,17 @@ test('Versão nova: cartão animado aparece e "Lembrar em 1 h" o esconde', async
   await expect(cartao).toBeHidden();
 });
 
+test('Versão nova: ao atualizar, o cartão mostra a porcentagem', async ({ page }) => {
+  await page.route('**/versao.json*', (rota) =>
+    rota.fulfill({ contentType: 'application/json', body: '{"versao":"29991231.2359"}' }),
+  );
+  await abrir(page, '/');
+  const cartao = page.getByRole('alertdialog', { name: 'Nova versão disponível' });
+  await cartao.getByRole('button', { name: 'Atualizar agora' }).click();
+  await expect(cartao.getByRole('progressbar')).toBeVisible();
+  await expect(cartao.getByText(/^\d+%$/)).toBeVisible();
+});
+
 test('Configurações: seção Aplicativo mostra a versão e o botão de atualizar', async ({ page }) => {
   await abrir(page, '/configuracoes');
   const secao = page.getByRole('region', { name: 'Aplicativo' });

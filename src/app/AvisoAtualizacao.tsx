@@ -71,7 +71,8 @@ export function AvisoAtualizacao() {
   const feitos = Object.values(passos).filter(
     (p) => p === 'ok' || p === 'pulado' || p === 'erro',
   ).length;
-  const progresso = (feitos / 3) * 100;
+  const rodando = Object.values(passos).filter((p) => p === 'rodando').length;
+  const progresso = pronto ? 100 : Math.min(95, ((feitos + rodando * 0.5) / 3) * 100);
   const marca = (p: Passo) => (p === 'ok' ? '✓' : p === 'erro' ? '!' : '');
 
   return (
@@ -192,9 +193,17 @@ export function AvisoAtualizacao() {
           <div className={`uc-st ${passos.baixar}`}>
             <i aria-hidden="true">{marca(passos.baixar)}</i>Baixando a versão nova
           </div>
-          <div className="uc-bar" aria-hidden="true">
+          <div
+            className="uc-bar"
+            role="progressbar"
+            aria-label="Progresso da atualização"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(progresso)}
+          >
             <span style={{ width: `${Math.max(6, progresso)}%` }} />
           </div>
+          <p className="uc-pct">{Math.round(progresso)}%</p>
         </div>
       )}
     </div>
