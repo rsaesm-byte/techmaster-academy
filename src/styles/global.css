@@ -627,6 +627,11 @@ main :not(pre) > code {
     transform: rotate(360deg);
   }
 }
+@keyframes ucFl {
+  to {
+    transform: scaleY(1.35);
+  }
+}
 @keyframes ucRk {
   50% {
     transform: translateY(-3px) rotate(4deg);

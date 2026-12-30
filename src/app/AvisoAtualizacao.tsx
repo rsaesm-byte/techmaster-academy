@@ -1,9 +1,10 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { iniciarChecagens, lerPendente, ouvirPendente, dispensar } from '@/app/avisoStore';
 import { verificarAtualizacao } from '@/app/offline';
+import { sincronizar, useEstadoSync } from '@/sync/sincronizador';
 import { APP_BUILD, adiarAviso, formatarVersao, type Adiamento } from '@/app/versao';
 
-type Passo = 'espera' | 'rodando' | 'ok';
+type Passo = 'espera' | 'rodando' | 'ok' | 'pulado' | 'erro';
 
 const pausa = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -11,8 +12,10 @@ const pausa = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 export function AvisoAtualizacao() {
   const versao = useSyncExternalStore(ouvirPendente, lerPendente, () => null);
   const [atualizando, setAtualizando] = useState(false);
-  const [passos, setPassos] = useState<Record<'local' | 'baixar', Passo>>({
+  const sync = useEstadoSync();
+  const [passos, setPassos] = useState<Record<'local' | 'nuvem' | 'baixar', Passo>>({
     local: 'espera',
+    nuvem: 'espera',
     baixar: 'espera',
   });
   const [visivel, setVisivel] = useState(false);
@@ -29,12 +32,24 @@ export function AvisoAtualizacao() {
 
   async function atualizar() {
     setAtualizando(true);
-    setPassos({ local: 'rodando', baixar: 'espera' });
+    setPassos({ local: 'rodando', nuvem: 'espera', baixar: 'espera' });
     // O progresso fica no navegador (IndexedDB) e é gravado na hora; a pausa deixa isso visível.
     await pausa(450);
-    setPassos({ local: 'ok', baixar: 'rodando' });
+    // Se a sincronização entre aparelhos estiver ligada, envia o progresso antes de reiniciar.
+    if (sync.tipo === 'desligado') {
+      setPassos({ local: 'ok', nuvem: 'pulado', baixar: 'rodando' });
+    } else {
+      setPassos({ local: 'ok', nuvem: 'rodando', baixar: 'espera' });
+      let nuvem: Passo = 'ok';
+      try {
+        await sincronizar();
+      } catch {
+        nuvem = 'erro';
+      }
+      setPassos({ local: 'ok', nuvem, baixar: 'rodando' });
+    }
     const resultado = await verificarAtualizacao();
-    setPassos({ local: 'ok', baixar: 'ok' });
+    setPassos((p) => ({ ...p, baixar: 'ok' }));
     setPronto(true);
     await pausa(550);
     // 'aplicando' recarrega sozinho; nos outros casos (cache do Pages atrasado) recarregamos.
@@ -47,8 +62,11 @@ export function AvisoAtualizacao() {
     window.setTimeout(dispensar, 320);
   }
 
-  const progresso = (passos.local === 'ok' ? 50 : 0) + (passos.baixar === 'ok' ? 50 : 0);
-  const marca = (p: Passo) => (p === 'ok' ? '✓' : p === 'rodando' ? '…' : '');
+  const feitos = Object.values(passos).filter(
+    (p) => p === 'ok' || p === 'pulado' || p === 'erro',
+  ).length;
+  const progresso = (feitos / 3) * 100;
+  const marca = (p: Passo) => (p === 'ok' ? '✓' : p === 'erro' ? '!' : '');
 
   return (
     <div
@@ -59,7 +77,32 @@ export function AvisoAtualizacao() {
       <div className="uc-glow" aria-hidden="true" />
       <div className="uc-top">
         <span className="uc-ic" aria-hidden="true">
-          🚀
+          <svg viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="ucg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#7cf" />
+                <stop offset=".5" stopColor="#a78bfa" />
+                <stop offset="1" stopColor="#f472b6" />
+              </linearGradient>
+            </defs>
+            <circle
+              className="uc-ring"
+              cx="32"
+              cy="32"
+              r="28"
+              fill="none"
+              stroke="url(#ucg)"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeDasharray="120 56"
+            />
+            <g className="uc-rk">
+              <path d="M32 12c7 5 10 13 9 22l-4 6h-10l-4-6c-1-9 2-17 9-22z" fill="#fff" />
+              <circle cx="32" cy="27" r="4" fill="#7c5cff" />
+              <path d="M23 34l-5 7 7-1M41 34l5 7-7-1" fill="#c7d2fe" />
+              <path className="uc-fl" d="M28 41q4 10 8 0" fill="#fb923c" />
+            </g>
+          </svg>
         </span>
         <div className="uc-t">
           <b>
@@ -71,9 +114,14 @@ export function AvisoAtualizacao() {
           </b>
           {!atualizando && (
             <small>
-              {versao === '?'
-                ? 'Há melhorias esperando por você.'
-                : `Você está na versão de ${formatarVersao(APP_BUILD)}; a nova é de ${formatarVersao(versao)}.`}
+              {versao === '?' ? (
+                'Há melhorias esperando por você.'
+              ) : (
+                <>
+                  Você está na versão de <b>{formatarVersao(APP_BUILD)}</b>; a nova é de{' '}
+                  <b>{formatarVersao(versao)}</b>.
+                </>
+              )}
             </small>
           )}
         </div>
@@ -117,6 +165,9 @@ export function AvisoAtualizacao() {
         <div className="uc-steps" role="status">
           <div className={`uc-st ${passos.local}`}>
             <i aria-hidden="true">{marca(passos.local)}</i>Salvando seu progresso neste aparelho
+          </div>
+          <div className={`uc-st ${passos.nuvem}`}>
+            <i aria-hidden="true">{marca(passos.nuvem)}</i>Sincronizando entre aparelhos
           </div>
           <div className={`uc-st ${passos.baixar}`}>
             <i aria-hidden="true">{marca(passos.baixar)}</i>Baixando a versão nova
