@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Teoria completa por abas
+
+- Cada aula pode ter uma página de teoria completa (`/aula/<id>/teoria`), organizada em abas coloridas (visão geral, conceitos, na prática, erros e cuidados, resumo e revisão), com seções numeradas, destaques, tabelas, passos e código.
+- Conteúdo em `content/teoria/<disciplina>/<aula>.ts`, carregado sob demanda (um arquivo por aula) e com orçamento próprio (4000 KB). Não entra no pré-cache offline: funciona offline depois de aberta uma vez.
+- Disciplina **Fundamentos**: as 20 aulas já têm teoria. Link "Teoria completa" no player da aula.
+
 ## Grupo de estudo do Claude
 
 - Novo grupo "Claude: do primeiro uso ao visual único" em Grupos de estudo, com o curso de Claude (incluindo o módulo visual) e as disciplinas de base.

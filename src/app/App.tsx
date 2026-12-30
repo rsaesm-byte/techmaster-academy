@@ -13,6 +13,7 @@ import type { ProgressRepository } from '@/persistence/ProgressRepository';
 import { RepositorioProvider } from '@/persistence/RepositorioProvider';
 import { comSincronizacao, iniciarSincronizacao } from '@/sync/sincronizador';
 
+const TeoriaAula = lazy(() => import('@/features/teoria/TeoriaAula'));
 const Escolas = lazy(() => import('@/features/catalogo/Escolas'));
 const StatusPadrao = lazy(() => import('@/features/padrao/StatusPadrao'));
 const Grupo = lazy(() => import('@/features/grupos/Grupo'));
@@ -121,6 +122,7 @@ export function App({ repositorio }: { repositorio?: ProgressRepository }) {
               <Route index element={<Painel />} />
               <Route path="configuracoes" element={<Configuracoes />} />
               <Route path="aula/:aulaId" element={<PlayerAulaRota />} />
+              <Route path="aula/:aulaId/teoria" element={preguicoso(<TeoriaAula />)} />
               <Route path="boas-vindas" element={preguicoso(<BoasVindas />)} />
               <Route path="escolas" element={preguicoso(<Escolas />)} />
               <Route path="padrao" element={preguicoso(<StatusPadrao />)} />

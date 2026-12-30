@@ -31,6 +31,7 @@ export const LinguagemSchema = z.enum([
   'cpp',
   'shell',
   'powershell',
+  'sql',
 ]);
 
 export const CodigoSchema = z.object({

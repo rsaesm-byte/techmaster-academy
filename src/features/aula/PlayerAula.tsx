@@ -9,6 +9,7 @@ import { EtapaView } from '@/features/aula/EtapaView';
 import { faseEtapa, tituloEtapa } from '@/features/aula/rotulos';
 import { useProgressoAula } from '@/features/aula/useProgressoAula';
 import { NaoEncontrada } from '@/features/NaoEncontrada';
+import { temTeoria } from '@/content/teoria';
 
 export function PlayerAulaRota() {
   const { aulaId = '' } = useParams();
@@ -95,6 +96,14 @@ function PlayerAula({ aula }: { aula: Aula }) {
       </div>
 
       <div className="flex flex-wrap gap-2">
+        {temTeoria(aula.id) && (
+          <Link
+            to={`/aula/${aula.id}/teoria`}
+            className="inline-flex min-h-10 items-center rounded-lg border border-primary bg-primary-soft px-3 text-sm font-semibold hover:bg-surface-2"
+          >
+            📖 Teoria completa
+          </Link>
+        )}
         <button
           type="button"
           aria-expanded={tutorAberto}

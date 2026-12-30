@@ -34,7 +34,10 @@ function serviceWorkerPlugin(): Plugin {
     name: 'techmaster-sw',
     apply: 'build',
     generateBundle(_opcoes, bundle) {
-      const arquivos = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
+      // A teoria (assets/teoria-*) não entra na instalação offline: é guardada quando a pessoa a abre.
+      const arquivos = Object.keys(bundle).filter(
+        (f) => !f.endsWith('.map') && !f.startsWith('assets/teoria-'),
+      );
       const publicos = [
         './',
         'favicon.svg',
@@ -109,6 +112,11 @@ export default defineConfig(({ command }) => ({
     // não cresce a cada aula nova e o navegador reaproveita o cache do que não mudou.
     rolldownOptions: {
       output: {
+        // Cada página de teoria vira um pedaço próprio (teoria-*), baixado só ao abrir a teoria.
+        chunkFileNames: (chunk) =>
+          /[\\/]content[\\/]teoria[\\/]/.test(chunk.facadeModuleId ?? '')
+            ? 'assets/teoria-[name]-[hash].js'
+            : 'assets/[name]-[hash].js',
         codeSplitting: {
           groups: [
             { name: 'cena3d-three', test: /node_modules[\\/]three[\\/]/ },

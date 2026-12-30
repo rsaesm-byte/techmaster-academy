@@ -739,3 +739,236 @@ html.reduzir-movimento .uc-go::after {
   font-size: 0.8rem;
   opacity: 0.8;
 }
+
+/* ===== Páginas de teoria (abas, seções e destaques coloridos) ===== */
+.teo {
+  --teo-c: #1d4ed8;
+}
+.teo[data-cor='azul'] {
+  --teo-c: #1d4ed8;
+}
+.teo[data-cor='verde'] {
+  --teo-c: #15803d;
+}
+.teo[data-cor='ambar'] {
+  --teo-c: #92400e;
+}
+.teo[data-cor='rosa'] {
+  --teo-c: #be185d;
+}
+.teo[data-cor='roxo'] {
+  --teo-c: #6d28d9;
+}
+.teo[data-cor='ciano'] {
+  --teo-c: #0e7490;
+}
+.teo[data-cor='vermelho'] {
+  --teo-c: #b91c1c;
+}
+.dark .teo[data-cor='azul'] {
+  --teo-c: #60a5fa;
+}
+.dark .teo[data-cor='verde'] {
+  --teo-c: #4ade80;
+}
+.dark .teo[data-cor='ambar'] {
+  --teo-c: #fbbf24;
+}
+.dark .teo[data-cor='rosa'] {
+  --teo-c: #f472b6;
+}
+.dark .teo[data-cor='roxo'] {
+  --teo-c: #a78bfa;
+}
+.dark .teo[data-cor='ciano'] {
+  --teo-c: #22d3ee;
+}
+.dark .teo[data-cor='vermelho'] {
+  --teo-c: #f87171;
+}
+
+.teo-capa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 1px solid var(--tm-border);
+  border-left: 6px solid var(--teo-c);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--teo-c) 8%, var(--tm-surface));
+}
+.teo-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--tm-border);
+  border-radius: 999px;
+  background: var(--tm-surface);
+}
+.teo-chip-link {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--tm-text);
+}
+.teo-aba-titulo {
+  margin: 0;
+  padding-bottom: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--teo-c);
+  border-bottom: 3px solid var(--teo-c);
+}
+.teo-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--tm-border);
+  border-top: 4px solid var(--teo-c);
+  border-radius: 1rem;
+  background: var(--tm-surface);
+}
+.teo-secao-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.teo-secao-n {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  color: var(--tm-surface);
+  background: var(--teo-c);
+}
+.teo-destaque {
+  --d: var(--tm-primary);
+  padding: 0.9rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--d) 40%, var(--tm-border));
+  border-left: 5px solid var(--d);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--d) 10%, var(--tm-surface));
+}
+.teo-destaque[data-variante='ideia'] {
+  --d: #1d4ed8;
+}
+.teo-destaque[data-variante='atencao'] {
+  --d: #b45309;
+}
+.teo-destaque[data-variante='dica'] {
+  --d: #15803d;
+}
+.teo-destaque[data-variante='exemplo'] {
+  --d: #6d28d9;
+}
+.teo-destaque[data-variante='erro'] {
+  --d: #b91c1c;
+}
+.teo-destaque[data-variante='curiosidade'] {
+  --d: #0e7490;
+}
+.dark .teo-destaque[data-variante='ideia'] {
+  --d: #60a5fa;
+}
+.dark .teo-destaque[data-variante='atencao'] {
+  --d: #fbbf24;
+}
+.dark .teo-destaque[data-variante='dica'] {
+  --d: #4ade80;
+}
+.dark .teo-destaque[data-variante='exemplo'] {
+  --d: #a78bfa;
+}
+.dark .teo-destaque[data-variante='erro'] {
+  --d: #f87171;
+}
+.dark .teo-destaque[data-variante='curiosidade'] {
+  --d: #22d3ee;
+}
+.teo-destaque-rotulo {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--d);
+}
+.teo-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.teo-tabela caption {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--tm-muted);
+}
+.teo-tabela th {
+  white-space: nowrap;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  color: var(--tm-surface);
+  background: var(--teo-c);
+}
+.teo-tabela td {
+  padding: 0.55rem 0.75rem;
+  vertical-align: top;
+  border-top: 1px solid var(--tm-border);
+}
+.teo-tabela tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--teo-c) 6%, var(--tm-surface));
+}
+.teo-passos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.teo-passos li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+.teo-passo-n {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  font-weight: 700;
+  color: var(--tm-surface);
+  background: var(--teo-c);
+}
+.teo-conceitos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+.teo-conceito {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--tm-border);
+  border-top: 3px solid var(--teo-c);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--teo-c) 5%, var(--tm-surface));
+}
+.teo-conceito dt {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  color: var(--teo-c);
+}
+.teo-conceito dd {
+  margin: 0;
+  line-height: 1.6;
+}

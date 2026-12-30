@@ -11,6 +11,7 @@ const NOMES: Record<Codigo['linguagem'], string> = {
   cpp: 'C++',
   shell: 'Terminal',
   powershell: 'PowerShell',
+  sql: 'SQL',
 };
 
 /** Código com números de linha; linhas em `destaque` ganham fundo. */
