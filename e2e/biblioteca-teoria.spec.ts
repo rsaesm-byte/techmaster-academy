@@ -7,5 +7,5 @@ test('Biblioteca de teoria: lista por disciplina e abre a teoria', async ({ page
   await expect(page.getByRole('heading', { name: 'Biblioteca de teoria', level: 1 })).toBeVisible();
   await page.locator('a[href$="/teoria"][href*="/aula/"]').first().click();
   await expect(page).toHaveURL(/\/aula\/.+\/teoria/);
-  expect(erros).toEqual([]);
+  erros.expectSemErros();
 });
