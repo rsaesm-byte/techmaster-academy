@@ -4059,4 +4059,52 @@ export const glossario: TermoEntrada[] = [
       'Agente é um modelo em laço de planejar, usar ferramentas e observar; o Claude Code combina CLAUDE.md, permissões, Skills, subagentes, hooks e MCP.',
     aulas: ['claude.m02.a03'],
   },
+  {
+    id: 'tokens-design',
+    termo: 'Tokens de design',
+    simples: 'Variáveis nomeadas (cores, espaços, durações) que guardam a identidade visual.',
+    tecnico:
+      'Valores de design nomeados e reutilizáveis, normalmente como variáveis CSS (custom properties), lidos com var(); mudar o token atualiza o sistema inteiro.',
+    aulas: ['claude.m03.a01'],
+  },
+  {
+    id: 'easing-curva',
+    termo: 'Curva de animação (easing)',
+    simples: 'A forma como a velocidade muda durante um movimento.',
+    tecnico:
+      'Função que mapeia o tempo normalizado (0 a 1) no progresso da animação, como linear, ease-out ou curvas suaves; define o sentimento do movimento.',
+    aulas: ['claude.m03.a02'],
+  },
+  {
+    id: 'glassmorphism',
+    termo: 'Vidro fosco (glassmorphism)',
+    simples: 'Painel translúcido com desfoque do que está atrás.',
+    tecnico:
+      'Efeito visual feito com fundo semitransparente e backdrop-filter: blur(); exige contraste do texto e plano B para navegadores sem suporte.',
+    aulas: ['claude.m03.a03'],
+  },
+  {
+    id: 'delta-time',
+    termo: 'Delta time',
+    simples: 'O tempo entre um quadro e o anterior.',
+    tecnico:
+      'Intervalo medido a cada quadro do laço de animação (requestAnimationFrame) usado para mover objetos em função do tempo, independente da taxa de quadros.',
+    aulas: ['claude.m03.a04'],
+  },
+  {
+    id: 'microinteracao',
+    termo: 'Microinteração',
+    simples: 'Um pequeno feedback visual a uma ação da pessoa.',
+    tecnico:
+      'Resposta breve e com propósito a um evento (clique, envio, erro), como um botão que afunda ou uma marca de salvo; faz parte da linguagem de movimento.',
+    aulas: ['claude.m03.a05'],
+  },
+  {
+    id: 'prefers-reduced-motion',
+    termo: 'Movimento reduzido',
+    simples: 'Preferência do usuário por menos animações.',
+    tecnico:
+      'Media query (prefers-reduced-motion: reduce) que permite trocar movimentos grandes por efeitos suaves; segundo a MDN é Baseline amplamente disponível desde janeiro de 2020.',
+    aulas: ['claude.m03.a06'],
+  },
 ];

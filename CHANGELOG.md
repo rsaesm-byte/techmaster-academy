@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Módulo visual no curso de Claude
+
+- Novo módulo 3 em `claude` (6 aulas): direção visual e tokens, animações em CSS, efeitos de identidade, movimento com JavaScript e Canvas, transições entre telas e microinterações, qualidade e tendências, sempre com o modo de pedir ao Claude.
+- Novidade "Tendências visuais de 2026" na aba Atualizações; +6 termos no glossário.
+
 ## Curso de Claude e aba Atualizações
 
 - Nova disciplina `claude` (8 aulas, 2 módulos): modelos, prompts, raciocínio e contexto, aplicativos, API, ferramentas e MCP, agentes e Claude Code, avaliação e segurança.

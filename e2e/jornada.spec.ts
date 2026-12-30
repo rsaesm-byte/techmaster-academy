@@ -418,3 +418,19 @@ test('Claude: desafio de custo da API corrigido pelo interpretador', async ({ pa
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
   expectSemErros();
 });
+
+test('Claude: módulo 3 aparece na trilha e o desafio de curvas é corrigido', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/trilha/claude?modulo=claude.m03');
+  await expect(
+    page.getByText('Direção visual: como pedir um design com identidade própria ao Claude'),
+  ).toBeVisible();
+  await abrir(page, '/aula/claude.m03.a02?etapa=desafio');
+  const campo = page.getByLabel(/Seu código \(\s*JavaScript\s*\)/);
+  await campo.fill(
+    'function interpolar(de, para, t, curva) {\n  const x = Math.min(1, Math.max(0, t));\n  let p = x;\n  if (curva === "entrada") p = x * x;\n  else if (curva === "saida") p = 1 - (1 - x) * (1 - x);\n  else if (curva === "suave") p = x * x * (3 - 2 * x);\n  return Math.round((de + (para - de) * p) * 1000) / 1000;\n}\n',
+  );
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
+  expectSemErros();
+});

@@ -39,6 +39,24 @@ const NOTAS_CODE = {
 export const NOVIDADES: Record<string, Novidade[]> = {
   claude: [
     {
+      id: '2026-12-tendencias-visuais',
+      data: '2026-12-30',
+      tag: 'aprender',
+      titulo: 'Tendências visuais de 2026: movimento com propósito e estilos próprios',
+      resumo:
+        'Artigos de tendências de 2026 apontam movimento com função (microinterações), estilos e efeitos próprios, tipografia ousada, rolagem animada, 3D interativo, tokens de design e acessibilidade. São análises de mercado: use como inspiração.',
+      comoUsar: [
+        'Faça o módulo 3 deste curso (Visual, efeitos e identidade única) e peça ao Claude os tokens antes das telas.',
+        'Escolha um efeito de assinatura e deixe o resto discreto.',
+        'Confira o suporte nos navegadores antes de depender de View Transitions ou de rolagem animada, e inclua sempre o plano B para movimento reduzido.',
+      ],
+      fonte: {
+        rotulo: 'Webflow: tendências de web design 2026',
+        url: 'https://webflow.com/blog/web-design-trends-2026',
+      },
+      verificadoEm: '2026-12-30',
+    },
+    {
       id: '2026-12-21-opus-sonnet-5-6',
       data: '2026-12-21',
       tag: 'modelo',

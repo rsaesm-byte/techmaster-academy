@@ -123,6 +123,12 @@ import { cl05 } from './claude/b01-api';
 import { cl06 } from './claude/b02-ferramentas-mcp';
 import { cl07 } from './claude/b03-agentes-code';
 import { cl08 } from './claude/b04-boas-praticas';
+import { cl09 } from './claude/c01-direcao-visual';
+import { cl10 } from './claude/c02-animacoes-css';
+import { cl11 } from './claude/c03-efeitos-identidade';
+import { cl12 } from './claude/c04-movimento-js-3d';
+import { cl13 } from './claude/c05-transicoes-telas';
+import { cl14 } from './claude/c06-qualidade-tendencias';
 import { ss01 } from './sql-server/a01-visao-geral-tipos';
 import { ss02 } from './sql-server/a02-consultas-tsql';
 import { ss03 } from './sql-server/a03-transacoes-isolamento';
@@ -841,6 +847,12 @@ export const aulas = [
   cl06,
   cl07,
   cl08,
+  cl09,
+  cl10,
+  cl11,
+  cl12,
+  cl13,
+  cl14,
   ml02,
   ml03,
   ml04,

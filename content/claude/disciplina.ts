@@ -5,7 +5,7 @@ export const claude: DisciplinaEntrada = {
   escola: 'K',
   titulo: 'Claude: do primeiro uso aos agentes',
   descricao:
-    'Curso completo sobre o Claude da Anthropic: família de modelos, prompts para o Claude, raciocínio e contexto, aplicativos, API, ferramentas e MCP, agentes e Claude Code, qualidade e responsabilidade. Tem uma aba de Atualizações, com novidades datadas, fonte oficial e como usar. Os desafios reimplementam a lógica em JavaScript.',
+    'Curso completo sobre o Claude da Anthropic: família de modelos, prompts, raciocínio e contexto, aplicativos, API, ferramentas e MCP, agentes e Claude Code, qualidade e responsabilidade, e um módulo exclusivo de visual, efeitos e animações com identidade própria (como pedir cada coisa). Tem uma aba de Atualizações, com novidades datadas, fonte oficial e como usar. Os desafios reimplementam a lógica em JavaScript.',
   modulos: [
     {
       id: 'claude.m01',
@@ -18,6 +18,20 @@ export const claude: DisciplinaEntrada = {
       titulo: 'Construindo com o Claude',
       descricao: 'API, ferramentas, agentes, Claude Code e boas práticas.',
       aulas: ['claude.m02.a01', 'claude.m02.a02', 'claude.m02.a03', 'claude.m02.a04'],
+    },
+    {
+      id: 'claude.m03',
+      titulo: 'Visual, efeitos e identidade única',
+      descricao:
+        'Como pedir ao Claude design com cara própria: tokens, animações, efeitos, movimento em código, transições entre telas e revisão de qualidade.',
+      aulas: [
+        'claude.m03.a01',
+        'claude.m03.a02',
+        'claude.m03.a03',
+        'claude.m03.a04',
+        'claude.m03.a05',
+        'claude.m03.a06',
+      ],
     },
   ],
 };
