@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Curso de Claude e aba Atualizações
+
+- Nova disciplina `claude` (8 aulas, 2 módulos): modelos, prompts, raciocínio e contexto, aplicativos, API, ferramentas e MCP, agentes e Claude Code, avaliação e segurança.
+- Aba **Atualizações** na trilha (novidades por tema, com fonte oficial, data da conferência e passos de uso), alimentada por `src/content/novidades.ts`.
+- Comando de manutenção "atualizar matéria Claude" documentado em `docs/ATUALIZAR-CLAUDE.md` e `CLAUDE.md`.
+
 ## Flutter e Dart
 
 - Nova disciplina `flutter` (5 aulas): Dart e null safety, widgets, layout, estado e dados de API. Glossário (+5 termos), cena radial e lugar na jornada. O grupo "Stack de desenvolvimento da empresa" não tem mais itens em construção.

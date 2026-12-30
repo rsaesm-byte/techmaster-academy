@@ -66,6 +66,7 @@ export const JORNADA: Etapa[] = [
       'llm-rag',
       'engenharia-dados',
       'prompt',
+      'claude',
       'carreira',
       'integrador',
     ],

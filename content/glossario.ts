@@ -4019,4 +4019,44 @@ export const glossario: TermoEntrada[] = [
       'Objeto do Dart que representa o resultado de uma operação assíncrona; await o espera dentro de uma função async.',
     aulas: ['flutter.m01.a05'],
   },
+  {
+    id: 'claude-modelos',
+    termo: 'Família de modelos Claude',
+    simples: 'Os tamanhos do Claude: Haiku (rápido), Sonnet (equilíbrio) e Opus (mais capaz).',
+    tecnico:
+      'Linha de modelos da Anthropic organizada por capacidade, custo e latência; cada geração traz nomes, preços e janelas de contexto próprios, consultáveis na documentação.',
+    aulas: ['claude.m01.a01'],
+  },
+  {
+    id: 'janela-contexto',
+    termo: 'Janela de contexto',
+    simples: 'O limite de texto (em tokens) que o modelo consegue considerar de uma vez.',
+    tecnico:
+      'Número máximo de tokens, somando entrada e saída, que cabem em uma requisição; contexto longo custa mais e pede organização.',
+    aulas: ['claude.m01.a03'],
+  },
+  {
+    id: 'raciocinio-adaptativo',
+    termo: 'Raciocínio adaptativo e esforço',
+    simples: 'O modelo decide quanto pensar; o esforço orienta a profundidade.',
+    tecnico:
+      'Modo de raciocínio em que o modelo ajusta o tempo de reflexão, guiado pelo parâmetro de esforço; max_tokens continua sendo o teto rígido.',
+    aulas: ['claude.m01.a03'],
+  },
+  {
+    id: 'tool-use-mcp',
+    termo: 'Tool use e MCP',
+    simples: 'O Claude pedindo ações ao seu código; MCP padroniza essa conexão.',
+    tecnico:
+      'Ciclo em que o modelo emite tool_use, o programa executa a ação e devolve tool_result; o Model Context Protocol é o padrão aberto para servidores de ferramentas e dados.',
+    aulas: ['claude.m02.a02'],
+  },
+  {
+    id: 'claude-code-agentes',
+    termo: 'Agentes e Claude Code',
+    simples: 'Um agente age em laço; o Claude Code é o agente de programação do Claude.',
+    tecnico:
+      'Agente é um modelo em laço de planejar, usar ferramentas e observar; o Claude Code combina CLAUDE.md, permissões, Skills, subagentes, hooks e MCP.',
+    aulas: ['claude.m02.a03'],
+  },
 ];

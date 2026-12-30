@@ -393,3 +393,28 @@ test('Flutter: desafio de layout corrigido e grupo sem itens em construção', a
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
   expectSemErros();
 });
+
+test('Claude: trilha tem a aba Atualizações com filtro e fonte oficial', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/trilha/claude');
+  await page.getByRole('tab', { name: /Atualizações/ }).click();
+  await expect(page.getByRole('heading', { name: 'O que mudou e como usar' })).toBeVisible();
+  const lista = page.getByRole('list', { name: 'Novidades' });
+  await expect(lista.getByText('Claude Opus 5.6 e Claude Sonnet 5.6')).toBeVisible();
+  await page.getByRole('button', { name: 'Claude Code', exact: true }).click();
+  await expect(lista.getByText('Claude Opus 5.6 e Claude Sonnet 5.6')).toHaveCount(0);
+  await expect(lista.getByRole('link', { name: /CHANGELOG do Claude Code/ }).first()).toBeVisible();
+  expectSemErros();
+});
+
+test('Claude: desafio de custo da API corrigido pelo interpretador', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/claude.m02.a01?etapa=desafio');
+  const campo = page.getByLabel(/Seu código \(\s*JavaScript\s*\)/);
+  await campo.fill(
+    'function custoRequisicao(uso, preco) {\n  const total = (uso.entrada * preco.entrada + uso.saida * preco.saida) / 1_000_000;\n  return Math.round(total * 1e6) / 1e6;\n}\n',
+  );
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
+  expectSemErros();
+});

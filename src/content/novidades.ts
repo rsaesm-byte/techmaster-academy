@@ -1,0 +1,168 @@
+/**
+ * Atualizações (novidades) por disciplina. Hoje só o curso de Claude usa, porque o produto muda rápido.
+ * Como acrescentar: veja docs/ATUALIZAR-CLAUDE.md. Cada item cita a fonte oficial e a data da conferência.
+ */
+export type TagNovidade = 'modelo' | 'api' | 'claude-code' | 'prompt' | 'apps' | 'aprender';
+
+export interface Novidade {
+  id: string;
+  /** Data do anúncio (AAAA-MM-DD). */
+  data: string;
+  tag: TagNovidade;
+  titulo: string;
+  resumo: string;
+  /** Passos práticos para aproveitar a novidade. */
+  comoUsar: string[];
+  fonte: { rotulo: string; url: string };
+  /** Dia em que a informação foi conferida na fonte. */
+  verificadoEm: string;
+}
+
+export const ROTULO_TAG: Record<TagNovidade, string> = {
+  modelo: 'Modelos',
+  api: 'API',
+  'claude-code': 'Claude Code',
+  prompt: 'Prompts',
+  apps: 'Apps',
+  aprender: 'Aprender',
+};
+
+const NOTAS_API = {
+  rotulo: 'Notas de versão da plataforma Claude',
+  url: 'https://platform.claude.com/docs/en/release-notes/overview',
+};
+const NOTAS_CODE = {
+  rotulo: 'CHANGELOG do Claude Code',
+  url: 'https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md',
+};
+
+export const NOVIDADES: Record<string, Novidade[]> = {
+  claude: [
+    {
+      id: '2026-12-21-opus-sonnet-5-6',
+      data: '2026-12-21',
+      tag: 'modelo',
+      titulo: 'Claude Opus 5.6 e Claude Sonnet 5.6',
+      resumo:
+        'Chegaram os modelos claude-opus-5-6 (US$ 4 de entrada e US$ 20 de saída por milhão de tokens) e claude-sonnet-5-6 (US$ 2 e US$ 10). No Sonnet 5.6 o raciocínio fica sempre ligado e o esforço padrão é médio. O Opus 5.6 exige retenção de dados por 30 dias, a menos que a organização tenha elegibilidade a retenção zero (ZDR).',
+      comoUsar: [
+        'Na API, troque o nome do modelo para claude-opus-5-6 ou claude-sonnet-5-6.',
+        'Rode a sua bateria de testes (avaliação) antes de trocar em produção: o comportamento muda entre versões.',
+        'Compare custo e qualidade: o Sonnet custa metade do Opus por token.',
+        'Se a sua organização usa retenção zero, confirme a regra do Opus 5.6 antes de adotá-lo.',
+      ],
+      fonte: NOTAS_API,
+      verificadoEm: '2026-12-29',
+    },
+    {
+      id: '2026-12-21-claude-code-2-1-354',
+      data: '2026-12-21',
+      tag: 'claude-code',
+      titulo: 'Claude Code passa a usar Opus 5.6 e Sonnet 5.6 por padrão',
+      resumo:
+        'A versão 2.1.354 do Claude Code trouxe os dois modelos novos como padrão na maioria dos planos e provedores, o envio e salvamento de arquivos por conectores e o modo rápido para o Opus 5.6 em algumas nuvens.',
+      comoUsar: [
+        'Atualize o Claude Code e confira o modelo ativo no início da sessão.',
+        'Se algo mudou de comportamento no seu fluxo, fixe o modelo desejado nas configurações.',
+        'Use o modo rápido (/fast) quando a velocidade importar mais que o custo e ele estiver disponível para o seu provedor.',
+      ],
+      fonte: NOTAS_CODE,
+      verificadoEm: '2026-12-29',
+    },
+    {
+      id: '2026-12-22-resumable-messages',
+      data: '2026-12-22',
+      tag: 'api',
+      titulo: 'Mensagens retomáveis (beta)',
+      resumo:
+        'A API ganhou, em beta, o recurso Resumable Messages (cabeçalho resumption-2026-10-08). O nome indica a retomada de uma resposta interrompida; as notas de versão só anunciam o lançamento, então os detalhes de funcionamento estão na documentação oficial.',
+      comoUsar: [
+        'Use apenas em testes: é um recurso beta e pode mudar.',
+        'Leia o guia do recurso na documentação antes de enviar o cabeçalho beta.',
+        'Trate o caso de falha: se a retomada não for possível, a sua aplicação ainda precisa saber recomeçar.',
+      ],
+      fonte: NOTAS_API,
+      verificadoEm: '2026-12-29',
+    },
+    {
+      id: '2026-12-21-titulos-de-raciocinio',
+      data: '2026-12-21',
+      tag: 'api',
+      titulo: 'Títulos do raciocínio (beta)',
+      resumo:
+        'A API lançou, em beta, os "thinking titles" (cabeçalho thinking-display-titles-2026-12-01), títulos do raciocínio do modelo para exibir na interface. As notas de versão só anunciam o lançamento: confirme o formato exato na documentação.',
+      comoUsar: [
+        'Ative o cabeçalho beta somente em ambientes de teste.',
+        'Se adotar, use o título só como texto de progresso na interface, sem depender dele na lógica do app.',
+      ],
+      fonte: NOTAS_API,
+      verificadoEm: '2026-12-29',
+    },
+    {
+      id: '2026-12-18-mcp-imagens',
+      data: '2026-12-18',
+      tag: 'api',
+      titulo: 'Imagens devolvidas por ferramentas MCP (beta)',
+      resumo:
+        'A API lançou, em beta (cabeçalho mcp-client-2026-11-21), o suporte a imagens em resultados de ferramentas MCP, o que interessa a servidores que geram gráficos ou capturas de tela. Os detalhes estão na documentação.',
+      comoUsar: [
+        'Se o seu servidor MCP gera imagens, siga o formato que a documentação descreve para devolvê-las.',
+        'Lembre que imagens consomem tokens: devolva só o necessário.',
+      ],
+      fonte: NOTAS_API,
+      verificadoEm: '2026-12-29',
+    },
+    {
+      id: '2026-12-claude-code-skills-mcp',
+      data: '2026-12-18',
+      tag: 'claude-code',
+      titulo: 'Skills vindas de servidores MCP e regras por parâmetro',
+      resumo:
+        'No Claude Code, as Skills distribuídas por servidores MCP ficaram disponíveis para todos (2.1.353) e é possível criar regras de negar ou perguntar para parâmetros específicos de uma ferramenta MCP (2.1.352). Também há o /code-review --stack para revisar ramos empilhados.',
+      comoUsar: [
+        'Instale um servidor MCP que traga Skills e veja-as listadas na sessão.',
+        'Para uma ferramenta sensível, escreva uma regra de permissão que negue ou pergunte para um parâmetro específico.',
+        'Mantenha a regra de ouro: negar vale mais que perguntar, e perguntar mais que permitir.',
+      ],
+      fonte: NOTAS_CODE,
+      verificadoEm: '2026-12-29',
+    },
+    {
+      id: '2026-12-dicas-de-prompt-5-6',
+      data: '2026-12-21',
+      tag: 'prompt',
+      titulo: 'Dicas de prompt para os modelos mais novos',
+      resumo:
+        'O guia oficial lembra que o Sonnet 5.6 segue instruções de formatação muito à risca (se você proibiu listas, ele não as fará), que o Fable 5.2 pode pular a frase de abertura antes de usar ferramentas e que o preenchimento prévio da resposta (prefill) não é aceito a partir do Claude 4.6.',
+      comoUsar: [
+        'Revise prompts antigos: retire proibições que você já não quer.',
+        'Peça uma frase de abertura e atualizações de progresso se quiser acompanhar tarefas longas.',
+        'Troque o prefill por instruções claras de formato (ou por saída estruturada).',
+      ],
+      fonte: {
+        rotulo: 'Guia de boas práticas de prompt',
+        url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices',
+      },
+      verificadoEm: '2026-12-29',
+    },
+    {
+      id: '2026-12-claude-academy',
+      data: '2026-12-21',
+      tag: 'aprender',
+      titulo: 'Claude Academy: cursos gratuitos oficiais',
+      resumo:
+        'A Anthropic mantém a Claude Academy, com cursos gratuitos no seu próprio ritmo, entre eles Claude Code 101 e Claude Code na prática.',
+      comoUsar: [
+        'Faça o Claude Code 101 depois da aula de agentes deste curso.',
+        'Use os cursos oficiais como segunda fonte: eles acompanham as mudanças do produto.',
+      ],
+      fonte: { rotulo: 'Claude Academy', url: 'https://academy.claude.com/' },
+      verificadoEm: '2026-12-29',
+    },
+  ],
+};
+
+/** Mais recentes primeiro. */
+export function novidadesDe(disciplinaId: string): Novidade[] {
+  return [...(NOVIDADES[disciplinaId] ?? [])].sort((a, b) => b.data.localeCompare(a.data));
+}

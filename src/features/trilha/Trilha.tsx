@@ -1,6 +1,8 @@
 import { Link, useParams, useSearchParams } from 'react-router';
 import { catalogo } from '@/content';
 import { AbasCarrossel } from '@/features/catalogo/AbasCarrossel';
+import { Atualizacoes } from '@/features/trilha/Atualizacoes';
+import { novidadesDe } from '@/content/novidades';
 import { NaoEncontrada } from '@/features/NaoEncontrada';
 import { BarraProgresso } from '@/features/trilha/BarraProgresso';
 import { resumir } from '@/features/trilha/resumo';
@@ -87,7 +89,8 @@ function Modulos({
       <MapaJornada modulo={m} progressos={progressos} />
     </section>
   );
-  if (modulos.length <= 1) return <>{modulos.map(bloco)}</>;
+  const nNovidades = novidadesDe(disciplina.id).length;
+  if (modulos.length <= 1 && nNovidades === 0) return <>{modulos.map(bloco)}</>;
 
   const feitas = (m: (typeof modulos)[number]) =>
     m.aulas.filter((a) => {
@@ -95,20 +98,32 @@ function Modulos({
       return s === 'concluida' || s === 'dominada';
     }).length;
   const padrao = modulos.find((m) => feitas(m) < m.aulas.length) ?? modulos[0];
-  const ativa = modulos.find((m) => m.id === pedida) ?? padrao;
+  const nova = pedida === 'novidades' && nNovidades > 0;
+  const ativa = nova ? undefined : (modulos.find((m) => m.id === pedida) ?? padrao);
   const abas = modulos.map((m, i) => ({
     id: m.id,
     rotulo: `Módulo ${i + 1}`,
     detalhe: `${feitas(m)}/${m.aulas.length} · ${m.titulo.length > 22 ? `${m.titulo.slice(0, 21)}…` : m.titulo}`,
   }));
+  if (nNovidades > 0) {
+    abas.push({
+      id: 'novidades',
+      rotulo: 'Atualizações',
+      detalhe: `${nNovidades} novidades`,
+    });
+  }
   return (
     <AbasCarrossel
       abas={abas}
-      ativa={ativa?.id ?? ''}
+      ativa={nova ? 'novidades' : (ativa?.id ?? '')}
       onMudar={mudar}
       rotulo={`Módulos de ${disciplina.titulo}`}
     >
-      {ativa && bloco(ativa, modulos.indexOf(ativa))}
+      {nova ? (
+        <Atualizacoes disciplinaId={disciplina.id} />
+      ) : (
+        ativa && bloco(ativa, modulos.indexOf(ativa))
+      )}
     </AbasCarrossel>
   );
 }

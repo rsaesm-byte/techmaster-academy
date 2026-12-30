@@ -150,6 +150,11 @@ Dart e null safety, árvore de widgets, layout (Row, Column, Expanded), estado e
 (Future, JSON, três estados da tela). Os desafios reimplementam a lógica em JavaScript; o Flutter não roda no
 navegador do app.
 
+Disciplina `claude` (escola K, 8 aulas em 2 módulos) com aba **Atualizações** (novidades datadas, fonte oficial e
+"como usar", em `src/content/novidades.ts`; rotina em `docs/ATUALIZAR-CLAUDE.md`): família de modelos, prompts
+para o Claude, raciocínio e contexto, aplicativos, API, ferramentas e MCP, agentes e Claude Code, qualidade e
+responsabilidade. Informação volátil (nomes de modelos, preços) é conferida nas fontes oficiais e datada.
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é

@@ -114,6 +114,15 @@ import { fl02 } from './flutter/a02-widgets';
 import { fl03 } from './flutter/a03-layout';
 import { fl04 } from './flutter/a04-estado';
 import { fl05 } from './flutter/a05-dados-api';
+import { claude } from './claude/disciplina';
+import { cl01 } from './claude/a01-familia';
+import { cl02 } from './claude/a02-prompt-claude';
+import { cl03 } from './claude/a03-raciocinio-contexto';
+import { cl04 } from './claude/a04-apps';
+import { cl05 } from './claude/b01-api';
+import { cl06 } from './claude/b02-ferramentas-mcp';
+import { cl07 } from './claude/b03-agentes-code';
+import { cl08 } from './claude/b04-boas-praticas';
 import { ss01 } from './sql-server/a01-visao-geral-tipos';
 import { ss02 } from './sql-server/a02-consultas-tsql';
 import { ss03 } from './sql-server/a03-transacoes-isolamento';
@@ -483,6 +492,7 @@ export const disciplinas = [
   aspnetLegado,
   nodejs,
   flutter,
+  claude,
   fastapiApi,
   github,
   engsoft,
@@ -823,6 +833,14 @@ export const aulas = [
   fl03,
   fl04,
   fl05,
+  cl01,
+  cl02,
+  cl03,
+  cl04,
+  cl05,
+  cl06,
+  cl07,
+  cl08,
   ml02,
   ml03,
   ml04,
