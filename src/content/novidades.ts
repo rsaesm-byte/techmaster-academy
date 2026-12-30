@@ -39,6 +39,24 @@ const NOTAS_CODE = {
 export const NOVIDADES: Record<string, Novidade[]> = {
   claude: [
     {
+      id: '2026-12-css-nativo-movimento',
+      data: '2026-12-30',
+      tag: 'aprender',
+      titulo: 'Movimento nativo no CSS: rolagem animada, View Transitions e movimento reduzido',
+      resumo:
+        'A MDN documenta animações guiadas pela rolagem (animation-timeline), a View Transition API para trocar de tela com animação e o prefers-reduced-motion (suporte amplo desde janeiro de 2020). Para os dois primeiros, a página não traz tabela de suporte: confira antes de depender.',
+      comoUsar: [
+        'Peça ao Claude animações de rolagem com @supports e plano B.',
+        'Peça transições de tela com startViewTransition e verifique o suporte nos navegadores que você atende.',
+        'Inclua sempre a regra de prefers-reduced-motion.',
+      ],
+      fonte: {
+        rotulo: 'MDN: View Transition API',
+        url: 'https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API',
+      },
+      verificadoEm: '2026-12-30',
+    },
+    {
       id: '2026-12-tendencias-visuais',
       data: '2026-12-30',
       tag: 'aprender',

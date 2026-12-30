@@ -4107,4 +4107,52 @@ export const glossario: TermoEntrada[] = [
       'Media query (prefers-reduced-motion: reduce) que permite trocar movimentos grandes por efeitos suaves; segundo a MDN é Baseline amplamente disponível desde janeiro de 2020.',
     aulas: ['claude.m03.a06'],
   },
+  {
+    id: 'clamp-fluido',
+    termo: 'Escala fluida (clamp)',
+    simples: 'Um valor que cresce com a tela, entre um mínimo e um máximo.',
+    tecnico:
+      'Função CSS clamp(min, ideal, max) que limita um valor e permite tipografia e espaços responsivos sem saltos.',
+    aulas: ['claude.m03.a07'],
+  },
+  {
+    id: 'contraste-razao-wcag',
+    termo: 'Contraste WCAG',
+    simples: 'A diferença de brilho entre texto e fundo.',
+    tecnico:
+      'Razão entre luminâncias relativas, (claro + 0,05) / (escuro + 0,05); a WCAG AA pede 4,5:1 para texto normal e 3:1 para texto grande.',
+    aulas: ['claude.m03.a08'],
+  },
+  {
+    id: 'bento-grid',
+    termo: 'Bento grid',
+    simples: 'Layout de blocos de tamanhos variados em grade.',
+    tecnico:
+      'Organização em CSS Grid com blocos que ocupam várias colunas ou linhas (grid-column: span N), reduzida a uma coluna em telas pequenas.',
+    aulas: ['claude.m03.a09'],
+  },
+  {
+    id: 'parallax-tilt',
+    termo: 'Parallax e tilt',
+    simples: 'Camadas que se movem diferente ou cartões que inclinam.',
+    tecnico:
+      'Efeitos de interação ligados à rolagem ou ao cursor, feitos com transform; precisam de alternativa para teclado, toque e movimento reduzido.',
+    aulas: ['claude.m03.a10'],
+  },
+  {
+    id: 'perspectiva-3d',
+    termo: 'Perspectiva e shaders',
+    simples: 'Profundidade 3D e programas de pixel na placa de vídeo.',
+    tecnico:
+      'Na projeção em perspectiva, a posição projetada é a posição vezes foco / (foco + z); shaders são programas executados na GPU que calculam a cor de cada pixel.',
+    aulas: ['claude.m03.a11'],
+  },
+  {
+    id: 'guia-estilo',
+    termo: 'Guia de estilo visual',
+    simples: 'Tokens e regras de identidade guardados para reutilizar.',
+    tecnico:
+      'Documento ou arquivo com tokens de design, estilos e restrições que mantém a coerência visual entre telas e conversas com o Claude.',
+    aulas: ['claude.m03.a12'],
+  },
 ];

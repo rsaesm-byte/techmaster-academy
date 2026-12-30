@@ -129,6 +129,12 @@ import { cl11 } from './claude/c03-efeitos-identidade';
 import { cl12 } from './claude/c04-movimento-js-3d';
 import { cl13 } from './claude/c05-transicoes-telas';
 import { cl14 } from './claude/c06-qualidade-tendencias';
+import { cl15 } from './claude/c07-tipografia-expressiva';
+import { cl16 } from './claude/c08-cor-atmosfera';
+import { cl17 } from './claude/c09-layouts-estilos';
+import { cl18 } from './claude/c10-interacao-cursor-rolagem';
+import { cl19 } from './claude/c11-3d-shaders-imersivo';
+import { cl20 } from './claude/c12-biblioteca-prompts-visuais';
 import { ss01 } from './sql-server/a01-visao-geral-tipos';
 import { ss02 } from './sql-server/a02-consultas-tsql';
 import { ss03 } from './sql-server/a03-transacoes-isolamento';
@@ -853,6 +859,12 @@ export const aulas = [
   cl12,
   cl13,
   cl14,
+  cl15,
+  cl16,
+  cl17,
+  cl18,
+  cl19,
+  cl20,
   ml02,
   ml03,
   ml04,

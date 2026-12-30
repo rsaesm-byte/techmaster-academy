@@ -23,7 +23,7 @@ export const claude: DisciplinaEntrada = {
       id: 'claude.m03',
       titulo: 'Visual, efeitos e identidade única',
       descricao:
-        'Como pedir ao Claude design com cara própria: tokens, animações, efeitos, movimento em código, transições entre telas e revisão de qualidade.',
+        'Como pedir ao Claude design com cara própria: tokens, animações, efeitos, movimento em código, transições entre telas, revisão de qualidade, tipografia, cor, estilos, interação, 3D e uma biblioteca de pedidos prontos.',
       aulas: [
         'claude.m03.a01',
         'claude.m03.a02',
@@ -31,6 +31,12 @@ export const claude: DisciplinaEntrada = {
         'claude.m03.a04',
         'claude.m03.a05',
         'claude.m03.a06',
+        'claude.m03.a07',
+        'claude.m03.a08',
+        'claude.m03.a09',
+        'claude.m03.a10',
+        'claude.m03.a11',
+        'claude.m03.a12',
       ],
     },
   ],

@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Módulo visual ampliado (12 aulas)
+
+- Módulo 3 de `claude` ampliado: tipografia expressiva, cor e atmosfera (contraste WCAG), estilos e layouts (bento, neo-brutalismo, retrô, editorial), interação e rolagem, 3D e shaders, e biblioteca de pedidos visuais com método de iteração.
+- Nova novidade sobre movimento nativo do CSS; +6 termos no glossário.
+
 ## Módulo visual no curso de Claude
 
 - Novo módulo 3 em `claude` (6 aulas): direção visual e tokens, animações em CSS, efeitos de identidade, movimento com JavaScript e Canvas, transições entre telas e microinterações, qualidade e tendências, sempre com o modo de pedir ao Claude.
