@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Botão de avisos dentro do cartão de atualização
+
+- O cartão "Nova versão pronta" ganhou "Avisar quando sair versão nova" (pede a permissão de notificações sem ir às configurações).
+
 ## Abas em carrossel em Escolas, Trilhas e Onde parei
 
 - Escolas: abas Jornada · visão geral, Iniciante, Intermediário, Avançado, Grupos de estudo e Por escola (endereço `?aba=`), sem rolagem longa.

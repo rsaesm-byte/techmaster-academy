@@ -1,5 +1,10 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { iniciarChecagens, lerPendente, ouvirPendente, dispensar } from '@/app/avisoStore';
+import {
+  notificacoesSuportadas,
+  pedirPermissaoNotificacao,
+  permissaoNotificacao,
+} from '@/app/notificacao';
 import { verificarAtualizacao } from '@/app/offline';
 import { sincronizar, useEstadoSync } from '@/sync/sincronizador';
 import { APP_BUILD, adiarAviso, formatarVersao, type Adiamento } from '@/app/versao';
@@ -20,6 +25,7 @@ export function AvisoAtualizacao() {
   });
   const [visivel, setVisivel] = useState(false);
   const [pronto, setPronto] = useState(false);
+  const [permissao, setPermissao] = useState(permissaoNotificacao());
 
   useEffect(() => iniciarChecagens(), []);
   useEffect(() => {
@@ -160,6 +166,20 @@ export function AvisoAtualizacao() {
               </button>
             </div>
           </div>
+          {notificacoesSuportadas() && permissao !== 'granted' && permissao !== 'denied' && (
+            <button
+              type="button"
+              className="uc-notif"
+              onClick={() => void pedirPermissaoNotificacao().then(setPermissao)}
+            >
+              🔔 Avisar quando sair versão nova
+            </button>
+          )}
+          {permissao === 'granted' && (
+            <p className="uc-notif-ok" role="status">
+              🔔 Avisos de versão nova ligados
+            </p>
+          )}
         </>
       ) : (
         <div className="uc-steps" role="status">
