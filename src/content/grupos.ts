@@ -101,4 +101,55 @@ export const GRUPOS: Grupo[] = [
       },
     ],
   },
+  {
+    id: 'claude-completo',
+    titulo: 'Claude: do primeiro uso ao visual único',
+    resumo:
+      'Tudo para trabalhar bem com o Claude: usar, pedir, construir com ele e dar identidade visual própria aos seus sistemas, na ordem em que vale a pena estudar.',
+    origem:
+      'Nasceu do pedido de reunir em um só lugar o curso de Claude (modelos, prompts, API, agentes e Claude Code), a aba de atualizações e o módulo de visual, efeitos, animações e como pedir cada coisa.',
+    itens: [
+      {
+        disciplina: 'ia',
+        papel: 'base',
+        porque: 'Como os modelos de linguagem funcionam por dentro.',
+      },
+      {
+        disciplina: 'prompt',
+        papel: 'base',
+        porque: 'A base de engenharia de prompt que o curso de Claude aprofunda.',
+      },
+      {
+        disciplina: 'claude',
+        papel: 'citada',
+        porque:
+          'O curso completo: modelos, API, ferramentas, agentes, Claude Code, atualizações e o módulo visual (aulas de tendências, efeitos e pedidos prontos).',
+      },
+      {
+        disciplina: 'web',
+        papel: 'base',
+        porque: 'HTML e CSS são a matéria-prima de qualquer efeito, animação e transição.',
+      },
+      {
+        disciplina: 'javascript',
+        papel: 'base',
+        porque: 'Movimento por código, interações e a lógica dos desafios do módulo visual.',
+      },
+      {
+        disciplina: 'ux',
+        papel: 'base',
+        porque: 'Hierarquia, usabilidade e acessibilidade: o que separa o bonito do bom.',
+      },
+      {
+        disciplina: 'llm-rag',
+        papel: 'base',
+        porque: 'Dar contexto e fontes ao modelo: o passo seguinte depois do básico com o Claude.',
+      },
+      {
+        disciplina: 'github',
+        papel: 'base',
+        porque: 'O Claude Code trabalha sobre repositórios: commits, branches e revisão.',
+      },
+    ],
+  },
 ];

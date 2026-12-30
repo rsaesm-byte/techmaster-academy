@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Grupo de estudo do Claude
+
+- Novo grupo "Claude: do primeiro uso ao visual único" em Grupos de estudo, com o curso de Claude (incluindo o módulo visual) e as disciplinas de base.
+
 ## Módulo visual ampliado (12 aulas)
 
 - Módulo 3 de `claude` ampliado: tipografia expressiva, cor e atmosfera (contraste WCAG), estilos e layouts (bento, neo-brutalismo, retrô, editorial), interação e rolagem, 3D e shaders, e biblioteca de pedidos visuais com método de iteração.

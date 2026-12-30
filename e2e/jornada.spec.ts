@@ -434,3 +434,16 @@ test('Claude: módulo 3 aparece na trilha e o desafio de curvas é corrigido', a
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
   expectSemErros();
 });
+
+test('Grupo de estudo: Claude reúne curso, módulo visual e bases', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/escolas');
+  await page.getByRole('tab', { name: /Grupos de estudo/ }).click();
+  await page.getByRole('link', { name: /Claude: do primeiro uso ao visual único/ }).click();
+  const lista = page.getByRole('list', { name: 'Disciplinas do grupo' });
+  await expect(lista.getByRole('link', { name: /Abrir Claude/ })).toBeVisible();
+  await expect(lista.getByText('Em construção')).toHaveCount(0);
+  await lista.getByRole('link', { name: /Abrir Claude/ }).click();
+  await expect(page).toHaveURL(/#\/trilha\/claude$/);
+  expectSemErros();
+});

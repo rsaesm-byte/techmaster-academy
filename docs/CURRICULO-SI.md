@@ -155,6 +155,8 @@ Disciplina `claude` (escola K, 20 aulas em 3 módulos; o módulo 3 trata de visu
 para o Claude, raciocínio e contexto, aplicativos, API, ferramentas e MCP, agentes e Claude Code, qualidade e
 responsabilidade. Informação volátil (nomes de modelos, preços) é conferida nas fontes oficiais e datada.
 
+Grupo de estudo `claude-completo` (Claude: do primeiro uso ao visual único): reúne `ia`, `prompt`, `claude`, `web`, `javascript`, `ux`, `llm-rag` e `github`.
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é
