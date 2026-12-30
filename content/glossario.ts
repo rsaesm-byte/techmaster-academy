@@ -3979,4 +3979,44 @@ export const glossario: TermoEntrada[] = [
       'Pares nome/valor do processo (process.env), sempre em texto, usados para portas, conexões e segredos sem alterar o código.',
     aulas: ['nodejs.m01.a05'],
   },
+  {
+    id: 'flutter-dart',
+    termo: 'Flutter e Dart',
+    simples: 'Kit do Google para apps de celular com um código só, escrito em Dart.',
+    tecnico:
+      'Framework de interface multiplataforma em Dart, com compilação nativa em produção e recarga rápida (hot reload) no desenvolvimento.',
+    aulas: ['flutter.m01.a01'],
+  },
+  {
+    id: 'null-safety',
+    termo: 'Null safety',
+    simples: 'Regra que separa o que nunca é nulo do que pode ser, direto no tipo.',
+    tecnico:
+      'Recurso do Dart em que tipos não aceitam nulo por padrão; o sufixo ? declara tipos anuláveis e operadores como ?? e ?. tratam o nulo.',
+    aulas: ['flutter.m01.a01'],
+  },
+  {
+    id: 'widget-flutter',
+    termo: 'Widget',
+    simples: 'Cada peça da interface do Flutter; a tela é uma árvore deles.',
+    tecnico:
+      'Descrição imutável de parte da interface; StatelessWidget não guarda estado e StatefulWidget guarda estado, e o método build devolve a árvore.',
+    aulas: ['flutter.m01.a02'],
+  },
+  {
+    id: 'gerenciamento-estado',
+    termo: 'Gerenciamento de estado',
+    simples: 'Jeito de guardar os dados do app fora das telas e fazer as telas reagirem.',
+    tecnico:
+      'Padrões e bibliotecas (setState, Provider, Riverpod, Bloc) que mantêm o estado, de preferência imutável, e notificam os widgets quando ele muda.',
+    aulas: ['flutter.m01.a04'],
+  },
+  {
+    id: 'future-dart',
+    termo: 'Future e async/await',
+    simples: 'Valor que chega depois, como a Promise do JavaScript.',
+    tecnico:
+      'Objeto do Dart que representa o resultado de uma operação assíncrona; await o espera dentro de uma função async.',
+    aulas: ['flutter.m01.a05'],
+  },
 ];

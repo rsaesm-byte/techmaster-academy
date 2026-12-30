@@ -266,7 +266,7 @@ test('Atualizar app fica na barra de cima, ao lado da busca', async ({ page }) =
   expectSemErros();
 });
 
-test('Grupo de estudo: stack da empresa reúne disciplinas existentes e as em construção', async ({
+test('Grupo de estudo: stack da empresa reúne as disciplinas, todas já publicadas', async ({
   page,
 }) => {
   const { expectSemErros } = vigiarErros(page);
@@ -278,7 +278,8 @@ test('Grupo de estudo: stack da empresa reúne disciplinas existentes e as em co
   ).toBeVisible();
   const lista = page.getByRole('list', { name: 'Disciplinas do grupo' });
   await expect(lista.getByText('C#', { exact: true })).toBeVisible();
-  await expect(lista.getByText('Em construção').first()).toBeVisible();
+  await expect(lista.getByText('Em construção')).toHaveCount(0);
+  await expect(lista.getByRole('link', { name: /Abrir Flutter/ })).toBeVisible();
   await lista.getByRole('link', { name: /Abrir C#/ }).click();
   await expect(page).toHaveURL(/#\/trilha\/csharp$/);
   expectSemErros();
@@ -375,6 +376,18 @@ test('Node.js: desafio do event loop corrigido pelo interpretador', async ({ pag
   const campo = page.getByLabel(/Seu código \(\s*JavaScript\s*\)/);
   await campo.fill(
     'function ordemExecucao(tarefas) {\n  const saida = [];\n  for (const tipo of ["sync", "micro", "macro"]) {\n    for (const t of tarefas) if (t.tipo === tipo) saida.push(t.nome);\n  }\n  return saida;\n}\n',
+  );
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
+  expectSemErros();
+});
+
+test('Flutter: desafio de layout corrigido e grupo sem itens em construção', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/flutter.m01.a03?etapa=desafio');
+  const campo = page.getByLabel(/Seu código \(\s*JavaScript\s*\)/);
+  await campo.fill(
+    'function dividirEspaco(total, filhos) {\n  const fixos = filhos.reduce((s, f) => s + (f.largura ?? 0), 0);\n  const sobra = Math.max(0, total - fixos);\n  const soma = filhos.reduce((s, f) => s + (f.flex ?? 0), 0);\n  return filhos.map((f) => (f.largura !== undefined ? f.largura : soma === 0 ? 0 : (sobra * f.flex) / soma));\n}\n',
   );
   await page.getByRole('button', { name: 'Rodar testes' }).click();
   await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });

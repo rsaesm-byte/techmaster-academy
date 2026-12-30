@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Flutter e Dart
+
+- Nova disciplina `flutter` (5 aulas): Dart e null safety, widgets, layout, estado e dados de API. Glossário (+5 termos), cena radial e lugar na jornada. O grupo "Stack de desenvolvimento da empresa" não tem mais itens em construção.
+
 ## Node.js
 
 - Nova disciplina `nodejs` (5 aulas): npm e package.json, event loop e assíncrono, Express, API REST e produção. Glossário (+5 termos), cena radial e lugar na jornada. Sai de "Em construção" no grupo da stack da empresa.

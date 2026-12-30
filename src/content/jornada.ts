@@ -41,6 +41,7 @@ export const JORNADA: Etapa[] = [
       'csharp',
       'aspnet-legado',
       'nodejs',
+      'flutter',
       'suporte',
       'projetos',
       'governanca',

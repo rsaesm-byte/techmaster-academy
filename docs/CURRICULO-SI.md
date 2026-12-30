@@ -145,6 +145,11 @@ fundamentos (npm, package.json, versionamento semântico), event loop e assíncr
 middlewares, API REST com validação e banco, e produção (variáveis de ambiente, testes, logs, Docker). Os
 desafios reimplementam a lógica em JavaScript puro; o Node não roda no navegador do app.
 
+Disciplina `flutter` (escola D, 5 aulas em 1 módulo), parte do grupo "Stack de desenvolvimento da empresa":
+Dart e null safety, árvore de widgets, layout (Row, Column, Expanded), estado e navegação, e consumo de API
+(Future, JSON, três estados da tela). Os desafios reimplementam a lógica em JavaScript; o Flutter não roda no
+navegador do app.
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é

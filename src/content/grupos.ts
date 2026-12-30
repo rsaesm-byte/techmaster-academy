@@ -83,7 +83,6 @@ export const GRUPOS: Grupo[] = [
         disciplina: 'flutter',
         papel: 'citada',
         porque: 'O aplicativo móvel é feito em Flutter (Dart).',
-        planejada: true,
       },
       {
         disciplina: 'fastapi-api',

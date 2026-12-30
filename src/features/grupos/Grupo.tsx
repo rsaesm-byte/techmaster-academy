@@ -78,11 +78,7 @@ export default function Grupo() {
   );
 }
 
-const TITULOS_PLANEJADOS: Record<string, string> = {
-  'sql-server': 'SQL Server e T-SQL',
-  'aspnet-legado': 'ASP.NET legado (Web Forms e MVC)',
-  flutter: 'Flutter e Dart',
-};
+const TITULOS_PLANEJADOS: Record<string, string> = {};
 
 function tituloPlanejado(id: string): string {
   return TITULOS_PLANEJADOS[id] ?? id;

@@ -2517,6 +2517,33 @@ const sqlServerCena: Cena = {
   ),
 };
 
+const flutterCena: Cena = {
+  matiz: 200,
+  desenhar: (c) => (
+    <g>
+      <rect
+        x="78"
+        y="32"
+        width="60"
+        height="112"
+        rx="10"
+        fill="none"
+        stroke={c.claro}
+        strokeOpacity="0.75"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M90 56 H126 M90 76 H116 M90 96 H126"
+        stroke={c.destaque}
+        strokeOpacity="0.85"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <circle cx="108" cy="124" r="4" fill={c.pop} className="r-pulso" />
+    </g>
+  ),
+};
+
 const nodejsCena: Cena = {
   matiz: 140,
   desenhar: (c) => (
@@ -2610,6 +2637,7 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   'sql-server': sqlServerCena,
   'aspnet-legado': aspnetLegadoCena,
   nodejs: nodejsCena,
+  flutter: flutterCena,
   'fastapi-api': fastapiApi,
   github,
 };

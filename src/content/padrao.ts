@@ -76,6 +76,10 @@ export const LABS_POR_DISCIPLINA: Record<string, { rota: string; nome: string }[
     { rota: '/lab/conflito', nome: 'Conflito de merge' },
   ],
   'fastapi-api': [{ rota: '/lab/http', nome: 'HTTP' }],
+  flutter: [
+    { rota: '/lab/http', nome: 'Requisição HTTP' },
+    { rota: '/lab/app-banco', nome: 'Da tela ao banco (SQL)' },
+  ],
   nodejs: [
     { rota: '/lab/http', nome: 'Requisição HTTP' },
     { rota: '/lab/app-banco', nome: 'Da tela ao banco (SQL)' },

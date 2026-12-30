@@ -108,6 +108,12 @@ import { nd02 } from './nodejs/a02-eventloop';
 import { nd03 } from './nodejs/a03-http-express';
 import { nd04 } from './nodejs/a04-api-rest';
 import { nd05 } from './nodejs/a05-producao';
+import { flutter } from './flutter/disciplina';
+import { fl01 } from './flutter/a01-dart';
+import { fl02 } from './flutter/a02-widgets';
+import { fl03 } from './flutter/a03-layout';
+import { fl04 } from './flutter/a04-estado';
+import { fl05 } from './flutter/a05-dados-api';
 import { ss01 } from './sql-server/a01-visao-geral-tipos';
 import { ss02 } from './sql-server/a02-consultas-tsql';
 import { ss03 } from './sql-server/a03-transacoes-isolamento';
@@ -476,6 +482,7 @@ export const disciplinas = [
   sqlServer,
   aspnetLegado,
   nodejs,
+  flutter,
   fastapiApi,
   github,
   engsoft,
@@ -811,6 +818,11 @@ export const aulas = [
   nd03,
   nd04,
   nd05,
+  fl01,
+  fl02,
+  fl03,
+  fl04,
+  fl05,
   ml02,
   ml03,
   ml04,
