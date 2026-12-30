@@ -19,6 +19,7 @@ const StatusPadrao = lazy(() => import('@/features/padrao/StatusPadrao'));
 const Grupo = lazy(() => import('@/features/grupos/Grupo'));
 const Trilha = lazy(() => import('@/features/trilha/Trilha'));
 const BoasVindas = lazy(() => import('@/features/boasvindas/BoasVindas'));
+const BibliotecaTeoria = lazy(() => import('@/features/teoria/BibliotecaTeoria'));
 const Glossario = lazy(() => import('@/features/glossario/Glossario'));
 const Busca = lazy(() => import('@/features/busca/Busca'));
 const MeuProgresso = lazy(() => import('@/features/progresso/MeuProgresso'));
@@ -128,6 +129,7 @@ export function App({ repositorio }: { repositorio?: ProgressRepository }) {
               <Route path="padrao" element={preguicoso(<StatusPadrao />)} />
               <Route path="grupo/:grupoId" element={preguicoso(<Grupo />)} />
               <Route path="trilha/:disciplinaId" element={preguicoso(<Trilha />)} />
+              <Route path="teoria" element={preguicoso(<BibliotecaTeoria />)} />
               <Route path="glossario" element={preguicoso(<Glossario />)} />
               <Route path="busca" element={preguicoso(<Busca />)} />
               <Route path="progresso" element={preguicoso(<MeuProgresso />)} />

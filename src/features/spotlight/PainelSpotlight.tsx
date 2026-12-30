@@ -18,6 +18,11 @@ const ATALHOS = [
   { rota: '/revisao', titulo: 'Revisão', trecho: 'Reveja o que está para esquecer' },
   { rota: '/progresso', titulo: 'Meu progresso', trecho: 'XP, nível e desafios' },
   { rota: '/labs', titulo: 'Laboratórios', trecho: 'Simulações para experimentar' },
+  {
+    rota: '/teoria',
+    titulo: 'Biblioteca de teoria',
+    trecho: 'Todas as páginas de teoria por disciplina',
+  },
   { rota: '/glossario', titulo: 'Glossário', trecho: 'Termos explicados em palavras simples' },
   { rota: '/configuracoes', titulo: 'Configurações', trecho: 'Tema, movimento e sincronização' },
 ];

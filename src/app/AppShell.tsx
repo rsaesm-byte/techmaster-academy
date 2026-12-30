@@ -44,6 +44,12 @@ const itens = [
     icone: 'M9 3h6M10 3v6L4.5 19a1.5 1.5 0 001.3 2.2h12.4a1.5 1.5 0 001.3-2.2L14 9V3M7.5 15h9',
   },
   {
+    para: '/teoria',
+    rotulo: 'Teoria',
+    fim: false,
+    icone: 'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5zM9 8h6M9 12h6',
+  },
+  {
     para: '/glossario',
     rotulo: 'Glossário',
     fim: false,
