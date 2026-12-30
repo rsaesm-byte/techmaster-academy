@@ -102,6 +102,12 @@ import { an02 } from './aspnet-legado/a02-mvc-rotas';
 import { an03 } from './aspnet-legado/a03-estado-config';
 import { an04 } from './aspnet-legado/a04-dados-ado';
 import { an05 } from './aspnet-legado/a05-migracao';
+import { nodejs } from './nodejs/disciplina';
+import { nd01 } from './nodejs/a01-fundamentos';
+import { nd02 } from './nodejs/a02-eventloop';
+import { nd03 } from './nodejs/a03-http-express';
+import { nd04 } from './nodejs/a04-api-rest';
+import { nd05 } from './nodejs/a05-producao';
 import { ss01 } from './sql-server/a01-visao-geral-tipos';
 import { ss02 } from './sql-server/a02-consultas-tsql';
 import { ss03 } from './sql-server/a03-transacoes-isolamento';
@@ -469,6 +475,7 @@ export const disciplinas = [
   vue,
   sqlServer,
   aspnetLegado,
+  nodejs,
   fastapiApi,
   github,
   engsoft,
@@ -799,6 +806,11 @@ export const aulas = [
   an03,
   an04,
   an05,
+  nd01,
+  nd02,
+  nd03,
+  nd04,
+  nd05,
   ml02,
   ml03,
   ml04,

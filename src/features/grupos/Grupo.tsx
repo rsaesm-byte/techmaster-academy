@@ -81,7 +81,6 @@ export default function Grupo() {
 const TITULOS_PLANEJADOS: Record<string, string> = {
   'sql-server': 'SQL Server e T-SQL',
   'aspnet-legado': 'ASP.NET legado (Web Forms e MVC)',
-  nodejs: 'Node.js',
   flutter: 'Flutter e Dart',
 };
 

@@ -136,6 +136,7 @@ export default defineConfig(({ command }) => ({
             { name: 'aulas-fastapi-api', test: /[\\/]content[\\/]fastapi-api[\\/]/ },
             { name: 'aulas-vue', test: /[\\/]content[\\/]vue[\\/]/ },
             { name: 'aulas-aspnet-legado', test: /[\\/]content[\\/]aspnet-legado[\\/]/ },
+            { name: 'aulas-nodejs', test: /[\\/]content[\\/]nodejs[\\/]/ },
             { name: 'aulas-sql-server', test: /[\\/]content[\\/]sql-server[\\/]/ },
             { name: 'aulas-engenharia-dados', test: /[\\/]content[\\/]engenharia-dados[\\/]/ },
             { name: 'aulas-llm-rag', test: /[\\/]content[\\/]llm-rag[\\/]/ },

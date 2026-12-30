@@ -2517,6 +2517,31 @@ const sqlServerCena: Cena = {
   ),
 };
 
+const nodejsCena: Cena = {
+  matiz: 140,
+  desenhar: (c) => (
+    <g>
+      <path
+        d="M107 30 L158 59 V117 L107 146 L56 117 V59 Z"
+        fill="none"
+        stroke={c.claro}
+        strokeOpacity="0.75"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M82 100 V76 L107 100 V76"
+        fill="none"
+        stroke={c.destaque}
+        strokeOpacity="0.85"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="132" cy="88" r="4" fill={c.pop} className="r-pulso" />
+    </g>
+  ),
+};
+
 const aspnetLegadoCena: Cena = {
   matiz: 255,
   desenhar: (c) => (
@@ -2584,6 +2609,7 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   vue: vueCena,
   'sql-server': sqlServerCena,
   'aspnet-legado': aspnetLegadoCena,
+  nodejs: nodejsCena,
   'fastapi-api': fastapiApi,
   github,
 };

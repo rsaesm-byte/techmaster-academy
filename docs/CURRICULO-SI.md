@@ -140,6 +140,11 @@ Web Forms (postback, ciclo de vida, ViewState), MVC clássico e rotas, estado e 
 ADO.NET com parâmetros e migração gradual (strangler) para o .NET moderno. Os desafios reimplementam a
 lógica em JavaScript; o .NET Framework não roda no navegador do app.
 
+Disciplina `nodejs` (escola D, 5 aulas em 1 módulo), parte do grupo "Stack de desenvolvimento da empresa":
+fundamentos (npm, package.json, versionamento semântico), event loop e assíncrono, Express com rotas e
+middlewares, API REST com validação e banco, e produção (variáveis de ambiente, testes, logs, Docker). Os
+desafios reimplementam a lógica em JavaScript puro; o Node não roda no navegador do app.
+
 ## Padrão TechMaster 2.0 (evidência no app)
 
 O app mostra, em `#/padrao`, quais disciplinas já estão no padrão novo. A conferência é

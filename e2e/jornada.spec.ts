@@ -368,3 +368,15 @@ test('Onde parei: abas separam aulas em andamento e disciplinas', async ({ page 
   await page.getByRole('tab', { name: /Concluídas/ }).click();
   await expect(page.getByText(/Nenhuma disciplina concluída/)).toBeVisible();
 });
+
+test('Node.js: desafio do event loop corrigido pelo interpretador', async ({ page }) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/aula/nodejs.m01.a02?etapa=desafio');
+  const campo = page.getByLabel(/Seu código \(\s*JavaScript\s*\)/);
+  await campo.fill(
+    'function ordemExecucao(tarefas) {\n  const saida = [];\n  for (const tipo of ["sync", "micro", "macro"]) {\n    for (const t of tarefas) if (t.tipo === tipo) saida.push(t.nome);\n  }\n  return saida;\n}\n',
+  );
+  await page.getByRole('button', { name: 'Rodar testes' }).click();
+  await expect(page.getByText('Correto!')).toBeVisible({ timeout: 15_000 });
+  expectSemErros();
+});

@@ -3939,4 +3939,44 @@ export const glossario: TermoEntrada[] = [
       'Estratégia de migração incremental em que um proxy direciona funcionalidades ao sistema novo até o legado poder ser desligado.',
     aulas: ['aspnet-legado.m01.a05'],
   },
+  {
+    id: 'node-js',
+    termo: 'Node.js',
+    simples: 'JavaScript rodando fora do navegador, no servidor ou no terminal.',
+    tecnico:
+      'Ambiente de execução de JavaScript baseado no motor V8, com módulos embutidos (fs, http) e o gerenciador de pacotes npm.',
+    aulas: ['nodejs.m01.a01'],
+  },
+  {
+    id: 'event-loop',
+    termo: 'Event loop',
+    simples: 'O laço que chama as funções preparadas quando as respostas chegam.',
+    tecnico:
+      'Mecanismo de uma thread que executa o código síncrono, depois as microtarefas (Promises) e por fim as macrotarefas (timers e I/O).',
+    aulas: ['nodejs.m01.a02'],
+  },
+  {
+    id: 'middleware-express',
+    termo: 'Middleware (Express)',
+    simples: 'Função que roda antes da rota, em esteira, e passa adiante com next().',
+    tecnico:
+      'Função (req, res, next) registrada no Express; executa na ordem de registro e pode encerrar a requisição ou chamar next().',
+    aulas: ['nodejs.m01.a03'],
+  },
+  {
+    id: 'api-rest',
+    termo: 'API REST',
+    simples: 'Jeito de expor recursos por URLs e verbos HTTP, trocando JSON.',
+    tecnico:
+      'Estilo de API em que recursos são identificados por URLs e manipulados por GET, POST, PUT/PATCH e DELETE, com códigos de status padronizados.',
+    aulas: ['nodejs.m01.a04'],
+  },
+  {
+    id: 'variaveis-ambiente',
+    termo: 'Variáveis de ambiente',
+    simples: 'Valores de configuração fora do código, que mudam por ambiente.',
+    tecnico:
+      'Pares nome/valor do processo (process.env), sempre em texto, usados para portas, conexões e segredos sem alterar o código.',
+    aulas: ['nodejs.m01.a05'],
+  },
 ];

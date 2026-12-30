@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Node.js
+
+- Nova disciplina `nodejs` (5 aulas): npm e package.json, event loop e assíncrono, Express, API REST e produção. Glossário (+5 termos), cena radial e lugar na jornada. Sai de "Em construção" no grupo da stack da empresa.
+
 ## Botão de avisos dentro do cartão de atualização
 
 - O cartão "Nova versão pronta" ganhou "Avisar quando sair versão nova" (pede a permissão de notificações sem ir às configurações).

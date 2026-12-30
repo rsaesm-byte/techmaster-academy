@@ -78,7 +78,6 @@ export const GRUPOS: Grupo[] = [
         disciplina: 'nodejs',
         papel: 'citada',
         porque: 'Parte dos serviços usa Node.js.',
-        planejada: true,
       },
       {
         disciplina: 'flutter',
