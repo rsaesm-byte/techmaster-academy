@@ -1,30 +1,42 @@
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { catalogo } from '@/content';
 import { avaliarPadrao } from '@/content/padrao';
 import { ESCOLAS } from '@/content/escolas';
 import { GRUPOS } from '@/content/grupos';
-import { Jornada } from './Jornada';
+import { JORNADA } from '@/content/jornada';
+import { AbasCarrossel, type AbaCarrossel } from './AbasCarrossel';
+import { EtapaDaJornada, VisaoGeral } from './Jornada';
 
 const PADRAO = new Map(avaliarPadrao(catalogo).map((p) => [p.disciplinaId, p]));
 
-/** Catálogo das 12 escolas. Só as que têm disciplina publicada levam a algum lugar. */
-export default function Escolas() {
+const NIVEIS = ['iniciante', 'intermediario', 'avancado'] as const;
+const ABAS: readonly AbaCarrossel[] = [
+  { id: 'jornada', rotulo: 'Jornada', detalhe: 'visão geral' },
+  ...JORNADA.map((e) => ({
+    id: e.nivel,
+    rotulo:
+      e.nivel === 'iniciante'
+        ? 'Iniciante'
+        : e.nivel === 'intermediario'
+          ? 'Intermediário'
+          : 'Avançado',
+    detalhe: `${e.disciplinas.length} matérias`,
+  })),
+  {
+    id: 'grupos',
+    rotulo: 'Grupos de estudo',
+    detalhe: `${GRUPOS.length} grupo${GRUPOS.length === 1 ? '' : 's'}`,
+  },
+  { id: 'escolas', rotulo: 'Por escola', detalhe: `${ESCOLAS.length} escolas` },
+];
+
+function Grupos() {
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="m-0 text-3xl font-bold tracking-tight">Escolas</h1>
-        <p className="mt-2 mb-0 max-w-[70ch] text-muted">
-          O currículo completo tem 12 escolas. As primeiras já estão abertas; as outras entram uma
-          de cada vez, sempre com aulas completas — nada de página vazia.
-        </p>
-        <p className="mt-2 mb-0">
-          <Link to="/padrao" className="font-semibold">
-            Ver quais disciplinas já estão no Padrão 2.0 →
-          </Link>
-        </p>
-      </div>
-      <Jornada />
+    <section aria-label="Grupos de estudo" className="flex flex-col gap-3">
       <h2 className="m-0 text-2xl font-bold tracking-tight">Grupos de estudo</h2>
+      <p className="m-0 max-w-[70ch] text-sm text-muted">
+        Conjuntos de matérias de escolas diferentes, reunidos em volta de um objetivo.
+      </p>
       <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
         {GRUPOS.map((g) => (
           <li key={g.id}>
@@ -42,6 +54,13 @@ export default function Escolas() {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+function PorEscola() {
+  return (
+    <section aria-label="Por escola" className="flex flex-col gap-3">
       <h2 className="m-0 text-2xl font-bold tracking-tight">Por escola</h2>
       <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {ESCOLAS.map((e) => {
@@ -125,6 +144,36 @@ export default function Escolas() {
           );
         })}
       </ul>
+    </section>
+  );
+}
+
+/** Catálogo: abas em carrossel (jornada, etapas, grupos, escolas) para não rolar a página toda. */
+export default function Escolas() {
+  const [params, setParams] = useSearchParams();
+  const pedida = params.get('aba') ?? 'jornada';
+  const ativa = ABAS.some((a) => a.id === pedida) ? pedida : 'jornada';
+  const mudar = (id: string) => setParams(id === 'jornada' ? {} : { aba: id }, { replace: true });
+  return (
+    <div className="flex flex-col gap-6">
+      <div>
+        <h1 className="m-0 text-3xl font-bold tracking-tight">Escolas</h1>
+        <p className="mt-2 mb-0 max-w-[70ch] text-muted">
+          O currículo completo tem 12 escolas. As primeiras já estão abertas; as outras entram uma
+          de cada vez, sempre com aulas completas — nada de página vazia.
+        </p>
+        <p className="mt-2 mb-0">
+          <Link to="/padrao" className="font-semibold">
+            Ver quais disciplinas já estão no Padrão 2.0 →
+          </Link>
+        </p>
+      </div>
+      <AbasCarrossel abas={ABAS} ativa={ativa} onMudar={mudar} rotulo="Seções do catálogo">
+        {ativa === 'jornada' && <VisaoGeral abrirAba={mudar} />}
+        {NIVEIS.map((n) => ativa === n && <EtapaDaJornada key={n} nivel={n} />)}
+        {ativa === 'grupos' && <Grupos />}
+        {ativa === 'escolas' && <PorEscola />}
+      </AbasCarrossel>
     </div>
   );
 }

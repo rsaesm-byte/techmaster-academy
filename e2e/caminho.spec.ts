@@ -12,6 +12,9 @@ test('trilhas mostram a jornada do iniciante ao avançado em ordem', async ({ pa
   await expect(page.getByText('PRÓXIMA PARADA')).toHaveCount(1);
   const geral = page.getByRole('progressbar', { name: 'Progresso na jornada completa' });
   await expect(geral).toHaveAttribute('aria-valuetext', '0% concluído, 0% dominado');
+  // Cada etapa tem a sua aba, com as matérias e o progresso de cada uma.
+  await page.getByRole('tab', { name: /Intermediário/ }).click();
+  await expect(page.getByText('PRÓXIMA PARADA')).toHaveCount(0);
   await expect(page.getByRole('progressbar', { name: /^Progresso em / }).first()).toBeVisible();
   expectSemErros();
 });

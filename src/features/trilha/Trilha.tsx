@@ -1,5 +1,6 @@
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { catalogo } from '@/content';
+import { AbasCarrossel } from '@/features/catalogo/AbasCarrossel';
 import { NaoEncontrada } from '@/features/NaoEncontrada';
 import { BarraProgresso } from '@/features/trilha/BarraProgresso';
 import { resumir } from '@/features/trilha/resumo';
@@ -11,6 +12,7 @@ export default function Trilha() {
   const { disciplinaId = '' } = useParams();
   const disciplina = catalogo.disciplinas.find((d) => d.id === disciplinaId);
   const dados = useProgressoGeral();
+  const [params, setParams] = useSearchParams();
   if (!disciplina) return <NaoEncontrada />;
   return (
     <div className="flex flex-col gap-8">
@@ -39,23 +41,74 @@ export default function Trilha() {
       {!dados ? (
         <p role="status">Carregando seu progresso…</p>
       ) : (
-        disciplina.modulos.map((m, i) => (
-          <section key={m.id} aria-labelledby={`m-${m.id}`} className="flex flex-col gap-4">
-            <div>
-              <p className="m-0 text-sm font-semibold text-muted">MÓDULO {i + 1}</p>
-              <h2 id={`m-${m.id}`} className="m-0 text-xl font-semibold">
-                {m.titulo}
-              </h2>
-              <p className="mt-1 mb-0 text-muted">{m.descricao}</p>
-            </div>
-            <MapaJornada modulo={m} progressos={dados.progressos} />
-          </section>
-        ))
+        <Modulos
+          disciplina={disciplina}
+          progressos={dados.progressos}
+          pedida={params.get('modulo')}
+          mudar={(id) => setParams({ modulo: id }, { replace: true })}
+        />
       )}
       <p className="m-0 text-sm text-muted">
         Você pode abrir qualquer aula a qualquer momento. A ordem do mapa é a recomendada: cada aula
         usa o que veio antes.
       </p>
     </div>
+  );
+}
+
+type Disc = NonNullable<(typeof catalogo.disciplinas)[number]>;
+
+/** Módulos da disciplina: com mais de um, viram abas em carrossel (abre no primeiro não concluído). */
+function Modulos({
+  disciplina,
+  progressos,
+  pedida,
+  mudar,
+}: {
+  disciplina: Disc;
+  progressos: ReturnType<typeof useProgressoGeral> extends infer R
+    ? R extends { progressos: infer P }
+      ? P
+      : never
+    : never;
+  pedida: string | null;
+  mudar: (id: string) => void;
+}) {
+  const modulos = disciplina.modulos;
+  const bloco = (m: (typeof modulos)[number], i: number) => (
+    <section key={m.id} aria-labelledby={`m-${m.id}`} className="flex flex-col gap-4">
+      <div>
+        <p className="m-0 text-sm font-semibold text-muted">MÓDULO {i + 1}</p>
+        <h2 id={`m-${m.id}`} className="m-0 text-xl font-semibold">
+          {m.titulo}
+        </h2>
+        <p className="mt-1 mb-0 text-muted">{m.descricao}</p>
+      </div>
+      <MapaJornada modulo={m} progressos={progressos} />
+    </section>
+  );
+  if (modulos.length <= 1) return <>{modulos.map(bloco)}</>;
+
+  const feitas = (m: (typeof modulos)[number]) =>
+    m.aulas.filter((a) => {
+      const s = progressos.get(a)?.status;
+      return s === 'concluida' || s === 'dominada';
+    }).length;
+  const padrao = modulos.find((m) => feitas(m) < m.aulas.length) ?? modulos[0];
+  const ativa = modulos.find((m) => m.id === pedida) ?? padrao;
+  const abas = modulos.map((m, i) => ({
+    id: m.id,
+    rotulo: `Módulo ${i + 1}`,
+    detalhe: `${feitas(m)}/${m.aulas.length} · ${m.titulo.length > 22 ? `${m.titulo.slice(0, 21)}…` : m.titulo}`,
+  }));
+  return (
+    <AbasCarrossel
+      abas={abas}
+      ativa={ativa?.id ?? ''}
+      onMudar={mudar}
+      rotulo={`Módulos de ${disciplina.titulo}`}
+    >
+      {ativa && bloco(ativa, modulos.indexOf(ativa))}
+    </AbasCarrossel>
   );
 }

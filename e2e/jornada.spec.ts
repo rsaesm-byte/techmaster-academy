@@ -68,6 +68,7 @@ test('busca encontra aulas e termos', async ({ page }) => {
 test('trilha mostra os dois módulos de Lógica', async ({ page }) => {
   await abrir(page, '/trilha/logica');
   await expect(page.getByText('Do problema ao algoritmo').first()).toBeVisible();
+  await page.getByRole('tab', { name: /Módulo 2/ }).click();
   await expect(page.getByText('Organizando dados e código').first()).toBeVisible();
 });
 
@@ -81,7 +82,8 @@ test('aula de Fundamentos abre com a simulação de binário', async ({ page }) 
 
 test('trilha de Fundamentos mostra os dois módulos', async ({ page }) => {
   await abrir(page, '/trilha/fundamentos');
-  await expect(page.getByText('Como o computador pensa')).toBeVisible();
+  await expect(page.getByText('Como o computador pensa').first()).toBeVisible();
+  await page.getByRole('tab', { name: /Módulo 2/ }).click();
   await expect(page.getByText('Sistemas, redes e segurança').first()).toBeVisible();
 });
 
@@ -269,6 +271,7 @@ test('Grupo de estudo: stack da empresa reúne disciplinas existentes e as em co
 }) => {
   const { expectSemErros } = vigiarErros(page);
   await abrir(page, '/escolas');
+  await page.getByRole('tab', { name: /Grupos de estudo/ }).click();
   await page.getByRole('link', { name: /Stack de desenvolvimento da empresa/ }).click();
   await expect(
     page.getByRole('heading', { name: 'Stack de desenvolvimento da empresa' }),
@@ -328,4 +331,40 @@ test('Celular: o conteúdo não fica sob a aba escondida do menu', async ({ page
     // A aba escondida do menu ocupa os 18 px da esquerda: o texto precisa começar depois dela.
     expect(caixa?.x ?? 0, rota).toBeGreaterThanOrEqual(20);
   }
+});
+
+test('Escolas: abas em carrossel trocam de seção, por teclado e pelo endereço', async ({
+  page,
+}) => {
+  const { expectSemErros } = vigiarErros(page);
+  await abrir(page, '/escolas');
+  const iniciante = page.getByRole('tab', { name: /Iniciante/ });
+  await iniciante.click();
+  await expect(iniciante).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('link', { name: /Fundamentos/ }).first()).toBeVisible();
+  await iniciante.press('ArrowRight');
+  await expect(page.getByRole('tab', { name: /Intermediário/ })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await abrir(page, '/escolas?aba=escolas');
+  await expect(page.getByRole('tab', { name: /Por escola/ })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.getByText('ESCOLA A').first()).toBeVisible();
+  expectSemErros();
+});
+
+test('Onde parei: abas separam aulas em andamento e disciplinas', async ({ page }) => {
+  await abrir(page, '/aula/logica.m01.a01');
+  await page
+    .getByRole('button', { name: /Próxima|Continuar|Avançar/ })
+    .first()
+    .click();
+  await abrir(page, '/onde-parei');
+  await page.getByRole('tab', { name: /Disciplinas em curso/ }).click();
+  await expect(page.getByRole('heading', { name: /Disciplinas em curso/ })).toBeVisible();
+  await page.getByRole('tab', { name: /Concluídas/ }).click();
+  await expect(page.getByText(/Nenhuma disciplina concluída/)).toBeVisible();
 });

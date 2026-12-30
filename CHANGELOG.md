@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Abas em carrossel em Escolas, Trilhas e Onde parei
+
+- Escolas: abas Jornada · visão geral, Iniciante, Intermediário, Avançado, Grupos de estudo e Por escola (endereço `?aba=`), sem rolagem longa.
+- Trilha: um módulo por aba (abre no primeiro não concluído; `?modulo=`).
+- Onde parei: abas Em andamento, Disciplinas em curso e Concluídas.
+- Teclado (setas, Home, End) e deslizar no celular; teste em aparelho real não executado.
+
 ## ASP.NET legado
 
 - Nova disciplina `aspnet-legado` (5 aulas): Web Forms, MVC clássico, estado e configuração, ADO.NET e migração. Glossário (+5 termos), cena radial e lugar na jornada. Sai de "Em construção" no grupo da stack da empresa.
