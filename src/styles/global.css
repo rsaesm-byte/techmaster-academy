@@ -121,6 +121,13 @@ html.reduzir-movimento *::after {
 }
 
 /* Tamanho do texto: tudo usa rem, então mudar a base escala a interface inteira. */
+html.texto-pequeno {
+  font-size: 87.5%;
+}
+/* Automático: a letra acompanha a largura da janela (de 90% em telas pequenas a 125% em telas grandes). */
+html.texto-auto {
+  font-size: clamp(90%, 70% + 0.45vw, 125%);
+}
 html.texto-grande {
   font-size: 112.5%;
 }

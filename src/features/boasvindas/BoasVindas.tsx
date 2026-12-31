@@ -226,6 +226,7 @@ export default function BoasVindas() {
             <div className="flex flex-wrap gap-2">
               {(
                 [
+                  ['auto', 'Automático'],
                   ['normal', 'Normal'],
                   ['grande', 'Grande'],
                   ['muito-grande', 'Muito grande'],

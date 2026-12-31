@@ -9,6 +9,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 - Disciplinas **Fundamentos** (20), **Lógica de Programação** (10), **Matemática** (5), **Python** (20), **JavaScript** (15) e **SQL** (10) já têm teoria. Link "Teoria completa" no player da aula. Página **Teoria** no menu lista tudo por disciplina e módulo.
 - O cartão "Nova versão pronta" agora mostra a porcentagem da atualização (etapas: salvar, sincronizar, baixar).
 - Botão **Menu** no topo abre o menu lateral (com fundo escuro; fecha ao escolher uma página, clicar fora ou apertar Esc).
+- Botões **A−**, **A+** e **Auto** (no topo; no celular, dentro do menu) mudam o tamanho da letra; o modo Auto ajusta a letra à largura da tela. Também em Configurações.
 
 ## Grupo de estudo do Claude
 
@@ -42,6 +43,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
 - O cartão "Nova versão pronta" ganhou "Avisar quando sair versão nova" (pede a permissão de notificações sem ir às configurações).
 - Botão **Menu** no topo abre o menu lateral (com fundo escuro; fecha ao escolher uma página, clicar fora ou apertar Esc).
+- Botões **A−**, **A+** e **Auto** (no topo; no celular, dentro do menu) mudam o tamanho da letra; o modo Auto ajusta a letra à largura da tela. Também em Configurações.
 
 ## Abas em carrossel em Escolas, Trilhas e Onde parei
 

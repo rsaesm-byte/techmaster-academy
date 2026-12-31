@@ -1,4 +1,5 @@
 import { BotaoAtualizar } from '@/app/BotaoAtualizar';
+import { ControleTexto } from '@/app/ControleTexto';
 import { useEffect, useState } from 'react';
 import { AvisoAtualizacao } from '@/app/AvisoAtualizacao';
 import { PuxarParaAtualizar } from '@/app/PuxarParaAtualizar';
@@ -167,6 +168,9 @@ export function AppShell() {
             </kbd>
           </label>
         </form>
+        <div className="hidden sm:block">
+          <ControleTexto />
+        </div>
         <BotaoAtualizar compacto />
         <IndicadorSync />
       </header>
@@ -233,6 +237,9 @@ export function AppShell() {
               {item.rotulo}
             </NavLink>
           ))}
+          <div className="mt-auto pt-3 sm:hidden">
+            <ControleTexto />
+          </div>
         </nav>
         <main
           id="conteudo"

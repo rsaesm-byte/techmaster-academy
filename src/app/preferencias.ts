@@ -6,7 +6,7 @@ import { useCallback, useSyncExternalStore } from 'react';
 import { z } from 'zod';
 
 export const PreferenciasSchema = z.object({
-  tamanhoTexto: z.enum(['normal', 'grande', 'muito-grande']).default('normal'),
+  tamanhoTexto: z.enum(['pequeno', 'normal', 'grande', 'muito-grande', 'auto']).default('normal'),
   reduzirMovimento: z.boolean().default(false),
   densidade: z.enum(['confortavel', 'compacta']).default('confortavel'),
   modoFoco: z.boolean().default(false),
@@ -34,6 +34,8 @@ export function lerPreferencias(): Preferencias {
 
 export function aplicarNoDocumento(p: Preferencias) {
   const c = document.documentElement.classList;
+  c.toggle('texto-pequeno', p.tamanhoTexto === 'pequeno');
+  c.toggle('texto-auto', p.tamanhoTexto === 'auto');
   c.toggle('texto-grande', p.tamanhoTexto === 'grande');
   c.toggle('texto-muito-grande', p.tamanhoTexto === 'muito-grande');
   c.toggle('reduzir-movimento', p.reduzirMovimento);
@@ -69,4 +71,12 @@ export function usePreferencias() {
   );
   const mudar = useCallback((m: Partial<Preferencias>) => salvarPreferencias(m), []);
   return { prefs, mudar };
+}
+
+export const NIVEIS_TEXTO = ['pequeno', 'normal', 'grande', 'muito-grande'] as const;
+
+/** Passo do botão A− / A+ (o modo automático sai e parte do "normal"). */
+export function proximoTamanho(atual: Preferencias['tamanhoTexto'], passo: 1 | -1) {
+  const i = atual === 'auto' ? 1 : NIVEIS_TEXTO.indexOf(atual);
+  return NIVEIS_TEXTO[Math.min(NIVEIS_TEXTO.length - 1, Math.max(0, i + passo))] ?? 'normal';
 }

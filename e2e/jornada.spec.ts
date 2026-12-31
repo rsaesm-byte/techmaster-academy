@@ -471,3 +471,19 @@ test('Botão Menu no topo abre o menu lateral e navega', async ({ page }) => {
   await expect(page).toHaveURL(/\/glossario/);
   await expect(botao).toHaveAttribute('aria-expanded', 'false');
 });
+
+test('Tamanho da letra: A+, A− e modo Auto ajustam a tela', async ({ page }) => {
+  await abrir(page, '/');
+  await page.getByRole('button', { name: 'Menu' }).click();
+  const html = page.locator('html');
+  const aumentar = page.getByRole('button', { name: 'Aumentar letra' }).locator('visible=true');
+  await aumentar.click();
+  await expect(html).toHaveClass(/texto-grande/);
+  await page.getByRole('button', { name: 'Diminuir letra' }).locator('visible=true').click();
+  await page.getByRole('button', { name: 'Diminuir letra' }).locator('visible=true').click();
+  await expect(html).toHaveClass(/texto-pequeno/);
+  await page.getByRole('button', { name: 'Auto' }).locator('visible=true').click();
+  await expect(html).toHaveClass(/texto-auto/);
+  await page.reload();
+  await expect(html).toHaveClass(/texto-auto/);
+});

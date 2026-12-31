@@ -81,6 +81,8 @@ export function Leitura() {
         nome="tamanho"
         valor={prefs.tamanhoTexto}
         opcoes={[
+          { valor: 'auto', rotulo: 'Automático (ajusta à tela)' },
+          { valor: 'pequeno', rotulo: 'Pequeno' },
           { valor: 'normal', rotulo: 'Normal' },
           { valor: 'grande', rotulo: 'Grande' },
           { valor: 'muito-grande', rotulo: 'Muito grande' },

@@ -9,6 +9,8 @@
       (pref === 'sistema' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     c.toggle('dark', escuro);
     var p = JSON.parse(localStorage.getItem('tm:prefs') || '{}');
+    c.toggle('texto-pequeno', p.tamanhoTexto === 'pequeno');
+    c.toggle('texto-auto', p.tamanhoTexto === 'auto');
     c.toggle('texto-grande', p.tamanhoTexto === 'grande');
     c.toggle('texto-muito-grande', p.tamanhoTexto === 'muito-grande');
     c.toggle('reduzir-movimento', p.reduzirMovimento === true);
