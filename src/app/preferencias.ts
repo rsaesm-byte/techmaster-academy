@@ -10,6 +10,10 @@ export const PreferenciasSchema = z.object({
   reduzirMovimento: z.boolean().default(false),
   densidade: z.enum(['confortavel', 'compacta']).default('confortavel'),
   modoFoco: z.boolean().default(false),
+  /** Itens da barra do topo e da navegação (ligados por padrão). */
+  mostrarMenu: z.boolean().default(true),
+  mostrarCubo: z.boolean().default(true),
+  mostrarTamanhoLetra: z.boolean().default(true),
   /** Meta de dias de estudo por semana (painel). */
   metaDiasSemana: z.number().int().min(1).max(7).default(4),
   experiencia: z.enum(['nunca', 'pouco', 'programo']).optional(),

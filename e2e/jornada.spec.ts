@@ -487,3 +487,19 @@ test('Tamanho da letra: A+, A− e modo Auto ajustam a tela', async ({ page }) =
   await page.reload();
   await expect(html).toHaveClass(/texto-auto/);
 });
+
+test('Configurações: desligar o botão Menu, o cubo e os botões de letra', async ({ page }) => {
+  await abrir(page, '/configuracoes');
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  await expect(menu).toBeVisible();
+  await page.getByRole('switch', { name: /Botão Menu no topo/ }).uncheck();
+  await expect(menu).toHaveCount(0);
+  // última forma de navegação: o cubo não pode ser desligado junto
+  await expect(page.getByRole('switch', { name: /Cubo de navegação/ })).toBeDisabled();
+  await page.getByRole('switch', { name: /Botões de tamanho da letra/ }).uncheck();
+  await expect(page.getByRole('button', { name: 'Aumentar letra' })).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Menu', exact: true })).toHaveCount(0);
+  await page.getByRole('switch', { name: /Botão Menu no topo/ }).check();
+  await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeVisible();
+});

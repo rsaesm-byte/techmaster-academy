@@ -4,6 +4,7 @@ import { proximoTamanho, usePreferencias } from '@/app/preferencias';
 export function ControleTexto() {
   const { prefs, mudar } = usePreferencias();
   const t = prefs.tamanhoTexto;
+  if (!prefs.mostrarTamanhoLetra) return null;
   const botao =
     'flex h-10 min-w-10 items-center justify-center rounded-lg border border-border bg-bg px-2 text-sm font-semibold disabled:opacity-40';
   return (

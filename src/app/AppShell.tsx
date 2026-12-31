@@ -104,28 +104,30 @@ export function AppShell() {
       <PuxarParaAtualizar />
       <Spotlight />
       <header className="flex items-center gap-4 border-b border-border bg-surface px-4 py-3 sm:px-6">
-        <button
-          type="button"
-          aria-expanded={menuAberto}
-          aria-controls="menu-principal"
-          onClick={() => setMenuAberto((a) => !a)}
-          className="flex h-10 shrink-0 items-center gap-2 rounded-lg border border-border bg-bg px-3 text-sm font-medium"
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            aria-hidden="true"
+        {prefs.mostrarMenu && (
+          <button
+            type="button"
+            aria-expanded={menuAberto}
+            aria-controls="menu-principal"
+            onClick={() => setMenuAberto((a) => !a)}
+            className="flex h-10 shrink-0 items-center gap-2 rounded-lg border border-border bg-bg px-3 text-sm font-medium"
           >
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <span className="hidden sm:inline">Menu</span>
-          <span className="sr-only sm:hidden">Menu</span>
-        </button>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span className="hidden sm:inline">Menu</span>
+            <span className="sr-only sm:hidden">Menu</span>
+          </button>
+        )}
         <NavLink
           to="/"
           aria-label="TechMaster Academy — ir para o painel"
@@ -174,9 +176,9 @@ export function AppShell() {
         <BotaoAtualizar compacto />
         <IndicadorSync />
       </header>
-      {!esconder && <PadNavegacao abas={itensCarrossel} />}
+      {!esconder && prefs.mostrarCubo && <PadNavegacao abas={itensCarrossel} />}
       <div className="flex flex-1 flex-wrap content-start sm:content-stretch">
-        {menuAberto && (
+        {menuAberto && prefs.mostrarMenu && (
           <div
             aria-hidden="true"
             className="fixed inset-0 top-16 z-20 bg-black/40"
@@ -187,7 +189,7 @@ export function AppShell() {
           id="menu-principal"
           hidden={esconder && !menuAberto}
           aria-label="Principal"
-          className={`${menuAberto ? 'translate-x-0' : '-translate-x-[calc(100%-18px)]'} fixed top-16 bottom-0 left-0 z-30 flex w-56 flex-col gap-1 border-r border-border bg-surface p-3 text-sm font-medium whitespace-nowrap shadow-xl transition-transform duration-200 focus-within:translate-x-0 hover:translate-x-0 motion-reduce:transition-none`}
+          className={`${menuAberto && prefs.mostrarMenu ? 'translate-x-0' : '-translate-x-[calc(100%-18px)]'} fixed top-16 bottom-0 left-0 z-30 flex w-56 flex-col gap-1 border-r border-border bg-surface p-3 text-sm font-medium whitespace-nowrap shadow-xl transition-transform duration-200 focus-within:translate-x-0 hover:translate-x-0 motion-reduce:transition-none`}
         >
           <span
             aria-hidden="true"

@@ -1,5 +1,6 @@
 import { useTema } from '@/app/ThemeProvider';
 import type { PreferenciaTema } from '@/app/theme';
+import { BarraTopo } from '@/features/configuracoes/BarraTopo';
 import { Aplicativo } from '@/features/configuracoes/Aplicativo';
 import { Leitura } from '@/features/configuracoes/Leitura';
 import { SeusDados } from '@/features/configuracoes/SeusDados';
@@ -47,6 +48,7 @@ export function Configuracoes() {
         </div>
       </fieldset>
       <Leitura />
+      <BarraTopo />
       <Aplicativo />
       <Sincronizacao />
       <SeusDados />
