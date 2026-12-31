@@ -27,6 +27,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'aspnet-legado',
   'nodejs',
   'flutter',
+  'suporte',
 ]);
 
 export const temTeoria = (aulaId: string): boolean =>
