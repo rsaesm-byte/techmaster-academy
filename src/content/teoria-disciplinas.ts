@@ -25,6 +25,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'java',
   'csharp',
   'aspnet-legado',
+  'nodejs',
 ]);
 
 export const temTeoria = (aulaId: string): boolean =>
