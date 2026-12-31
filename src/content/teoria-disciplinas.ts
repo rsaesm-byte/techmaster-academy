@@ -22,6 +22,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'redes',
   'engsoft',
   'github',
+  'java',
 ]);
 
 export const temTeoria = (aulaId: string): boolean =>
