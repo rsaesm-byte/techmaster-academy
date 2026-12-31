@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalogo } from '@/content';
-import { DISCIPLINAS_COM_TEORIA, carregarTeoria, temTeoria } from '@/content/teoria';
+import { carregarTeoria } from '@/content/teoria';
+import { DISCIPLINAS_COM_TEORIA, temTeoria } from '@/content/teoria-disciplinas';
 import { aulasComTeoria } from '@/content/teoria-indice';
 
 const CORES = ['azul', 'verde', 'ambar', 'rosa', 'roxo', 'ciano', 'vermelho'];

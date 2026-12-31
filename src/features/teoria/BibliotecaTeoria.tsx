@@ -1,10 +1,11 @@
 import { Link } from 'react-router';
 import { catalogo } from '@/content';
 import { JORNADA } from '@/content/jornada';
-import { temTeoria } from '@/content/teoria';
+import { useTemTeoria } from '@/content/teoria';
 
 /** Biblioteca de teoria: todas as páginas de teoria, agrupadas por disciplina e módulo. */
 export default function BibliotecaTeoria() {
+  const temTeoria = useTemTeoria();
   const ordem = JORNADA.flatMap((e) => e.disciplinas);
   const porId = new Map(catalogo.disciplinas.map((d) => [d.id, d]));
   const grupos = ordem

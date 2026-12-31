@@ -1,31 +1,23 @@
+import { useEffect, useState } from 'react';
 import type { Teoria } from '@/domain/teoria';
 
-/**
- * Disciplinas cuja teoria completa já está escrita: TODAS as aulas delas têm página de teoria
- * (o teste confere). Ao terminar uma disciplina nova, acrescente o id aqui.
- * Só esta lista pequena fica no app; os arquivos de teoria carregam sob demanda.
- */
-export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
-  'fundamentos',
-  'logica',
-  'matematica',
-  'python',
-  'javascript',
-  'sql',
-  'sio',
-  'web',
-  'vue',
-  'ux',
-  'estruturas',
-  'bancos',
-  'sql-server',
-  'poo',
-]);
+const nunca = (): boolean => false;
 
-export const temTeoria = (aulaId: string): boolean =>
-  DISCIPLINAS_COM_TEORIA.has(aulaId.split('.')[0] ?? '');
+/** Devolve a função "esta aula tem teoria?"; a lista de disciplinas carrega sob demanda. */
+export function useTemTeoria(): (aulaId: string) => boolean {
+  const [f, setF] = useState<(aulaId: string) => boolean>(() => nunca);
+  useEffect(() => {
+    let vivo = true;
+    void import('@/content/teoria-disciplinas').then((m) => vivo && setF(() => m.temTeoria));
+    return () => {
+      vivo = false;
+    };
+  }, []);
+  return f;
+}
 
 export async function carregarTeoria(aulaId: string): Promise<Teoria | null> {
+  const { temTeoria } = await import('@/content/teoria-disciplinas');
   if (!temTeoria(aulaId)) return null;
   return (await import('@/content/teoria-indice')).carregarArquivo(aulaId);
 }

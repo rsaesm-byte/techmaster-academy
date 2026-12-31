@@ -9,7 +9,7 @@ import { EtapaView } from '@/features/aula/EtapaView';
 import { faseEtapa, tituloEtapa } from '@/features/aula/rotulos';
 import { useProgressoAula } from '@/features/aula/useProgressoAula';
 import { NaoEncontrada } from '@/features/NaoEncontrada';
-import { temTeoria } from '@/content/teoria';
+import { useTemTeoria } from '@/content/teoria';
 
 export function PlayerAulaRota() {
   const { aulaId = '' } = useParams();
@@ -18,6 +18,7 @@ export function PlayerAulaRota() {
 }
 
 function PlayerAula({ aula }: { aula: Aula }) {
+  const temTeoria = useTemTeoria();
   const { progresso, tentativas, irPara, registrar, concluir } = useProgressoAula(aula);
   const { modo, escolher } = useModo();
   const [resultado, setResultado] = useState<ResultadoDominio | null>(null);
