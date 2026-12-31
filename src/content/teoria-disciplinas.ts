@@ -31,6 +31,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'projetos',
   'governanca',
   'analise-dados',
+  'python-dados',
 ]);
 
 export const temTeoria = (aulaId: string): boolean =>
