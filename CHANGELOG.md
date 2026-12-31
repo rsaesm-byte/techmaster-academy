@@ -7,6 +7,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 - Cada aula pode ter uma página de teoria completa (`/aula/<id>/teoria`), organizada em abas coloridas (visão geral, conceitos, na prática, erros e cuidados, resumo e revisão), com seções numeradas, destaques, tabelas, passos e código.
 - Conteúdo em `content/teoria/<disciplina>/<aula>.ts`, carregado sob demanda (um arquivo por aula) e com orçamento próprio (4000 KB). Não entra no pré-cache offline: funciona offline depois de aberta uma vez.
 - Disciplinas **Fundamentos** (20), **Lógica de Programação** (10), **Matemática** (5), **Python** (20), **JavaScript** (15), **SQL** (10), **Sistemas de Informação** (5), **Web: HTML, CSS** (20), **Vue.js** (5) e **UX/UI** (5) já têm teoria. Link "Teoria completa" no player da aula. Página **Teoria** no menu lista tudo por disciplina e módulo.
+- Notificação do aparelho (com permissão): avisa versão nova mesmo com o app aberto e mostra "Atualizando… X%" até 100% durante a atualização.
 - Configurações > **Barra do topo e navegação**: interruptores para o botão Menu, o cubo de navegação e os botões A−/A+/Auto (pelo menos o Menu ou o cubo fica ligado).
 - Corrigido: no celular, o controle do cubo não cobre mais o botão Continuar (mais espaço no fim da página).
 - O cartão "Nova versão pronta" agora mostra a porcentagem da atualização (etapas: salvar, sincronizar, baixar).

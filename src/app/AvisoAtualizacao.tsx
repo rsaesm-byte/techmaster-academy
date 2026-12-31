@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { iniciarChecagens, lerPendente, ouvirPendente, dispensar } from '@/app/avisoStore';
 import {
   notificacoesSuportadas,
+  notificarProgresso,
   pedirPermissaoNotificacao,
   permissaoNotificacao,
 } from '@/app/notificacao';
@@ -39,11 +40,13 @@ export function AvisoAtualizacao() {
   async function atualizar() {
     setAtualizando(true);
     setPassos({ local: 'rodando', nuvem: 'espera', baixar: 'espera' });
+    void notificarProgresso(10);
     // O progresso fica no navegador (IndexedDB) e é gravado na hora; a pausa deixa isso visível.
     await pausa(450);
     // Se a sincronização entre aparelhos estiver ligada, envia o progresso antes de reiniciar.
     if (sync.tipo === 'desligado') {
       setPassos({ local: 'ok', nuvem: 'pulado', baixar: 'rodando' });
+      void notificarProgresso(65);
     } else {
       setPassos({ local: 'ok', nuvem: 'rodando', baixar: 'espera' });
       let nuvem: Passo = 'ok';
@@ -53,10 +56,12 @@ export function AvisoAtualizacao() {
         nuvem = 'erro';
       }
       setPassos({ local: 'ok', nuvem, baixar: 'rodando' });
+      void notificarProgresso(65);
     }
     const resultado = await verificarAtualizacao();
     setPassos((p) => ({ ...p, baixar: 'ok' }));
     setPronto(true);
+    void notificarProgresso(100);
     await pausa(550);
     // 'aplicando' recarrega sozinho; nos outros casos (cache do Pages atrasado) recarregamos.
     if (resultado !== 'aplicando') window.location.reload();
