@@ -29,6 +29,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'flutter',
   'suporte',
   'projetos',
+  'governanca',
 ]);
 
 export const temTeoria = (aulaId: string): boolean =>
