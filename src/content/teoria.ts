@@ -19,6 +19,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'estruturas',
   'bancos',
   'sql-server',
+  'poo',
 ]);
 
 export const temTeoria = (aulaId: string): boolean =>
