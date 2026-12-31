@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalogo } from '@/content';
-import { aulasComTeoria, carregarTeoria } from '@/content/teoria';
+import { DISCIPLINAS_COM_TEORIA, carregarTeoria, temTeoria } from '@/content/teoria';
+import { aulasComTeoria } from '@/content/teoria-indice';
 
 const CORES = ['azul', 'verde', 'ambar', 'rosa', 'roxo', 'ciano', 'vermelho'];
 const LINGUAGENS = [
@@ -36,6 +37,21 @@ describe('páginas de teoria', () => {
 
   it('existe teoria para pelo menos uma aula', () => {
     expect(ids.length).toBeGreaterThan(0);
+  });
+
+  it('as disciplinas listadas têm teoria em TODAS as aulas, e todo arquivo pertence a uma delas', () => {
+    const comArquivo = new Set(ids);
+    for (const d of catalogo.disciplinas) {
+      const aulasDaDisciplina = d.modulos.flatMap((m) => m.aulas);
+      if (DISCIPLINAS_COM_TEORIA.has(d.id)) {
+        for (const a of aulasDaDisciplina) {
+          expect(comArquivo.has(a), `falta a teoria de ${a}`).toBe(true);
+          expect(temTeoria(a)).toBe(true);
+        }
+      }
+    }
+    for (const id of ids)
+      expect(temTeoria(id), `${id} não está em DISCIPLINAS_COM_TEORIA`).toBe(true);
   });
 
   it.each(ids)('%s: estrutura, cores, tabelas e tamanho', async (id) => {

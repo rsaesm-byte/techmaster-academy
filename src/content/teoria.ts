@@ -1,21 +1,22 @@
 import type { Teoria } from '@/domain/teoria';
 
 /**
- * Páginas de teoria: um arquivo por aula em content/teoria/<disciplina>/<idDaAula>.ts,
- * carregado só quando a pessoa abre a teoria (cada arquivo vira um pedaço separado no build).
+ * Disciplinas cuja teoria completa já está escrita: TODAS as aulas delas têm página de teoria
+ * (o teste confere). Ao terminar uma disciplina nova, acrescente o id aqui.
+ * Só esta lista pequena fica no app; os arquivos de teoria carregam sob demanda.
  */
-const arquivos = import.meta.glob<{ default: Teoria }>('../../content/teoria/*/*.ts');
+export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
+  'fundamentos',
+  'logica',
+  'matematica',
+  'python',
+  'javascript',
+]);
 
-const porAula = new Map<string, () => Promise<{ default: Teoria }>>();
-for (const [caminho, carregar] of Object.entries(arquivos)) {
-  const nome = caminho.split('/').pop()?.replace(/\.ts$/, '') ?? '';
-  porAula.set(nome, carregar);
-}
-
-export const aulasComTeoria = (): string[] => [...porAula.keys()];
-export const temTeoria = (aulaId: string): boolean => porAula.has(aulaId);
+export const temTeoria = (aulaId: string): boolean =>
+  DISCIPLINAS_COM_TEORIA.has(aulaId.split('.')[0] ?? '');
 
 export async function carregarTeoria(aulaId: string): Promise<Teoria | null> {
-  const carregar = porAula.get(aulaId);
-  return carregar ? (await carregar()).default : null;
+  if (!temTeoria(aulaId)) return null;
+  return (await import('@/content/teoria-indice')).carregarArquivo(aulaId);
 }
