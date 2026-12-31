@@ -76,8 +76,15 @@ export function AppShell() {
   // Modo foco: dentro de uma aula, o menu some para reduzir distrações.
   const esconder = prefs.modoFoco && pathname.startsWith('/aula/');
   const [consulta, setConsulta] = useState('');
+  const [menuAberto, setMenuAberto] = useState(false);
   const navegar = useNavigate();
   useEffect(() => notificarRota(), [pathname]);
+  useEffect(() => {
+    if (!menuAberto) return;
+    const fechar = (e: KeyboardEvent) => e.key === 'Escape' && setMenuAberto(false);
+    window.addEventListener('keydown', fechar);
+    return () => window.removeEventListener('keydown', fechar);
+  }, [menuAberto]);
   useEffect(() => {
     const aba = itensCarrossel.find((i) =>
       i.fim ? pathname === i.para : pathname.startsWith(i.para),
@@ -96,6 +103,28 @@ export function AppShell() {
       <PuxarParaAtualizar />
       <Spotlight />
       <header className="flex items-center gap-4 border-b border-border bg-surface px-4 py-3 sm:px-6">
+        <button
+          type="button"
+          aria-expanded={menuAberto}
+          aria-controls="menu-principal"
+          onClick={() => setMenuAberto((a) => !a)}
+          className="flex h-10 shrink-0 items-center gap-2 rounded-lg border border-border bg-bg px-3 text-sm font-medium"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span className="hidden sm:inline">Menu</span>
+          <span className="sr-only sm:hidden">Menu</span>
+        </button>
         <NavLink
           to="/"
           aria-label="TechMaster Academy — ir para o painel"
@@ -143,10 +172,18 @@ export function AppShell() {
       </header>
       {!esconder && <PadNavegacao abas={itensCarrossel} />}
       <div className="flex flex-1 flex-wrap content-start sm:content-stretch">
+        {menuAberto && (
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 top-16 z-20 bg-black/40"
+            onClick={() => setMenuAberto(false)}
+          />
+        )}
         <nav
-          hidden={esconder}
+          id="menu-principal"
+          hidden={esconder && !menuAberto}
           aria-label="Principal"
-          className="fixed top-16 bottom-0 left-0 z-30 flex w-56 -translate-x-[calc(100%-18px)] flex-col gap-1 border-r border-border bg-surface p-3 text-sm font-medium whitespace-nowrap shadow-xl transition-transform duration-200 focus-within:translate-x-0 hover:translate-x-0 motion-reduce:transition-none"
+          className={`${menuAberto ? 'translate-x-0' : '-translate-x-[calc(100%-18px)]'} fixed top-16 bottom-0 left-0 z-30 flex w-56 flex-col gap-1 border-r border-border bg-surface p-3 text-sm font-medium whitespace-nowrap shadow-xl transition-transform duration-200 focus-within:translate-x-0 hover:translate-x-0 motion-reduce:transition-none`}
         >
           <span
             aria-hidden="true"
@@ -158,6 +195,7 @@ export function AppShell() {
               to={item.para}
               end={item.fim}
               onClick={(e) => {
+                setMenuAberto(false);
                 if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey)
                   return;
                 if (item.para === pathname) return;

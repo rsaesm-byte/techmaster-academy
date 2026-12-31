@@ -458,3 +458,16 @@ test('Grupo de estudo: Claude reúne curso, módulo visual e bases', async ({ pa
   await expect(page).toHaveURL(/#\/trilha\/claude$/);
   expectSemErros();
 });
+
+test('Botão Menu no topo abre o menu lateral e navega', async ({ page }) => {
+  await abrir(page, '/');
+  const botao = page.getByRole('button', { name: 'Menu' });
+  await botao.click();
+  await expect(botao).toHaveAttribute('aria-expanded', 'true');
+  await page
+    .getByRole('navigation', { name: 'Principal' })
+    .getByRole('link', { name: 'Glossário' })
+    .click();
+  await expect(page).toHaveURL(/\/glossario/);
+  await expect(botao).toHaveAttribute('aria-expanded', 'false');
+});

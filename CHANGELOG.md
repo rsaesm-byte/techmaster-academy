@@ -8,6 +8,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 - Conteúdo em `content/teoria/<disciplina>/<aula>.ts`, carregado sob demanda (um arquivo por aula) e com orçamento próprio (4000 KB). Não entra no pré-cache offline: funciona offline depois de aberta uma vez.
 - Disciplinas **Fundamentos** (20), **Lógica de Programação** (10), **Matemática** (5) e **Python** (20) já têm teoria. Link "Teoria completa" no player da aula. Página **Teoria** no menu lista tudo por disciplina e módulo.
 - O cartão "Nova versão pronta" agora mostra a porcentagem da atualização (etapas: salvar, sincronizar, baixar).
+- Botão **Menu** no topo abre o menu lateral (com fundo escuro; fecha ao escolher uma página, clicar fora ou apertar Esc).
 
 ## Grupo de estudo do Claude
 
@@ -40,6 +41,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 ## Botão de avisos dentro do cartão de atualização
 
 - O cartão "Nova versão pronta" ganhou "Avisar quando sair versão nova" (pede a permissão de notificações sem ir às configurações).
+- Botão **Menu** no topo abre o menu lateral (com fundo escuro; fecha ao escolher uma página, clicar fora ou apertar Esc).
 
 ## Abas em carrossel em Escolas, Trilhas e Onde parei
 
