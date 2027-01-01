@@ -39,6 +39,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'servcorp',
   'redescorp',
   'ciberseguranca',
+  'ia',
 ]);
 
 export const temTeoria = (aulaId: string): boolean =>
