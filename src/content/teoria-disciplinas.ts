@@ -40,6 +40,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'redescorp',
   'ciberseguranca',
   'ia',
+  'ml-python',
   'testes',
   'apis-micro',
   'requisitos',
