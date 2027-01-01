@@ -4422,4 +4422,45 @@ export const glossario: TermoEntrada[] = [
       'Projeto de sistemas conforme diretrizes como a WCAG, baseadas nos princípios perceptível, operável, compreensível e robusto, compatíveis com tecnologias assistivas.',
     aulas: ['sociedade.m01.a05'],
   },
+  {
+    id: 'ctfl',
+    termo: 'CTFL (Certified Tester Foundation Level)',
+    simples: 'Certificação de entrada em testes de software, oferecida pelo ISTQB.',
+    tecnico:
+      'Exame de múltipla escolha baseado no programa (syllabus) do ISTQB: 40 questões, 60 minutos e 65% para aprovação na versão 4.0. No Brasil, é aplicado pelo BSTQB.',
+    aulas: ['ctfl.m01.a08'],
+  },
+  {
+    id: 'teste-estatico',
+    termo: 'Teste estático',
+    simples: 'Achar defeitos examinando artefatos, sem executar o software.',
+    tecnico:
+      'Conjunto de revisões (feitas por pessoas) e análise estática (feita por ferramentas) aplicadas a requisitos, código e outros produtos de trabalho.',
+    aulas: ['ctfl.m01.a04'],
+  },
+  {
+    id: 'tabela-de-decisao',
+    termo: 'Tabela de decisão',
+    simples: 'Quadro que combina condições para mostrar as ações esperadas em cada regra.',
+    tecnico:
+      'Técnica de caixa-preta que lista combinações de condições e as ações resultantes; cada coluna é uma regra, e a cobertura é a proporção de regras viáveis testadas.',
+    aulas: ['ctfl.m01.a05'],
+  },
+  {
+    id: 'cobertura-de-decisao',
+    termo: 'Cobertura de decisão',
+    simples: 'Quanto das saídas verdadeiro e falso de cada decisão o teste percorreu.',
+    tecnico:
+      'Proporção de resultados de decisão executados pelos testes. Cobertura de decisão de 100% implica cobertura de instrução de 100%, mas o inverso não vale.',
+    aulas: ['ctfl.m01.a06'],
+  },
+  {
+    id: 'analise-de-risco-produto',
+    termo: 'Risco de produto',
+    simples:
+      'Chance de o produto falhar em algo importante, combinada ao estrago que isso causaria.',
+    tecnico:
+      'Risco relacionado à qualidade do produto, avaliado por probabilidade e impacto e usado para priorizar e aprofundar os testes.',
+    aulas: ['ctfl.m01.a07'],
+  },
 ];

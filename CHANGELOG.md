@@ -6,6 +6,10 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
 - Nova escola **M** em Escolas > Por escola: o curso por semestre (1º e 2º com as matérias que já existem no app; 3º com Estrutura de Dados e as novas matérias marcadas "em construção": APIs e Microsserviços, Engenharia de Requisitos, DevOps, Sociedade e Sustentabilidade).
 
+## Preparatório CTFL 4.0 (8 aulas)
+
+Nova disciplina (`ctfl`), adicionada ao grupo **Vaga: Analista de Testes de TI Jr**: treinamento completo para o exame Certified Tester Foundation Level 4.0 (ISTQB). Uma aula por tema do programa (fundamentos e 7 princípios, processo e testware, ciclo de desenvolvimento, testes estáticos, técnicas de caixa-preta, caixa-branca e experiência, gerenciamento e ferramentas com estratégia de prova), com exercícios de aplicação no estilo K3. Pesos por capítulo e regras da prova conferidos nas tabelas oficiais do ISTQB.
+
 ## Sociedade e Sustentabilidade (5 aulas)
 
 Nova disciplina (`sociedade`), na escola M (3º semestre), que fecha o semestre: tecnologia e inclusão digital, sustentabilidade, ODS e ESG, TI verde e descarte, ética e LGPD, acessibilidade e futuro do trabalho, cada aula com teoria em abas.

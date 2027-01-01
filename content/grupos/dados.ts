@@ -161,6 +161,12 @@ export const GRUPOS: Grupo[] = [
         porque: 'O coração da vaga: casos, técnicas, automação, defeitos, CTFL e Azure DevOps.',
       },
       {
+        disciplina: 'ctfl',
+        papel: 'citada',
+        porque:
+          'Treinamento completo para o exame CTFL 4.0 citado na vaga: programa, técnicas K3 e estratégia de prova.',
+      },
+      {
         disciplina: 'engsoft',
         papel: 'citada',
         porque: 'Testes funcionais, integrados e de aceite, e o lugar dos testes no ciclo de vida.',

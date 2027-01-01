@@ -1789,6 +1789,27 @@ const devops: Cena = {
   ),
 };
 
+const ctfl: Cena = {
+  matiz: 65,
+  desenhar: (c) => (
+    <g>
+      <rect
+        x="88"
+        y="22"
+        width="36"
+        height="44"
+        rx="4"
+        fill="none"
+        stroke={c.claro}
+        strokeOpacity="0.55"
+      />
+      <path d="M95 36l4 4 8-9M95 52l4 4 8-9" fill="none" stroke={c.claro} strokeOpacity="0.45" />
+      <circle cx="122" cy="24" r="2.6" fill={c.pop} className="r-pisca" />
+      <circle cx="90" cy="64" r="2.2" fill={c.destaque} className="r-pisca" />
+    </g>
+  ),
+};
+
 const sociedade: Cena = {
   matiz: 145,
   desenhar: (c) => (
@@ -2735,6 +2756,7 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   requisitos,
   devops,
   sociedade,
+  ctfl,
   matematica,
   sio,
   projetos,

@@ -39,6 +39,15 @@ import { r07 } from './redes/c02-wifi';
 import { r08 } from './redes/c03-tls';
 import { r09 } from './redes/c04-vpn';
 import { r10 } from './redes/c05-projeto';
+import { ctfl } from './ctfl/disciplina';
+import { ct1 } from './ctfl/a01-fundamentos';
+import { ct2 } from './ctfl/a02-processo';
+import { ct3 } from './ctfl/a03-ciclo';
+import { ct4 } from './ctfl/a04-estaticos';
+import { ct5 } from './ctfl/a05-caixa-preta';
+import { ct6 } from './ctfl/a06-branca-experiencia';
+import { ct7 } from './ctfl/a07-gerenciamento';
+import { ct8 } from './ctfl/a08-ferramentas-prova';
 import { testes } from './testes/disciplina';
 import { t01 } from './testes/a01-fundamentos';
 import { t02 } from './testes/a02-niveis-tipos';
@@ -515,6 +524,7 @@ export const disciplinas = [
   redes,
   ciberseguranca,
   testes,
+  ctfl,
   apisMicro,
   requisitos,
   devops,
@@ -764,6 +774,14 @@ export const aulas = [
   t03,
   t04,
   t05,
+  ct1,
+  ct2,
+  ct3,
+  ct4,
+  ct5,
+  ct6,
+  ct7,
+  ct8,
   api1,
   api2,
   api3,
