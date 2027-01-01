@@ -57,7 +57,6 @@ export const SEMESTRES: Semestre[] = [
       {
         nome: 'Sociedade e Sustentabilidade',
         disciplina: 'sociedade',
-        planejada: true,
       },
     ],
   },

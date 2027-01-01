@@ -1789,6 +1789,23 @@ const devops: Cena = {
   ),
 };
 
+const sociedade: Cena = {
+  matiz: 145,
+  desenhar: (c) => (
+    <g>
+      <circle cx="106" cy="40" r="20" fill="none" stroke={c.claro} strokeOpacity="0.55" />
+      <path
+        d="M86 40h40M106 20c8 10 8 30 0 40M106 20c-8 10-8 30 0 40"
+        fill="none"
+        stroke={c.claro}
+        strokeOpacity="0.4"
+      />
+      <circle cx="120" cy="28" r="2.6" fill={c.pop} className="r-pisca" />
+      <circle cx="94" cy="50" r="2.2" fill={c.destaque} className="r-pisca" />
+    </g>
+  ),
+};
+
 const ciberseguranca: Cena = {
   matiz: 350,
   desenhar: (c, r) => (
@@ -2717,6 +2734,7 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   'apis-micro': apisMicro,
   requisitos,
   devops,
+  sociedade,
   matematica,
   sio,
   projetos,

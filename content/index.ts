@@ -63,6 +63,12 @@ import { dv2 } from './devops/a02-integracao-continua';
 import { dv3 } from './devops/a03-entrega-continua';
 import { dv4 } from './devops/a04-conteineres-iac';
 import { dv5 } from './devops/a05-monitoramento-devsecops';
+import { sociedade } from './sociedade/disciplina';
+import { sd1 } from './sociedade/a01-tecnologia-sociedade';
+import { sd2 } from './sociedade/a02-sustentabilidade-ods';
+import { sd3 } from './sociedade/a03-ti-verde';
+import { sd4 } from './sociedade/a04-etica-lgpd';
+import { sd5 } from './sociedade/a05-acessibilidade-trabalho';
 import { ciberseguranca } from './ciberseguranca/disciplina';
 import { c01 } from './ciberseguranca/a01-triade-cia';
 import { c02 } from './ciberseguranca/a02-senhas-hash';
@@ -512,6 +518,7 @@ export const disciplinas = [
   apisMicro,
   requisitos,
   devops,
+  sociedade,
   bancos,
   poo,
   so,
@@ -772,6 +779,11 @@ export const aulas = [
   dv3,
   dv4,
   dv5,
+  sd1,
+  sd2,
+  sd3,
+  sd4,
+  sd5,
   w01,
   w02,
   w03,

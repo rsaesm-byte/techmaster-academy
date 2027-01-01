@@ -4380,4 +4380,46 @@ export const glossario: TermoEntrada[] = [
       'Capacidade de inferir o estado interno de um sistema a partir de logs, métricas e rastros distribuídos, apoiando a detecção e o diagnóstico de incidentes.',
     aulas: ['devops.m01.a05'],
   },
+  {
+    id: 'inclusao-digital',
+    termo: 'Inclusão digital',
+    simples:
+      'Garantir que as pessoas tenham acesso à tecnologia, saibam usá-la e tirem proveito dela.',
+    tecnico:
+      'Conjunto de ações que reduzem a exclusão digital nas dimensões de acesso (conexão e equipamento), habilidade (letramento digital) e uso significativo.',
+    aulas: ['sociedade.m01.a01'],
+  },
+  {
+    id: 'ods-esg',
+    termo: 'ODS e ESG',
+    simples:
+      'Os 17 objetivos da ONU para 2030 e os critérios ambientais, sociais e de governança das empresas.',
+    tecnico:
+      'Os Objetivos de Desenvolvimento Sustentável compõem a Agenda 2030 da ONU; ESG (ambiental, social e governança) é o conjunto de critérios usado para avaliar o desempenho sustentável de organizações.',
+    aulas: ['sociedade.m01.a02'],
+  },
+  {
+    id: 'ti-verde',
+    termo: 'TI verde',
+    simples: 'Usar a tecnologia de forma a gastar menos energia e gerar menos lixo.',
+    tecnico:
+      'Práticas que reduzem o impacto ambiental da tecnologia em todo o ciclo de vida (fabricação, uso e descarte), incluindo eficiência energética, extensão da vida útil e reciclagem.',
+    aulas: ['sociedade.m01.a03'],
+  },
+  {
+    id: 'logistica-reversa',
+    termo: 'Logística reversa',
+    simples: 'O caminho de volta de produtos usados para o fabricante ou para a reciclagem.',
+    tecnico:
+      'Instrumento da política de resíduos sólidos que obriga a cadeia de fabricação e comércio a recolher produtos após o uso, como eletroeletrônicos, para destinação ambientalmente adequada.',
+    aulas: ['sociedade.m01.a03'],
+  },
+  {
+    id: 'acessibilidade-digital',
+    termo: 'Acessibilidade digital',
+    simples: 'Fazer sistemas que todas as pessoas consigam usar, inclusive com deficiência.',
+    tecnico:
+      'Projeto de sistemas conforme diretrizes como a WCAG, baseadas nos princípios perceptível, operável, compreensível e robusto, compatíveis com tecnologias assistivas.',
+    aulas: ['sociedade.m01.a05'],
+  },
 ];
