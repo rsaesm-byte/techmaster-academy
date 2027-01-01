@@ -4190,4 +4190,60 @@ export const glossario: TermoEntrada[] = [
       'Conjunto de práticas para medir a qualidade das respostas com casos de teste (avaliações), revisar resultados antes de agir, proteger dados pessoais e segredos, reduzir riscos como injeção de prompt e reconhecer que o modelo pode errar.',
     aulas: ['claude.m02.a04'],
   },
+  {
+    id: 'caso-de-teste',
+    termo: 'Caso de teste',
+    simples: 'Um roteiro com passos, dados e o resultado esperado para conferir uma regra.',
+    tecnico:
+      'Conjunto de pré-condições, entradas, passos e resultado esperado, elaborado para verificar um requisito ou objetivo de teste.',
+    aulas: ['testes.m01.a03'],
+  },
+  {
+    id: 'valor-limite',
+    termo: 'Análise de valor limite',
+    simples: 'Testar as bordas de um intervalo, onde os erros costumam aparecer.',
+    tecnico:
+      'Técnica de caixa-preta que seleciona valores nos limites de cada partição de equivalência e nos vizinhos imediatos.',
+    aulas: ['testes.m01.a03'],
+  },
+  {
+    id: 'particao-equivalencia',
+    termo: 'Partição de equivalência',
+    simples: 'Dividir as entradas em grupos que o sistema trata do mesmo jeito.',
+    tecnico:
+      'Técnica de caixa-preta em que o domínio de entrada é dividido em classes esperadas de comportamento equivalente, testando um valor por classe.',
+    aulas: ['testes.m01.a03'],
+  },
+  {
+    id: 'defeito-falha',
+    termo: 'Defeito e falha',
+    simples: 'Defeito é o problema no código; falha é o erro que o usuário vê.',
+    tecnico:
+      'Defeito (bug) é uma imperfeição em um artefato; falha é o desvio observado do comportamento esperado durante a execução.',
+    aulas: ['testes.m01.a01'],
+  },
+  {
+    id: 'teste-regressao',
+    termo: 'Teste de regressão',
+    simples: 'Conferir se o que já funcionava continua funcionando depois de uma mudança.',
+    tecnico:
+      'Teste que verifica se mudanças introduziram defeitos em partes já testadas do software.',
+    aulas: ['testes.m01.a02'],
+  },
+  {
+    id: 'teste-instavel',
+    termo: 'Teste instável (flaky)',
+    simples: 'Um teste que passa e falha sem que o sistema tenha mudado.',
+    tecnico:
+      'Teste automatizado com resultados não determinísticos para o mesmo código e ambiente, geralmente por sincronização, dados ou ambiente.',
+    aulas: ['testes.m01.a04'],
+  },
+  {
+    id: 'severidade-prioridade',
+    termo: 'Severidade e prioridade',
+    simples: 'Severidade é o impacto do defeito; prioridade é a ordem de correção.',
+    tecnico:
+      'Severidade mede o efeito técnico e de negócio do defeito; prioridade indica a urgência de correção definida com as partes interessadas.',
+    aulas: ['testes.m01.a05'],
+  },
 ];

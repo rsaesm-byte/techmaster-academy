@@ -156,6 +156,11 @@ export const GRUPOS: Grupo[] = [
     origem: 'Vaga presencial em São Paulo: TestComplete (C# ou JavaScript), CTFL e Azure DevOps.',
     itens: [
       {
+        disciplina: 'testes',
+        papel: 'citada',
+        porque: 'O coração da vaga: casos, técnicas, automação, defeitos, CTFL e Azure DevOps.',
+      },
+      {
         disciplina: 'engsoft',
         papel: 'citada',
         porque: 'Testes funcionais, integrados e de aceite, e o lugar dos testes no ciclo de vida.',

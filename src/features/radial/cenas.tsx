@@ -1716,6 +1716,27 @@ const prompt: Cena = {
   ),
 };
 
+const testes: Cena = {
+  matiz: 135,
+  desenhar: (c) => (
+    <g>
+      {[22, 40, 58].map((y, i) => (
+        <g key={y}>
+          <rect x="74" y={y - 5} width="10" height="10" rx="2" fill="none" stroke={c.claro} />
+          <path
+            d={i === 1 ? 'M76 ' + (y - 3) + 'l6 6m0 -6l-6 6' : 'M76 ' + y + 'l2 3 4 -6'}
+            fill="none"
+            stroke={i === 1 ? c.pop : c.destaque}
+            strokeWidth="1.4"
+            className="r-pisca"
+          />
+          <line x1="92" y1={y} x2={128 + i * 6} y2={y} stroke={c.claro} strokeOpacity="0.5" />
+        </g>
+      ))}
+    </g>
+  ),
+};
+
 const ciberseguranca: Cena = {
   matiz: 350,
   desenhar: (c, r) => (
@@ -2640,6 +2661,7 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   ia,
   prompt,
   ciberseguranca,
+  testes,
   matematica,
   sio,
   projetos,

@@ -39,6 +39,12 @@ import { r07 } from './redes/c02-wifi';
 import { r08 } from './redes/c03-tls';
 import { r09 } from './redes/c04-vpn';
 import { r10 } from './redes/c05-projeto';
+import { testes } from './testes/disciplina';
+import { t01 } from './testes/a01-fundamentos';
+import { t02 } from './testes/a02-niveis-tipos';
+import { t03 } from './testes/a03-casos-tecnicas';
+import { t04 } from './testes/a04-automacao';
+import { t05 } from './testes/a05-defeitos-devops';
 import { ciberseguranca } from './ciberseguranca/disciplina';
 import { c01 } from './ciberseguranca/a01-triade-cia';
 import { c02 } from './ciberseguranca/a02-senhas-hash';
@@ -484,6 +490,7 @@ export const disciplinas = [
   sql,
   redes,
   ciberseguranca,
+  testes,
   bancos,
   poo,
   so,
@@ -724,6 +731,11 @@ export const aulas = [
   c03,
   c04,
   c05,
+  t01,
+  t02,
+  t03,
+  t04,
+  t05,
   w01,
   w02,
   w03,
