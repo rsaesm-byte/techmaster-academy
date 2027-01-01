@@ -43,6 +43,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'ml-python',
   'llm-rag',
   'engenharia-dados',
+  'prompt',
   'testes',
   'apis-micro',
   'requisitos',
