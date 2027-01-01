@@ -45,6 +45,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'engenharia-dados',
   'prompt',
   'carreira',
+  'integrador',
   'testes',
   'apis-micro',
   'requisitos',
