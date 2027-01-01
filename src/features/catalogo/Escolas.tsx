@@ -2,7 +2,8 @@ import { Link, useSearchParams } from 'react-router';
 import { catalogo } from '@/content';
 import { avaliarPadrao } from '@/content/padrao';
 import { ESCOLAS } from '@/content/escolas';
-import { GRUPOS } from '@/content/grupos';
+import { GRUPOS } from '@content/grupos/dados';
+import { GRADUACAO_TITULO, SEMESTRES } from '@content/graduacao/semestres';
 import { JORNADA } from '@/content/jornada';
 import { AbasCarrossel, type AbaCarrossel } from './AbasCarrossel';
 import { EtapaDaJornada, VisaoGeral } from './Jornada';
@@ -58,12 +59,44 @@ function Grupos() {
   );
 }
 
+function Graduacao() {
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl border-2 border-primary bg-surface p-5">
+      <span className="font-semibold">{GRADUACAO_TITULO}</span>
+      {SEMESTRES.map((s) => (
+        <ul key={s.numero} className="m-0 flex list-none flex-wrap gap-2 p-0">
+          {s.disciplinas.map((d) => (
+            <li
+              key={d.nome}
+              className="rounded-lg border border-primary px-3 py-1.5 text-sm font-semibold text-primary"
+            >
+              {d.planejada ? (
+                `${s.numero}º · ${d.nome} (em breve)`
+              ) : (
+                <Link to={`/trilha/${d.disciplina}`} className="no-underline">
+                  {s.numero}º · {d.nome}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
+}
+
 function PorEscola() {
   return (
     <section aria-label="Por escola" className="flex flex-col gap-3">
       <h2 className="m-0 text-2xl font-bold tracking-tight">Por escola</h2>
       <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {ESCOLAS.map((e) => {
+          if (e.letra === 'M')
+            return (
+              <li key={e.letra} className="sm:col-span-2 lg:col-span-3">
+                <Graduacao />
+              </li>
+            );
           const doEscola = catalogo.disciplinas.filter((d) => d.escola === e.letra);
           const disciplina = doEscola[0];
           const varias = doEscola.length > 1;
@@ -159,8 +192,8 @@ export default function Escolas() {
       <div>
         <h1 className="m-0 text-3xl font-bold tracking-tight">Escolas</h1>
         <p className="mt-2 mb-0 max-w-[70ch] text-muted">
-          O currículo completo tem 12 escolas. As primeiras já estão abertas; as outras entram uma
-          de cada vez, sempre com aulas completas — nada de página vazia.
+          O currículo completo tem {ESCOLAS.length} escolas. As primeiras já estão abertas; as
+          outras entram uma de cada vez, sempre com aulas completas — nada de página vazia.
         </p>
         <p className="mt-2 mb-0">
           <Link to="/padrao" className="font-semibold">

@@ -566,7 +566,7 @@ export const ModuloSchema = z.object({
 
 export const DisciplinaSchema = z.object({
   id: IdSchema,
-  escola: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L']),
+  escola: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M']),
   titulo: TextoSchema,
   descricao: TextoSchema,
   modulos: z.array(ModuloSchema).min(1),

@@ -23,10 +23,8 @@ export const GRUPOS: Grupo[] = [
   {
     id: 'stack-dev-empresa',
     titulo: 'Stack de desenvolvimento da empresa',
-    resumo:
-      'As tecnologias que uma área de desenvolvimento corporativa usa no dia a dia, na ordem em que vale a pena estudá-las.',
-    origem:
-      'Nasceu de uma conversa com o gestor de uma área de desenvolvimento: back-end e serviços em .NET / C#, front-end em Vue.js com um pouco de ASP.NET legado, SQL Server como banco, e um pouco de Node e Flutter (o aplicativo móvel).',
+    resumo: 'As tecnologias de uma área de desenvolvimento corporativa, na ordem de estudo.',
+    origem: 'Back-end .NET / C#, front-end Vue.js, SQL Server, um pouco de Node e Flutter.',
     itens: [
       {
         disciplina: 'javascript',
@@ -105,9 +103,8 @@ export const GRUPOS: Grupo[] = [
     id: 'claude-completo',
     titulo: 'Claude: do primeiro uso ao visual único',
     resumo:
-      'Tudo para trabalhar bem com o Claude: usar, pedir, construir com ele e dar identidade visual própria aos seus sistemas, na ordem em que vale a pena estudar.',
-    origem:
-      'Nasceu do pedido de reunir em um só lugar o curso de Claude (modelos, prompts, API, agentes e Claude Code), a aba de atualizações e o módulo de visual, efeitos, animações e como pedir cada coisa.',
+      'Tudo para trabalhar bem com o Claude: usar, pedir, construir e dar identidade visual aos seus sistemas.',
+    origem: 'O curso de Claude, as atualizações e o módulo visual num só lugar.',
     itens: [
       {
         disciplina: 'ia',
@@ -123,7 +120,7 @@ export const GRUPOS: Grupo[] = [
         disciplina: 'claude',
         papel: 'citada',
         porque:
-          'O curso completo: modelos, API, ferramentas, agentes, Claude Code, atualizações e o módulo visual (aulas de tendências, efeitos e pedidos prontos).',
+          'O curso completo: modelos, API, agentes, Claude Code, atualizações e módulo visual.',
       },
       {
         disciplina: 'web',
@@ -149,6 +146,49 @@ export const GRUPOS: Grupo[] = [
         disciplina: 'github',
         papel: 'base',
         porque: 'O Claude Code trabalha sobre repositórios: commits, branches e revisão.',
+      },
+    ],
+  },
+  {
+    id: 'vaga-testes-ti',
+    titulo: 'Vaga: Analista de Testes de TI Jr',
+    resumo: 'Preparação para a vaga de testes: automação, casos de teste, web, mobile e ERP.',
+    origem: 'Vaga presencial em São Paulo: TestComplete (C# ou JavaScript), CTFL e Azure DevOps.',
+    itens: [
+      {
+        disciplina: 'engsoft',
+        papel: 'citada',
+        porque: 'Testes funcionais, integrados e de aceite, e o lugar dos testes no ciclo de vida.',
+      },
+      {
+        disciplina: 'csharp',
+        papel: 'citada',
+        porque: 'O TestComplete aceita scripts em C#: a linguagem da automação.',
+      },
+      {
+        disciplina: 'javascript',
+        papel: 'citada',
+        porque: 'Alternativa de linguagem para os scripts de teste automatizado.',
+      },
+      {
+        disciplina: 'web',
+        papel: 'base',
+        porque: 'Testar sistemas web exige entender HTML, CSS e como a página se comporta.',
+      },
+      {
+        disciplina: 'sql',
+        papel: 'base',
+        porque: 'Montar massa de dados e conferir o resultado direto no banco.',
+      },
+      {
+        disciplina: 'flutter',
+        papel: 'base',
+        porque: 'Noção de como um aplicativo móvel é construído, para testá-lo melhor.',
+      },
+      {
+        disciplina: 'github',
+        papel: 'base',
+        porque: 'Versionar os scripts de teste; a base para o Azure DevOps e o TFS.',
       },
     ],
   },

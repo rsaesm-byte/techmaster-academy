@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { catalogo } from '@/content';
-import { GRUPOS } from './grupos';
+import { GRUPOS } from '@content/grupos/dados';
 
 describe('grupos de estudo', () => {
   it('ids de grupo são únicos', () => {

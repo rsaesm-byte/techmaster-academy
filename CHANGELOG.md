@@ -2,6 +2,14 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## Graduação em Sistemas de Informação (escola M)
+
+- Nova escola **M** em Escolas > Por escola: o curso por semestre (1º e 2º com as matérias que já existem no app; 3º com Estrutura de Dados e as novas matérias marcadas "em construção": APIs e Microsserviços, Engenharia de Requisitos, DevOps, Sociedade e Sustentabilidade).
+
+## Grupo de estudo: vaga de Analista de Testes de TI Jr
+
+Novo grupo com as disciplinas ligadas à vaga (engenharia de software, C#, JavaScript, web, SQL, Flutter e GitHub). Os dados dos grupos e da graduação passaram para `content/`, fora do orçamento do app.
+
 ## Teoria completa por abas
 
 - Cada aula pode ter uma página de teoria completa (`/aula/<id>/teoria`), organizada em abas coloridas (visão geral, conceitos, na prática, erros e cuidados, resumo e revisão), com seções numeradas, destaques, tabelas, passos e código.

@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { catalogo } from '@/content';
-import { GRUPOS } from '@/content/grupos';
+import { GRUPOS } from '@content/grupos/dados';
 import { BarraProgresso } from '@/features/trilha/BarraProgresso';
 import { resumir } from '@/features/trilha/resumo';
 import { useProgressoGeral } from '@/features/trilha/useProgressoGeral';

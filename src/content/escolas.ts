@@ -1,6 +1,6 @@
-/** As 12 escolas do currículo (Prompt Master, seção 6). Só as com disciplina publicada são clicáveis. */
+/** As 13 escolas do currículo (Prompt Master, seção 6). Só as com disciplina publicada são clicáveis. */
 export interface Escola {
-  letra: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'J' | 'K' | 'L';
+  letra: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'J' | 'K' | 'L' | 'M';
   nome: string;
   resumo: string;
   /** Caminho de um ícone simples (traço SVG 24×24). */
@@ -81,5 +81,11 @@ export const ESCOLAS: Escola[] = [
     nome: 'Cibersegurança',
     resumo: 'Defesa, SOC, AppSec, resposta a incidentes e GRC.',
     icone: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+  },
+  {
+    letra: 'M',
+    nome: 'Graduação em Sistemas de Informação',
+    resumo: 'O curso semestre a semestre.',
+    icone: 'M3 9l9-5 9 5-9 5zM7 12v5l5 2 5-2v-5',
   },
 ];
