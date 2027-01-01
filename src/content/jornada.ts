@@ -38,6 +38,7 @@ export const JORNADA: Etapa[] = [
       'engsoft',
       'testes',
       'apis-micro',
+      'requisitos',
       'github',
       'java',
       'csharp',

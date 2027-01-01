@@ -51,6 +51,12 @@ import { api2 } from './apis-micro/a02-projeto-api';
 import { api3 } from './apis-micro/a03-seguranca-api';
 import { api4 } from './apis-micro/a04-microsservicos';
 import { api5 } from './apis-micro/a05-gateway-resiliencia';
+import { requisitos } from './requisitos/disciplina';
+import { rq1 } from './requisitos/a01-o-que-sao';
+import { rq2 } from './requisitos/a02-elicitacao';
+import { rq3 } from './requisitos/a03-bons-requisitos';
+import { rq4 } from './requisitos/a04-historias';
+import { rq5 } from './requisitos/a05-priorizacao';
 import { ciberseguranca } from './ciberseguranca/disciplina';
 import { c01 } from './ciberseguranca/a01-triade-cia';
 import { c02 } from './ciberseguranca/a02-senhas-hash';
@@ -498,6 +504,7 @@ export const disciplinas = [
   ciberseguranca,
   testes,
   apisMicro,
+  requisitos,
   bancos,
   poo,
   so,
@@ -748,6 +755,11 @@ export const aulas = [
   api3,
   api4,
   api5,
+  rq1,
+  rq2,
+  rq3,
+  rq4,
+  rq5,
   w01,
   w02,
   w03,

@@ -1737,6 +1737,20 @@ const apisMicro: Cena = {
   ),
 };
 
+const requisitos: Cena = {
+  matiz: 110,
+  desenhar: (c) => (
+    <g>
+      {[20, 34, 48, 62].map((y, i) => (
+        <g key={y}>
+          <circle cx="78" cy={y} r="2.5" fill={i === 0 ? c.pop : c.destaque} className="r-pisca" />
+          <line x1="86" y1={y} x2={150 - i * 14} y2={y} stroke={c.claro} strokeOpacity="0.55" />
+        </g>
+      ))}
+    </g>
+  ),
+};
+
 const testes: Cena = {
   matiz: 135,
   desenhar: (c) => (
@@ -2684,6 +2698,7 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   ciberseguranca,
   testes,
   'apis-micro': apisMicro,
+  requisitos,
   matematica,
   sio,
   projetos,

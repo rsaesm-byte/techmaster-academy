@@ -4280,4 +4280,47 @@ export const glossario: TermoEntrada[] = [
       'Padrão de resiliência que interrompe chamadas a uma dependência após falhas consecutivas e testa periodicamente sua recuperação.',
     aulas: ['apis-micro.m01.a05'],
   },
+  {
+    id: 'requisito-funcional-nao-funcional',
+    termo: 'Requisito funcional e não funcional',
+    simples:
+      'Funcional é o que o sistema faz; não funcional é como ele faz, como desempenho e segurança.',
+    tecnico:
+      'Requisito funcional especifica comportamento ou função do sistema; requisito não funcional especifica atributos de qualidade e restrições.',
+    aulas: ['requisitos.m01.a01'],
+  },
+  {
+    id: 'elicitacao',
+    termo: 'Elicitação de requisitos',
+    simples:
+      'Descobrir o que as pessoas realmente precisam, com entrevistas, observação e protótipos.',
+    tecnico:
+      'Atividade de engenharia de requisitos que obtém necessidades das partes interessadas por técnicas como entrevistas, questionários, observação e oficinas.',
+    aulas: ['requisitos.m01.a02'],
+  },
+  {
+    id: 'criterio-aceite',
+    termo: 'Critério de aceite',
+    simples:
+      'A condição que diz quando um requisito está pronto, muitas vezes no formato Dado, Quando, Então.',
+    tecnico:
+      'Condição verificável que um requisito ou história deve satisfazer para ser aceito pelas partes interessadas.',
+    aulas: ['requisitos.m01.a03'],
+  },
+  {
+    id: 'historia-usuario',
+    termo: 'História de usuário',
+    simples: 'Uma frase curta: Como papel, quero ação, para benefício.',
+    tecnico:
+      'Descrição concisa de uma necessidade na perspectiva do usuário, usada em métodos ágeis como convite à conversa e base de critérios de aceite.',
+    aulas: ['requisitos.m01.a04'],
+  },
+  {
+    id: 'rastreabilidade-requisitos',
+    termo: 'Rastreabilidade de requisitos',
+    simples: 'Ligar cada requisito à sua origem, ao código e aos testes.',
+    tecnico:
+      'Capacidade de acompanhar um requisito em suas origens e em seus desdobramentos (projeto, código e testes), normalmente por uma matriz de rastreabilidade.',
+    aulas: ['requisitos.m01.a05'],
+  },
 ];

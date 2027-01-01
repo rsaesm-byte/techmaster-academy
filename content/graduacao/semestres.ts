@@ -48,7 +48,6 @@ export const SEMESTRES: Semestre[] = [
       {
         nome: 'Engenharia de Requisitos',
         disciplina: 'requisitos',
-        planejada: true,
       },
       { nome: 'Estrutura de Dados', disciplina: 'estruturas' },
       {
