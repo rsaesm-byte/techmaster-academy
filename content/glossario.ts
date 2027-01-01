@@ -4155,4 +4155,39 @@ export const glossario: TermoEntrada[] = [
       'Documento ou arquivo com tokens de design, estilos e restrições que mantém a coerência visual entre telas e conversas com o Claude.',
     aulas: ['claude.m03.a12'],
   },
+  {
+    id: 'prompt-claude-xml',
+    termo: 'Prompt estruturado (contexto, exemplos e XML)',
+    simples:
+      'Um pedido bem organizado: objetivo claro, contexto, exemplos e partes separadas por marcas.',
+    tecnico:
+      'Prática de escrever o pedido com objetivo, contexto, restrições e exemplos, separando cada parte com tags (como XML) para que o modelo distinga instruções de dados e responda no formato desejado.',
+    aulas: ['claude.m01.a02'],
+  },
+  {
+    id: 'projetos-artefatos-claude',
+    termo: 'Projetos e artefatos',
+    simples:
+      'Projeto guarda arquivos e instruções do assunto; artefato é o resultado que o Claude entrega ao lado da conversa.',
+    tecnico:
+      'No aplicativo, o projeto reúne conhecimento e instruções persistentes para várias conversas; o artefato é um conteúdo autônomo (página, documento, código) gerado em painel próprio, que pode ser revisado e reutilizado.',
+    aulas: ['claude.m01.a04'],
+  },
+  {
+    id: 'api-mensagens-claude',
+    termo: 'API de mensagens e system prompt',
+    simples: 'A forma de usar o Claude por código: você envia mensagens e recebe a resposta.',
+    tecnico:
+      'Interface em que o programa envia uma lista de mensagens (usuário e assistente), um system prompt com as regras gerais e parâmetros como modelo e limite de tokens; a resposta pode vir completa ou em fluxo (streaming), e o custo é medido em tokens de entrada e saída.',
+    aulas: ['claude.m02.a01'],
+  },
+  {
+    id: 'avaliacao-seguranca-ia',
+    termo: 'Avaliação e uso responsável de IA',
+    simples:
+      'Testar as respostas do modelo e usá-lo com cuidado com segurança, privacidade e erros.',
+    tecnico:
+      'Conjunto de práticas para medir a qualidade das respostas com casos de teste (avaliações), revisar resultados antes de agir, proteger dados pessoais e segredos, reduzir riscos como injeção de prompt e reconhecer que o modelo pode errar.',
+    aulas: ['claude.m02.a04'],
+  },
 ];
