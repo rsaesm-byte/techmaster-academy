@@ -26,7 +26,7 @@ export const cl06 = montar({
     guiado:
       'Para criar uma ferramenta:\n1. Dê um nome claro.\n2. Escreva uma descrição que diga quando usar.\n3. Defina o esquema de entrada.\n4. Trate o resultado e os erros.',
     tecnico:
-      'A **descrição** é o que mais influencia o acerto: seja específico sobre quando usar e quando não. O `strict: true` faz as chamadas seguirem o esquema. O `tool_choice` permite forçar o uso de uma ferramenta. Valide **sempre** a entrada que o Claude gera, como qualquer dado externo. Ferramentas que alteram o mundo (apagar, enviar, pagar) pedem confirmação humana e menor privilégio. Em MCP, desconfie de servidores desconhecidos: eles executam código e podem tentar injeção de prompt por meio dos resultados. As **Skills** (pastas com um SKILL.md e arquivos) complementam: ensinam *como* fazer uma tarefa, enquanto as ferramentas dão a *capacidade*.',
+      'A **descrição** é o que mais influencia o acerto: seja específico sobre quando usar e quando não. O `strict: true` faz as chamadas seguirem o esquema; nos modelos mais novos que o 5.5, se a saída não couber no esquema, a resposta vem com o motivo de parada `schema_enforcement_failed`, e o seu código precisa tratar esse caso. O `tool_choice` permite forçar o uso de uma ferramenta. Valide **sempre** a entrada que o Claude gera, como qualquer dado externo. Ferramentas que alteram o mundo (apagar, enviar, pagar) pedem confirmação humana e menor privilégio. Em MCP, desconfie de servidores desconhecidos: eles executam código e podem tentar injeção de prompt por meio dos resultados. As **Skills** (pastas com um SKILL.md e arquivos) complementam: ensinam *como* fazer uma tarefa, enquanto as ferramentas dão a *capacidade*.',
   },
   analogia: {
     titulo: 'Garçom e cozinha',

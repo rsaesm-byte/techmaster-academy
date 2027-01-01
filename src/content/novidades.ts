@@ -39,6 +39,31 @@ const NOTAS_CODE = {
 export const NOVIDADES: Record<string, Novidade[]> = {
   claude: [
     {
+      id: '2026-12-21-schema-enforcement-failed',
+      data: '2026-12-21',
+      tag: 'api',
+      titulo: 'Novo motivo de parada: schema_enforcement_failed',
+      resumo:
+        'Nos modelos após o Claude 5.5, saídas estruturadas ou ferramentas `strict` podem parar com `schema_enforcement_failed`: a saída não seguiu o esquema.',
+      comoUsar: [
+        'Atualize o SDK da Anthropic.',
+        'Onde você lê `stop_reason`, trate esse caso (tentar de novo ou registrar o erro).',
+      ],
+      fonte: NOTAS_API,
+      verificadoEm: '2027-01-01',
+    },
+    {
+      id: '2026-12-24-claude-code-prazos-janeiro',
+      data: '2026-12-24',
+      tag: 'claude-code',
+      titulo: 'Claude Code 2.1.358 e prazos de janeiro',
+      resumo:
+        'Prazos no CHANGELOG (versão 2.1.358, de 24/12): a partir de 5/1/2027, assinaturas atrás de proxy enviam requisições a `/v1/messages/`; em 8/1/2027 o Bedrock aposenta o Opus 4.1.',
+      comoUsar: ['Atrás de proxy, revise as regras de `/v1/messages/`.'],
+      fonte: NOTAS_CODE,
+      verificadoEm: '2027-01-01',
+    },
+    {
       id: '2026-12-css-nativo-movimento',
       data: '2026-12-30',
       tag: 'aprender',

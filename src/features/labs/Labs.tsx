@@ -281,9 +281,8 @@ const LABS = [
   },
   {
     para: '/simulado/ctfl',
-    nome: 'Simulado CTFL 4.0 (prova de treino)',
-    descricao:
-      '40 questões em 60 minutos, com 65% para aprovar e resultado por capítulo, no formato do exame.',
+    nome: 'Simulado CTFL 4.0',
+    descricao: 'Prova de treino: 40 questões, 60 minutos e resultado por capítulo.',
   },
   {
     para: '/lab/box-model',
