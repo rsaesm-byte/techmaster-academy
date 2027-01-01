@@ -34,6 +34,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'python-dados',
   'fastapi-api',
   'cpp',
+  'infra',
 ]);
 
 export const temTeoria = (aulaId: string): boolean =>
