@@ -6,6 +6,10 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
 - Nova escola **M** em Escolas > Por escola: o curso por semestre (1º e 2º com as matérias que já existem no app; 3º com Estrutura de Dados e as novas matérias marcadas "em construção": APIs e Microsserviços, Engenharia de Requisitos, DevOps, Sociedade e Sustentabilidade).
 
+## Simulado CTFL 4.0
+
+Nova página **Simulado CTFL 4.0** (`/simulado/ctfl`, também listada em Laboratórios e na disciplina do preparatório): prova de treino com 40 questões próprias (não oficiais), 60 minutos com contagem regressiva, aprovação com 26 acertos (65%) e os mesmos pesos por capítulo do exame (8, 6, 4, 11, 9 e 2; 8 K1, 24 K2 e 8 K3). Ordem das questões e das alternativas muda a cada tentativa; dá para marcar questões para revisar e navegar pelo mapa. O resultado mostra acertos por capítulo e a revisão de cada questão, com explicação e link para a aula. Carregada sob demanda, fora do pacote principal.
+
 ## Preparatório CTFL 4.0 (8 aulas)
 
 Nova disciplina (`ctfl`), adicionada ao grupo **Vaga: Analista de Testes de TI Jr**: treinamento completo para o exame Certified Tester Foundation Level 4.0 (ISTQB). Uma aula por tema do programa (fundamentos e 7 princípios, processo e testware, ciclo de desenvolvimento, testes estáticos, técnicas de caixa-preta, caixa-branca e experiência, gerenciamento e ferramentas com estratégia de prova), com exercícios de aplicação no estilo K3. Pesos por capítulo e regras da prova conferidos nas tabelas oficiais do ISTQB.

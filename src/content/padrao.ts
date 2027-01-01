@@ -43,6 +43,7 @@ export const LABS_POR_DISCIPLINA: Record<string, { rota: string; nome: string }[
     { rota: '/lab/heap-cpp', nome: 'Heap em C++' },
     { rota: '/lab/raii', nome: 'RAII' },
   ],
+  ctfl: [{ rota: '/simulado/ctfl', nome: 'Simulado CTFL 4.0' }],
   javascript: [{ rota: '/lab/event-loop', nome: 'Event loop' }],
   web: [
     { rota: '/lab/contraste', nome: 'Contraste de cores (WCAG)' },

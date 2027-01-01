@@ -280,6 +280,12 @@ const LABS = [
       'A memória é liberada sozinha ao sair do escopo; compare com o ponteiro comum que vaza.',
   },
   {
+    para: '/simulado/ctfl',
+    nome: 'Simulado CTFL 4.0 (prova de treino)',
+    descricao:
+      '40 questões em 60 minutos, com 65% para aprovar e resultado por capítulo, no formato do exame.',
+  },
+  {
     para: '/lab/box-model',
     nome: 'Box model (CSS)',
     descricao: 'Conteúdo, padding, borda e margem: mexa nas camadas e calcule a largura total.',
