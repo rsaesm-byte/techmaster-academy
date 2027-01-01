@@ -158,6 +158,7 @@ export default defineConfig(({ command }) => ({
             { name: 'aulas-sio', test: /[\\/]content[\\/]sio[\\/]/ },
             { name: 'aulas-matematica', test: /[\\/]content[\\/]matematica[\\/]/ },
             { name: 'aulas-testes', test: /[\\/]content[\\/]testes[\\/]/ },
+            { name: 'aulas-apis-micro', test: /[\\/]content[\\/]apis-micro[\\/]/ },
             { name: 'aulas-grupos', test: /[\\/]content[\\/]grupos[\\/]/ },
             { name: 'aulas-graduacao', test: /[\\/]content[\\/]graduacao[\\/]/ },
             { name: 'aulas-estruturas', test: /[\\/]content[\\/]estruturas[\\/]/ },

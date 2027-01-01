@@ -4246,4 +4246,38 @@ export const glossario: TermoEntrada[] = [
       'Severidade mede o efeito técnico e de negócio do defeito; prioridade indica a urgência de correção definida com as partes interessadas.',
     aulas: ['testes.m01.a05'],
   },
+  {
+    id: 'codigo-status-http',
+    termo: 'Código de status HTTP',
+    simples:
+      'Um número que resume o resultado do pedido: 2xx sucesso, 4xx erro de quem pediu, 5xx erro do servidor.',
+    tecnico:
+      'Código de três dígitos na resposta HTTP que classifica o resultado em informativo, sucesso, redirecionamento, erro do cliente ou erro do servidor.',
+    aulas: ['apis-micro.m01.a01'],
+  },
+  {
+    id: 'autenticacao-autorizacao',
+    termo: 'Autenticação e autorização',
+    simples: 'Autenticar é provar quem você é; autorizar é conferir o que você pode fazer.',
+    tecnico:
+      'Autenticação verifica a identidade de um sujeito; autorização decide se o sujeito autenticado pode executar uma ação sobre um recurso.',
+    aulas: ['apis-micro.m01.a03'],
+  },
+  {
+    id: 'microsservicos',
+    termo: 'Microsserviços',
+    simples: 'Um sistema dividido em serviços pequenos, cada um com uma responsabilidade.',
+    tecnico:
+      'Estilo arquitetural em que a aplicação é composta por serviços independentes, com dados próprios, publicáveis e escaláveis separadamente e comunicando-se por rede.',
+    aulas: ['apis-micro.m01.a04'],
+  },
+  {
+    id: 'circuit-breaker',
+    termo: 'Circuit breaker',
+    simples:
+      'Para de chamar um serviço que falha várias vezes seguidas, para não piorar o problema.',
+    tecnico:
+      'Padrão de resiliência que interrompe chamadas a uma dependência após falhas consecutivas e testa periodicamente sua recuperação.',
+    aulas: ['apis-micro.m01.a05'],
+  },
 ];

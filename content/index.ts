@@ -45,6 +45,12 @@ import { t02 } from './testes/a02-niveis-tipos';
 import { t03 } from './testes/a03-casos-tecnicas';
 import { t04 } from './testes/a04-automacao';
 import { t05 } from './testes/a05-defeitos-devops';
+import { apisMicro } from './apis-micro/disciplina';
+import { api1 } from './apis-micro/a01-rest-http';
+import { api2 } from './apis-micro/a02-projeto-api';
+import { api3 } from './apis-micro/a03-seguranca-api';
+import { api4 } from './apis-micro/a04-microsservicos';
+import { api5 } from './apis-micro/a05-gateway-resiliencia';
 import { ciberseguranca } from './ciberseguranca/disciplina';
 import { c01 } from './ciberseguranca/a01-triade-cia';
 import { c02 } from './ciberseguranca/a02-senhas-hash';
@@ -491,6 +497,7 @@ export const disciplinas = [
   redes,
   ciberseguranca,
   testes,
+  apisMicro,
   bancos,
   poo,
   so,
@@ -736,6 +743,11 @@ export const aulas = [
   t03,
   t04,
   t05,
+  api1,
+  api2,
+  api3,
+  api4,
+  api5,
   w01,
   w02,
   w03,

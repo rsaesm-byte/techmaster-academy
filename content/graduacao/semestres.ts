@@ -44,7 +44,6 @@ export const SEMESTRES: Semestre[] = [
       {
         nome: 'Desenvolvimento de APIs e Microsserviços',
         disciplina: 'apis-micro',
-        planejada: true,
       },
       {
         nome: 'Engenharia de Requisitos',
