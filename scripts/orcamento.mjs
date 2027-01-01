@@ -12,7 +12,7 @@ const LIMITES = {
   vitrine: 30, // seletor radial da tela inicial (Vitrine-*): carrega junto com a primeira tela, por isso tem teto próprio e pequeno
   cena3d: 200, // o Three.js (cena3d-*), baixado só quando alguém abre um laboratório 3D
   teoria: 4000, // soma das páginas de teoria (teoria-*): cada uma só é baixada quando a pessoa abre a teoria dessa aula; fora da instalação offline
-  conteudo: 1300, // (subiu de 700 em 2026-12: cursos de Java, C#, C++, Infraestrutura e explicações extras "Ainda não entendi") soma dos pedaços de aulas (carregados só quando a disciplina é aberta)
+  conteudo: 1400, // (subiu de 1300 em 2027-01, com OK do Rick: graduação em SI, ~13 KB por disciplina; antes subiu de 700 em 2026-12: cursos de Java, C#, C++, Infraestrutura e explicações extras "Ainda não entendi") soma dos pedaços de aulas (carregados só quando a disciplina é aberta)
 };
 
 // Pedaços que pertencem aos laboratórios (cada laboratório é carregado sob demanda).

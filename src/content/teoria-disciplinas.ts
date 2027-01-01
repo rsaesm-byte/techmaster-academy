@@ -43,6 +43,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'testes',
   'apis-micro',
   'requisitos',
+  'devops',
 ]);
 
 export const temTeoria = (aulaId: string): boolean =>

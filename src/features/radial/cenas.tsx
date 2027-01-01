@@ -1772,6 +1772,23 @@ const testes: Cena = {
   ),
 };
 
+const devops: Cena = {
+  matiz: 95,
+  desenhar: (c) => (
+    <g>
+      <path
+        d="M80 40c0-14 16-14 26 0s26 14 26 0-16-14-26 0-26 14-26 0z"
+        fill="none"
+        stroke={c.claro}
+        strokeOpacity="0.6"
+        strokeWidth="1.6"
+      />
+      <circle cx="106" cy="40" r="2.6" fill={c.pop} className="r-pisca" />
+      <circle cx="132" cy="40" r="2.2" fill={c.destaque} className="r-pisca" />
+    </g>
+  ),
+};
+
 const ciberseguranca: Cena = {
   matiz: 350,
   desenhar: (c, r) => (
@@ -2699,6 +2716,7 @@ export const CENAS: Readonly<Record<string, Cena>> = {
   testes,
   'apis-micro': apisMicro,
   requisitos,
+  devops,
   matematica,
   sio,
   projetos,

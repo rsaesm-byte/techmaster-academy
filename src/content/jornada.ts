@@ -40,6 +40,7 @@ export const JORNADA: Etapa[] = [
       'apis-micro',
       'requisitos',
       'github',
+      'devops',
       'java',
       'csharp',
       'aspnet-legado',

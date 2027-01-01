@@ -6,6 +6,10 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
 - Nova escola **M** em Escolas > Por escola: o curso por semestre (1º e 2º com as matérias que já existem no app; 3º com Estrutura de Dados e as novas matérias marcadas "em construção": APIs e Microsserviços, Engenharia de Requisitos, DevOps, Sociedade e Sustentabilidade).
 
+## Práticas em Desenvolvimento e Operação - DevOps (5 aulas)
+
+Nova disciplina (`devops`), na escola M (3º semestre): cultura DevOps e métricas DORA, integração contínua, entrega e estratégias de implantação, contêineres e infraestrutura como código, monitoramento, SLO e DevSecOps, cada aula com teoria em abas.
+
 ## Engenharia de Requisitos (5 aulas)
 
 Nova disciplina (`requisitos`), na escola M (3º semestre): tipos de requisito, elicitação, escrita e critérios de aceite, histórias de usuário e casos de uso, priorização, rastreabilidade e mudanças, com teoria em abas.

@@ -53,7 +53,6 @@ export const SEMESTRES: Semestre[] = [
       {
         nome: 'Práticas em Desenvolvimento e Operação - DevOps',
         disciplina: 'devops',
-        planejada: true,
       },
       {
         nome: 'Sociedade e Sustentabilidade',

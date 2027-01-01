@@ -57,6 +57,12 @@ import { rq2 } from './requisitos/a02-elicitacao';
 import { rq3 } from './requisitos/a03-bons-requisitos';
 import { rq4 } from './requisitos/a04-historias';
 import { rq5 } from './requisitos/a05-priorizacao';
+import { devops } from './devops/disciplina';
+import { dv1 } from './devops/a01-cultura-devops';
+import { dv2 } from './devops/a02-integracao-continua';
+import { dv3 } from './devops/a03-entrega-continua';
+import { dv4 } from './devops/a04-conteineres-iac';
+import { dv5 } from './devops/a05-monitoramento-devsecops';
 import { ciberseguranca } from './ciberseguranca/disciplina';
 import { c01 } from './ciberseguranca/a01-triade-cia';
 import { c02 } from './ciberseguranca/a02-senhas-hash';
@@ -505,6 +511,7 @@ export const disciplinas = [
   testes,
   apisMicro,
   requisitos,
+  devops,
   bancos,
   poo,
   so,
@@ -760,6 +767,11 @@ export const aulas = [
   rq3,
   rq4,
   rq5,
+  dv1,
+  dv2,
+  dv3,
+  dv4,
+  dv5,
   w01,
   w02,
   w03,

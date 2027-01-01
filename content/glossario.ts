@@ -4323,4 +4323,61 @@ export const glossario: TermoEntrada[] = [
       'Capacidade de acompanhar um requisito em suas origens e em seus desdobramentos (projeto, código e testes), normalmente por uma matriz de rastreabilidade.',
     aulas: ['requisitos.m01.a05'],
   },
+  {
+    id: 'devops',
+    termo: 'DevOps',
+    simples:
+      'Cultura e práticas para que desenvolvimento e operação entreguem juntos, com frequência e segurança.',
+    tecnico:
+      'Conjunto de cultura, práticas e ferramentas que integra desenvolvimento e operações, apoiado em automação, medição e compartilhamento (CALMS) e avaliado por métricas como as da pesquisa DORA.',
+    aulas: ['devops.m01.a01'],
+  },
+  {
+    id: 'pipeline',
+    termo: 'Pipeline de CI/CD',
+    simples: 'Sequência automática de etapas que constrói, testa e entrega uma mudança.',
+    tecnico:
+      'Fluxo automatizado e versionado de etapas (obter código, construir, testar, analisar, empacotar e implantar) disparado por eventos do repositório, que interrompe na primeira falha.',
+    aulas: ['devops.m01.a02'],
+  },
+  {
+    id: 'implantacao-canario',
+    termo: 'Implantação canário',
+    simples: 'Liberar a versão nova para poucos usuários primeiro e observar antes de ampliar.',
+    tecnico:
+      'Estratégia de liberação gradual em que uma fração do tráfego é direcionada à nova versão enquanto indicadores de erro e desempenho são comparados, permitindo ampliar ou reverter.',
+    aulas: ['devops.m01.a03'],
+  },
+  {
+    id: 'feature-flag',
+    termo: 'Feature flag',
+    simples: 'Chave de configuração que liga ou desliga uma funcionalidade sem nova implantação.',
+    tecnico:
+      'Mecanismo que separa a implantação do código da liberação da funcionalidade, permitindo ativação gradual, testes com grupos e desligamento rápido.',
+    aulas: ['devops.m01.a03'],
+  },
+  {
+    id: 'infraestrutura-como-codigo',
+    termo: 'Infraestrutura como código',
+    simples: 'Descrever servidores e redes em arquivos versionados, em vez de configurar à mão.',
+    tecnico:
+      'Prática de definir e provisionar infraestrutura por arquivos declarativos ou scripts versionados, com planos revisáveis, reprodutibilidade e detecção de drift.',
+    aulas: ['devops.m01.a04'],
+  },
+  {
+    id: 'slo-sli',
+    termo: 'SLI e SLO',
+    simples: 'O indicador medido e a meta que o serviço promete cumprir.',
+    tecnico:
+      'SLI é a medida de um aspecto do serviço percebido pelo usuário (como a taxa de sucesso); SLO é o valor-alvo desse indicador em um período, e a diferença para 100% forma o orçamento de erro.',
+    aulas: ['devops.m01.a05'],
+  },
+  {
+    id: 'observabilidade',
+    termo: 'Observabilidade',
+    simples: 'Entender o que acontece dentro do sistema pelos sinais que ele emite.',
+    tecnico:
+      'Capacidade de inferir o estado interno de um sistema a partir de logs, métricas e rastros distribuídos, apoiando a detecção e o diagnóstico de incidentes.',
+    aulas: ['devops.m01.a05'],
+  },
 ];
