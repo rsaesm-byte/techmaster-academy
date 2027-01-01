@@ -41,6 +41,7 @@ export const DISCIPLINAS_COM_TEORIA: ReadonlySet<string> = new Set([
   'ciberseguranca',
   'ia',
   'ml-python',
+  'llm-rag',
   'testes',
   'apis-micro',
   'requisitos',
