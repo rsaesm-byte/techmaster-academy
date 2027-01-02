@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 const LIMITES = {
   entrada: 190, // index-*.js: tudo que carrega na primeira tela
   pedaco: 60, // qualquer outro pedaço carregado sob demanda
-  total: 240, // soma do JavaScript do app SEM aulas, Three.js e laboratórios (o que pesa de verdade: tela inicial, trilha, revisão, progresso…)
+  total: 280, // (subiu de 240 em 2027-01-01, com OK do Rick: o app chegou ao teto de 240 com simulado e novidades) soma do JavaScript do app SEM aulas, Three.js e laboratórios (o que pesa de verdade: tela inicial, trilha, revisão, progresso…)
   labs: 520, // soma dos laboratórios; cada um só é baixado quando o aluno o abre, então o total não é o que a pessoa baixa. A proteção real é o teto por arquivo (pedaco) e o da entrada.
   vitrine: 30, // seletor radial da tela inicial (Vitrine-*): carrega junto com a primeira tela, por isso tem teto próprio e pequeno
   cena3d: 200, // o Three.js (cena3d-*), baixado só quando alguém abre um laboratório 3D

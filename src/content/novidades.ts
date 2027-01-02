@@ -39,6 +39,39 @@ const NOTAS_CODE = {
 export const NOVIDADES: Record<string, Novidade[]> = {
   claude: [
     {
+      id: '2026-12-21-uso-dobrado',
+      data: '2026-12-21',
+      tag: 'apps',
+      titulo: 'Uso em dobro nos planos pagos até 3 de janeiro',
+      resumo:
+        'Com o lançamento do Opus 5.6 e do Sonnet 5.6, os planos pagos elegíveis (Pro, Max, Ultra, Team e Enterprise por assento) têm até o dobro de uso de 21 de dezembro até 3 de janeiro, às 16h no horário do Pacífico. Contas criadas antes de 21 de dezembro, às 10h do Pacífico, recebem automaticamente. A maioria também ganhou uma renovação de limite guardada, que vencia em 24 de dezembro.',
+      comoUsar: [
+        'Aproveite a janela para testar os modelos novos em tarefas maiores, como revisar um projeto inteiro.',
+        'Lembre que o prazo termina em 3 de janeiro: depois disso, os limites voltam ao normal.',
+        'Confira os termos na página do anúncio, pois valem regras de elegibilidade.',
+      ],
+      fonte: {
+        rotulo: 'Anúncio do Claude Opus 5.6 e Sonnet 5.6',
+        url: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6',
+      },
+      verificadoEm: '2027-01-01',
+    },
+    {
+      id: '2026-12-18-tls-p384',
+      data: '2026-12-18',
+      tag: 'api',
+      titulo: 'Certificados TLS da API passam a usar chaves P-384',
+      resumo:
+        'Os certificados da API do Claude, do Console e do claude.ai estão migrando para chaves P-384. Clientes com TLS 1.2 sem suporte a P-384 devem ativar o TLS 1.3 (recomendado) ou o P-384. A plataforma avisa que a API vai exigir TLS 1.3 no futuro e que quem fixa certificados (pinning) deve conferir os seus.',
+      comoUsar: [
+        'Verifique a versão de TLS do seu ambiente (proxies, bibliotecas antigas e servidores corporativos).',
+        'Se você fixa certificados, revise essa configuração.',
+        'Prefira o TLS 1.3 em todas as conexões com a API.',
+      ],
+      fonte: NOTAS_API,
+      verificadoEm: '2027-01-01',
+    },
+    {
       id: '2026-12-21-schema-enforcement-failed',
       data: '2026-12-21',
       tag: 'api',
