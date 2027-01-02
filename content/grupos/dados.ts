@@ -201,6 +201,12 @@ export const GRUPOS: Grupo[] = [
         papel: 'base',
         porque: 'Versionar os scripts de teste; a base para o Azure DevOps e o TFS.',
       },
+      {
+        disciplina: 'devops',
+        papel: 'base',
+        porque:
+          'Integração e entrega contínuas: onde os testes automáticos rodam a cada alteração, como no Azure DevOps.',
+      },
     ],
   },
 ];
